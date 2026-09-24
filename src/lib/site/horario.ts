@@ -1,0 +1,51 @@
+export type Horarios = Record<string, [string, string] | null>;
+
+export const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+export const DIAS_CURTOS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+
+/** Current date parts in America/Sao_Paulo. */
+export function agoraSP(d = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Sao_Paulo", weekday: "short", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
+  }).formatToParts(d);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+  return {
+    dia: wd, mes: get("month"), diaMes: get("day"), ano: get("year"),
+    hora: get("hour") === "24" ? "00" : get("hour"), minuto: get("minute"),
+  };
+}
+
+export function formatarDataHora(d = new Date()) {
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "long", hour: "2-digit", minute: "2-digit",
+  }).format(d);
+}
+
+const hh = (s: string) => s.replace(/:00$/, "h").replace(":", "h");
+
+export function statusAberto(h: Horarios) {
+  const a = agoraSP();
+  const hoje = h[String(a.dia)];
+  const agora = `${a.hora}:${a.minuto}`;
+  if (hoje && agora >= hoje[0] && agora < hoje[1]) return { aberto: true, texto: `Aberto hoje até as ${hh(hoje[1])}` };
+  if (hoje && agora < hoje[0]) return { aberto: false, texto: `Abre hoje às ${hh(hoje[0])}` };
+  for (let i = 1; i <= 7; i++) {
+    const d = (a.dia + i) % 7;
+    const x = h[String(d)];
+    if (x) return { aberto: false, texto: `Fechado agora · abre ${i === 1 ? "amanhã" : DIAS[d].toLowerCase()} às ${hh(x[0])}` };
+  }
+  return { aberto: false, texto: "Consulte nossos horários" };
+}
+
+export function resumoHorario(h: Horarios) {
+  const abertos = [0, 1, 2, 3, 4, 5, 6].filter((d) => h[String(d)]);
+  if (!abertos.length) return "Horário a combinar";
+  const f = h[String(abertos[0])]!;
+  const igual = abertos.every((d) => h[String(d)]![0] === f[0] && h[String(d)]![1] === f[1]);
+  const seq = abertos.join(",");
+  const dias = seq === "1,2,3,4,5,6" ? "Seg a Sáb" : seq === "1,2,3,4,5" ? "Seg a Sex" : seq === "0,1,2,3,4,5,6" ? "Todos os dias" : abertos.map((d) => DIAS_CURTOS[d]).join(", ");
+  return igual ? `${dias}, ${hh(f[0])} às ${hh(f[1])}` : dias;
+}
+export { hh as formatarHora };
