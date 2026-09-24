@@ -10,6 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SSlugRouteImport } from './routes/s.$slug'
+import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
+import { Route as SSlugEncomendaRouteImport } from './routes/s.$slug.encomenda'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as ApiPublicManifestSlugRouteImport } from './routes/api/public/manifest.$slug'
 
@@ -17,6 +20,21 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SSlugRoute = SSlugRouteImport.update({
+  id: '/s/$slug',
+  path: '/s/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SSlugIndexRoute = SSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SSlugRoute,
+} as any)
+const SSlugEncomendaRoute = SSlugEncomendaRouteImport.update({
+  id: '/encomenda',
+  path: '/encomenda',
+  getParentRoute: () => SSlugRoute,
 } as any)
 const ApiPublicImgSplatRoute = ApiPublicImgSplatRouteImport.update({
   id: '/api/public/img/$',
@@ -31,30 +49,57 @@ const ApiPublicManifestSlugRoute = ApiPublicManifestSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/s/$slug': typeof SSlugRouteWithChildren
+  '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug/': typeof SSlugIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug': typeof SSlugIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/s/$slug': typeof SSlugRouteWithChildren
+  '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug/': typeof SSlugIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/img/$' | '/api/public/manifest/$slug'
+  fullPaths:
+    | '/'
+    | '/s/$slug'
+    | '/s/$slug/encomenda'
+    | '/s/$slug/'
+    | '/api/public/img/$'
+    | '/api/public/manifest/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/img/$' | '/api/public/manifest/$slug'
-  id: '__root__' | '/' | '/api/public/img/$' | '/api/public/manifest/$slug'
+  to:
+    | '/'
+    | '/s/$slug/encomenda'
+    | '/s/$slug'
+    | '/api/public/img/$'
+    | '/api/public/manifest/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/s/$slug'
+    | '/s/$slug/encomenda'
+    | '/s/$slug/'
+    | '/api/public/img/$'
+    | '/api/public/manifest/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SSlugRoute: typeof SSlugRouteWithChildren
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
   ApiPublicManifestSlugRoute: typeof ApiPublicManifestSlugRoute
 }
@@ -67,6 +112,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/s/$slug': {
+      id: '/s/$slug'
+      path: '/s/$slug'
+      fullPath: '/s/$slug'
+      preLoaderRoute: typeof SSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$slug/': {
+      id: '/s/$slug/'
+      path: '/'
+      fullPath: '/s/$slug/'
+      preLoaderRoute: typeof SSlugIndexRouteImport
+      parentRoute: typeof SSlugRoute
+    }
+    '/s/$slug/encomenda': {
+      id: '/s/$slug/encomenda'
+      path: '/encomenda'
+      fullPath: '/s/$slug/encomenda'
+      preLoaderRoute: typeof SSlugEncomendaRouteImport
+      parentRoute: typeof SSlugRoute
     }
     '/api/public/img/$': {
       id: '/api/public/img/$'
@@ -85,8 +151,21 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface SSlugRouteChildren {
+  SSlugEncomendaRoute: typeof SSlugEncomendaRoute
+  SSlugIndexRoute: typeof SSlugIndexRoute
+}
+
+const SSlugRouteChildren: SSlugRouteChildren = {
+  SSlugEncomendaRoute: SSlugEncomendaRoute,
+  SSlugIndexRoute: SSlugIndexRoute,
+}
+
+const SSlugRouteWithChildren = SSlugRoute._addFileChildren(SSlugRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SSlugRoute: SSlugRouteWithChildren,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
   ApiPublicManifestSlugRoute: ApiPublicManifestSlugRoute,
 }
