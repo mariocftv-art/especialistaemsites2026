@@ -47,7 +47,7 @@ function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/55 sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={p.nome} onKeyDown={(e) => e.key === "Escape" && onClose()}>
       <div className="scard w-full max-w-lg overflow-hidden rounded-b-none sm:rounded-[var(--r)]" onClick={(e) => e.stopPropagation()}>
-        {p.foto_url && <img src={img(p.foto_url)} alt={p.nome} className="aspect-[4/3] w-full object-cover" />}
+        {p.foto_url && <img src={img(p.foto_url)} alt={p.nome} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />}
         <div className="p-6">
           <div className="flex items-start justify-between gap-3">
             <h3 className="font-title text-2xl font-bold">{p.nome}</h3>
@@ -283,7 +283,7 @@ export function Galeria() {
       )}
       {zoom && (
         <div className="fixed inset-0 z-[70] grid place-items-center bg-black/85 p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={() => setZoom(null)}>
-          <img src={zoom} alt="" className="max-h-[90vh] max-w-full rounded-xl" />
+          <img src={zoom} alt="Foto ampliada" className="max-h-[90vh] max-w-full rounded-xl" />
           <button autoFocus className="icon-btn absolute right-4 top-4" aria-label="Fechar foto"><X size={18} /></button>
         </div>
       )}
