@@ -252,3 +252,7 @@ textarea.sinput { height: auto; padding: .7rem .9rem; }
 @media (prefers-reduced-motion: reduce) {
   .site *, .site *::before { animation: none !important; transition: none !important; }
 }
+/* Light theme: accent-coloured titles fall back to the main colour so light accents never vanish */
+html:not([data-tema="escuro"]) .site .fill-c3 { --depth: var(--depth); }
+html:not([data-tema="escuro"]) .site .fill-c3 > span { color: var(--c1); }
+html:not([data-tema="escuro"]) .site .fill-c3::before { color: color-mix(in oklab, var(--c1) 55%, #000); }
