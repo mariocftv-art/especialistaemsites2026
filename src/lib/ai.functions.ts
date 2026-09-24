@@ -1,0 +1,134 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+
+const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
+
+async function exigirAdmin(ctx: { supabase: any; userId: string }) {
+  const { data } = await ctx.supabase.rpc("has_role", { _user_id: ctx.userId, _role: "admin" });
+  if (!data) throw new Error("Acesso restrito ao administrador.");
+}
+
+async function paraDataUrl(ref: string): Promise<string> {
+  if (ref.startsWith("data:")) return ref;
+  if (ref.startsWith("storage:")) {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin.storage.from("sites").download(ref.slice(8));
+    if (error || !data) throw new Error("Imagem não encontrada");
+    const buf = Buffer.from(await data.arrayBuffer());
+    return `data:${data.type || "image/jpeg"};base64,${buf.toString("base64")}`;
+  }
+  return ref;
+}
+
+async function chamar(body: Record<string, unknown>) {
+  const key = process.env["LOVABLE_API_KEY"];
+  if (!key) throw new Error("IA indisponível no momento.");
+  const r = await fetch(GATEWAY, { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (r.status === 429) throw new Error("Muitas solicitações à IA. Aguarde um instante e tente de novo.");
+  if (r.status === 402) throw new Error("Créditos de IA esgotados. Adicione créditos no workspace.");
+  if (!r.ok) { console.error("AI error", r.status, await r.text()); throw new Error("A IA não conseguiu responder agora."); }
+  return r.json();
+}
+
+const REGRAS = "Escreva em português do Brasil, com a voz do próprio negócio. Frases curtas e diretas. Nada de clichês ('experiência única', 'qualidade e excelência', 'venha conferir'), nada de emojis, nada de exageros.";
+
+export const analisarEmpresa = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({
+    prints: z.array(z.string()).max(10),
+    fotos: z.array(z.string()).max(20),
+    nome: z.string().max(200).optional(),
+    nicho: z.string().max(100).optional(),
+    tipo: z.enum(["pedido", "agendamento"]),
+  }).parse(d))
+  .handler(async ({ data, context }) => {
+    await exigirAdmin(context);
+    const imgs = await Promise.all([...data.prints, ...data.fotos.slice(0, 8)].map(paraDataUrl));
+    const content: any[] = [{
+      type: "text",
+      text: `Você recebe ${data.prints.length} prints do Google Maps de uma empresa local e depois ${Math.min(8, data.fotos.length)} fotos da empresa (na ordem enviada, índice começando em 0 nas fotos). Nome informado: ${data.nome || "(não informado)"}. Nicho: ${data.nicho || "(descobrir)"}. Tipo de site: ${data.tipo}.
+Extraia TUDO que estiver visível nos prints (nome, categoria, endereço, telefone, horários, nota, total de avaliações, até 3 avaliações reais, produtos/serviços com preços visíveis). Não invente dados factuais que não aparecem; deixe vazio.
+Depois escreva os textos do site. ${REGRAS}
+Sugira o modelo visual mais adequado entre: brasa (comida caseira/marmita), chapa (hamburgueria/lanches), oficina (mecânica/serviços técnicos), navalha (barbearia), aurora (beleza/estética), nonna (pizzaria/italiano), tropikal (açaí/sucos), pulse (academia/tecnologia), patas (pet), prime (clínica/odontologia/advocacia).
+Para as fotos, sugira o índice da melhor para o topo (hero, até 2), para o sobre e para a galeria.`,
+    }, ...imgs.map((u) => ({ type: "image_url", image_url: { url: u } }))];
+
+    const tool = {
+      type: "function",
+      function: {
+        name: "preencher_site",
+        description: "Dados extraídos e textos do site",
+        parameters: {
+          type: "object",
+          properties: {
+            nome: { type: "string" }, nicho: { type: "string" }, endereco: { type: "string" }, telefone: { type: "string" },
+            horarios: { type: "object", description: "Chaves '0'(domingo) a '6'(sábado); valor ['HH:MM','HH:MM'] ou null se fechado", additionalProperties: true },
+            nota_google: { type: "number" }, total_avaliacoes: { type: "number" },
+            avaliacoes: { type: "array", items: { type: "object", properties: { texto: { type: "string" }, autor: { type: "string" }, quando: { type: "string" }, estrelas: { type: "number" } }, required: ["texto", "autor"] } },
+            descricao: { type: "string" },
+            produtos: { type: "array", items: { type: "object", properties: { categoria: { type: "string" }, nome: { type: "string" }, descricao: { type: "string" }, preco: { type: "number" }, a_partir_de: { type: "boolean" } }, required: ["nome", "categoria"] } },
+            slogan: { type: "string" }, frase_marca: { type: "string" }, sobre: { type: "string" },
+            diferenciais: { type: "array", items: { type: "object", properties: { titulo: { type: "string" }, texto: { type: "string" } }, required: ["titulo", "texto"] } },
+            perguntas: { type: "array", items: { type: "object", properties: { pergunta: { type: "string" }, resposta: { type: "string" } }, required: ["pergunta", "resposta"] } },
+            titulos: { type: "object", properties: { catalogo: { type: "string" }, sub_catalogo: { type: "string" }, sobre: { type: "string" }, avaliacoes: { type: "string" }, final: { type: "string" }, texto_final: { type: "string" } } },
+            modelo_visual: { type: "string" },
+            fotos_hero: { type: "array", items: { type: "number" } }, foto_sobre: { type: "number" }, fotos_galeria: { type: "array", items: { type: "number" } },
+          },
+          required: ["slogan", "frase_marca", "sobre", "diferenciais", "perguntas", "modelo_visual"],
+        },
+      },
+    };
+    const res = await chamar({
+      model: "google/gemini-3-flash-preview",
+      messages: [{ role: "user", content }],
+      tools: [tool],
+      tool_choice: { type: "function", function: { name: "preencher_site" } },
+    });
+    const args = res.choices?.[0]?.message?.tool_calls?.[0]?.function?.arguments;
+    if (!args) throw new Error("A IA não retornou dados. Tente novamente.");
+    return JSON.parse(args) as Record<string, any>;
+  });
+
+export const reescreverTexto = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ secao: z.string().max(80), atual: z.string().max(4000), nome: z.string().max(200), nicho: z.string().max(100) }).parse(d))
+  .handler(async ({ data, context }) => {
+    await exigirAdmin(context);
+    const res = await chamar({
+      model: "google/gemini-3-flash-preview",
+      messages: [
+        { role: "system", content: `Você é redator de sites para negócios locais. ${REGRAS} Responda apenas com o novo texto, sem aspas.` },
+        { role: "user", content: `Negócio: ${data.nome} (${data.nicho}). Reescreva o texto da seção "${data.secao}" mantendo o mesmo formato (se houver linhas com '|', mantenha 'Título|texto' por linha). Texto atual:\n${data.atual || "(vazio — crie um)"}` },
+      ],
+    });
+    return { texto: String(res.choices?.[0]?.message?.content ?? "").trim() };
+  });
+
+export const melhorarFoto = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ ref: z.string().max(500), siteId: z.string().max(80), print: z.boolean().optional() }).parse(d))
+  .handler(async ({ data, context }) => {
+    await exigirAdmin(context);
+    const url = await paraDataUrl(data.ref);
+    const res = await chamar({
+      model: "google/gemini-3.1-flash-image",
+      modalities: ["image", "text"],
+      messages: [{
+        role: "user",
+        content: [
+          { type: "text", text: `${data.print ? "Esta imagem é um print do Google Maps. Recorte e remova toda a interface do aplicativo (barras, botões, textos da interface), mantendo só a foto. " : ""}Melhore nitidez, luz e cor de forma natural e profissional, como uma foto de catálogo. Não adicione elementos, textos ou pessoas. Mantenha o conteúdo real.` },
+          { type: "image_url", image_url: { url } },
+        ],
+      }],
+    });
+    const out: string | undefined = res.choices?.[0]?.message?.images?.[0]?.image_url?.url;
+    if (!out?.startsWith("data:")) throw new Error("A IA não devolveu a foto melhorada.");
+    const [meta, b64] = out.split(",");
+    const mime = meta.match(/data:(.*?);/)?.[1] ?? "image/png";
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const path = `${data.siteId}/ia-${crypto.randomUUID()}.${mime.includes("png") ? "png" : "jpg"}`;
+    const { error } = await supabaseAdmin.storage.from("sites").upload(path, Buffer.from(b64, "base64"), { contentType: mime });
+    if (error) throw new Error("Falha ao salvar a foto melhorada.");
+    return { ref: `storage:${path}`, original: data.ref };
+  });
