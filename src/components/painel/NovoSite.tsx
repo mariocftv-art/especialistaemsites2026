@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Wand2, Rocket, Loader2, Check } from "lucide-react";
+import { Wand2, Rocket, Loader2, Check, Eye, CreditCard } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { HorariosEditor, Uploader, type Arquivo } from "./Comum";
 import { enviarArquivo } from "@/lib/admin";
 import { analisarEmpresa, melhorarFoto } from "@/lib/ai.functions";
-import { MODELOS, NICHOS, getModelo } from "@/lib/site/modelos";
+import { CATEGORIAS_MODELO, MODELOS, NICHOS, getModelo } from "@/lib/site/modelos";
 import { extrairCoresDeImagem, type Trio } from "@/lib/site/cores";
 import { img, iniciais, slugify } from "@/lib/site/tipos";
 import type { Horarios } from "@/lib/site/horario";
@@ -52,6 +52,9 @@ export function NovoSite() {
   const enviar = (f: File) => enviarArquivo(f, pasta).catch((e) => { toast.error(e.message); throw e; });
   const [prints, setPrints] = useState<Arquivo[]>([]);
   const [logo, setLogo] = useState<Arquivo[]>([]);
+  const [cartao, setCartao] = useState<Arquivo[]>([]);
+  const [seguirCartao, setSeguirCartao] = useState(false);
+  const [categoria, setCategoria] = useState("Todos");
   const [fotos, setFotos] = useState<Arquivo[]>([]);
   const [fotosProd, setFotosProd] = useState<Arquivo[]>([]);
   const [horarios, setHorarios] = useState<Horarios>({ 0: null, 1: ["10:00", "18:00"], 2: ["10:00", "18:00"], 3: ["10:00", "18:00"], 4: ["10:00", "18:00"], 5: ["10:00", "18:00"], 6: ["10:00", "14:00"] });
@@ -71,18 +74,24 @@ export function NovoSite() {
   const tipo = watch("tipo");
 
   const rodarIA = async () => {
-    if (!prints.length && !fotos.length) { toast.error("Envie ao menos um print do Google Maps ou fotos."); return; }
+    if (!prints.length && !fotos.length && !cartao.length) { toast.error("Envie um print do Google Maps, o cartão do cliente ou fotos."); return; }
     try {
       setEtapa("Lendo os prints e escrevendo os textos…");
-      const r = await analisar({ data: { prints: prints.map((p) => p.ref), fotos: fotos.map((f) => f.ref), nome: watch("nome"), nicho: watch("nicho"), tipo } });
+      const r = await analisar({ data: { prints: prints.map((p) => p.ref), fotos: fotos.map((f) => f.ref), cartao: cartao.map((c) => c.ref), nome: watch("nome"), nicho: watch("nicho"), tipo } });
       if (r.nome && !watch("nome")) setValue("nome", r.nome);
       if (r.nicho) setValue("nicho", r.nicho);
       if (r.endereco) setValue("endereco", r.endereco);
       if (r.telefone) setValue("whatsapp", String(r.telefone).replace(/\D/g, "").replace(/^(?!55)/, "55"));
       if (r.horarios && typeof r.horarios === "object") setHorarios({ ...horarios, ...r.horarios });
       if (r.modelo_visual && MODELOS.some((m) => m.id === r.modelo_visual)) setModelo(r.modelo_visual);
+      if (r.instagram && !watch("instagram")) setValue("instagram", r.instagram);
       setExtra(r as Extra);
-      if (logo[0]) { setEtapa("Extraindo cores do logo…"); try { setTrio(await extrairCoresDeImagem(img(logo[0].ref))); } catch { /* ignore */ } }
+      if (cartao[0] && seguirCartao) {
+        setEtapa("Copiando as cores do cartão…");
+        const hex = /^#[0-9a-f]{6}$/i; const cc = r.cores_cartao;
+        if (cc && hex.test(cc.c1) && hex.test(cc.c2) && hex.test(cc.c3)) setTrio({ c1: cc.c1, c2: cc.c2, c3: cc.c3 });
+        else try { setTrio(await extrairCoresDeImagem(img(cartao[0].ref))); } catch { /* ignore */ }
+      } else if (logo[0]) { setEtapa("Extraindo cores do logo…"); try { setTrio(await extrairCoresDeImagem(img(logo[0].ref))); } catch { /* ignore */ } }
       if (melhorar && fotos.length) {
         const novas: Arquivo[] = [];
         for (let i = 0; i < fotos.length; i++) {
@@ -178,6 +187,10 @@ export function NovoSite() {
         <section className="space-y-5 rounded-2xl border bg-card p-6">
           <h2 className="font-display text-xl font-bold">3. Imagens</h2>
           <Uploader label="Prints do Google Maps" itens={prints} onChange={setPrints} enviar={enviar} dica="Página da empresa, avaliações, cardápio e fotos." />
+          <div className="rounded-xl border-2 border-dashed border-accent/50 p-4">
+            <Uploader label="Cartão de visita do cliente" itens={cartao} onChange={setCartao} enviar={enviar} dica="Frente e verso. A IA lê os dados do cartão." />
+            <label className="mt-3 flex items-center gap-3 text-sm font-medium"><Switch checked={seguirCartao} onCheckedChange={setSeguirCartao} /><CreditCard size={16} />Fazer o site conforme o cartão (mesmas cores e estilo)</label>
+          </div>
           <Uploader label="Logo" itens={logo} onChange={setLogo} multiplo={false} enviar={enviar} />
           <Uploader label="Fotos da empresa" itens={fotos} onChange={setFotos} enviar={enviar} dica="A primeira vai para o topo." />
           <Uploader label="Fotos dos produtos" itens={fotosProd} onChange={setFotosProd} enviar={enviar} dica="Na mesma ordem dos produtos." />
@@ -209,19 +222,40 @@ export function NovoSite() {
 
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="font-display text-xl font-bold">6. Modelo visual</h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {MODELOS.map((m) => (
-              <button type="button" key={m.id} onClick={() => { setModelo(m.id); }} aria-pressed={modelo === m.id}
-                className={`overflow-hidden rounded-xl border-2 text-left transition ${modelo === m.id ? "border-accent ring-2 ring-accent/40" : ""}`}>
-                <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${m.titulo.replace(/ /g, "+")}:wght@${m.tituloPeso}&display=swap`} precedence="default" />
-                <div className="grid h-20 place-items-center px-2" style={{ background: m.tema === "escuro" ? m.c2 : `color-mix(in oklab, ${m.c1} 8%, #fff8ee)` }}>
-                  <span className="text-center text-2xl leading-none" style={{ fontFamily: `"${m.titulo}"`, fontWeight: m.tituloPeso, color: m.estilo3d === "c1" ? m.c1 : m.c3, textShadow: `0 2px 0 ${m.c2}, 0 4px 0 ${m.c2}` }}>{m.nome}</span>
-                </div>
-                <div className="flex h-2"><span className="flex-1" style={{ background: m.c1 }} /><span className="flex-1" style={{ background: m.c3 }} /><span className="flex-1" style={{ background: m.c2 }} /></div>
-                <p className="flex items-center justify-between px-2 py-1.5 text-xs font-semibold">{m.nome}{modelo === m.id && <Check size={14} />}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{MODELOS.length} modelos. Toque em "Ver prévia" para abrir o site de exemplo com o modelo.</p>
+          {seguirCartao && cartao.length > 0 && (
+            <p className="mt-3 rounded-lg bg-accent/10 p-3 text-sm"><CreditCard size={14} className="mr-1 inline" />As cores vão seguir o cartão do cliente. O modelo escolhido define as fontes e o layout.</p>
+          )}
+          <div className="mt-4 flex flex-wrap gap-2" role="tablist">
+            {["Todos", ...CATEGORIAS_MODELO].map((c) => (
+              <button type="button" key={c} role="tab" aria-selected={categoria === c} onClick={() => setCategoria(c)}
+                className={`h-9 rounded-full border px-4 text-sm font-medium ${categoria === c ? "border-accent bg-accent text-accent-foreground" : "bg-background"}`}>
+                {c} <span className="opacity-60">{c === "Todos" ? MODELOS.length : MODELOS.filter((m) => m.categoria === c).length}</span>
               </button>
             ))}
           </div>
+          {(categoria === "Todos" ? CATEGORIAS_MODELO : [categoria]).map((cat) => (
+            <div key={cat} className="mt-5">
+              {categoria === "Todos" && <h3 className="mb-2 text-sm font-bold text-muted-foreground">{cat}</h3>}
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                {MODELOS.filter((m) => m.categoria === cat).map((m) => (
+                  <div key={m.id} className={`overflow-hidden rounded-xl border-2 transition ${modelo === m.id ? "border-accent ring-2 ring-accent/40" : ""}`}>
+                    <button type="button" onClick={() => setModelo(m.id)} aria-pressed={modelo === m.id} className="block w-full text-left">
+                      <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${m.titulo.replace(/ /g, "+")}:wght@${m.tituloPeso}&display=swap`} precedence="default" />
+                      <div className="grid h-20 place-items-center px-2" style={{ background: m.tema === "escuro" ? m.c2 : `color-mix(in oklab, ${m.c1} 8%, #fff8ee)` }}>
+                        <span className="text-center text-2xl leading-none" style={{ fontFamily: `"${m.titulo}"`, fontWeight: m.tituloPeso, color: m.estilo3d === "c1" ? m.c1 : m.c3, textShadow: `0 2px 0 ${m.c2}, 0 4px 0 ${m.c2}` }}>{m.nome}</span>
+                      </div>
+                      <div className="flex h-2"><span className="flex-1" style={{ background: m.c1 }} /><span className="flex-1" style={{ background: m.c3 }} /><span className="flex-1" style={{ background: m.c2 }} /></div>
+                      <p className="flex items-center justify-between px-2 pt-1.5 text-xs font-semibold">{m.nome}{modelo === m.id && <Check size={14} />}</p>
+                    </button>
+                    <a href={`/s/marmitaria-modelo?modelo=${m.id}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-2 pb-1.5 pt-0.5 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
+                      <Eye size={12} />Ver prévia
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </section>
       </div>
 
