@@ -4,8 +4,10 @@ import { siteQuery } from "@/lib/site/site.functions";
 import { SiteView } from "@/components/site/SiteView";
 import { headDoSite } from "@/lib/site/head";
 import { BarraAdmin } from "@/components/site/BarraAdmin";
+import { getModelo, MODELOS } from "@/lib/site/modelos";
 
 export const Route = createFileRoute("/s/$slug")({
+  validateSearch: (s: Record<string, unknown>): { modelo?: string } => ({ modelo: typeof s.modelo === "string" && MODELOS.some((m) => m.id === s.modelo) ? s.modelo : undefined }),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(siteQuery(params.slug)),
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Site não encontrado" }, { name: "robots", content: "noindex" }] };
@@ -24,6 +26,9 @@ export const Route = createFileRoute("/s/$slug")({
 
 function SiteLayout() {
   const { slug } = Route.useParams();
-  const { data } = useSuspenseQuery(siteQuery(slug));
-  return <><BarraAdmin site={data.site} /><SiteView bundle={data}><Outlet /></SiteView></>;
+  const { modelo } = Route.useSearch();
+  const { data: base } = useSuspenseQuery(siteQuery(slug));
+  const m = modelo ? getModelo(modelo) : null;
+  const data = m ? { ...base, site: { ...base.site, modelo_visual: m.id, cor_principal: m.c1, cor_destaque: m.c3, cor_fundo_escuro: m.c2, tema_padrao: m.tema, fonte_titulo: null, fonte_texto: null } } : base;
+  return <><BarraAdmin site={data.site} />{m && <div role="status" className="sticky top-0 z-[96] bg-foreground py-2 text-center text-sm font-semibold text-background">Prévia do modelo {m.nome} usando o site de exemplo</div>}<SiteView key={m?.id ?? "base"} bundle={data}><Outlet /></SiteView></>;
 }

@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { MODELOS } from "@/lib/site/modelos";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
 
@@ -37,6 +38,7 @@ export const analisarEmpresa = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({
     prints: z.array(z.string()).max(10),
+    cartao: z.array(z.string()).max(2).optional(),
     fotos: z.array(z.string()).max(20),
     nome: z.string().max(200).optional(),
     nicho: z.string().max(100).optional(),
@@ -44,13 +46,14 @@ export const analisarEmpresa = createServerFn({ method: "POST" })
   }).parse(d))
   .handler(async ({ data, context }) => {
     await exigirAdmin(context);
-    const imgs = await Promise.all([...data.prints, ...data.fotos.slice(0, 8)].map(paraDataUrl));
+    const cartao = data.cartao ?? [];
+    const imgs = await Promise.all([...data.prints, ...data.fotos.slice(0, 8), ...cartao].map(paraDataUrl));
     const content: any[] = [{
       type: "text",
       text: `Você recebe ${data.prints.length} prints do Google Maps de uma empresa local e depois ${Math.min(8, data.fotos.length)} fotos da empresa (na ordem enviada, índice começando em 0 nas fotos). Nome informado: ${data.nome || "(não informado)"}. Nicho: ${data.nicho || "(descobrir)"}. Tipo de site: ${data.tipo}.
 Extraia TUDO que estiver visível nos prints (nome, categoria, endereço, telefone, horários, nota, total de avaliações, até 3 avaliações reais, produtos/serviços com preços visíveis). Não invente dados factuais que não aparecem; deixe vazio.
 Depois escreva os textos do site. ${REGRAS}
-Sugira o modelo visual mais adequado entre: brasa (comida caseira/marmita), chapa (hamburgueria/lanches), oficina (mecânica/serviços técnicos), navalha (barbearia), aurora (beleza/estética), nonna (pizzaria/italiano), tropikal (açaí/sucos), pulse (academia/tecnologia), patas (pet), prime (clínica/odontologia/advocacia).
+Sugira o id do modelo visual mais adequado entre: ${MODELOS.map((m) => `${m.id} (${m.categoria}, fonte ${m.titulo})`).join(", ")}.${cartao.length ? `\nAs últimas ${cartao.length} imagens são o CARTÃO DE VISITA do cliente: leia nome, telefone, endereço, Instagram e slogan dele, e escolha o modelo cuja fonte e clima mais se parecem com o cartão. Devolva também cores_cartao com as 3 cores do cartão (c1 principal, c3 destaque, c2 fundo escuro) em hexadecimal.` : ""}
 Para as fotos, sugira o índice da melhor para o topo (hero, até 2), para o sobre e para a galeria.`,
     }, ...imgs.map((u) => ({ type: "image_url", image_url: { url: u } }))];
 
@@ -72,7 +75,8 @@ Para as fotos, sugira o índice da melhor para o topo (hero, até 2), para o sob
             diferenciais: { type: "array", items: { type: "object", properties: { titulo: { type: "string" }, texto: { type: "string" } }, required: ["titulo", "texto"] } },
             perguntas: { type: "array", items: { type: "object", properties: { pergunta: { type: "string" }, resposta: { type: "string" } }, required: ["pergunta", "resposta"] } },
             titulos: { type: "object", properties: { catalogo: { type: "string" }, sub_catalogo: { type: "string" }, sobre: { type: "string" }, avaliacoes: { type: "string" }, final: { type: "string" }, texto_final: { type: "string" } } },
-            modelo_visual: { type: "string" },
+            modelo_visual: { type: "string" }, instagram: { type: "string" },
+            cores_cartao: { type: "object", properties: { c1: { type: "string" }, c2: { type: "string" }, c3: { type: "string" } } },
             fotos_hero: { type: "array", items: { type: "number" } }, foto_sobre: { type: "number" }, fotos_galeria: { type: "array", items: { type: "number" } },
           },
           required: ["slogan", "frase_marca", "sobre", "diferenciais", "perguntas", "modelo_visual"],
