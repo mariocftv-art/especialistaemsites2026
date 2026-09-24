@@ -1,0 +1,420 @@
+import { useMemo, useState } from "react";
+import { Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info } from "lucide-react";
+import { useSite } from "./SiteContext";
+import { Estrelas, Quantidade, Secao, Titulo3D, WhatsIcon } from "./ui";
+import { Logo } from "./Topo";
+import { brl, img, waLink, type Produto } from "@/lib/site/tipos";
+import { agoraSP, DIAS, DIAS_CURTOS, resumoHorario, formatarHora, type Horarios } from "@/lib/site/horario";
+import { disponivelHoje } from "@/lib/site/pedido";
+
+export function Destaques() {
+  const { bundle } = useSite();
+  const s = bundle.site;
+  const dif = (bundle.textos.diferenciais ?? "").split("\n")[0]?.split("|")[0];
+  const pags = (s.formas_pagamento as string[] | null) ?? [];
+  const itens = [
+    { i: Clock, t: resumoHorario((s.horarios ?? {}) as Horarios) },
+    { i: s.entrega ? Bike : Store, t: s.entrega && s.retirada ? "Entrega e retirada" : s.entrega ? "Entregamos até você" : "Retire no local" },
+    { i: Sparkles, t: dif || "Feito com cuidado" },
+    { i: CreditCard, t: pags.length ? pags.map((p) => p.replace("Cartão de ", "")).join(", ") : "Pagamento na hora" },
+  ];
+  return (
+    <div className="px-4">
+      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-3 md:grid-cols-4">
+        {itens.map(({ i: I, t }, k) => (
+          <li key={k} className="scard flex items-center gap-3 p-4 text-sm font-semibold">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-c1 text-on-c1"><I size={18} /></span>{t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function precoTxt(p: Produto) {
+  if (p.preco_texto) return p.preco_texto;
+  return `${p.a_partir_de ? "a partir de " : ""}${brl(Number(p.preco))}`;
+}
+
+function DiasChip({ p }: { p: Produto }) {
+  if (!p.dias?.length) return null;
+  return <p className="mt-1 text-xs font-semibold text-c1">{p.dias.map((d) => DIAS_CURTOS[d]).join(" · ")}</p>;
+}
+
+function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
+  const { carrinho, setQtd, bundle } = useSite();
+  const ok = disponivelHoje(bundle.site, p);
+  return (
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/55 sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={p.nome} onKeyDown={(e) => e.key === "Escape" && onClose()}>
+      <div className="scard w-full max-w-lg overflow-hidden rounded-b-none sm:rounded-[var(--r)]" onClick={(e) => e.stopPropagation()}>
+        {p.foto_url && <img src={img(p.foto_url)} alt={p.nome} className="aspect-[4/3] w-full object-cover" />}
+        <div className="p-6">
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="font-title text-2xl font-bold">{p.nome}</h3>
+            <button autoFocus className="icon-btn" aria-label="Fechar" onClick={onClose}><X size={16} /></button>
+          </div>
+          <DiasChip p={p} />
+          {p.descricao && <p className="mt-3 text-s-soft">{p.descricao}</p>}
+          {!ok && <p role="note" className="mt-3 rounded-xl bg-s-surface p-3 text-sm">Não é o dia deste prato. Disponível apenas no dia indicado acima.</p>}
+          <div className="mt-6 flex items-center justify-between">
+            <span className="text-xl font-extrabold">{precoTxt(p)}</span>
+            <Quantidade nome={p.nome} valor={carrinho[p.id] ?? 0} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
+  const { carrinho, setQtd, bundle } = useSite();
+  const q = carrinho[p.id] ?? 0;
+  const ok = disponivelHoje(bundle.site, p);
+  const sel = q > 0;
+  const ag = bundle.site.tipo === "agendamento";
+  if (ag) {
+    return (
+      <div className={`scard flex cursor-pointer items-start gap-4 p-5 transition ${sel ? "ring-2 ring-c1" : ""}`} onClick={onOpen}>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline gap-2">
+            <h3 className="font-title text-lg font-bold">{p.nome}</h3>
+            <span className="flex-1 border-b border-dotted border-s-line" aria-hidden="true" />
+            <span className="whitespace-nowrap font-bold">{precoTxt(p)}</span>
+          </div>
+          {p.descricao && <p className="mt-1 text-sm text-s-soft">{p.descricao}</p>}
+          {sel && <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-c1"><Check size={14} />Selecionado</span>}
+        </div>
+        <button className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${sel ? "bg-c1 text-on-c1" : "border border-s-line"}`} aria-label={sel ? `Remover ${p.nome}` : `Adicionar ${p.nome}`} aria-pressed={sel} onClick={(e) => { e.stopPropagation(); setQtd(p.id, sel ? 0 : 1); }}>
+          {sel ? <Check size={18} /> : <span className="text-xl leading-none">+</span>}
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className={`scard group flex cursor-pointer flex-col overflow-hidden transition ${sel ? "ring-2 ring-c1 ring-offset-2 ring-offset-[var(--s-bg)]" : ""} ${!ok ? "opacity-70" : ""}`} onClick={onOpen}>
+      <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(135deg,var(--c1),var(--c2))]">
+        {p.foto_url ? <img src={img(p.foto_url)} alt={p.nome} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          : <span className="grid h-full place-items-center font-title text-4xl font-black text-on-c1/80">{p.nome.slice(0, 1)}</span>}
+        {p.tag && <span className="absolute left-2 top-2 rounded-full bg-c3 px-2.5 py-1 text-xs font-bold text-on-c3">{p.tag}</span>}
+        {sel && <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-c1 px-2.5 py-1 text-xs font-bold text-on-c1"><Check size={12} />Selecionado</span>}
+      </div>
+      <div className="flex flex-1 flex-col p-3 md:p-4">
+        <h3 className="font-bold leading-snug">{p.nome}</h3>
+        <DiasChip p={p} />
+        {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>}
+        {!ok && <p className="mt-2 text-xs text-s-soft">Não é o dia deste prato. Disponível apenas no dia indicado acima.</p>}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
+          <span className="font-extrabold">{precoTxt(p)}</span>
+          {q > 0 ? <Quantidade nome={p.nome} valor={q} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />
+            : <button disabled={!ok} className="grid h-10 w-10 place-items-center rounded-xl bg-c1 text-xl font-bold text-on-c1 shadow-md disabled:opacity-40" aria-label={`Adicionar ${p.nome}`} onClick={(e) => { e.stopPropagation(); setQtd(p.id, 1); }}>+</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Catalogo() {
+  const { bundle } = useSite();
+  const s = bundle.site;
+  const cats = useMemo(() => [...new Set(bundle.produtos.map((p) => p.categoria))], [bundle.produtos]);
+  const [aba, setAba] = useState(0);
+  const [modal, setModal] = useState<Produto | null>(null);
+  const ag = s.tipo === "agendamento";
+  const hoje = agoraSP().dia;
+  const semCardapioHoje = s.bloquear_por_dia && bundle.produtos.some((p) => p.dias?.length) && !bundle.produtos.some((p) => p.dias?.includes(hoje));
+  if (!cats.length) return null;
+  const lista = bundle.produtos.filter((p) => p.categoria === cats[Math.min(aba, cats.length - 1)]);
+  return (
+    <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || (ag ? "Nossos serviços" : "Cardápio")} sub={bundle.textos.sub_catalogo || (ag ? "Escolha o que você precisa e agende pelo WhatsApp." : "Escolha seus pratos e monte o pedido em segundos.")}>
+      {semCardapioHoje && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><Info size={18} className="text-c1" />Hoje não temos cardápio. Veja os pratos da semana e volte no dia.</p>}
+      {cats.length > 1 && (
+        <div role="tablist" aria-label="Categorias" className="mb-6 flex gap-2 overflow-x-auto pb-1">
+          {cats.map((c, i) => (
+            <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => setAba(i)}
+              className={`h-11 shrink-0 rounded-full px-5 font-semibold transition ${aba === i ? "bg-c1 text-on-c1 shadow-md" : "border border-s-line bg-s-card"}`}>{c}</button>
+          ))}
+        </div>
+      )}
+      <div role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`} className={ag ? "grid gap-4 md:grid-cols-2" : "grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4"}>
+        {lista.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}
+      </div>
+      {modal && <ModalProduto p={modal} onClose={() => setModal(null)} />}
+    </Secao>
+  );
+}
+
+export function CardapioSemana() {
+  const { bundle, carrinho, setQtd } = useSite();
+  const s = bundle.site;
+  const hoje = agoraSP().dia;
+  const [dia, setDia] = useState(hoje === 0 ? 1 : hoje);
+  if (!s.bloquear_por_dia) return null;
+  const doDia = bundle.produtos.filter((p) => p.dias?.includes(dia));
+  return (
+    <Secao id="semana" titulo="Cardápio da semana" sub="Cada dia tem seus pratos. Só dá para pedir os de hoje." className="bg-s-surface">
+      <div role="tablist" aria-label="Dias da semana" className="mb-6 grid grid-cols-3 gap-2 sm:grid-cols-6">
+        {[1, 2, 3, 4, 5, 6].map((d) => (
+          <button key={d} role="tab" aria-selected={dia === d} aria-controls="painel-dia" onClick={() => setDia(d)}
+            className={`rounded-2xl px-3 py-3 text-left transition ${dia === d ? "bg-c1 text-on-c1 shadow-lg" : "bg-s-card border border-s-line"}`}>
+            <span className="block font-bold">{DIAS[d]}</span>
+            <span className="block text-xs opacity-80">{d === hoje ? "Hoje" : "Ver pratos"}</span>
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" id="painel-dia" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {doDia.map((p) => {
+          const ok = dia === hoje;
+          return (
+            <div key={p.id} className="scard flex items-center gap-3 p-3">
+              {p.foto_url ? <img src={img(p.foto_url)} alt="" loading="lazy" className="h-16 w-16 rounded-xl object-cover" /> : <span className="grid h-16 w-16 place-items-center rounded-xl bg-c1 font-title text-2xl text-on-c1">{p.nome[0]}</span>}
+              <div className="min-w-0 flex-1">
+                <p className="font-bold">{p.nome}</p>
+                <p className="text-sm text-s-soft">{brl(Number(p.preco))}</p>
+              </div>
+              {ok ? <Quantidade nome={p.nome} valor={carrinho[p.id] ?? 0} onChange={(v) => setQtd(p.id, v)} /> : <span className="text-xs text-s-soft">Só na {DIAS[dia].toLowerCase()}</span>}
+            </div>
+          );
+        })}
+        {!doDia.length && <p className="text-s-soft">Nenhum prato cadastrado para este dia.</p>}
+      </div>
+    </Secao>
+  );
+}
+
+export function ComoFunciona() {
+  const { bundle } = useSite();
+  const ag = bundle.site.tipo === "agendamento";
+  const passos = ag
+    ? [["Escolha o serviço", "Veja os serviços e selecione o que quer fazer."], ["Escolha dia e horário", "Diga quando fica melhor para você."], ["Envie pelo WhatsApp", "Confirmamos seu horário rapidinho."]]
+    : [["Escolha seus itens", "Toque no + dos pratos e bebidas que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "O pedido chega pronto para a gente confirmar."]];
+  return (
+    <Secao id="como-funciona" titulo={bundle.textos.titulo_como || "Como funciona"}>
+      <ol className="grid gap-5 md:grid-cols-3">
+        {passos.map(([t, d], i) => (
+          <li key={t} className="scard p-6">
+            <Titulo3D texto={String(i + 1)} nivel="h3" className="text-6xl" />
+            <p className="mt-4 text-xl font-bold">{t}</p>
+            <p className="mt-1 text-s-soft">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </Secao>
+  );
+}
+
+const ICONES = [Heart, Flame, Utensils, Bike, ShieldCheck, Store, Leaf, Sparkles];
+
+export function Sobre() {
+  const { bundle } = useSite();
+  const s = bundle.site;
+  const foto = bundle.fotos.find((f) => f.tipo === "sobre") ?? bundle.fotos.find((f) => f.tipo === "galeria");
+  const difs = (bundle.textos.diferenciais ?? "").split("\n").filter(Boolean).map((l) => l.split("|"));
+  const nums = [
+    [bundle.textos.anos || "5", "anos de casa"],
+    [bundle.textos.clientes || `${s.total_avaliacoes}+`, "clientes atendidos"],
+    [String(s.nota_google ?? 5).replace(".", ","), "nota no Google"],
+  ];
+  return (
+    <Secao id="sobre" titulo={bundle.textos.titulo_sobre || "Nossa história"}>
+      <div className="grid items-center gap-10 md:grid-cols-2">
+        {foto && <img src={img(foto.url)} alt={foto.legenda || `Sobre ${s.nome}`} loading="lazy" className="aspect-[4/3] w-full rounded-[var(--r)] object-cover shadow-2xl" />}
+        <div>
+          <p className="text-lg leading-relaxed">{bundle.textos.sobre || s.descricao}</p>
+          {s.frase_marca && <blockquote className="mt-6 border-l-4 border-c3 pl-4 font-title text-2xl italic">“{s.frase_marca}”</blockquote>}
+          <dl className="mt-8 grid grid-cols-3 gap-3">
+            {nums.map(([v, l]) => (
+              <div key={l} className="scard p-4 text-center">
+                <dt className="sr-only">{l}</dt>
+                <dd className="font-title text-3xl font-black text-c1">{v}</dd>
+                <dd className="text-xs text-s-soft">{l}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      {difs.length > 0 && (
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {difs.map(([t, d], i) => {
+            const I = ICONES[i % ICONES.length];
+            return (
+              <li key={t} className="scard flex gap-4 p-5">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-c3 text-on-c3"><I size={20} /></span>
+                <div><p className="font-bold">{t}</p>{d && <p className="text-sm text-s-soft">{d}</p>}</div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Secao>
+  );
+}
+
+export function Galeria() {
+  const { bundle } = useSite();
+  const fotos = bundle.fotos.filter((f) => f.tipo === "galeria").slice(0, 6);
+  const videos = ((bundle.site.videos as string[] | null) ?? []).filter(Boolean).slice(0, 2);
+  const [zoom, setZoom] = useState<string | null>(null);
+  const [play, setPlay] = useState<Record<string, boolean>>({});
+  if (!fotos.length && !videos.length) return null;
+  return (
+    <Secao id="galeria" titulo={bundle.textos.titulo_galeria || "Galeria"} className="bg-s-surface">
+      {fotos.length > 0 && (
+        <div className="grid auto-rows-[160px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4">
+          {fotos.map((f, i) => (
+            <button key={f.id} onClick={() => setZoom(img(f.url))} aria-label={`Ampliar foto: ${f.legenda || i + 1}`}
+              className={`overflow-hidden rounded-[var(--r)] ${i === 0 ? "col-span-2 row-span-2" : ""} ${i === 3 ? "md:col-span-2" : ""}`}>
+              <img src={img(f.url)} alt={f.legenda || ""} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-105" />
+            </button>
+          ))}
+        </div>
+      )}
+      {videos.length > 0 && (
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {videos.map((v) => (
+            <div key={v} className="relative aspect-video overflow-hidden rounded-[var(--r)] bg-black">
+              {play[v] ? <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${v}?autoplay=1`} title="Vídeo" allow="autoplay; encrypted-media" allowFullScreen />
+                : <button className="group h-full w-full" onClick={() => setPlay({ ...play, [v]: true })} aria-label="Assistir vídeo">
+                    <img src={`https://i.ytimg.com/vi/${v}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover opacity-80" />
+                    <span className="absolute inset-0 grid place-items-center"><span className="grid h-16 w-16 place-items-center rounded-full bg-c1 text-on-c1 shadow-xl transition group-hover:scale-110"><Play /></span></span>
+                  </button>}
+            </div>
+          ))}
+        </div>
+      )}
+      {zoom && (
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/85 p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={() => setZoom(null)}>
+          <img src={zoom} alt="" className="max-h-[90vh] max-w-full rounded-xl" />
+          <button autoFocus className="icon-btn absolute right-4 top-4" aria-label="Fechar foto"><X size={18} /></button>
+        </div>
+      )}
+    </Secao>
+  );
+}
+
+export function Avaliacoes() {
+  const { bundle } = useSite();
+  const s = bundle.site;
+  if (!bundle.avaliacoes.length) return null;
+  return (
+    <Secao id="avaliacoes" titulo={bundle.textos.titulo_avaliacoes || "Quem prova, volta"}>
+      <div className="scard mb-8 inline-flex items-center gap-4 p-4">
+        <span className="font-title text-4xl font-black">{String(s.nota_google).replace(".", ",")}</span>
+        <div><Estrelas n={Number(s.nota_google)} size={18} /><p className="text-sm text-s-soft">{s.total_avaliacoes} avaliações no Google</p></div>
+      </div>
+      <ul className="grid gap-5 md:grid-cols-3">
+        {bundle.avaliacoes.slice(0, 3).map((a) => (
+          <li key={a.id} className="scard flex flex-col p-6">
+            <Estrelas n={a.estrelas} />
+            <p className="mt-4 flex-1 text-lg">“{a.texto}”</p>
+            <p className="mt-5 font-bold">{a.autor}</p>
+            <p className="text-sm text-s-soft">{a.quando}, no Google</p>
+          </li>
+        ))}
+      </ul>
+    </Secao>
+  );
+}
+
+export function Localizacao() {
+  const { bundle } = useSite();
+  const s = bundle.site;
+  const end = s.endereco || s.nome;
+  const h = (s.horarios ?? {}) as Horarios;
+  const hoje = agoraSP().dia;
+  return (
+    <Secao id="localizacao" titulo={bundle.textos.titulo_local || "Como chegar"} className="bg-s-surface">
+      <div className="grid gap-6 md:grid-cols-5">
+        <div className="overflow-hidden rounded-[var(--r)] border border-s-line md:col-span-3">
+          <iframe className="map-frame h-[340px] w-full md:h-full md:min-h-[420px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" title={`Mapa: ${end}`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(end)}&output=embed`} />
+        </div>
+        <div className="scard p-6 md:col-span-2">
+          <p className="flex gap-2 font-semibold"><MapPin className="shrink-0 text-c1" />{end}</p>
+          <table className="mt-6 w-full text-sm">
+            <caption className="sr-only">Horários de funcionamento</caption>
+            <tbody>
+              {[1, 2, 3, 4, 5, 6, 0].map((d) => {
+                const x = h[String(d)];
+                return (
+                  <tr key={d} className={`border-b border-s-line ${d === hoje ? "font-extrabold text-c1" : ""}`}>
+                    <th scope="row" className="py-2 text-left font-inherit">{DIAS[d]}{d === hoje ? " (hoje)" : ""}</th>
+                    <td className="py-2 text-right">{x ? `${formatarHora(x[0])} – ${formatarHora(x[1])}` : "Fechado"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <div className="mt-6 grid gap-3">
+            <a className="sbtn" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>
+            <a className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />Chamar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </Secao>
+  );
+}
+
+export function Perguntas() {
+  const { bundle } = useSite();
+  const [aberta, setAberta] = useState<string | null>(null);
+  if (!bundle.perguntas.length) return null;
+  return (
+    <Secao id="perguntas" titulo={bundle.textos.titulo_faq || "Perguntas frequentes"}>
+      <div className="mx-auto max-w-3xl space-y-3">
+        {bundle.perguntas.map((q) => {
+          const on = aberta === q.id;
+          return (
+            <div key={q.id} className="scard">
+              <h3>
+                <button className="flex w-full items-center justify-between gap-4 p-5 text-left font-bold" aria-expanded={on} aria-controls={`r-${q.id}`} onClick={() => setAberta(on ? null : q.id)}>
+                  {q.pergunta}<ChevronDown className={`shrink-0 transition ${on ? "rotate-180" : ""}`} />
+                </button>
+              </h3>
+              <div id={`r-${q.id}`} hidden={!on} className="px-5 pb-5 text-s-soft">{q.resposta}</div>
+            </div>
+          );
+        })}
+      </div>
+    </Secao>
+  );
+}
+
+export function ChamadaFinal() {
+  const { bundle, abrirCheckout } = useSite();
+  const s = bundle.site;
+  const ag = s.tipo === "agendamento";
+  return (
+    <section className="px-4 py-16">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-[calc(var(--r)*1.5)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_oklab,var(--c1)_80%,#fff),var(--c1)_45%,color-mix(in_oklab,var(--c1)_55%,var(--c2)))] p-8 text-center text-on-c1 shadow-2xl md:p-16">
+        <Titulo3D texto={bundle.textos.titulo_final || (ag ? "Bora agendar?" : "Bateu a fome?")} className="text-4xl md:text-6xl [&_.fill-c1>span]:text-[var(--on-c1)]" />
+        <p className="mx-auto mt-4 max-w-xl text-lg opacity-90">{bundle.textos.texto_final || (ag ? "Escolha o serviço e mande pelo WhatsApp. A gente confirma rapidinho." : "Monte seu pedido e mande pelo WhatsApp. Sai quentinho.")}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <button className="sbtn sbtn-c3" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Fazer pedido"}</button>
+          <a className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />WhatsApp</a>
+          {s.instagram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram />Instagram</a>}
+          {s.telegram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send />Telegram</a>}
+          {s.facebook && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={s.facebook.startsWith("http") ? s.facebook : `https://facebook.com/${s.facebook}`}><Facebook />Facebook</a>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Rodape() {
+  const { bundle } = useSite();
+  const s = bundle.site;
+  return (
+    <footer className="border-t border-s-line px-4 pb-32 pt-12">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3"><Logo /><div><p className="font-title text-lg font-bold">{s.nome}</p><p className="text-sm text-s-soft">{s.endereco}</p></div></div>
+        <div className="flex gap-2">
+          {s.instagram && <a className="icon-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram size={18} /></a>}
+          {s.telegram && <a className="icon-btn" aria-label="Telegram" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send size={18} /></a>}
+          {s.facebook && <a className="icon-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer" href={s.facebook.startsWith("http") ? s.facebook : `https://facebook.com/${s.facebook}`}><Facebook size={18} /></a>}
+          <a className="icon-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "")}><WhatsIcon size={18} /></a>
+        </div>
+      </div>
+      <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">Pedidos e pagamentos combinados pelo WhatsApp.</p>
+    </footer>
+  );
+}

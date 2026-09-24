@@ -10,33 +10,145 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SSlugRouteImport } from './routes/s.$slug'
+import { Route as AuthenticatedPainelIndexRouteImport } from './routes/_authenticated/painel.index'
+import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
+import { Route as SSlugEncomendaRouteImport } from './routes/s.$slug.encomenda'
+import { Route as AuthenticatedPainelSiteIdRouteImport } from './routes/_authenticated/painel.site.$id'
+import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
+import { Route as ApiPublicManifestSlugRouteImport } from './routes/api/public/manifest.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SSlugRoute = SSlugRouteImport.update({
+  id: '/s/$slug',
+  path: '/s/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedPainelIndexRoute =
+  AuthenticatedPainelIndexRouteImport.update({
+    id: '/painel/',
+    path: '/painel/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const SSlugIndexRoute = SSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SSlugRoute,
+} as any)
+const SSlugEncomendaRoute = SSlugEncomendaRouteImport.update({
+  id: '/encomenda',
+  path: '/encomenda',
+  getParentRoute: () => SSlugRoute,
+} as any)
+const AuthenticatedPainelSiteIdRoute =
+  AuthenticatedPainelSiteIdRouteImport.update({
+    id: '/painel/site/$id',
+    path: '/painel/site/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicImgSplatRoute = ApiPublicImgSplatRouteImport.update({
+  id: '/api/public/img/$',
+  path: '/api/public/img/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicManifestSlugRoute = ApiPublicManifestSlugRouteImport.update({
+  id: '/api/public/manifest/$slug',
+  path: '/api/public/manifest/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/s/$slug': typeof SSlugRouteWithChildren
+  '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/painel/': typeof AuthenticatedPainelIndexRoute
+  '/s/$slug/': typeof SSlugIndexRoute
+  '/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
+  '/api/public/img/$': typeof ApiPublicImgSplatRoute
+  '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/painel': typeof AuthenticatedPainelIndexRoute
+  '/s/$slug': typeof SSlugIndexRoute
+  '/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
+  '/api/public/img/$': typeof ApiPublicImgSplatRoute
+  '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/s/$slug': typeof SSlugRouteWithChildren
+  '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/_authenticated/painel/': typeof AuthenticatedPainelIndexRoute
+  '/s/$slug/': typeof SSlugIndexRoute
+  '/_authenticated/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
+  '/api/public/img/$': typeof ApiPublicImgSplatRoute
+  '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/s/$slug'
+    | '/s/$slug/encomenda'
+    | '/painel/'
+    | '/s/$slug/'
+    | '/painel/site/$id'
+    | '/api/public/img/$'
+    | '/api/public/manifest/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/s/$slug/encomenda'
+    | '/painel'
+    | '/s/$slug'
+    | '/painel/site/$id'
+    | '/api/public/img/$'
+    | '/api/public/manifest/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/login'
+    | '/s/$slug'
+    | '/s/$slug/encomenda'
+    | '/_authenticated/painel/'
+    | '/s/$slug/'
+    | '/_authenticated/painel/site/$id'
+    | '/api/public/img/$'
+    | '/api/public/manifest/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  SSlugRoute: typeof SSlugRouteWithChildren
+  ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
+  ApiPublicManifestSlugRoute: typeof ApiPublicManifestSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +160,104 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$slug': {
+      id: '/s/$slug'
+      path: '/s/$slug'
+      fullPath: '/s/$slug'
+      preLoaderRoute: typeof SSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/painel/': {
+      id: '/_authenticated/painel/'
+      path: '/painel'
+      fullPath: '/painel/'
+      preLoaderRoute: typeof AuthenticatedPainelIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/s/$slug/': {
+      id: '/s/$slug/'
+      path: '/'
+      fullPath: '/s/$slug/'
+      preLoaderRoute: typeof SSlugIndexRouteImport
+      parentRoute: typeof SSlugRoute
+    }
+    '/s/$slug/encomenda': {
+      id: '/s/$slug/encomenda'
+      path: '/encomenda'
+      fullPath: '/s/$slug/encomenda'
+      preLoaderRoute: typeof SSlugEncomendaRouteImport
+      parentRoute: typeof SSlugRoute
+    }
+    '/_authenticated/painel/site/$id': {
+      id: '/_authenticated/painel/site/$id'
+      path: '/painel/site/$id'
+      fullPath: '/painel/site/$id'
+      preLoaderRoute: typeof AuthenticatedPainelSiteIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/img/$': {
+      id: '/api/public/img/$'
+      path: '/api/public/img/$'
+      fullPath: '/api/public/img/$'
+      preLoaderRoute: typeof ApiPublicImgSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/manifest/$slug': {
+      id: '/api/public/manifest/$slug'
+      path: '/api/public/manifest/$slug'
+      fullPath: '/api/public/manifest/$slug'
+      preLoaderRoute: typeof ApiPublicManifestSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedPainelIndexRoute: typeof AuthenticatedPainelIndexRoute
+  AuthenticatedPainelSiteIdRoute: typeof AuthenticatedPainelSiteIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedPainelIndexRoute: AuthenticatedPainelIndexRoute,
+  AuthenticatedPainelSiteIdRoute: AuthenticatedPainelSiteIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface SSlugRouteChildren {
+  SSlugEncomendaRoute: typeof SSlugEncomendaRoute
+  SSlugIndexRoute: typeof SSlugIndexRoute
+}
+
+const SSlugRouteChildren: SSlugRouteChildren = {
+  SSlugEncomendaRoute: SSlugEncomendaRoute,
+  SSlugIndexRoute: SSlugIndexRoute,
+}
+
+const SSlugRouteWithChildren = SSlugRoute._addFileChildren(SSlugRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
+  SSlugRoute: SSlugRouteWithChildren,
+  ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
+  ApiPublicManifestSlugRoute: ApiPublicManifestSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

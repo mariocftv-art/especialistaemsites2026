@@ -1,0 +1,96 @@
+export type Trio = { c1: string; c2: string; c3: string };
+
+export function hexToRgb(hex: string): [number, number, number] {
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  const n = parseInt(h || "000000", 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+export function rgbToHex(r: number, g: number, b: number) {
+  return "#" + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+}
+export function luminancia(hex: string) {
+  const [r, g, b] = hexToRgb(hex).map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+/** Text color on top of a given background: black or white by luminance. */
+export function textoSobre(hex: string) {
+  return luminancia(hex) > 0.42 ? "#111111" : "#ffffff";
+}
+export function misturar(hex: string, alvo: string, t: number) {
+  const a = hexToRgb(hex), b = hexToRgb(alvo);
+  return rgbToHex(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
+}
+
+export function cssVars(t: Trio): Record<string, string> {
+  return { "--c1": t.c1, "--c2": t.c2, "--c3": t.c3, "--on-c1": textoSobre(t.c1), "--on-c3": textoSobre(t.c3) };
+}
+export function aplicarCores(el: HTMLElement, t: Trio) {
+  for (const [k, v] of Object.entries(cssVars(t))) el.style.setProperty(k, v);
+}
+
+export const PALETAS: { nome: string; trio: Trio | null }[] = [
+  { nome: "Original", trio: null },
+  { nome: "Dourado nobre", trio: { c1: "#B8860B", c3: "#F5C542", c2: "#1E1608" } },
+  { nome: "Vermelho e ouro", trio: { c1: "#C0261E", c3: "#F0B429", c2: "#2B1110" } },
+  { nome: "Azul royal", trio: { c1: "#1F4FE0", c3: "#FFC21A", c2: "#0B1633" } },
+  { nome: "Esmeralda", trio: { c1: "#0E9F6E", c3: "#F2C94C", c2: "#08261C" } },
+  { nome: "Roxo vibrante", trio: { c1: "#8E24C9", c3: "#B7F13A", c2: "#230A33" } },
+  { nome: "Laranja solar", trio: { c1: "#FF6A13", c3: "#FFD23F", c2: "#2A1406" } },
+  { nome: "Rosa pink", trio: { c1: "#E0197D", c3: "#FFB547", c2: "#33081D" } },
+  { nome: "Turquesa", trio: { c1: "#00A3A3", c3: "#FFB000", c2: "#0B2E33" } },
+];
+
+function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+
+/** Extracts brand colors from an image by grouping saturated pixels by hue. */
+export async function extrairCoresDeImagem(src: string | File): Promise<Trio> {
+  const url = typeof src === "string" ? src : URL.createObjectURL(src);
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  await new Promise<void>((ok, err) => { img.onload = () => ok(); img.onerror = err; img.src = url; });
+  const size = 96;
+  const canvas = document.createElement("canvas");
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext("2d")!;
+  ctx.drawImage(img, 0, 0, size, size);
+  const { data } = ctx.getImageData(0, 0, size, size);
+  const buckets = new Map<number, { n: number; r: number; g: number; b: number }>();
+  let dark = { n: 0, r: 0, g: 0, b: 0 };
+  for (let i = 0; i < data.length; i += 4) {
+    const [r, g, b, a] = [data[i], data[i + 1], data[i + 2], data[i + 3]];
+    if (a < 128) continue;
+    const [h, s, l] = rgbToHsl(r, g, b);
+    if (l < 0.22 && l > 0.03) { dark.n++; dark.r += r; dark.g += g; dark.b += b; }
+    if (s < 0.35 || l < 0.18 || l > 0.88) continue;
+    const key = Math.round(h / 15) % 24;
+    const bk = buckets.get(key) ?? { n: 0, r: 0, g: 0, b: 0 };
+    bk.n++; bk.r += r; bk.g += g; bk.b += b;
+    buckets.set(key, bk);
+  }
+  if (typeof src !== "string") URL.revokeObjectURL(url);
+  const ordered = [...buckets.entries()].sort((a, b) => b[1].n - a[1].n);
+  if (!ordered.length) return { c1: "#C0261E", c3: "#F0B429", c2: "#2B1110" };
+  const avg = (b: { n: number; r: number; g: number; b: number }) => rgbToHex(b.r / b.n, b.g / b.n, b.b / b.n);
+  const [k1, b1] = ordered[0];
+  const c1 = avg(b1);
+  const second = ordered.find(([k]) => {
+    const diff = Math.abs(k - k1) * 15;
+    return Math.min(diff, 360 - diff) >= 45;
+  });
+  const c3 = second ? avg(second[1]) : misturar(c1, "#ffffff", 0.45);
+  const c2 = dark.n > 40 ? rgbToHex(dark.r / dark.n, dark.g / dark.n, dark.b / dark.n) : misturar(c1, "#000000", 0.8);
+  return { c1, c2, c3 };
+}

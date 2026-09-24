@@ -1,0 +1,76 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import type { SiteBundle } from "@/lib/site/tipos";
+import { calcular, disponivelHoje, type Carrinho } from "@/lib/site/pedido";
+import type { Trio } from "@/lib/site/cores";
+
+interface Ctx {
+  bundle: SiteBundle;
+  carrinho: Carrinho;
+  setQtd: (id: string, qtd: number) => void;
+  limpar: () => void;
+  calc: ReturnType<typeof calcular>;
+  trio: Trio;
+  setTrio: (t: Trio | null) => void;
+  trioOriginal: Trio;
+  checkoutAberto: boolean;
+  abrirCheckout: (v: boolean) => void;
+  preview: boolean;
+}
+
+const SiteCtx = createContext<Ctx | null>(null);
+
+export function useSite() {
+  const c = useContext(SiteCtx);
+  if (!c) throw new Error("useSite fora do SiteProvider");
+  return c;
+}
+
+export function SiteProvider({ bundle, children, preview = false, trioOverride }: { bundle: SiteBundle; children: ReactNode; preview?: boolean; trioOverride?: Trio }) {
+  const { site, produtos } = bundle;
+  const key = `${site.slug}:pedido-v1`;
+  const [carrinho, setCarrinho] = useState<Carrinho>({});
+  const [checkoutAberto, abrirCheckout] = useState(false);
+  const trioOriginal = useMemo<Trio>(
+    () => ({ c1: site.cor_principal ?? "#C0261E", c2: site.cor_fundo_escuro ?? "#2B1110", c3: site.cor_destaque ?? "#F0B429" }),
+    [site.cor_principal, site.cor_fundo_escuro, site.cor_destaque],
+  );
+  const [trioVisitante, setTrio] = useState<Trio | null>(null);
+
+  // Load cart; drop removed/disabled/not-today items.
+  useEffect(() => {
+    if (preview) return;
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || "{}") as Carrinho;
+      const validos: Carrinho = {};
+      for (const p of produtos) {
+        const q = raw[p.id];
+        if (q && q > 0 && p.ativo && disponivelHoje(site, p)) validos[p.id] = Math.min(99, Math.floor(q));
+      }
+      setCarrinho(validos);
+    } catch { /* ignore */ }
+  }, [key, produtos, site, preview]);
+
+  const persist = useCallback((c: Carrinho) => {
+    if (!preview) try { localStorage.setItem(key, JSON.stringify(c)); } catch { /* ignore */ }
+  }, [key, preview]);
+
+  const setQtd = useCallback((id: string, qtd: number) => {
+    setCarrinho((prev) => {
+      const n = { ...prev };
+      const v = Math.max(0, Math.min(99, Math.floor(Number.isFinite(qtd) ? qtd : 0)));
+      if (v === 0) delete n[id]; else n[id] = v;
+      persist(n);
+      return n;
+    });
+  }, [persist]);
+
+  const limpar = useCallback(() => { setCarrinho({}); persist({}); }, [persist]);
+  const calc = useMemo(() => calcular(carrinho, produtos), [carrinho, produtos]);
+
+  const value: Ctx = {
+    bundle, carrinho, setQtd, limpar, calc,
+    trio: trioOverride ?? trioVisitante ?? trioOriginal, setTrio, trioOriginal,
+    checkoutAberto, abrirCheckout, preview,
+  };
+  return <SiteCtx.Provider value={value}>{children}</SiteCtx.Provider>;
+}
