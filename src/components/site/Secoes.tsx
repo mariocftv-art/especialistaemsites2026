@@ -91,7 +91,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
     );
   }
   return (
-    <div className={`scard group flex cursor-pointer flex-col overflow-hidden transition ${sel ? "ring-2 ring-c1 ring-offset-2 ring-offset-[var(--s-bg)]" : ""} ${!ok ? "opacity-70" : ""}`} onClick={onOpen}>
+    <div className={`scard group flex cursor-pointer flex-col overflow-hidden transition ${sel ? "ring-2 ring-c1 ring-offset-2 ring-offset-[var(--s-bg)]" : ""} ${!ok ? "[&_img]:opacity-60 [&_img]:grayscale" : ""}`} onClick={onOpen}>
       <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(135deg,var(--c1),var(--c2))]">
         {p.foto_url ? <img src={img(p.foto_url)} alt={p.nome} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
           : <span className="grid h-full place-items-center font-title text-4xl font-black text-on-c1/80">{p.nome.slice(0, 1)}</span>}

@@ -89,7 +89,7 @@
   --sidebar-accent-foreground: oklch(0.97 0.01 80);
   --sidebar-border: oklch(0.32 0.03 35);
   --sidebar-ring: oklch(0.8 0.16 75);
-  --wa: #1fae52;
+  --wa: #15803d;
 }
 
 @layer base {
@@ -110,7 +110,7 @@
   --c3: #f0b429;
   --on-c1: #fff;
   --on-c3: #111;
-  --wa: #1fae52;
+  --wa: #15803d;
   --r: 18px;
   --f-title: "Fraunces", serif;
   --f-text: "Figtree", sans-serif;
