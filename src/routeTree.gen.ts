@@ -16,6 +16,7 @@ import { Route as SSlugRouteImport } from './routes/s.$slug'
 import { Route as AuthenticatedPainelIndexRouteImport } from './routes/_authenticated/painel.index'
 import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
 import { Route as SSlugEncomendaRouteImport } from './routes/s.$slug.encomenda'
+import { Route as AuthenticatedPainelSiteIdRouteImport } from './routes/_authenticated/painel.site.$id'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as ApiPublicManifestSlugRouteImport } from './routes/api/public/manifest.$slug'
 
@@ -54,6 +55,12 @@ const SSlugEncomendaRoute = SSlugEncomendaRouteImport.update({
   path: '/encomenda',
   getParentRoute: () => SSlugRoute,
 } as any)
+const AuthenticatedPainelSiteIdRoute =
+  AuthenticatedPainelSiteIdRouteImport.update({
+    id: '/painel/site/$id',
+    path: '/painel/site/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicImgSplatRoute = ApiPublicImgSplatRouteImport.update({
   id: '/api/public/img/$',
   path: '/api/public/img/$',
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/painel/': typeof AuthenticatedPainelIndexRoute
   '/s/$slug/': typeof SSlugIndexRoute
+  '/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
@@ -81,6 +89,7 @@ export interface FileRoutesByTo {
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/painel': typeof AuthenticatedPainelIndexRoute
   '/s/$slug': typeof SSlugIndexRoute
+  '/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
@@ -93,6 +102,7 @@ export interface FileRoutesById {
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/_authenticated/painel/': typeof AuthenticatedPainelIndexRoute
   '/s/$slug/': typeof SSlugIndexRoute
+  '/_authenticated/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
     | '/s/$slug/encomenda'
     | '/painel/'
     | '/s/$slug/'
+    | '/painel/site/$id'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
     | '/s/$slug/encomenda'
     | '/painel'
     | '/s/$slug'
+    | '/painel/site/$id'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
   id:
@@ -125,6 +137,7 @@ export interface FileRouteTypes {
     | '/s/$slug/encomenda'
     | '/_authenticated/painel/'
     | '/s/$slug/'
+    | '/_authenticated/painel/site/$id'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
   fileRoutesById: FileRoutesById
@@ -189,6 +202,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SSlugEncomendaRouteImport
       parentRoute: typeof SSlugRoute
     }
+    '/_authenticated/painel/site/$id': {
+      id: '/_authenticated/painel/site/$id'
+      path: '/painel/site/$id'
+      fullPath: '/painel/site/$id'
+      preLoaderRoute: typeof AuthenticatedPainelSiteIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/img/$': {
       id: '/api/public/img/$'
       path: '/api/public/img/$'
@@ -208,10 +228,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedPainelIndexRoute: typeof AuthenticatedPainelIndexRoute
+  AuthenticatedPainelSiteIdRoute: typeof AuthenticatedPainelSiteIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPainelIndexRoute: AuthenticatedPainelIndexRoute,
+  AuthenticatedPainelSiteIdRoute: AuthenticatedPainelSiteIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
