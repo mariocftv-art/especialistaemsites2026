@@ -3,12 +3,15 @@ import { queryOptions } from "@tanstack/react-query";
 import { createClient } from "@supabase/supabase-js";
 import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
+import { getRequest } from "@tanstack/react-start/server";
 import type { Database } from "@/integrations/supabase/types";
 import type { SiteBundle } from "./tipos";
 
 export const getSitePublico = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ slug: z.string().min(1).max(120) }).parse(d))
-  .handler(async ({ data }): Promise<SiteBundle | null> => {
+  .handler(async ({ data }): Promise<(SiteBundle & { origem: string }) | null> => {
+    let origem = "";
+    try { origem = new URL(getRequest().url).origin; } catch { /* ignore */ }
     const sb = createClient<Database>(process.env["SUPABASE_URL"]!, process.env["SUPABASE_PUBLISHABLE_KEY"]!, {
       auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
     });
@@ -23,6 +26,7 @@ export const getSitePublico = createServerFn({ method: "GET" })
       sb.from("secoes_texto").select("*").eq("site_id", site.id),
     ]);
     return {
+      origem,
       site,
       produtos: p.data ?? [],
       avaliacoes: a.data ?? [],
