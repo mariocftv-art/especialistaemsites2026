@@ -236,5 +236,6 @@ export function Hero() {
 
 export function LinkEncomenda({ className = "", children }: { className?: string; children: React.ReactNode }) {
   const { bundle } = useSite();
+  if (bundle.naRaiz) return <Link to="/encomenda" className={className}>{children}</Link>;
   return <Link to="/s/$slug/encomenda" params={{ slug: bundle.site.slug }} className={className}>{children}</Link>;
 }
