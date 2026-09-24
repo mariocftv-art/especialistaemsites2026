@@ -4,7 +4,8 @@
 - [x] Site de exemplo Marmitaria Modelo + Comida de Mãe fixada (externo)
 - [x] Etapa 2: login, painel (Novo site, Meus sites, Sites prontos, Configurações), editor com visualização ao vivo
 - [x] Etapa 3: IA — leitura de prints, textos, melhoria de fotos, "Reescrever com IA"
-- [ ] Teste do painel logado — aguardando o usuário criar o acesso de administrador (primeira conta vira admin)
+- [x] /login permite criar a conta de administrador só enquanto não existe nenhum admin
+- [ ] Teste do painel logado — aguardando o usuário criar a conta (rogeriocftv.mr@gmail.com)
 - [x] Domínio do cliente: site na raiz e /encomenda, sem painel/login; passo a passo de DNS no editor
 - [x] Cadastro público desativado; RLS e armazenamento revisados
 - [x] Miniaturas: envio próprio + cartão com nome em 3D
