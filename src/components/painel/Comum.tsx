@@ -85,18 +85,42 @@ export function Uploader({ label, itens, onChange, multiplo = true, enviar, dica
   label: string; itens: Arquivo[]; onChange: (v: Arquivo[]) => void; multiplo?: boolean; enviar: (f: File) => Promise<string>; dica?: string;
 }) {
   const ref = useRef<HTMLInputElement>(null);
+  const zona = useRef<HTMLDivElement>(null);
   const [sobre, setSobre] = useState(false);
   const [enviando, setEnviando] = useState(0);
+  const itensRef = useRef(itens); itensRef.current = itens;
   const adicionar = async (files: FileList | File[]) => {
     const lista = [...files].filter((f) => f.type.startsWith("image/")).slice(0, multiplo ? 20 : 1);
+    if (!lista.length) return;
     setEnviando(lista.length);
     const novos: Arquivo[] = [];
     for (const f of lista) {
-      try { novos.push({ ref: await enviar(f), nome: f.name }); } catch { /* shown by caller */ }
+      const nomeado = f.name && f.name !== "image.png" ? f : new File([f], `print-${Date.now()}-${novos.length}.${(f.type.split("/")[1] || "png")}`, { type: f.type });
+      try { novos.push({ ref: await enviar(nomeado), nome: nomeado.name }); } catch { /* shown by caller */ }
       setEnviando((n) => n - 1);
     }
-    onChange(multiplo ? [...itens, ...novos] : novos);
+    onChange(multiplo ? [...itensRef.current, ...novos] : novos);
   };
+  const adicionarRef = useRef(adicionar); adicionarRef.current = adicionar;
+  useEffect(() => {
+    const el = zona.current; if (!el) return;
+    const marcar = () => { uploaderAtivo = el; };
+    el.addEventListener("pointerdown", marcar); el.addEventListener("focusin", marcar); el.addEventListener("pointerenter", marcar);
+    const colar = (e: ClipboardEvent) => {
+      const alvo = e.target as HTMLElement | null;
+      if (alvo && (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || alvo.isContentEditable) && !el.contains(alvo)) {
+        if (!e.clipboardData?.files.length) return;
+      }
+      const dono = uploaderAtivo && document.contains(uploaderAtivo) ? uploaderAtivo : document.querySelector("[data-uploader]");
+      if (dono !== el) return;
+      const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith("image/"));
+      if (!files.length) return;
+      e.preventDefault();
+      adicionarRef.current(files);
+    };
+    document.addEventListener("paste", colar);
+    return () => { document.removeEventListener("paste", colar); el.removeEventListener("pointerdown", marcar); el.removeEventListener("focusin", marcar); el.removeEventListener("pointerenter", marcar); if (uploaderAtivo === el) uploaderAtivo = null; };
+  }, []);
   const mover = (i: number, d: number) => {
     const n = [...itens]; const j = i + d; if (j < 0 || j >= n.length) return;
     [n[i], n[j]] = [n[j], n[i]]; onChange(n);
@@ -105,11 +129,12 @@ export function Uploader({ label, itens, onChange, multiplo = true, enviar, dica
     <div>
       <p className="mb-2 text-sm font-semibold">{label}</p>
       <div
+        ref={zona} data-uploader tabIndex={0} aria-label={`${label}: clique, arraste ou cole (Ctrl+V) imagens`}
         onDragOver={(e) => { e.preventDefault(); setSobre(true); }} onDragLeave={() => setSobre(false)}
-        onDrop={(e) => { e.preventDefault(); setSobre(false); adicionar(e.dataTransfer.files); }}
-        className={`rounded-xl border-2 border-dashed p-4 transition ${sobre ? "border-accent bg-accent/10" : "border-border"}`}
+        onDrop={(e) => { e.preventDefault(); setSobre(false); uploaderAtivo = zona.current; adicionar(e.dataTransfer.files); }}
+        className={`rounded-xl border-2 border-dashed p-4 outline-none transition focus-visible:border-accent ${sobre ? "border-accent bg-accent/10" : "border-border"}`}
       >
-        <input ref={ref} type="file" accept="image/*" multiple={multiplo} className="hidden" onChange={(e) => e.target.files && adicionar(e.target.files)} />
+        <input ref={ref} type="file" accept="image/*" multiple={multiplo} className="hidden" onChange={(e) => { if (e.target.files) adicionar(e.target.files); e.target.value = ""; }} />
         <div className="flex flex-wrap gap-3">
           {itens.map((a, i) => (
             <div key={a.ref + i} className="group relative h-24 w-24 overflow-hidden rounded-lg border bg-muted">
@@ -122,10 +147,10 @@ export function Uploader({ label, itens, onChange, multiplo = true, enviar, dica
             </div>
           ))}
           <button type="button" onClick={() => ref.current?.click()} className="grid h-24 w-24 place-items-center rounded-lg border bg-card text-muted-foreground hover:text-foreground">
-            <span className="text-center text-xs"><ImagePlus className="mx-auto mb-1" size={20} />{enviando > 0 ? `Enviando ${enviando}…` : "Adicionar"}</span>
+            <span className="text-center text-xs"><ImagePlus className="mx-auto mb-1" size={20} />{enviando > 0 ? `Enviando ${enviando}…` : "Enviar"}</span>
           </button>
         </div>
-        {dica && <p className="mt-2 text-xs text-muted-foreground">{dica} Arraste e solte aqui.</p>}
+        <p className="mt-2 text-xs text-muted-foreground">{dica ? `${dica} ` : ""}Clique em Enviar, arraste as imagens aqui ou cole com Ctrl+V (no celular: segure e toque em Colar).</p>
       </div>
     </div>
   );
