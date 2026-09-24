@@ -96,7 +96,7 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
   const enviar = (d: Dados) => {
     if (calc.itens === 0) { setErroItens(true); return; }
     const codigo = gerarCodigo(s);
-    const msg = montarMensagem(s, codigo, calc, d as Parameters<typeof montarMensagem>[3]);
+    const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), encomendaPara: !ag && alvo.encomenda ? alvo.dataTxt : undefined });
     window.open(waLink(s.whatsapp ?? "", msg), "_blank", "noopener");
     limpar();
     onEnviado();

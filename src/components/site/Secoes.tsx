@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info } from "lucide-react";
+import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Estrelas, Quantidade, Secao, Titulo3D, WhatsIcon } from "./ui";
 import { Logo } from "./Topo";
@@ -36,14 +36,41 @@ function precoTxt(p: Produto) {
   return `${p.a_partir_de ? "a partir de " : ""}${brl(Number(p.preco))}`;
 }
 
+function iconeNicho(nicho: string, categoria: string) {
+  const n = `${nicho} ${categoria}`.toLowerCase();
+  if (/bebida|refri|suco|drink/.test(categoria.toLowerCase())) return CupSoda;
+  if (/hamb|burg|lanche/.test(n)) return Sandwich;
+  if (/pizza/.test(n)) return Pizza;
+  if (/barb|cabel|sal[aã]o|beleza|unha/.test(n)) return Scissors;
+  if (/pet|veterin|banho e tosa/.test(n)) return PawPrint;
+  if (/caf[eé]|padaria/.test(n)) return Coffee;
+  if (/doce|bolo|confeit/.test(n)) return Cake;
+  if (/a[cç]a[ií]|sorvete/.test(n)) return IceCreamBowl;
+  if (/oficina|mec[aâ]n|auto/.test(n)) return Wrench;
+  if (/academia|fitness|personal/.test(n)) return Dumbbell;
+  if (/est[eé]tica|spa/.test(n)) return Sparkle;
+  if (/marmit|restaurante|comida|cozinha|self/.test(n)) return CookingPot;
+  return Utensils;
+}
+
+export function SemFoto({ p, size = 56 }: { p: Produto; size?: number }) {
+  const { bundle } = useSite();
+  const I = iconeNicho(bundle.site.nicho ?? "", p.categoria);
+  return (
+    <span className="sem-foto grid h-full w-full place-items-center" role="img" aria-label={p.nome}>
+      <I size={size} strokeWidth={1.5} className="text-on-c1 opacity-35" aria-hidden="true" />
+    </span>
+  );
+}
+
 function DiasChip({ p }: { p: Produto }) {
   if (!p.dias?.length) return null;
   return <p className="mt-1 text-xs font-semibold text-c1">{p.dias.map((d) => DIAS_CURTOS[d]).join(" · ")}</p>;
 }
 
 function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
-  const { carrinho, setQtd, bundle } = useSite();
-  const ok = disponivelHoje(bundle.site, p);
+  const { carrinho, setQtd, bundle, alvo } = useSite();
+  const ok = disponivelHoje(bundle.site, p, alvo.dia);
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/55 sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={p.nome} onKeyDown={(e) => e.key === "Escape" && onClose()}>
       <div className="scard w-full max-w-lg overflow-hidden rounded-b-none sm:rounded-[var(--r)]" onClick={(e) => e.stopPropagation()}>
@@ -67,9 +94,9 @@ function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
 }
 
 function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
-  const { carrinho, setQtd, bundle } = useSite();
+  const { carrinho, setQtd, bundle, alvo } = useSite();
   const q = carrinho[p.id] ?? 0;
-  const ok = disponivelHoje(bundle.site, p);
+  const ok = disponivelHoje(bundle.site, p, alvo.dia);
   const sel = q > 0;
   const ag = bundle.site.tipo === "agendamento";
   if (ag) {
@@ -94,7 +121,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
     <div className={`scard group flex cursor-pointer flex-col overflow-hidden transition ${sel ? "ring-2 ring-c1 ring-offset-2 ring-offset-[var(--s-bg)]" : ""} ${!ok ? "[&_img]:opacity-60 [&_img]:grayscale" : ""}`} onClick={onOpen}>
       <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(135deg,var(--c1),var(--c2))]">
         {p.foto_url ? <img src={img(p.foto_url)} alt={p.nome} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-          : <span className="grid h-full place-items-center font-title text-4xl font-black text-on-c1/80">{p.nome.slice(0, 1)}</span>}
+          : <SemFoto p={p} />}
         {p.tag && <span className="absolute left-2 top-2 rounded-full bg-c3 px-2.5 py-1 text-xs font-bold text-on-c3">{p.tag}</span>}
         {sel && <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-c1 px-2.5 py-1 text-xs font-bold text-on-c1"><Check size={12} />Selecionado</span>}
       </div>
@@ -114,29 +141,55 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
 }
 
 export function Catalogo() {
-  const { bundle } = useSite();
+  const { bundle, alvo } = useSite();
   const s = bundle.site;
   const cats = useMemo(() => [...new Set(bundle.produtos.map((p) => p.categoria))], [bundle.produtos]);
   const [aba, setAba] = useState(0);
   const [modal, setModal] = useState<Produto | null>(null);
+  const [verOutros, setVerOutros] = useState(false);
   const ag = s.tipo === "agendamento";
-  const hoje = agoraSP().dia;
-  const semCardapioHoje = s.bloquear_por_dia && bundle.produtos.some((p) => p.dias?.length) && !bundle.produtos.some((p) => p.dias?.includes(hoje));
+  const dia = alvo.dia;
   if (!cats.length) return null;
   const lista = bundle.produtos.filter((p) => p.categoria === cats[Math.min(aba, cats.length - 1)]);
+  const porDia = s.bloquear_por_dia && lista.some((p) => p.dias?.length);
+  const doDia = porDia ? lista.filter((p) => !p.dias?.length || p.dias.includes(dia)) : lista;
+  const outros = porDia ? lista.filter((p) => p.dias?.length && !p.dias.includes(dia)) : [];
+  const grupos = [1, 2, 3, 4, 5, 6, 0].filter((d) => d !== dia).map((d) => ({ d, itens: outros.filter((p) => p.dias?.includes(d)) })).filter((g) => g.itens.length);
+  const grade = ag ? "grid gap-4 md:grid-cols-2" : "grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4";
+  const tituloDia = alvo.encomenda ? `Pratos de ${alvo.dataTxt}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || (ag ? "Nossos serviços" : "Cardápio")} sub={bundle.textos.sub_catalogo || (ag ? "Escolha o que você precisa e agende pelo WhatsApp." : "Escolha seus pratos e monte o pedido em segundos.")}>
-      {semCardapioHoje && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><Info size={18} className="text-c1" />Hoje não temos cardápio. Veja os pratos da semana e volte no dia.</p>}
+      {alvo.encomenda && !ag && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica como encomenda para {alvo.dataTxt}.</p>}
       {cats.length > 1 && (
         <div role="tablist" aria-label="Categorias" className="mb-6 flex gap-2 overflow-x-auto pb-1">
           {cats.map((c, i) => (
-            <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => setAba(i)}
+            <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => { setAba(i); setVerOutros(false); }}
               className={`h-11 shrink-0 rounded-full px-5 font-semibold transition ${aba === i ? "bg-c1 text-on-c1 shadow-md" : "border border-s-line bg-s-card"}`}>{c}</button>
           ))}
         </div>
       )}
-      <div role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`} className={ag ? "grid gap-4 md:grid-cols-2" : "grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4"}>
-        {lista.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}
+      <div role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`}>
+        {porDia && <h3 className="mb-4 font-title text-2xl font-bold">{tituloDia}</h3>}
+        {porDia && !doDia.length && <p role="status" className="mb-4 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><Info size={18} className="text-c1" />Nenhum prato para este dia. Veja os dos outros dias abaixo.</p>}
+        <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>
+        {grupos.length > 0 && (
+          <div className="mt-8">
+            <button className="sbtn sbtn-outline w-full sm:w-auto" aria-expanded={verOutros} aria-controls="outros-dias" onClick={() => setVerOutros(!verOutros)}>
+              <ChevronDown className={`transition ${verOutros ? "rotate-180" : ""}`} />{verOutros ? "Esconder pratos dos outros dias" : "Ver pratos dos outros dias"}
+            </button>
+            {verOutros && (
+              <div id="outros-dias" className="mt-6 space-y-8">
+                <p className="text-sm text-s-soft">Só para consulta. Cada prato pode ser pedido no dia dele.</p>
+                {grupos.map((g) => (
+                  <div key={g.d}>
+                    <h4 className="mb-3 font-title text-xl font-bold">{DIAS[g.d]}</h4>
+                    <div className={grade}>{g.itens.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
       {modal && <ModalProduto p={modal} onClose={() => setModal(null)} />}
     </Secao>
@@ -144,9 +197,9 @@ export function Catalogo() {
 }
 
 export function CardapioSemana() {
-  const { bundle, carrinho, setQtd } = useSite();
+  const { bundle, carrinho, setQtd, alvo } = useSite();
   const s = bundle.site;
-  const hoje = agoraSP().dia;
+  const hoje = alvo.dia;
   const [dia, setDia] = useState(hoje === 0 ? 1 : hoje);
   if (!s.bloquear_por_dia) return null;
   const doDia = bundle.produtos.filter((p) => p.dias?.includes(dia));
@@ -166,7 +219,7 @@ export function CardapioSemana() {
           const ok = dia === hoje;
           return (
             <div key={p.id} className="scard flex items-center gap-3 p-3">
-              {p.foto_url ? <img src={img(p.foto_url)} alt="" loading="lazy" className="h-16 w-16 rounded-xl object-cover" /> : <span className="grid h-16 w-16 place-items-center rounded-xl bg-c1 font-title text-2xl text-on-c1">{p.nome[0]}</span>}
+              {p.foto_url ? <img src={img(p.foto_url)} alt="" loading="lazy" className="h-16 w-16 rounded-xl object-cover" /> : <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-xl"><SemFoto p={p} size={24} /></span>}
               <div className="min-w-0 flex-1">
                 <p className="font-bold">{p.nome}</p>
                 <p className="text-sm text-s-soft">{brl(Number(p.preco))}</p>
@@ -380,7 +433,7 @@ export function Perguntas() {
 }
 
 export function ChamadaFinal() {
-  const { bundle, abrirCheckout } = useSite();
+  const { bundle, abrirCheckout, rotuloPedido } = useSite();
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
   return (
@@ -389,7 +442,7 @@ export function ChamadaFinal() {
         <Titulo3D texto={bundle.textos.titulo_final || (ag ? "Bora agendar?" : "Bateu a fome?")} className="text-4xl md:text-6xl [&_.fill-c1>span]:text-[var(--on-c1)]" />
         <p className="mx-auto mt-4 max-w-xl text-lg opacity-90">{bundle.textos.texto_final || (ag ? "Escolha o serviço e mande pelo WhatsApp. A gente confirma rapidinho." : "Monte seu pedido e mande pelo WhatsApp. Sai quentinho.")}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <button className="sbtn sbtn-c3" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Fazer pedido"}</button>
+          <button className="sbtn sbtn-c3" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}</button>
           <a className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />WhatsApp</a>
           {s.instagram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram />Instagram</a>}
           {s.telegram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send />Telegram</a>}
