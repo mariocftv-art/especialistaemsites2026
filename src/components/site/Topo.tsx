@@ -61,7 +61,7 @@ function Relogio() {
 }
 
 export function Cabecalho() {
-  const { bundle, abrirCheckout, preview } = useSite();
+  const { bundle, abrirCheckout, preview, rotuloPedido } = useSite();
   const s = bundle.site;
   const { tema, alternar } = useTema(s.slug);
   const inst = useInstalar();
@@ -95,7 +95,7 @@ export function Cabecalho() {
             {tema === "escuro" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button className="sbtn sbtn-sm hidden sm:inline-flex" onClick={() => abrirCheckout(true)}>
-            {ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Fazer pedido"}
+            {ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}
           </button>
           <button className="icon-btn lg:hidden" aria-label={aberto ? "Fechar menu" : "Abrir menu"} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
             {aberto ? <X size={18} /> : <Menu size={18} />}
@@ -106,7 +106,7 @@ export function Cabecalho() {
         <nav aria-label="Menu móvel" className="border-t border-s-line px-4 pb-4 lg:hidden">
           {links.map(([h, l]) => <a key={h} href={h} onClick={() => setAberto(false)} className="block border-b border-s-line py-3 font-semibold">{l}</a>)}
           <button className="sbtn mt-4 w-full" onClick={() => { setAberto(false); abrirCheckout(true); }}>
-            {ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Fazer pedido"}
+            {ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}
           </button>
         </nav>
       )}
@@ -152,7 +152,7 @@ function FotoTilt({ src, alt, className = "", prioridade }: { src: string; alt: 
 }
 
 export function Hero() {
-  const { bundle, abrirCheckout } = useSite();
+  const { bundle, abrirCheckout, rotuloPedido } = useSite();
   const s = bundle.site;
   const m = getModelo(s.modelo_visual);
   const heros = bundle.fotos.filter((f) => f.tipo === "hero");
@@ -170,7 +170,7 @@ export function Hero() {
       <Titulo3D texto={s.nome} nivel="h1" hero className={`mt-5 ${m.topo === "gigante3" || m.topo === "sobreposta" ? "text-6xl md:text-8xl lg:text-9xl" : "text-5xl md:text-7xl"} ${claro ? "[&_.fill-c1>span]:text-white" : ""}`} />
       {texto && <p className={`mt-6 text-lg md:text-xl ${claro ? "text-white/90" : "text-s-soft"}`}>{texto}</p>}
       <div className={`mt-8 flex flex-wrap gap-3 ${centro ? "justify-center" : ""}`}>
-        <button className="sbtn" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar horário" : "Fazer pedido"}</button>
+        <button className="sbtn" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar horário" : rotuloPedido}</button>
         <a className="sbtn sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />Falar no WhatsApp</a>
       </div>
       {Number(s.total_avaliacoes) > 0 && (

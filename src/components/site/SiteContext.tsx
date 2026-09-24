@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { SiteBundle } from "@/lib/site/tipos";
 import { calcular, disponivelHoje, type Carrinho } from "@/lib/site/pedido";
 import type { Trio } from "@/lib/site/cores";
+import { alvoPedido, type Horarios } from "@/lib/site/horario";
 
 interface Ctx {
   bundle: SiteBundle;
@@ -15,6 +16,8 @@ interface Ctx {
   checkoutAberto: boolean;
   abrirCheckout: (v: boolean) => void;
   preview: boolean;
+  alvo: ReturnType<typeof alvoPedido>;
+  rotuloPedido: string;
 }
 
 const SiteCtx = createContext<Ctx | null>(null);
@@ -34,6 +37,11 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride }
     () => ({ c1: site.cor_principal ?? "#C0261E", c2: site.cor_fundo_escuro ?? "#2B1110", c3: site.cor_destaque ?? "#F0B429" }),
     [site.cor_principal, site.cor_fundo_escuro, site.cor_destaque],
   );
+  const [alvo, setAlvo] = useState(() => ({ dia: new Date().getDay(), encomenda: false, rotulo: "", dataTxt: "" }));
+  useEffect(() => {
+    const f = () => setAlvo(alvoPedido((site.horarios ?? {}) as Horarios, site.aceitar_encomendas !== false));
+    f(); const i = setInterval(f, 60_000); return () => clearInterval(i);
+  }, [site.horarios, site.aceitar_encomendas]);
   const [trioVisitante, setTrio] = useState<Trio | null>(null);
 
   // Load cart; drop removed/disabled/not-today items.
@@ -44,11 +52,11 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride }
       const validos: Carrinho = {};
       for (const p of produtos) {
         const q = raw[p.id];
-        if (q && q > 0 && p.ativo && disponivelHoje(site, p)) validos[p.id] = Math.min(99, Math.floor(q));
+        if (q && q > 0 && p.ativo && disponivelHoje(site, p, alvo.dia)) validos[p.id] = Math.min(99, Math.floor(q));
       }
       setCarrinho(validos);
     } catch { /* ignore */ }
-  }, [key, produtos, site, preview]);
+  }, [key, produtos, site, preview, alvo.dia]);
 
   const persist = useCallback((c: Carrinho) => {
     if (!preview) try { localStorage.setItem(key, JSON.stringify(c)); } catch { /* ignore */ }
@@ -70,7 +78,8 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride }
   const value: Ctx = {
     bundle, carrinho, setQtd, limpar, calc,
     trio: trioOverride ?? trioVisitante ?? trioOriginal, setTrio, trioOriginal,
-    checkoutAberto, abrirCheckout, preview,
+    checkoutAberto, abrirCheckout, preview, alvo,
+    rotuloPedido: site.tipo === "agendamento" ? "Agendar" : alvo.encomenda ? `Encomendar para ${alvo.rotulo}` : "Fazer pedido",
   };
   return <SiteCtx.Provider value={value}>{children}</SiteCtx.Provider>;
 }
