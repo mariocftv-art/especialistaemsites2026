@@ -245,6 +245,7 @@ export type Database = {
           instagram: string | null
           link_maps: string | null
           logo_url: string | null
+          miniatura_url: string | null
           modelo_visual: string
           mostrar_personalizador: boolean
           nicho: string | null
@@ -287,6 +288,7 @@ export type Database = {
           instagram?: string | null
           link_maps?: string | null
           logo_url?: string | null
+          miniatura_url?: string | null
           modelo_visual?: string
           mostrar_personalizador?: boolean
           nicho?: string | null
@@ -329,6 +331,7 @@ export type Database = {
           instagram?: string | null
           link_maps?: string | null
           logo_url?: string | null
+          miniatura_url?: string | null
           modelo_visual?: string
           mostrar_personalizador?: boolean
           nicho?: string | null

@@ -1,0 +1,1 @@
+alter table public.sites add column if not exists miniatura_url text;
