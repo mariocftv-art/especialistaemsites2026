@@ -52,7 +52,7 @@ export const MODELOS: Modelo[] = [
   { id: "tech", nome: "Tech", titulo: "Orbitron", tituloPeso: 800, texto: "Rajdhani", raio: 6, topo: "fundo", estilo3d: "neon", c1: "#00D1FF", c3: "#A3FF12", c2: "#050B14", tema: "escuro" },
   { id: "floral", nome: "Floral", titulo: "Playfair Display SC", tituloPeso: 700, texto: "Raleway", raio: 20, topo: "centro", estilo3d: "gold", c1: "#C2185B", c3: "#F8BBD0", c2: "#3E1026", tema: "claro" },
   { id: "churrasco", nome: "Churrasco", titulo: "Ultra", tituloPeso: 400, texto: "Barlow", raio: 10, topo: "gigante3", estilo3d: "gold", c1: "#A4161A", c3: "#F77F00", c2: "#160B08", tema: "escuro" },
-  { id: "verde", nome: "Verde", titulo: "Recoleta", tituloPeso: 700, texto: "Manrope", raio: 22, topo: "sobreposta", estilo3d: "c1", c1: "#3A7D44", c3: "#F4D35E", c2: "#16291A", tema: "claro" },
+  { id: "verde", nome: "Verde", titulo: "Gloock", tituloPeso: 400, texto: "Manrope", raio: 22, topo: "sobreposta", estilo3d: "c1", c1: "#3A7D44", c3: "#F4D35E", c2: "#16291A", tema: "claro" },
   { id: "urbano", nome: "Urbano", titulo: "Syne", tituloPeso: 800, texto: "DM Sans", raio: 12, topo: "fundo", estilo3d: "c3", c1: "#FF3D00", c3: "#FFEA00", c2: "#121212", tema: "escuro" },
   { id: "classico", nome: "Clássico", titulo: "Libre Baskerville", tituloPeso: 700, texto: "IBM Plex Sans", raio: 8, topo: "lado", estilo3d: "gold", c1: "#1D3557", c3: "#C9A227", c2: "#0E1A2B", tema: "claro" },
   { id: "sol", nome: "Sol", titulo: "Chewy", tituloPeso: 400, texto: "Figtree", raio: 26, topo: "centro", estilo3d: "c3", c1: "#F77F00", c3: "#FCBF49", c2: "#3D1F00", tema: "claro" },
