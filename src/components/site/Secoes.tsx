@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Estrelas, Quantidade, Secao, Titulo3D, WhatsIcon } from "./ui";
-import { Logo } from "./Topo";
+import { Marca } from "./Topo";
 import { brl, img, waLink, type Produto } from "@/lib/site/tipos";
 import { agoraSP, DIAS, DIAS_CURTOS, resumoHorario, formatarHora, type Horarios } from "@/lib/site/horario";
 import { disponivelHoje } from "@/lib/site/pedido";
@@ -12,8 +12,18 @@ export function Destaques() {
   const s = bundle.site;
   const dif = (bundle.textos.diferenciais ?? "").split("\n")[0]?.split("|")[0];
   const pags = (s.formas_pagamento as string[] | null) ?? [];
-  const itens = [
-    { i: Clock, t: resumoHorario((s.horarios ?? {}) as Horarios) },
+  const oficina = /oficina|mec[aâ]n|auto ?center|funilar|borrachar|autope|el[eé]trica auto/i.test(`${s.nicho} ${s.nome}`);
+  const hor = { i: Clock, t: resumoHorario((s.horarios ?? {}) as Horarios) };
+  const pag = { i: CreditCard, t: pags.length ? pags.map((p) => p.replace("Cartão de ", "")).join(", ") : "Pagamento na hora" };
+  const itens = oficina ? [
+    hor,
+    s.entrega ? { i: Bike, t: "Leva e traz" } : { i: ShieldCheck, t: "Garantia no serviço" },
+    { i: Wrench, t: "Orçamento sem compromisso" },
+    pag,
+  ] : s.tipo === "agendamento" ? [
+    hor, { i: CalendarCheck, t: "Atendimento com hora marcada" }, { i: Sparkles, t: dif || "Feito com cuidado" }, pag,
+  ] : [
+    hor,
     { i: s.entrega ? Bike : Store, t: s.entrega && s.retirada ? "Entrega e retirada" : s.entrega ? "Entregamos até você" : "Retire no local" },
     { i: Sparkles, t: dif || "Feito com cuidado" },
     { i: CreditCard, t: pags.length ? pags.map((p) => p.replace("Cartão de ", "")).join(", ") : "Pagamento na hora" },
@@ -33,6 +43,7 @@ export function Destaques() {
 
 function precoTxt(p: Produto) {
   if (p.preco_texto) return p.preco_texto;
+  if (!Number(p.preco)) return "Sob consulta";
   return `${p.a_partir_de ? "a partir de " : ""}${brl(Number(p.preco))}`;
 }
 
@@ -228,7 +239,7 @@ export function CardapioSemana() {
               {p.foto_url ? <img src={img(p.foto_url)} alt="" loading="lazy" className="h-16 w-16 rounded-xl object-cover" /> : <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-xl"><SemFoto p={p} size={24} /></span>}
               <div className="min-w-0 flex-1">
                 <p className="font-bold">{p.nome}</p>
-                <p className="text-sm text-s-soft">{brl(Number(p.preco))}</p>
+                <p className="text-sm text-s-soft">{precoTxt(p)}</p>
               </div>
               {ok ? <Quantidade nome={p.nome} valor={carrinho[p.id] ?? 0} onChange={(v) => setQtd(p.id, v)} /> : <span className="text-xs text-s-soft">Só na {DIAS[dia].toLowerCase()}</span>}
             </div>
@@ -251,7 +262,7 @@ export function ComoFunciona() {
       <ol className="grid gap-5 md:grid-cols-3">
         {passos.map(([t, d], i) => (
           <li key={t} className="scard p-6">
-            <Titulo3D texto={String(i + 1)} nivel="h3" className="text-6xl" />
+            <span aria-hidden="true" className="t3d t3d-hero fill-c1 font-title text-6xl font-black" data-t={String(i + 1)}><span>{i + 1}</span></span>
             <p className="mt-4 text-xl font-bold">{t}</p>
             <p className="mt-1 text-s-soft">{d}</p>
           </li>
@@ -276,7 +287,7 @@ export function Sobre() {
   return (
     <Secao id="sobre" titulo={bundle.textos.titulo_sobre || "Nossa história"}>
       <div className="grid items-center gap-10 md:grid-cols-2">
-        {foto && <img src={img(foto.url)} alt={foto.legenda || `Sobre ${s.nome}`} loading="lazy" className="aspect-[4/3] w-full rounded-[var(--r)] object-cover shadow-2xl" />}
+        {foto && <img src={img(foto.url)} alt={foto.legenda || `Sobre ${s.nome}`} loading="lazy" className="foto aspect-[4/3] w-full rounded-[var(--r)] object-cover" />}
         <div>
           <p className="text-lg leading-relaxed">{bundle.textos.sobre || s.descricao}</p>
           {s.frase_marca && <blockquote className="mt-6 border-l-4 border-c3 pl-4 font-title text-2xl italic">“{s.frase_marca}”</blockquote>}
@@ -310,18 +321,22 @@ export function Sobre() {
 
 export function Galeria() {
   const { bundle } = useSite();
-  const fotos = bundle.fotos.filter((f) => f.tipo === "galeria").slice(0, 6);
+  const todas = bundle.fotos.filter((f) => f.tipo === "galeria");
+  const fotos = todas.length >= 6 ? todas.slice(0, 6) : todas.length >= 4 ? todas.slice(0, 4) : todas;
+  const n = fotos.length;
+  const grade = n === 1 ? "grid-cols-1 auto-rows-[260px] md:auto-rows-[440px]" : n === 2 ? "grid-cols-1 sm:grid-cols-2 auto-rows-[240px] md:auto-rows-[360px]" : n === 3 ? "grid-cols-2 md:grid-cols-3 auto-rows-[160px] md:auto-rows-[220px]" : "grid-cols-2 md:grid-cols-4 auto-rows-[160px] md:auto-rows-[220px]";
+  const celula = (i: number) => n <= 2 ? "" : n === 3 ? (i === 0 ? "col-span-2 row-span-2" : "") : i === 0 ? "col-span-2 row-span-2" : i === 3 ? "col-span-2" : i >= 4 ? "md:col-span-2" : "";
   const videos = ((bundle.site.videos as string[] | null) ?? []).filter(Boolean).slice(0, 2);
   const [zoom, setZoom] = useState<string | null>(null);
   const [play, setPlay] = useState<Record<string, boolean>>({});
   if (!fotos.length && !videos.length) return null;
   return (
-    <Secao id="galeria" titulo={bundle.textos.titulo_galeria || "Galeria"} className="bg-s-surface">
+    <Secao id="galeria" titulo={bundle.textos.titulo_galeria || "Galeria"}>
       {fotos.length > 0 && (
-        <div className="grid auto-rows-[160px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4">
+        <div className={`grid gap-3 ${grade}`}>
           {fotos.map((f, i) => (
             <button key={f.id} onClick={() => setZoom(img(f.url))} aria-label={`Ampliar foto: ${f.legenda || i + 1}`}
-              className={`overflow-hidden rounded-[var(--r)] ${i === 0 ? "col-span-2 row-span-2" : ""} ${i === 3 ? "md:col-span-2" : ""}`}>
+              className={`foto overflow-hidden rounded-[var(--r)] ${celula(i)}`}>
               <img src={img(f.url)} alt={f.legenda || ""} loading="lazy" className="h-full w-full object-cover transition duration-500 hover:scale-105" />
             </button>
           ))}
@@ -465,7 +480,7 @@ export function Rodape() {
   return (
     <footer className="border-t border-s-line px-4 pb-32 pt-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3"><Logo /><div><p className="font-title text-lg font-bold">{s.nome}</p><p className="text-sm text-s-soft">{s.endereco}</p></div></div>
+        <div><Marca grande />{s.endereco && <p className="mt-3 text-sm text-s-soft">{s.endereco}</p>}</div>
         <div className="flex gap-2">
           {s.instagram && <a className="icon-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram size={18} /></a>}
           {s.telegram && <a className="icon-btn" aria-label="Telegram" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send size={18} /></a>}

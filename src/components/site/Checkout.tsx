@@ -14,13 +14,31 @@ export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
   const { calc, setQtd, limpar, bundle } = useSite();
   const [aberto, setAberto] = useState(!recolhivel);
   const nicho = bundle.site.nicho ?? "";
+  const ag = bundle.site.tipo === "agendamento";
+  const consulta = calc.grupos.some((g) => g.itens.some((it) => !Number(it.produto.preco)));
+  const totalTxt = ag && consulta ? (calc.total > 0 ? `${brl(calc.total)} + a combinar` : "A combinar") : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`;
+  const servicos = ag && calc.itens === 0 ? bundle.produtos.filter((p) => p.ativo !== false) : [];
   return (
     <div className="scard p-5">
       <div className="flex items-center justify-between gap-2">
-        <p className="font-title text-xl font-bold">Seu pedido</p>
+        <p className="font-title text-xl font-bold">{ag ? "Serviços escolhidos" : "Seu pedido"}</p>
         {calc.itens > 0 && <button type="button" className="inline-flex items-center gap-1 text-sm font-semibold text-s-soft hover:text-c1" onClick={limpar}><Trash2 size={14} />Limpar</button>}
       </div>
-      <p className="mt-1 text-sm text-s-soft" aria-live="polite">{calc.itens} {calc.itens === 1 ? "item" : "itens"} · {calc.aPartir ? "a partir de " : ""}{brl(calc.total)}</p>
+      {servicos.length > 0 ? (
+        <div className="mt-3">
+          <p className="text-sm text-s-soft">Marque os serviços que você quer:</p>
+          <ul className="mt-3 max-h-[50vh] space-y-2 overflow-auto pr-1">
+            {servicos.map((p) => (
+              <li key={p.id} className="flex items-center gap-3 rounded-xl border border-s-line p-3">
+                <span className="min-w-0 flex-1"><span className="block font-semibold">{p.nome}</span><span className="text-sm text-s-soft">{p.preco_texto || (Number(p.preco) ? brl(Number(p.preco)) : "Sob consulta")}</span></span>
+                <button type="button" className="sbtn sbtn-sm" onClick={() => setQtd(p.id, 1)}>Escolher</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+      <p className="mt-1 text-sm text-s-soft" aria-live="polite">{calc.itens} {calc.itens === 1 ? "item" : "itens"} · {totalTxt}</p>
+      )}
       {recolhivel && calc.itens > 0 && (
         <button type="button" className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-c1 md:hidden" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
           {aberto ? <>Ocultar meu pedido <ChevronUp size={16} /></> : <>Ver meu pedido <ChevronDown size={16} /></>}
@@ -33,7 +51,7 @@ export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
             <ul className="mt-2 space-y-2">
               {g.itens.map((it) => (
                 <li key={it.produto.id} className="flex items-center gap-2 text-sm">
-                  <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{it.produto.nome}</span><span className="text-s-soft">{brl(Number(it.produto.preco))} cada</span></span>
+                  <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{it.produto.nome}</span><span className="text-s-soft">{Number(it.produto.preco) ? `${brl(Number(it.produto.preco))} cada` : "Sob consulta"}</span></span>
                   <Quantidade nome={it.produto.nome} valor={it.qtd} onChange={(v) => setQtd(it.produto.id, v)} />
                 </li>
               ))}
@@ -41,7 +59,7 @@ export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
             <p className="mt-2 text-right text-sm text-s-soft">Subtotal {g.categoria.toLowerCase()}: <strong className="text-s-text">{brl(g.subtotal)}</strong></p>
           </div>
         ))}
-        {calc.itens > 0 && <p className="mt-4 flex justify-between border-t border-s-line pt-3 text-lg font-extrabold"><span>Total</span><span>{calc.aPartir ? "a partir de " : ""}{brl(calc.total)}</span></p>}
+        {calc.itens > 0 && <p className="mt-4 flex justify-between border-t border-s-line pt-3 text-lg font-extrabold"><span>Total</span><span>{totalTxt}</span></p>}
       </div>
     </div>
   );
