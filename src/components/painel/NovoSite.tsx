@@ -1,0 +1,255 @@
+import { useMemo, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { toast } from "sonner";
+import { Wand2, Rocket, Loader2, Check } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import { Checkbox } from "@/components/ui/checkbox";
+import { HorariosEditor, Uploader, type Arquivo } from "./Comum";
+import { enviarArquivo } from "@/lib/admin";
+import { analisarEmpresa, melhorarFoto } from "@/lib/ai.functions";
+import { MODELOS, NICHOS, getModelo } from "@/lib/site/modelos";
+import { extrairCoresDeImagem, type Trio } from "@/lib/site/cores";
+import { img, iniciais, slugify } from "@/lib/site/tipos";
+import type { Horarios } from "@/lib/site/horario";
+
+const schema = z.object({
+  nome: z.string().trim().min(2, "Informe o nome da empresa").max(120),
+  nicho: z.string().trim().max(60),
+  tipo: z.enum(["pedido", "agendamento"]),
+  link_maps: z.string().trim().max(500).optional(),
+  whatsapp: z.string().trim().max(20).optional(),
+  instagram: z.string().trim().max(80).optional(),
+  telegram: z.string().trim().max(80).optional(),
+  facebook: z.string().trim().max(200).optional(),
+  endereco: z.string().trim().max(300).optional(),
+  entrega: z.boolean(), retirada: z.boolean(),
+});
+type F = z.infer<typeof schema>;
+const PAGS = ["Pix", "Dinheiro", "Cartão de crédito", "Cartão de débito"];
+
+interface Extra {
+  slogan?: string; frase_marca?: string; descricao?: string; sobre?: string; nota_google?: number; total_avaliacoes?: number;
+  avaliacoes?: { texto: string; autor: string; quando?: string; estrelas?: number }[];
+  produtos?: { categoria: string; nome: string; descricao?: string; preco?: number; a_partir_de?: boolean }[];
+  diferenciais?: { titulo: string; texto: string }[];
+  perguntas?: { pergunta: string; resposta: string }[];
+  titulos?: Record<string, string>;
+  fotos_hero?: number[]; foto_sobre?: number; fotos_galeria?: number[];
+}
+
+export function NovoSite() {
+  const nav = useNavigate();
+  const pasta = useMemo(() => crypto.randomUUID(), []);
+  const enviar = (f: File) => enviarArquivo(f, pasta).catch((e) => { toast.error(e.message); throw e; });
+  const [prints, setPrints] = useState<Arquivo[]>([]);
+  const [logo, setLogo] = useState<Arquivo[]>([]);
+  const [fotos, setFotos] = useState<Arquivo[]>([]);
+  const [fotosProd, setFotosProd] = useState<Arquivo[]>([]);
+  const [horarios, setHorarios] = useState<Horarios>({ 0: null, 1: ["10:00", "18:00"], 2: ["10:00", "18:00"], 3: ["10:00", "18:00"], 4: ["10:00", "18:00"], 5: ["10:00", "18:00"], 6: ["10:00", "14:00"] });
+  const [pags, setPags] = useState<string[]>(PAGS);
+  const [modelo, setModelo] = useState("brasa");
+  const [trio, setTrio] = useState<Trio | null>(null);
+  const [extra, setExtra] = useState<Extra>({});
+  const [melhorar, setMelhorar] = useState(true);
+  const [etapa, setEtapa] = useState<string | null>(null);
+  const [gerando, setGerando] = useState(false);
+  const analisar = useServerFn(analisarEmpresa);
+  const melhorarFn = useServerFn(melhorarFoto);
+
+  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<F>({
+    resolver: zodResolver(schema), defaultValues: { nome: "", nicho: "", tipo: "pedido", entrega: true, retirada: true },
+  });
+  const tipo = watch("tipo");
+
+  const rodarIA = async () => {
+    if (!prints.length && !fotos.length) { toast.error("Envie ao menos um print do Google Maps ou fotos."); return; }
+    try {
+      setEtapa("Lendo os prints e escrevendo os textos…");
+      const r = await analisar({ data: { prints: prints.map((p) => p.ref), fotos: fotos.map((f) => f.ref), nome: watch("nome"), nicho: watch("nicho"), tipo } });
+      if (r.nome && !watch("nome")) setValue("nome", r.nome);
+      if (r.nicho) setValue("nicho", r.nicho);
+      if (r.endereco) setValue("endereco", r.endereco);
+      if (r.telefone) setValue("whatsapp", String(r.telefone).replace(/\D/g, "").replace(/^(?!55)/, "55"));
+      if (r.horarios && typeof r.horarios === "object") setHorarios({ ...horarios, ...r.horarios });
+      if (r.modelo_visual && MODELOS.some((m) => m.id === r.modelo_visual)) setModelo(r.modelo_visual);
+      setExtra(r as Extra);
+      if (logo[0]) { setEtapa("Extraindo cores do logo…"); try { setTrio(await extrairCoresDeImagem(img(logo[0].ref))); } catch { /* ignore */ } }
+      if (melhorar && fotos.length) {
+        const novas: Arquivo[] = [];
+        for (let i = 0; i < fotos.length; i++) {
+          setEtapa(`Melhorando foto ${i + 1} de ${fotos.length}…`);
+          try { const m = await melhorarFn({ data: { ref: fotos[i].ref, siteId: pasta } }); novas.push({ ref: m.ref, original: fotos[i].ref, nome: fotos[i].nome }); }
+          catch { novas.push(fotos[i]); }
+        }
+        setFotos(novas);
+      }
+      toast.success("Pronto! Revise os dados antes de gerar o site.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Falha na análise");
+    } finally { setEtapa(null); }
+  };
+
+  const gerar = handleSubmit(async (d) => {
+    setGerando(true);
+    try {
+      const m = getModelo(modelo);
+      const cores = trio ?? { c1: m.c1, c2: m.c2, c3: m.c3 };
+      let slug = slugify(d.nome) || `site-${pasta.slice(0, 6)}`;
+      const { data: existe } = await supabase.from("sites").select("id").eq("slug", slug).maybeSingle();
+      if (existe) slug = `${slug}-${pasta.slice(0, 4)}`;
+      const { error } = await supabase.from("sites").insert({
+        id: pasta, slug, nome: d.nome, nicho: d.nicho, tipo: d.tipo, status: "previa", mostrar_personalizador: true,
+        link_maps: d.link_maps, whatsapp: (d.whatsapp ?? "").replace(/\D/g, ""), instagram: d.instagram, telegram: d.telegram, facebook: d.facebook,
+        endereco: d.endereco, horarios, entrega: d.entrega, retirada: d.retirada, formas_pagamento: pags,
+        slogan: extra.slogan ?? "", frase_marca: extra.frase_marca ?? "", descricao: extra.descricao ?? extra.sobre ?? "",
+        nota_google: extra.nota_google ?? 5, total_avaliacoes: extra.total_avaliacoes ?? 0,
+        modelo_visual: modelo, tema_padrao: m.tema, cor_principal: cores.c1, cor_destaque: cores.c3, cor_fundo_escuro: cores.c2,
+        prefixo_pedido: iniciais(d.nome), logo_url: logo[0]?.ref ?? null,
+      });
+      if (error) throw new Error("Não foi possível criar o site.");
+      const heroIdx = extra.fotos_hero?.length ? extra.fotos_hero : [0, 1];
+      const sobreIdx = extra.foto_sobre ?? (fotos.length > 2 ? 2 : 0);
+      const fotoRows = [
+        ...heroIdx.filter((i) => fotos[i]).map((i, k) => ({ site_id: pasta, tipo: "hero", url: fotos[i].ref, url_original: fotos[i].original ?? null, ordem: k })),
+        ...(fotos[sobreIdx] ? [{ site_id: pasta, tipo: "sobre", url: fotos[sobreIdx].ref, url_original: fotos[sobreIdx].original ?? null, ordem: 0 }] : []),
+        ...fotos.slice(0, 6).map((f, k) => ({ site_id: pasta, tipo: "galeria", url: f.ref, url_original: f.original ?? null, ordem: k })),
+        ...prints.map((p, k) => ({ site_id: pasta, tipo: "print_maps", url: p.ref, ordem: k })),
+      ];
+      const prods = (extra.produtos ?? []).map((p, i) => ({ site_id: pasta, categoria: p.categoria || "Cardápio", nome: p.nome, descricao: p.descricao ?? "", preco: p.preco ?? 0, a_partir_de: !!p.a_partir_de, foto_url: fotosProd[i]?.ref ?? null, ordem: i }));
+      const extrasProdFotos = fotosProd.slice(prods.length).map((f, i) => ({ site_id: pasta, categoria: tipo === "agendamento" ? "Serviços" : "Cardápio", nome: `Item ${prods.length + i + 1}`, preco: 0, foto_url: f.ref, ordem: prods.length + i, ativo: false }));
+      const textos: Record<string, string> = {
+        sobre: extra.sobre ?? "",
+        diferenciais: (extra.diferenciais ?? []).map((x) => `${x.titulo}|${x.texto}`).join("\n"),
+        ...(extra.titulos?.catalogo ? { titulo_catalogo: extra.titulos.catalogo } : {}),
+        ...(extra.titulos?.sub_catalogo ? { sub_catalogo: extra.titulos.sub_catalogo } : {}),
+        ...(extra.titulos?.sobre ? { titulo_sobre: extra.titulos.sobre } : {}),
+        ...(extra.titulos?.avaliacoes ? { titulo_avaliacoes: extra.titulos.avaliacoes } : {}),
+        ...(extra.titulos?.final ? { titulo_final: extra.titulos.final } : {}),
+        ...(extra.titulos?.texto_final ? { texto_final: extra.titulos.texto_final } : {}),
+      };
+      await Promise.all([
+        fotoRows.length ? supabase.from("fotos").insert(fotoRows) : null,
+        prods.length + extrasProdFotos.length ? supabase.from("produtos").insert([...prods, ...extrasProdFotos]) : null,
+        extra.avaliacoes?.length ? supabase.from("avaliacoes").insert(extra.avaliacoes.slice(0, 3).map((a) => ({ site_id: pasta, texto: a.texto, autor: a.autor, quando: a.quando || "há 2 semanas", estrelas: a.estrelas ?? 5 }))) : null,
+        extra.perguntas?.length ? supabase.from("perguntas").insert(extra.perguntas.map((q, i) => ({ site_id: pasta, pergunta: q.pergunta, resposta: q.resposta, ordem: i }))) : null,
+        supabase.from("secoes_texto").insert(Object.entries(textos).filter(([, v]) => v).map(([chave, valor]) => ({ site_id: pasta, chave, valor }))),
+      ]);
+      toast.success("Site gerado em prévia!");
+      nav({ to: "/painel/site/$id", params: { id: pasta } });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Erro ao gerar");
+    } finally { setGerando(false); }
+  });
+
+  const Campo = ({ id, label, ...p }: { id: keyof F; label: string; placeholder?: string }) => (
+    <div><Label htmlFor={id}>{label}</Label><Input id={id} className="mt-1 h-11" {...register(id)} {...p} /></div>
+  );
+
+  return (
+    <form onSubmit={gerar} className="grid gap-6 lg:grid-cols-3">
+      <div className="space-y-6 lg:col-span-2">
+        <section className="rounded-2xl border bg-card p-6">
+          <h2 className="font-display text-xl font-bold">1. Empresa</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div><Label htmlFor="nome">Nome da empresa*</Label><Input id="nome" className="mt-1 h-11" {...register("nome")} />{errors.nome && <p role="alert" className="mt-1 text-sm text-destructive">{errors.nome.message}</p>}</div>
+            <div><Label htmlFor="nicho">Nicho</Label><Input id="nicho" list="nichos" className="mt-1 h-11" {...register("nicho")} /><datalist id="nichos">{NICHOS.map((n) => <option key={n} value={n} />)}</datalist></div>
+          </div>
+          <fieldset className="mt-4">
+            <legend className="text-sm font-medium">2. Tipo de site</legend>
+            <div className="mt-2 grid grid-cols-2 gap-3">
+              {([["pedido", "Pedido", "Cardápio com carrinho"], ["agendamento", "Agendamento", "Lista de serviços"]] as const).map(([v, t, d]) => (
+                <label key={v} className={`cursor-pointer rounded-xl border-2 p-4 ${tipo === v ? "border-accent bg-accent/10" : ""}`}>
+                  <input type="radio" value={v} className="sr-only" {...register("tipo")} /><span className="block font-bold">{t}</span><span className="text-sm text-muted-foreground">{d}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </section>
+
+        <section className="space-y-5 rounded-2xl border bg-card p-6">
+          <h2 className="font-display text-xl font-bold">3. Imagens</h2>
+          <Uploader label="Prints do Google Maps" itens={prints} onChange={setPrints} enviar={enviar} dica="Página da empresa, avaliações, cardápio e fotos." />
+          <Uploader label="Logo" itens={logo} onChange={setLogo} multiplo={false} enviar={enviar} />
+          <Uploader label="Fotos da empresa" itens={fotos} onChange={setFotos} enviar={enviar} dica="A primeira vai para o topo." />
+          <Uploader label="Fotos dos produtos" itens={fotosProd} onChange={setFotosProd} enviar={enviar} dica="Na mesma ordem dos produtos." />
+        </section>
+
+        <section className="rounded-2xl border bg-card p-6">
+          <h2 className="font-display text-xl font-bold">4. Contatos e funcionamento</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Campo id="whatsapp" label="WhatsApp (com DDD)" placeholder="5511999999999" />
+            <Campo id="instagram" label="Instagram" placeholder="@empresa" />
+            <Campo id="telegram" label="Telegram (opcional)" />
+            <Campo id="facebook" label="Facebook (opcional)" />
+            <div className="sm:col-span-2"><Campo id="endereco" label="Endereço" /></div>
+            <div className="sm:col-span-2"><Campo id="link_maps" label="Link do Google Maps" /></div>
+          </div>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div><p className="mb-3 text-sm font-semibold">Horários</p><HorariosEditor valor={horarios} onChange={setHorarios} /></div>
+            <div className="space-y-4">
+              <p className="text-sm font-semibold">Atendimento</p>
+              <label className="flex items-center gap-3 text-sm"><Switch checked={watch("entrega")} onCheckedChange={(v) => setValue("entrega", v)} />Entrega</label>
+              <label className="flex items-center gap-3 text-sm"><Switch checked={watch("retirada")} onCheckedChange={(v) => setValue("retirada", v)} />Retirada no local</label>
+              <p className="pt-2 text-sm font-semibold">Formas de pagamento</p>
+              {PAGS.map((p) => (
+                <label key={p} className="flex items-center gap-3 text-sm"><Checkbox checked={pags.includes(p)} onCheckedChange={(v) => setPags(v ? [...pags, p] : pags.filter((x) => x !== p))} />{p}</label>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border bg-card p-6">
+          <h2 className="font-display text-xl font-bold">6. Modelo visual</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {MODELOS.map((m) => (
+              <button type="button" key={m.id} onClick={() => { setModelo(m.id); }} aria-pressed={modelo === m.id}
+                className={`overflow-hidden rounded-xl border-2 text-left transition ${modelo === m.id ? "border-accent ring-2 ring-accent/40" : ""}`}>
+                <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${m.titulo.replace(/ /g, "+")}:wght@${m.tituloPeso}&display=swap`} precedence="default" />
+                <div className="grid h-20 place-items-center px-2" style={{ background: m.tema === "escuro" ? m.c2 : `color-mix(in oklab, ${m.c1} 8%, #fff8ee)` }}>
+                  <span className="text-center text-2xl leading-none" style={{ fontFamily: `"${m.titulo}"`, fontWeight: m.tituloPeso, color: m.estilo3d === "c1" ? m.c1 : m.c3, textShadow: `0 2px 0 ${m.c2}, 0 4px 0 ${m.c2}` }}>{m.nome}</span>
+                </div>
+                <div className="flex h-2"><span className="flex-1" style={{ background: m.c1 }} /><span className="flex-1" style={{ background: m.c3 }} /><span className="flex-1" style={{ background: m.c2 }} /></div>
+                <p className="flex items-center justify-between px-2 py-1.5 text-xs font-semibold">{m.nome}{modelo === m.id && <Check size={14} />}</p>
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <div className="rounded-2xl bg-sidebar p-6 text-sidebar-foreground">
+          <h2 className="font-display text-xl font-bold">5. Analisar com IA</h2>
+          <p className="mt-2 text-sm text-sidebar-foreground/75">Lê os prints, preenche os dados, escreve os textos, sugere o modelo e tira as cores do logo.</p>
+          <label className="mt-4 flex items-center gap-2 text-sm"><Checkbox checked={melhorar} onCheckedChange={(v) => setMelhorar(!!v)} className="border-sidebar-foreground/50" />Melhorar fotos da empresa</label>
+          <Button type="button" onClick={rodarIA} disabled={!!etapa} className="mt-4 h-11 w-full bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90">
+            {etapa ? <Loader2 className="animate-spin" /> : <Wand2 />}{etapa ? "Analisando…" : "Analisar com IA"}
+          </Button>
+          {etapa && <p role="status" className="mt-3 text-sm">{etapa}</p>}
+        </div>
+        {(extra.slogan || extra.produtos?.length) && (
+          <div className="space-y-3 rounded-2xl border bg-card p-6 text-sm">
+            <p className="font-bold">Revisão da IA</p>
+            <Label htmlFor="slogan">Slogan</Label>
+            <Textarea id="slogan" value={extra.slogan ?? ""} onChange={(e) => setExtra({ ...extra, slogan: e.target.value })} rows={2} />
+            <Label htmlFor="frase">Frase da marca</Label>
+            <Input id="frase" value={extra.frase_marca ?? ""} onChange={(e) => setExtra({ ...extra, frase_marca: e.target.value })} />
+            <Label htmlFor="sobre">Sobre</Label>
+            <Textarea id="sobre" value={extra.sobre ?? ""} onChange={(e) => setExtra({ ...extra, sobre: e.target.value })} rows={4} />
+            <p className="text-muted-foreground">{extra.produtos?.length ?? 0} produtos · {extra.avaliacoes?.length ?? 0} avaliações · {extra.perguntas?.length ?? 0} perguntas encontradas. Você edita tudo depois no editor.</p>
+            {trio && <p className="flex items-center gap-2">Cores do logo: {[trio.c1, trio.c3, trio.c2].map((c) => <span key={c} className="h-5 w-5 rounded-full border" style={{ background: c }} />)}</p>}
+          </div>
+        )}
+        <Button type="submit" disabled={gerando || !!etapa} className="h-12 w-full text-base">{gerando ? <Loader2 className="animate-spin" /> : <Rocket />}7. Gerar site</Button>
+      </aside>
+    </form>
+  );
+}
