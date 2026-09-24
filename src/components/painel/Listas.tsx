@@ -1,14 +1,14 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { QRCodeCanvas } from "qrcode.react";
-import { Copy, CopyPlus, Download, ExternalLink, Eye, Pencil, Pin, CheckCircle2, Trash2 } from "lucide-react";
+import { Copy, CopyPlus, Download, ExternalLink, Eye, Pencil, Pin, CheckCircle2, Trash2, ImageUp } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { StatusBadge } from "./Comum";
-import { carregarBundle, linkPublico } from "@/lib/admin";
+import { carregarBundle, enviarArquivo, linkPublico } from "@/lib/admin";
 import { img, waLink, type Site } from "@/lib/site/tipos";
 
 export function useSites() {
@@ -22,7 +22,8 @@ export function useSites() {
   });
 }
 
-function miniatura(s: { fotos?: { url: string; tipo: string }[]; logo_url: string | null; tipo_card: string; url_externa: string | null }) {
+function miniatura(s: { miniatura_url?: string | null; fotos?: { url: string; tipo: string }[]; logo_url: string | null; tipo_card: string; url_externa: string | null }) {
+  if (s.miniatura_url) return img(s.miniatura_url);
   const f = s.fotos?.find((x) => x.tipo === "hero") ?? s.fotos?.find((x) => x.tipo === "galeria");
   if (f) return img(f.url);
   if (s.logo_url) return img(s.logo_url);
@@ -93,6 +94,18 @@ function CardPronto({ s, msgBase, agencia }: { s: Site & { fotos: { url: string;
   const link = s.tipo_card === "externo" ? s.url_externa ?? "" : linkPublico(s.slug);
   const msg = msgBase.replace(/\{nome\}/g, s.nome).replace(/\{link\}/g, link).replace(/\{agencia\}/g, agencia);
   const thumb = miniatura(s);
+  const [falhou, setFalhou] = useState(false);
+  const qc = useQueryClient();
+  const arquivo = useRef<HTMLInputElement>(null);
+  const enviarMini = async (f?: File) => {
+    if (!f) return;
+    try {
+      const ref = await enviarArquivo(f, `miniaturas/${s.id}`);
+      const { error } = await supabase.from("sites").update({ miniatura_url: ref }).eq("id", s.id);
+      if (error) throw error;
+      setFalhou(false); toast.success("Miniatura atualizada"); qc.invalidateQueries({ queryKey: ["admin-sites"] });
+    } catch { toast.error("Não foi possível enviar a miniatura"); }
+  };
   const baixarQR = () => {
     const c = qr.current?.querySelector("canvas"); if (!c) return;
     const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = `qr-${s.slug}.png`; a.click();
@@ -100,7 +113,11 @@ function CardPronto({ s, msgBase, agencia }: { s: Site & { fotos: { url: string;
   return (
     <div className="overflow-hidden rounded-2xl border bg-card">
       <div className="relative aspect-video bg-muted">
-        {thumb && <img src={thumb} alt="" className="h-full w-full object-cover" loading="lazy" />}
+        {thumb && !falhou
+          ? <img src={thumb} alt={`Miniatura de ${s.nome}`} className="h-full w-full object-cover" loading="lazy" onError={() => setFalhou(true)} />
+          : <div className="grid h-full w-full place-items-center p-4 text-center" style={{ background: s.cor_fundo_escuro ?? undefined }}>
+              <span className="font-display text-3xl font-black leading-tight" style={{ color: s.cor_destaque ?? undefined, textShadow: `1px 1px 0 ${s.cor_principal}, 2px 2px 0 ${s.cor_principal}, 3px 3px 0 ${s.cor_principal}, 4px 4px 0 ${s.cor_principal}, 6px 8px 12px rgb(0 0 0 / .45)` }}>{s.nome}</span>
+            </div>}
         {s.fixado && <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-sidebar px-2.5 py-1 text-xs font-bold text-sidebar-foreground"><Pin size={12} />Fixado</span>}
         {s.tipo_card === "externo" && <span className="absolute right-3 top-3 rounded-full bg-card px-2.5 py-1 text-xs font-bold">Site externo</span>}
       </div>
@@ -116,6 +133,8 @@ function CardPronto({ s, msgBase, agencia }: { s: Site & { fotos: { url: string;
             <Button size="sm" variant="outline" onClick={() => { navigator.clipboard.writeText(link); toast.success("Link copiado"); }}><Copy />Copiar link</Button>
             <Button asChild size="sm" className="bg-wa text-primary-foreground hover:bg-wa/90"><a href={waLink(s.whatsapp || "", msg)} target="_blank" rel="noreferrer">Enviar pelo WhatsApp</a></Button>
             <Button size="sm" variant="ghost" onClick={baixarQR}><Download />Baixar QR Code</Button>
+            <Button size="sm" variant="ghost" onClick={() => arquivo.current?.click()}><ImageUp />Enviar miniatura</Button>
+            <input ref={arquivo} type="file" accept="image/*" className="hidden" aria-label="Enviar miniatura" onChange={(e) => { enviarMini(e.target.files?.[0]); e.target.value = ""; }} />
           </div>
         </div>
       </div>
