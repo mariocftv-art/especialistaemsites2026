@@ -150,8 +150,8 @@ export function NovoSite() {
     } finally { setGerando(false); }
   });
 
-  const Campo = ({ id, label, ...p }: { id: keyof F; label: string; placeholder?: string }) => (
-    <div><Label htmlFor={id}>{label}</Label><Input id={id} className="mt-1 h-11" {...register(id)} {...p} /></div>
+  const campo = (id: keyof F, label: string, placeholder?: string) => (
+    <div><Label htmlFor={id}>{label}</Label><Input id={id} className="mt-1 h-11" placeholder={placeholder} {...register(id)} /></div>
   );
 
   return (
@@ -186,12 +186,12 @@ export function NovoSite() {
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="font-display text-xl font-bold">4. Contatos e funcionamento</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Campo id="whatsapp" label="WhatsApp (com DDD)" placeholder="5511999999999" />
-            <Campo id="instagram" label="Instagram" placeholder="@empresa" />
-            <Campo id="telegram" label="Telegram (opcional)" />
-            <Campo id="facebook" label="Facebook (opcional)" />
-            <div className="sm:col-span-2"><Campo id="endereco" label="Endereço" /></div>
-            <div className="sm:col-span-2"><Campo id="link_maps" label="Link do Google Maps" /></div>
+            {campo("whatsapp", "WhatsApp (com DDD)", "5511999999999")}
+            {campo("instagram", "Instagram", "@empresa")}
+            {campo("telegram", "Telegram (opcional)")}
+            {campo("facebook", "Facebook (opcional)")}
+            <div className="sm:col-span-2">{campo("endereco", "Endereço")}</div>
+            <div className="sm:col-span-2">{campo("link_maps", "Link do Google Maps")}</div>
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div><p className="mb-3 text-sm font-semibold">Horários</p><HorariosEditor valor={horarios} onChange={setHorarios} /></div>
