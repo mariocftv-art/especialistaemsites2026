@@ -2,7 +2,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Download, Menu, Moon, ShoppingBag, Sun, X, CalendarCheck, Share, SquarePlus } from "lucide-react";
 import { useSite } from "./SiteContext";
-import { Estrelas, Titulo3D, WhatsIcon } from "./ui";
+import { Estrelas, WhatsIcon } from "./ui";
 import { img, iniciais, waLink } from "@/lib/site/tipos";
 import { formatarDataHora, statusAberto, type Horarios } from "@/lib/site/horario";
 import { getModelo } from "@/lib/site/modelos";
@@ -46,7 +46,7 @@ export function useInstalar() {
 export function Logo({ size = 44 }: { size?: number }) {
   const { bundle } = useSite();
   const s = bundle.site;
-  if (s.logo_url) return <img src={img(s.logo_url)} alt={`Logo ${s.nome}`} width={size} height={size} className="rounded-xl object-cover" style={{ width: size, height: size }} />;
+  if (s.logo_url) return <LogoImg src={img(s.logo_url)} nome={s.nome} size={size} />;
   return (
     <span aria-hidden="true" className="grid place-items-center rounded-xl bg-c1 font-title font-black text-on-c1 shadow-[inset_0_-3px_0_rgb(0_0_0/.2)]" style={{ width: size, height: size, fontSize: size * 0.36 }}>
       {iniciais(s.nome).slice(0, 3)}
@@ -54,10 +54,60 @@ export function Logo({ size = 44 }: { size?: number }) {
   );
 }
 
+const escuroCache = new Map<string, boolean>();
+function logoEscuro(el: HTMLImageElement) {
+  try {
+    const c = document.createElement("canvas"); c.width = 32; c.height = 32;
+    const x = c.getContext("2d")!; x.drawImage(el, 0, 0, 32, 32);
+    const d = x.getImageData(0, 0, 32, 32).data; let n = 0, soma = 0;
+    for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 100) continue; n++; soma += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; }
+    return n > 0 && soma / n < 0.35;
+  } catch { return true; }
+}
+function LogoImg({ src, nome, size }: { src: string; nome: string; size: number }) {
+  const [escuro, setEscuro] = useState(escuroCache.get(src) ?? false);
+  return (
+    <span className={`logo-selo ${escuro ? "logo-escuro" : ""}`} style={{ width: size, height: size }}>
+      <img src={src} alt={`Logo ${nome}`} width={size} height={size} crossOrigin="anonymous" className="h-full w-full object-contain"
+        onLoad={(e) => { const v = logoEscuro(e.currentTarget); escuroCache.set(src, v); setEscuro(v); }} />
+    </span>
+  );
+}
+
+/** Splits the business name into highlighted part (first word by default) and the rest. */
+export function partesNome(nome: string, destaque?: string | null) {
+  const d = (destaque ?? "").trim();
+  if (d && nome.toLowerCase().includes(d.toLowerCase())) {
+    const i = nome.toLowerCase().indexOf(d.toLowerCase());
+    return { forte: nome.slice(i, i + d.length), resto: (nome.slice(0, i) + nome.slice(i + d.length)).trim() };
+  }
+  const [forte, ...r] = nome.trim().split(/\s+/);
+  return { forte, resto: r.join(" ") };
+}
+function destaqueDe(s: object) {
+  const p = ((s as { personalizacao?: unknown }).personalizacao ?? {}) as { destaque_nome?: string };
+  return p.destaque_nome;
+}
+
+export function Marca({ grande = false }: { grande?: boolean }) {
+  const { bundle } = useSite();
+  const s = bundle.site;
+  const { forte, resto } = partesNome(s.nome, destaqueDe(s));
+  return (
+    <span className="flex min-w-0 items-center gap-3">
+      <Logo size={grande ? 64 : 44} />
+      <span className="min-w-0 leading-none">
+        <span className={`t3d t3d-title fill-c1 block font-title font-black ${grande ? "text-4xl" : "text-2xl"}`} data-t={forte}><span>{forte}</span></span>
+        {resto && <span className={`mt-1 block truncate font-bold uppercase tracking-[0.18em] ${grande ? "text-sm" : "text-[11px]"}`}>{resto}</span>}
+      </span>
+    </span>
+  );
+}
+
 function Relogio() {
   const [t, setT] = useState("");
   useEffect(() => { const f = () => setT(formatarDataHora()); f(); const i = setInterval(f, 30_000); return () => clearInterval(i); }, []);
-  return <span className="hidden whitespace-nowrap text-sm capitalize text-s-soft 2xl:inline" suppressHydrationWarning>{t}</span>;
+  return <span className="hidden whitespace-nowrap text-sm text-s-soft 2xl:inline" suppressHydrationWarning>{t}</span>;
 }
 
 export function Cabecalho() {
@@ -82,13 +132,7 @@ export function Cabecalho() {
   return (
     <header className={`${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
-        <a href="#topo" className="flex min-w-0 items-center gap-3">
-          <Logo />
-          <span className="min-w-0 leading-tight">
-            <span className="block truncate font-title text-lg font-bold">{s.nome}</span>
-            <span className="block truncate text-xs text-s-soft">{s.nicho}</span>
-          </span>
-        </a>
+        <a href="#topo" className="flex min-w-0 items-center" aria-label={`${s.nome}, início`}><Marca /></a>
         <nav aria-label="Principal" className="ml-4 hidden gap-5 whitespace-nowrap text-sm font-semibold lg:flex">
           {links.map(([h, l]) => <a key={h} href={h} className="hover:text-c1">{l}</a>)}
         </nav>
@@ -159,6 +203,18 @@ function FotoTilt({ src, alt, className = "", prioridade }: { src: string; alt: 
   );
 }
 
+function NomeHero({ claro, className }: { claro: boolean; className: string }) {
+  const { bundle } = useSite();
+  const s = bundle.site;
+  const { forte, resto } = partesNome(s.nome, destaqueDe(s));
+  return (
+    <h1 className={`font-title font-black ${className}`} aria-label={s.nome}>
+      <span className="t3d t3d-hero fill-c1" data-t={forte}><span>{forte}</span></span>
+      {resto && <>{" "}<span className={`t3d t3d-hero ${claro ? "fill-light" : "fill-texto"}`} data-t={resto}><span>{resto}</span></span></>}
+    </h1>
+  );
+}
+
 export function Hero() {
   const { bundle, abrirCheckout, rotuloPedido } = useSite();
   const s = bundle.site;
@@ -175,7 +231,7 @@ export function Hero() {
       <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold ${claro ? "bg-black/35 text-white" : "bg-s-surface"}`}>
         <span className={`h-2.5 w-2.5 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}
       </span>
-      <Titulo3D texto={s.nome} nivel="h1" hero className={`mt-5 ${m.topo === "gigante3" || m.topo === "sobreposta" ? "text-6xl md:text-8xl lg:text-9xl" : "text-5xl md:text-7xl"} ${claro ? "[&_.fill-c1>span]:text-white" : ""}`} />
+      <NomeHero claro={claro} className={`mt-5 ${m.topo === "gigante3" || m.topo === "sobreposta" ? "text-6xl md:text-8xl lg:text-9xl" : "text-5xl md:text-7xl"}`} />
       {texto && <p className={`mt-6 text-lg md:text-xl ${claro ? "text-white/90" : "text-s-soft"}`}>{texto}</p>}
       <div className={`mt-8 flex flex-wrap gap-3 ${centro ? "justify-center" : ""}`}>
         <button className="sbtn" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar horário" : rotuloPedido}</button>
@@ -196,9 +252,9 @@ export function Hero() {
     return (
       <section id="topo" className="relative flex min-h-[88vh] items-end overflow-hidden px-4 pb-16 pt-28">
         <img src={f(0)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[color-mix(in_oklab,var(--c2)_92%,transparent)] via-[color-mix(in_oklab,var(--c2)_45%,transparent)] to-transparent" />
+        <div className="hero-veu absolute inset-0" />
         <div className="relative mx-auto w-full max-w-6xl">
-          <div className="max-w-2xl rounded-[var(--r)] border border-white/15 bg-white/10 p-6 backdrop-blur-xl md:p-10">{bloco(false, true)}</div>
+          <div className="hero-vidro max-w-2xl rounded-[var(--r)] p-6 md:p-10">{bloco(false, true)}</div>
         </div>
       </section>
     );

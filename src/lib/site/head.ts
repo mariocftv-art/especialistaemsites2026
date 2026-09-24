@@ -27,7 +27,7 @@ export function headDoSite(b: SiteBundle & { origem: string }, chaveTema: string
       { rel: "manifest", href: `/api/public/manifest/${s.slug}` },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
       { rel: "stylesheet", href: fontsHref(s.fonte_titulo || m.titulo, m.tituloPeso, s.fonte_texto || m.texto) },
-      ...(s.logo_url ? [{ rel: "apple-touch-icon", href: img(s.logo_url) }] : []),
+      ...(s.logo_url ? [{ rel: "apple-touch-icon", href: img(s.logo_url) }, { rel: "icon", href: img(s.logo_url) }] : []),
     ],
     scripts: [{ children: script }],
   };

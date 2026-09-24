@@ -20,7 +20,7 @@ export function agoraSP(d = new Date()) {
 export function formatarDataHora(d = new Date()) {
   return new Intl.DateTimeFormat("pt-BR", {
     timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "long", hour: "2-digit", minute: "2-digit",
-  }).format(d);
+  }).format(d).replace(" às ", ", ").toLowerCase();
 }
 
 const hh = (s: string) => s.replace(/:00$/, "h").replace(":", "h");
@@ -46,7 +46,14 @@ export function resumoHorario(h: Horarios) {
   const igual = abertos.every((d) => h[String(d)]![0] === f[0] && h[String(d)]![1] === f[1]);
   const seq = abertos.join(",");
   const dias = seq === "1,2,3,4,5,6" ? "Seg a Sáb" : seq === "1,2,3,4,5" ? "Seg a Sex" : seq === "0,1,2,3,4,5,6" ? "Todos os dias" : abertos.map((d) => DIAS_CURTOS[d]).join(", ");
-  return igual ? `${dias}, ${hh(f[0])} às ${hh(f[1])}` : dias;
+  if (igual) return `${dias}, ${hh(f[0])} às ${hh(f[1])}`;
+  const uteis = [1, 2, 3, 4, 5].filter((d) => h[String(d)]);
+  if (uteis.length === 5 && uteis.every((d) => h[String(d)]![0] === h["1"]![0] && h[String(d)]![1] === h["1"]![1])) {
+    const u = h["1"]!;
+    const extra = [6, 0].filter((d) => h[String(d)]).map((d) => `${DIAS_CURTOS[d]} ${hh(h[String(d)]![0])} às ${hh(h[String(d)]![1])}`);
+    return [`Seg a Sex, ${hh(u[0])} às ${hh(u[1])}`, ...extra].join(" · ");
+  }
+  return dias;
 }
 export { hh as formatarHora };
 

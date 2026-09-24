@@ -11,3 +11,8 @@
 - [x] Miniaturas: envio próprio + cartão com nome em 3D
 - [x] Acessibilidade/desempenho mobile de /s/marmitaria-modelo (0 violações WCAG AA, WebP, lazy)
 - [ ] Ligar um domínio real de cliente — depende do domínio e DNS do cliente
+
+## Instruções 10
+- [x] Etapa 1: molde de todos os sites (tema escuro, marca, topo, galeria, preços, destaques, agendamento, data) + logo MF
+- [ ] Serviços com poucos itens em cards largos / juntar em "Todos"
+- [ ] Etapa 2: campo personalizacao + "Destaque do nome" no editor + botões "Pedir alteração" (site, todos, painel)

@@ -19,7 +19,7 @@ export function Titulo3D({ texto, nivel = "h2", hero = false, className = "" }: 
 
 export function Secao({ id, titulo, sub, children, className = "" }: { id: string; titulo: string; sub?: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className={`scroll-mt-24 px-4 py-16 md:py-24 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-t`} className={`scroll-mt-24 px-4 py-14 md:py-20 ${className}`}>
       <div className="mx-auto max-w-6xl">
         <div id={`${id}-t`} className="mb-10 max-w-2xl">
           <Titulo3D texto={titulo} className="text-4xl md:text-5xl" />

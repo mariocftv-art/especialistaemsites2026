@@ -46,7 +46,7 @@ function Flutuantes() {
       {offline && <div role="status" className={`${pos} inset-x-0 top-16 z-50 flex items-center justify-center gap-2 bg-c2 py-2 text-sm text-white`}><WifiOff size={16} />Sem internet. Você ainda vê o cardápio salvo.</div>}
       {calc.itens > 0 && (
         <button onClick={() => abrirCheckout(true)} className={`${pos} bottom-24 right-4 z-50 flex h-12 items-center gap-2 rounded-full bg-c1 px-5 font-bold text-on-c1 shadow-2xl`} style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
-          <ShoppingBag size={18} />{calc.itens} {calc.itens === 1 ? "item" : "itens"} · {brl(calc.total)} · Ver {s.tipo === "agendamento" ? "agendamento" : "pedido"}
+          <ShoppingBag size={18} />{calc.itens} {calc.itens === 1 ? "item" : "itens"}{calc.total > 0 ? ` · ${brl(calc.total)}` : ""} · Ver {s.tipo === "agendamento" ? "agendamento" : "pedido"}
         </button>
       )}
       <a href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)} target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp"
