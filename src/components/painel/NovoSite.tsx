@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { HorariosEditor, Uploader, type Arquivo } from "./Comum";
 import { enviarArquivo } from "@/lib/admin";
 import { analisarEmpresa, melhorarFoto } from "@/lib/ai.functions";
@@ -55,6 +56,8 @@ export function NovoSite() {
   const [cartao, setCartao] = useState<Arquivo[]>([]);
   const [seguirCartao, setSeguirCartao] = useState(false);
   const [categoria, setCategoria] = useState("Todos");
+  const [previa, setPrevia] = useState<string | null>(null);
+  const [telaPrevia, setTelaPrevia] = useState<"celular" | "pc">("celular");
   const [fotos, setFotos] = useState<Arquivo[]>([]);
   const [fotosProd, setFotosProd] = useState<Arquivo[]>([]);
   const [horarios, setHorarios] = useState<Horarios>({ 0: null, 1: ["10:00", "18:00"], 2: ["10:00", "18:00"], 3: ["10:00", "18:00"], 4: ["10:00", "18:00"], 5: ["10:00", "18:00"], 6: ["10:00", "14:00"] });
@@ -226,6 +229,14 @@ export function NovoSite() {
           {seguirCartao && cartao.length > 0 && (
             <p className="mt-3 rounded-lg bg-accent/10 p-3 text-sm"><CreditCard size={14} className="mr-1 inline" />As cores vão seguir o cartão do cliente. O modelo escolhido define as fontes e o layout.</p>
           )}
+          <button type="button" aria-pressed={seguirCartao}
+            onClick={() => { const v = !seguirCartao; setSeguirCartao(v); if (v && !cartao.length) toast.info("Envie o cartão do cliente em \"3. Imagens\" e depois clique em Analisar com IA."); }}
+            className={`mt-4 flex w-full items-center gap-4 rounded-xl border-2 border-dashed bg-background p-4 text-left transition ${seguirCartao ? "border-accent ring-2 ring-accent/40" : "hover:border-accent/60"}`}>
+            <span className="grid size-14 shrink-0 place-items-center rounded-lg border bg-card"><CreditCard className="size-7 text-muted-foreground" /></span>
+            <span className="flex-1"><span className="block font-bold">Usar as mesmas cores do cartão e o modelo da logo do cartão</span>
+              <span className="text-sm text-muted-foreground">{cartao.length ? "O site copia as cores e o estilo do cartão do cliente." : "Envie o cartão do cliente em \"3. Imagens\"."}</span></span>
+            {seguirCartao && <Check className="text-accent" />}
+          </button>
           <div className="mt-4 flex flex-wrap gap-2" role="tablist">
             {["Todos", ...CATEGORIAS_MODELO].map((c) => (
               <button type="button" key={c} role="tab" aria-selected={categoria === c} onClick={() => setCategoria(c)}
@@ -240,7 +251,7 @@ export function NovoSite() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 {MODELOS.filter((m) => m.categoria === cat).map((m) => (
                   <div key={m.id} className={`overflow-hidden rounded-xl border-2 transition ${modelo === m.id ? "border-accent ring-2 ring-accent/40" : ""}`}>
-                    <button type="button" onClick={() => setModelo(m.id)} aria-pressed={modelo === m.id} className="block w-full text-left">
+                    <button type="button" onClick={() => setPrevia(m.id)} aria-pressed={modelo === m.id} aria-label={`Ver prévia do modelo ${m.nome}`} className="block w-full text-left">
                       <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${m.titulo.replace(/ /g, "+")}:wght@${m.tituloPeso}&display=swap`} precedence="default" />
                       <div className="grid h-20 place-items-center px-2" style={{ background: m.tema === "escuro" ? m.c2 : `color-mix(in oklab, ${m.c1} 8%, #fff8ee)` }}>
                         <span className="text-center text-2xl leading-none" style={{ fontFamily: `"${m.titulo}"`, fontWeight: m.tituloPeso, color: m.estilo3d === "c1" ? m.c1 : m.c3, textShadow: `0 2px 0 ${m.c2}, 0 4px 0 ${m.c2}` }}>{m.nome}</span>
@@ -248,9 +259,9 @@ export function NovoSite() {
                       <div className="flex h-2"><span className="flex-1" style={{ background: m.c1 }} /><span className="flex-1" style={{ background: m.c3 }} /><span className="flex-1" style={{ background: m.c2 }} /></div>
                       <p className="flex items-center justify-between px-2 pt-1.5 text-xs font-semibold">{m.nome}{modelo === m.id && <Check size={14} />}</p>
                     </button>
-                    <a href={`/s/marmitaria-modelo?modelo=${m.id}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 px-2 pb-1.5 pt-0.5 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
+                    <button type="button" onClick={() => setPrevia(m.id)} className="flex w-full items-center gap-1 px-2 pb-1.5 pt-0.5 text-xs text-muted-foreground hover:text-foreground hover:underline">
                       <Eye size={12} />Ver prévia
-                    </a>
+                    </button>
                   </div>
                 ))}
               </div>
@@ -284,6 +295,22 @@ export function NovoSite() {
         )}
         <Button type="submit" disabled={gerando || !!etapa} className="h-12 w-full text-base">{gerando ? <Loader2 className="animate-spin" /> : <Rocket />}7. Gerar site</Button>
       </aside>
+      <Dialog open={!!previa} onOpenChange={(v) => !v && setPrevia(null)}>
+        <DialogContent className="flex h-[92vh] max-w-6xl flex-col gap-3 p-4">
+          {previa && (() => { const pm = getModelo(previa); return (<>
+            <div className="flex flex-wrap items-center gap-3 pr-8">
+              <DialogTitle className="font-display text-xl">Prévia: {pm.nome}</DialogTitle>
+              <div className="ml-auto flex gap-1 rounded-lg border p-1">
+                {(["celular", "pc"] as const).map((t) => <button key={t} type="button" onClick={() => setTelaPrevia(t)} className={`rounded-md px-3 py-1 text-sm ${telaPrevia === t ? "bg-accent text-accent-foreground" : ""}`}>{t === "celular" ? "Celular" : "Computador"}</button>)}
+              </div>
+              <Button type="button" className="bg-accent text-accent-foreground hover:bg-accent/90" onClick={() => { setModelo(pm.id); setPrevia(null); toast.success(`Modelo ${pm.nome} escolhido`); }}><Check />Escolher este modelo</Button>
+            </div>
+            <div className="flex min-h-0 flex-1 justify-center overflow-hidden rounded-xl border bg-muted">
+              <iframe key={pm.id} title={`Prévia do modelo ${pm.nome}`} src={`/s/marmitaria-modelo?modelo=${pm.id}&embed=1`} className={`h-full bg-background ${telaPrevia === "celular" ? "w-[390px]" : "w-full"}`} />
+            </div>
+          </>); })()}
+        </DialogContent>
+      </Dialog>
     </form>
   );
 }
