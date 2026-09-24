@@ -14,16 +14,376 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      avaliacoes: {
+        Row: {
+          autor: string
+          estrelas: number
+          id: string
+          quando: string | null
+          site_id: string
+          texto: string
+        }
+        Insert: {
+          autor: string
+          estrelas?: number
+          id?: string
+          quando?: string | null
+          site_id: string
+          texto: string
+        }
+        Update: {
+          autor?: string
+          estrelas?: number
+          id?: string
+          quando?: string | null
+          site_id?: string
+          texto?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "avaliacoes_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      configuracoes: {
+        Row: {
+          id: number
+          mensagem_envio: string | null
+          nome_agencia: string | null
+          whatsapp: string | null
+        }
+        Insert: {
+          id?: number
+          mensagem_envio?: string | null
+          nome_agencia?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          id?: number
+          mensagem_envio?: string | null
+          nome_agencia?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      fotos: {
+        Row: {
+          id: string
+          legenda: string | null
+          ordem: number
+          site_id: string
+          tipo: string
+          url: string
+          url_original: string | null
+        }
+        Insert: {
+          id?: string
+          legenda?: string | null
+          ordem?: number
+          site_id: string
+          tipo: string
+          url: string
+          url_original?: string | null
+        }
+        Update: {
+          id?: string
+          legenda?: string | null
+          ordem?: number
+          site_id?: string
+          tipo?: string
+          url?: string
+          url_original?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fotos_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      perguntas: {
+        Row: {
+          id: string
+          ordem: number
+          pergunta: string
+          resposta: string
+          site_id: string
+        }
+        Insert: {
+          id?: string
+          ordem?: number
+          pergunta: string
+          resposta: string
+          site_id: string
+        }
+        Update: {
+          id?: string
+          ordem?: number
+          pergunta?: string
+          resposta?: string
+          site_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "perguntas_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      produtos: {
+        Row: {
+          a_partir_de: boolean
+          ativo: boolean
+          categoria: string
+          descricao: string | null
+          dias: number[]
+          foto_url: string | null
+          id: string
+          nome: string
+          ordem: number
+          preco: number
+          preco_texto: string | null
+          site_id: string
+          tag: string | null
+        }
+        Insert: {
+          a_partir_de?: boolean
+          ativo?: boolean
+          categoria?: string
+          descricao?: string | null
+          dias?: number[]
+          foto_url?: string | null
+          id?: string
+          nome: string
+          ordem?: number
+          preco?: number
+          preco_texto?: string | null
+          site_id: string
+          tag?: string | null
+        }
+        Update: {
+          a_partir_de?: boolean
+          ativo?: boolean
+          categoria?: string
+          descricao?: string | null
+          dias?: number[]
+          foto_url?: string | null
+          id?: string
+          nome?: string
+          ordem?: number
+          preco?: number
+          preco_texto?: string | null
+          site_id?: string
+          tag?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "produtos_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      secoes_texto: {
+        Row: {
+          chave: string
+          site_id: string
+          valor: string
+        }
+        Insert: {
+          chave: string
+          site_id: string
+          valor?: string
+        }
+        Update: {
+          chave?: string
+          site_id?: string
+          valor?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "secoes_texto_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sites: {
+        Row: {
+          atualizado_em: string
+          bloquear_por_dia: boolean
+          cor_destaque: string | null
+          cor_fundo_escuro: string | null
+          cor_principal: string | null
+          criado_em: string
+          descricao: string | null
+          dominio_cliente: string | null
+          endereco: string | null
+          entrega: boolean
+          facebook: string | null
+          fixado: boolean
+          fonte_texto: string | null
+          fonte_titulo: string | null
+          formas_pagamento: Json
+          frase_marca: string | null
+          horarios: Json
+          id: string
+          instagram: string | null
+          link_maps: string | null
+          logo_url: string | null
+          modelo_visual: string
+          mostrar_personalizador: boolean
+          nicho: string | null
+          nome: string
+          nota_google: number | null
+          og_image_url: string | null
+          prefixo_pedido: string | null
+          retirada: boolean
+          slogan: string | null
+          slug: string
+          status: string
+          telegram: string | null
+          tema_padrao: string
+          tipo: string
+          tipo_card: string
+          total_avaliacoes: number | null
+          url_externa: string | null
+          videos: Json
+          whatsapp: string | null
+        }
+        Insert: {
+          atualizado_em?: string
+          bloquear_por_dia?: boolean
+          cor_destaque?: string | null
+          cor_fundo_escuro?: string | null
+          cor_principal?: string | null
+          criado_em?: string
+          descricao?: string | null
+          dominio_cliente?: string | null
+          endereco?: string | null
+          entrega?: boolean
+          facebook?: string | null
+          fixado?: boolean
+          fonte_texto?: string | null
+          fonte_titulo?: string | null
+          formas_pagamento?: Json
+          frase_marca?: string | null
+          horarios?: Json
+          id?: string
+          instagram?: string | null
+          link_maps?: string | null
+          logo_url?: string | null
+          modelo_visual?: string
+          mostrar_personalizador?: boolean
+          nicho?: string | null
+          nome: string
+          nota_google?: number | null
+          og_image_url?: string | null
+          prefixo_pedido?: string | null
+          retirada?: boolean
+          slogan?: string | null
+          slug: string
+          status?: string
+          telegram?: string | null
+          tema_padrao?: string
+          tipo?: string
+          tipo_card?: string
+          total_avaliacoes?: number | null
+          url_externa?: string | null
+          videos?: Json
+          whatsapp?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          bloquear_por_dia?: boolean
+          cor_destaque?: string | null
+          cor_fundo_escuro?: string | null
+          cor_principal?: string | null
+          criado_em?: string
+          descricao?: string | null
+          dominio_cliente?: string | null
+          endereco?: string | null
+          entrega?: boolean
+          facebook?: string | null
+          fixado?: boolean
+          fonte_texto?: string | null
+          fonte_titulo?: string | null
+          formas_pagamento?: Json
+          frase_marca?: string | null
+          horarios?: Json
+          id?: string
+          instagram?: string | null
+          link_maps?: string | null
+          logo_url?: string | null
+          modelo_visual?: string
+          mostrar_personalizador?: boolean
+          nicho?: string | null
+          nome?: string
+          nota_google?: number | null
+          og_image_url?: string | null
+          prefixo_pedido?: string | null
+          retirada?: boolean
+          slogan?: string | null
+          slug?: string
+          status?: string
+          telegram?: string | null
+          tema_padrao?: string
+          tipo?: string
+          tipo_card?: string
+          total_avaliacoes?: number | null
+          url_externa?: string | null
+          videos?: Json
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +510,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
