@@ -224,6 +224,7 @@ export type Database = {
       }
       sites: {
         Row: {
+          aceitar_encomendas: boolean
           atualizado_em: string
           bloquear_por_dia: boolean
           cor_destaque: string | null
@@ -267,6 +268,7 @@ export type Database = {
           whatsapp: string | null
         }
         Insert: {
+          aceitar_encomendas?: boolean
           atualizado_em?: string
           bloquear_por_dia?: boolean
           cor_destaque?: string | null
@@ -310,6 +312,7 @@ export type Database = {
           whatsapp?: string | null
         }
         Update: {
+          aceitar_encomendas?: boolean
           atualizado_em?: string
           bloquear_por_dia?: boolean
           cor_destaque?: string | null
