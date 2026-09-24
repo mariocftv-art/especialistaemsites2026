@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ImagePlus, LogOut, X, Sparkles, QrCode, ChevronLeft, ChevronRight } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
@@ -80,6 +80,8 @@ export function Shell({ children, titulo, acoes, trilha }: { children: ReactNode
 
 export interface Arquivo { ref: string; nome?: string; original?: string }
 
+let uploaderAtivo: HTMLElement | null = null;
+
 /** Drag & drop uploader with preview and ordering. Items are local previews until uploaded by caller. */
 export function Uploader({ label, itens, onChange, multiplo = true, enviar, dica }: {
   label: string; itens: Arquivo[]; onChange: (v: Arquivo[]) => void; multiplo?: boolean; enviar: (f: File) => Promise<string>; dica?: string;
@@ -150,7 +152,7 @@ export function Uploader({ label, itens, onChange, multiplo = true, enviar, dica
             <span className="text-center text-xs"><ImagePlus className="mx-auto mb-1" size={20} />{enviando > 0 ? `Enviando ${enviando}…` : "Enviar"}</span>
           </button>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">{dica ? `${dica} ` : ""}Clique em Enviar, arraste as imagens aqui ou cole com Ctrl+V (no celular: segure e toque em Colar).</p>
+        {label && <p className="mt-2 text-xs text-muted-foreground">{dica ? `${dica} ` : ""}Clique em Enviar, arraste as imagens aqui ou cole com Ctrl+V (no celular: segure e toque em Colar).</p>}
       </div>
     </div>
   );
