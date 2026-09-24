@@ -3,12 +3,14 @@ import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { QRCodeCanvas } from "qrcode.react";
-import { Copy, CopyPlus, Download, ExternalLink, Eye, Pencil, Pin, CheckCircle2, Trash2, ImageUp } from "lucide-react";
+import { Copy, CopyPlus, Download, ExternalLink, Eye, Pencil, Pin, CheckCircle2, Trash2, ImageUp, Wand2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { StatusBadge } from "./Comum";
-import { carregarBundle, enviarArquivo, linkPublico } from "@/lib/admin";
+import { duplicarSite, enviarArquivo, linkPublico } from "@/lib/admin";
+
+const ID_EXEMPLO = "00000000-0000-0000-0000-000000000001";
 import { img, waLink, type Site } from "@/lib/site/tipos";
 
 export function useSites() {
@@ -35,25 +37,11 @@ export function MeusSites() {
   const { data, isLoading } = useSites();
   const qc = useQueryClient();
   const recarregar = () => qc.invalidateQueries({ queryKey: ["admin-sites"] });
-  const sites = (data ?? []).filter((s) => s.tipo_card === "interno");
+  const sites = (data ?? []).filter((s) => s.tipo_card === "interno").sort((x, y) => Number(y.eh_modelo) - Number(x.eh_modelo));
 
   const duplicar = async (id: string) => {
-    try {
-      const b = await carregarBundle(id);
-      const novo = crypto.randomUUID();
-      const { id: _i, criado_em: _c, atualizado_em: _a, ...campos } = b.site;
-      const { error } = await supabase.from("sites").insert({ ...campos, id: novo, slug: `${b.site.slug}-copia-${novo.slice(0, 4)}`, nome: `${b.site.nome} (cópia)`, status: "rascunho" });
-      if (error) throw error;
-      const strip = <T extends { id?: string }>(r: T[]) => r.map(({ id: _x, ...o }) => ({ ...o, site_id: novo }));
-      await Promise.all([
-        b.produtos.length && supabase.from("produtos").insert(strip(b.produtos)),
-        b.avaliacoes.length && supabase.from("avaliacoes").insert(strip(b.avaliacoes)),
-        b.fotos.length && supabase.from("fotos").insert(strip(b.fotos)),
-        b.perguntas.length && supabase.from("perguntas").insert(strip(b.perguntas)),
-        Object.keys(b.textos).length && supabase.from("secoes_texto").insert(Object.entries(b.textos).map(([chave, valor]) => ({ site_id: novo, chave, valor }))),
-      ]);
-      toast.success("Site duplicado"); recarregar();
-    } catch { toast.error("Não foi possível duplicar"); }
+    try { await duplicarSite(id); toast.success("Cópia criada em Prévia"); recarregar(); }
+    catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível duplicar"); }
   };
   const excluir = async (id: string) => { const { error } = await supabase.from("sites").delete().eq("id", id); if (error) toast.error("Falha ao excluir"); else { toast.success("Site excluído"); recarregar(); } };
   const pronto = async (id: string) => { await supabase.from("sites").update({ status: "fechado", mostrar_personalizador: false }).eq("id", id); toast.success("Marcado como pronto"); recarregar(); };
@@ -66,11 +54,12 @@ export function MeusSites() {
         <div key={s.id} className="flex flex-wrap items-center gap-4 border-b p-4 last:border-0">
           <div className="h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-muted">{miniatura(s) && <img src={miniatura(s)} alt="" className="h-full w-full object-cover" loading="lazy" />}</div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-bold">{s.nome}</p>
+            <p className="flex flex-wrap items-center gap-2 font-bold"><span className="truncate">{s.nome}</span>{s.eh_modelo && <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">Modelo</span>}{s.id === ID_EXEMPLO && <span className="rounded-full border px-2 py-0.5 text-xs font-bold">Exemplo</span>}</p>
             <p className="text-sm text-muted-foreground">{s.nicho} · {new Date(s.atualizado_em).toLocaleDateString("pt-BR")}</p>
           </div>
           <StatusBadge status={s.status} />
           <div className="flex flex-wrap gap-1">
+            {s.eh_modelo && <Button asChild size="sm"><Link to="/painel/modelo/$id" params={{ id: s.id }}><Wand2 />Usar este modelo para um cliente</Link></Button>}
             <Button asChild size="sm" variant="outline"><Link to="/painel/site/$id" params={{ id: s.id }}><Pencil />Editar</Link></Button>
             <Button asChild size="sm" variant="outline"><a href={`/s/${s.slug}`} target="_blank" rel="noreferrer"><Eye />Ver</a></Button>
             <Button size="sm" variant="outline" onClick={() => duplicar(s.id)}><CopyPlus />Duplicar</Button>
@@ -118,6 +107,7 @@ function CardPronto({ s, msgBase, agencia }: { s: Site & { fotos: { url: string;
           : <div className="grid h-full w-full place-items-center p-4 text-center" style={{ background: s.cor_fundo_escuro ?? undefined }}>
               <span className="font-display text-3xl font-black leading-tight" style={{ color: s.cor_destaque ?? undefined, textShadow: `1px 1px 0 ${s.cor_principal}, 2px 2px 0 ${s.cor_principal}, 3px 3px 0 ${s.cor_principal}, 4px 4px 0 ${s.cor_principal}, 6px 8px 12px rgb(0 0 0 / .45)` }}>{s.nome}</span>
             </div>}
+        {s.eh_modelo && <span className="absolute bottom-3 left-3 rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-accent-foreground">Modelo</span>}
         {s.fixado && <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-sidebar px-2.5 py-1 text-xs font-bold text-sidebar-foreground"><Pin size={12} />Fixado</span>}
         {s.tipo_card === "externo" && <span className="absolute right-3 top-3 rounded-full bg-card px-2.5 py-1 text-xs font-bold">Site externo</span>}
       </div>
@@ -132,6 +122,7 @@ function CardPronto({ s, msgBase, agencia }: { s: Site & { fotos: { url: string;
             <Button asChild size="sm"><a href={link} target="_blank" rel="noreferrer"><ExternalLink />Abrir site</a></Button>
             <Button size="sm" variant="outline" onClick={() => { navigator.clipboard.writeText(link); toast.success("Link copiado"); }}><Copy />Copiar link</Button>
             <Button asChild size="sm" className="bg-wa text-primary-foreground hover:bg-wa/90"><a href={waLink(s.whatsapp || "", msg)} target="_blank" rel="noreferrer">Enviar pelo WhatsApp</a></Button>
+            {s.tipo_card === "interno" && <Button size="sm" variant="ghost" onClick={async () => { try { await duplicarSite(s.id); toast.success("Cópia criada em Prévia"); qc.invalidateQueries({ queryKey: ["admin-sites"] }); } catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível duplicar"); } }}><CopyPlus />Duplicar</Button>}
             <Button size="sm" variant="ghost" onClick={baixarQR}><Download />Baixar QR Code</Button>
             <Button size="sm" variant="ghost" onClick={() => arquivo.current?.click()}><ImageUp />Enviar miniatura</Button>
             <input ref={arquivo} type="file" accept="image/*" className="hidden" aria-label="Enviar miniatura" onChange={(e) => { enviarMini(e.target.files?.[0]); e.target.value = ""; }} />

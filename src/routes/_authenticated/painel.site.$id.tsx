@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone } from "lucide-react";
+import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone, ChevronLeft } from "lucide-react";
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -75,7 +75,7 @@ function Editor() {
     finally { setSalvando(false); }
   };
 
-  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, ativo: true, ordem: b.produtos.length });
+  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length });
   const upd = (i: number, patch: Partial<Produto>) => setProdutos(b.produtos.map((p, k) => (k === i ? { ...p, ...patch } : p)));
 
   const fotosDo = (tipo: string): Arquivo[] => b.fotos.filter((f) => f.tipo === tipo).map((f) => ({ ref: f.url, original: f.url_original ?? undefined }));
@@ -111,9 +111,20 @@ function Editor() {
   );
 
   return (
-    <Shell titulo={s.nome} acoes={<Button asChild size="sm" variant="secondary"><a href={`/s/${s.slug}`} target="_blank" rel="noreferrer"><Eye />Visualizar</a></Button>}>
+    <Shell trilha={[{ rotulo: "Meus sites", aba: "meus" }, { rotulo: s.nome }]}>
+      <div className="sticky top-16 z-20 border-b bg-card/95 backdrop-blur">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-2 px-4 py-2">
+          <Button asChild size="sm" variant="ghost"><Link to="/painel" search={{ aba: "meus" }}><ChevronLeft />Voltar</Link></Button>
+          <span className="hidden text-sm text-muted-foreground sm:inline">{sujo ? "Alterações não salvas" : "Tudo salvo"}</span>
+          {ia && <p role="status" className="flex items-center gap-2 text-sm"><Loader2 className="animate-spin" size={16} />{ia}</p>}
+          <div className="ml-auto flex gap-2">
+            <Button asChild size="sm" variant="outline"><a href={`/s/${s.slug}`}><Eye />Ver site</a></Button>
+            <Button size="sm" onClick={salvar} disabled={salvando || !sujo} className="bg-accent text-accent-foreground hover:bg-accent/90">{salvando ? <Loader2 className="animate-spin" /> : <Save />}Salvar alterações</Button>
+          </div>
+        </div>
+      </div>
       <div className="mx-auto grid max-w-[1600px] gap-6 px-4 py-6 xl:grid-cols-[minmax(0,560px)_1fr]">
-        <div className="pb-28">
+        <div className="pb-10">
           <Tabs defaultValue="empresa">
             <TabsList className="mb-4 flex h-auto flex-wrap justify-start gap-1">
               {[["empresa", "Empresa"], ["marca", "Marca"], ["produtos", "Produtos"], ["semana", "Cardápio da semana"], ["textos", "Textos"], ["fotos", "Fotos e vídeos"], ["avaliacoes", "Avaliações e FAQ"], ["publicacao", "Publicação"]].map(([v, l]) => <TabsTrigger key={v} value={v}>{l}</TabsTrigger>)}
@@ -174,7 +185,7 @@ function Editor() {
                   className={`rounded-2xl border bg-card p-4 ${!p.ativo ? "opacity-60" : ""}`}>
                   <div className="flex items-start gap-3">
                     <GripVertical className="mt-2 shrink-0 cursor-grab text-muted-foreground" aria-label="Arrastar para ordenar" />
-                    <div className="w-20 shrink-0"><Uploader label="" multiplo={false} enviar={enviar} itens={p.foto_url ? [{ ref: p.foto_url }] : []} onChange={(a) => upd(i, { foto_url: a[0]?.ref ?? null })} /></div>
+                    <div className="w-20 shrink-0"><Uploader label="" multiplo={false} enviar={enviar} itens={p.foto_url ? [{ ref: p.foto_url }] : []} onChange={(a) => upd(i, { foto_url: a[0]?.ref ?? null, foto_exemplo: false })} />{p.foto_exemplo && <span className="mt-1 block rounded bg-accent/30 px-1 text-center text-[10px] font-bold">foto de exemplo</span>}</div>
                     <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
                       <Input aria-label="Nome" value={p.nome} onChange={(e) => upd(i, { nome: e.target.value })} />
                       <Input aria-label="Categoria" value={p.categoria} onChange={(e) => upd(i, { categoria: e.target.value })} />
@@ -290,6 +301,7 @@ function Editor() {
                   <p className="mt-3 text-muted-foreground"><b>Alternativa:</b> se preferir não conectar o domínio aqui, configure no registrador um redirecionamento do domínio do cliente para <b>{typeof window !== "undefined" ? window.location.origin : ""}/s/{s.slug}</b>.</p>
                 </details>
                 {campoSite("prefixo_pedido", "Prefixo do código do pedido")}
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.eh_modelo} onCheckedChange={(v) => set({ eh_modelo: v })} />Usar como modelo (aparece com o selo Modelo e o botão "Usar este modelo")</label>
                 <label className="flex items-center gap-3 text-sm"><Switch checked={s.mostrar_personalizador} onCheckedChange={(v) => set({ mostrar_personalizador: v })} />Mostrar personalizador de cores</label>
                 <Uploader label="Imagem de compartilhamento" multiplo={false} enviar={enviar} itens={s.og_image_url ? [{ ref: s.og_image_url }] : []} onChange={(a) => set({ og_image_url: a[0]?.ref ?? null })} />
               </Bloco>
@@ -298,7 +310,7 @@ function Editor() {
         </div>
 
         <div className="hidden xl:block">
-          <div className="sticky top-20">
+          <div className="sticky top-32">
             <div className="mb-2 flex items-center justify-between">
               <p className="text-sm font-semibold text-muted-foreground">Visualização ao vivo</p>
               <div className="flex gap-1">
@@ -313,14 +325,6 @@ function Editor() {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1600px] items-center gap-3 px-4 py-3">
-          {ia && <p role="status" className="flex items-center gap-2 text-sm"><Loader2 className="animate-spin" size={16} />{ia}</p>}
-          <span className="text-sm text-muted-foreground">{sujo ? "Alterações não salvas" : "Tudo salvo"}</span>
-          <Link to="/painel" search={{ aba: "meus" }} className="ml-auto text-sm underline">Voltar</Link>
-          <Button onClick={salvar} disabled={salvando || !sujo} className="h-11 bg-accent px-6 text-accent-foreground hover:bg-accent/90">{salvando ? <Loader2 className="animate-spin" /> : <Save />}Salvar alterações</Button>
-        </div>
-      </div>
     </Shell>
   );
 }

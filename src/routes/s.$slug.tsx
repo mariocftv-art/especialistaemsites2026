@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { siteQuery } from "@/lib/site/site.functions";
 import { SiteView } from "@/components/site/SiteView";
 import { headDoSite } from "@/lib/site/head";
+import { BarraAdmin } from "@/components/site/BarraAdmin";
 
 export const Route = createFileRoute("/s/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(siteQuery(params.slug)),
@@ -24,5 +25,5 @@ export const Route = createFileRoute("/s/$slug")({
 function SiteLayout() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(siteQuery(slug));
-  return <SiteView bundle={data}><Outlet /></SiteView>;
+  return <><BarraAdmin site={data.site} /><SiteView bundle={data}><Outlet /></SiteView></>;
 }
