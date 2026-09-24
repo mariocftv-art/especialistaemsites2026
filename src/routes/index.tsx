@@ -1,18 +1,36 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { LayoutDashboard, Eye } from "lucide-react";
+import { dominioQuery } from "@/lib/site/site.functions";
+import { headDoSite } from "@/lib/site/head";
+import { SiteView } from "@/components/site/SiteView";
+
+const TITULO = "Especialista em Sites — sites que vendem sozinhos";
+const DESC = "Cadastre uma empresa local e gere um site profissional com pedidos e agendamentos pelo WhatsApp.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Especialista em Sites — sites que vendem sozinhos" },
-      { name: "description", content: "Cadastre uma empresa local e gere um site profissional com pedidos e agendamentos pelo WhatsApp." },
-      { property: "og:title", content: "Especialista em Sites — sites que vendem sozinhos" },
-      { property: "og:description", content: "Cadastre uma empresa local e gere um site profissional com pedidos e agendamentos pelo WhatsApp." },
-    ],
-  }),
-  component: Index,
+  loader: ({ context }) => context.queryClient.ensureQueryData(dominioQuery()),
+  head: ({ loaderData }) => {
+    if (loaderData) return headDoSite(loaderData, loaderData.site.slug);
+    return {
+      meta: [
+        { title: TITULO },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITULO },
+        { property: "og:description", content: DESC },
+      ],
+    };
+  },
+  component: Inicio,
+  errorComponent: Index,
 });
+
+function Inicio() {
+  const { data } = useSuspenseQuery(dominioQuery());
+  if (data) return <SiteView bundle={data} />;
+  return <Index />;
+}
 
 function Index() {
   return (

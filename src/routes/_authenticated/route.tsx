@@ -1,9 +1,12 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { dominioQuery } from "@/lib/site/site.functions";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: async () => {
+  beforeLoad: async ({ context }) => {
+    // Never expose the panel on a client's own domain.
+    if (await context.queryClient.ensureQueryData(dominioQuery())) throw redirect({ to: "/" });
     const { data, error } = await supabase.auth.getUser();
     if (error || !data.user) throw redirect({ to: "/login" });
     const { data: admin } = await supabase.rpc("has_role", { _user_id: data.user.id, _role: "admin" });

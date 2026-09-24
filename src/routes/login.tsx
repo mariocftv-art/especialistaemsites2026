@@ -10,6 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/login")({
+  beforeLoad: async ({ context }) => {
+    if (await context.queryClient.ensureQueryData(dominioQuery())) throw redirect({ to: "/" });
+  },
   head: () => ({
     meta: [
       { title: "Entrar — Especialista em Sites" },
