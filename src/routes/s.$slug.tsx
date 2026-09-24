@@ -7,7 +7,7 @@ import { BarraAdmin } from "@/components/site/BarraAdmin";
 import { getModelo, MODELOS } from "@/lib/site/modelos";
 
 export const Route = createFileRoute("/s/$slug")({
-  validateSearch: (s: Record<string, unknown>) => ({ modelo: typeof s.modelo === "string" && MODELOS.some((m) => m.id === s.modelo) ? s.modelo : undefined }),
+  validateSearch: (s: Record<string, unknown>): { modelo?: string } => ({ modelo: typeof s.modelo === "string" && MODELOS.some((m) => m.id === s.modelo) ? s.modelo : undefined }),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(siteQuery(params.slug)),
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Site não encontrado" }, { name: "robots", content: "noindex" }] };
