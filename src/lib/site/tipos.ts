@@ -14,6 +14,8 @@ export interface SiteBundle {
   fotos: Foto[];
   perguntas: Pergunta[];
   textos: Record<string, string>;
+  /** True when served at the root of the client's own domain. */
+  naRaiz?: boolean;
 }
 
 /** Resolve stored image references. "storage:<path>" is served by our image proxy. */

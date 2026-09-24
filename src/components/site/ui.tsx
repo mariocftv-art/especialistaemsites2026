@@ -33,7 +33,7 @@ export function Secao({ id, titulo, sub, children, className = "" }: { id: strin
 
 export function Estrelas({ n = 5, size = 16 }: { n?: number; size?: number }) {
   return (
-    <span className="inline-flex text-c3" aria-label={`${n} de 5 estrelas`}>
+    <span role="img" className="inline-flex text-c3" aria-label={`${n} de 5 estrelas`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <Star key={i} width={size} height={size} fill={i < Math.round(n) ? "currentColor" : "none"} />
       ))}

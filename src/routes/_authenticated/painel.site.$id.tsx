@@ -275,7 +275,19 @@ function Editor() {
                 <div><Label>Status</Label><div className="mt-1 flex flex-wrap gap-2">{([["rascunho", "Rascunho"], ["previa", "Prévia"], ["fechado", "Cliente fechado"]] as const).map(([v, l]) => <Button key={v} type="button" size="sm" variant={s.status === v ? "default" : "outline"} onClick={() => set({ status: v, mostrar_personalizador: v === "previa" ? true : v === "fechado" ? false : s.mostrar_personalizador })}>{l}</Button>)}</div>
                   <p className="mt-1 text-xs text-muted-foreground">Rascunho não aparece para o público.</p></div>
                 {campoSite("slug", "Endereço do site (/s/...)")}
-                {campoSite("dominio_cliente", "Domínio do cliente", { placeholder: "www.empresa.com.br" })}
+                {campoSite("dominio_cliente", "Domínio do cliente", { placeholder: "empresa.com.br" })}
+                <details className="rounded-xl border bg-muted/40 p-4 text-sm">
+                  <summary className="cursor-pointer font-semibold">Como ligar o domínio do cliente</summary>
+                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
+                    <li>Preencha o campo acima com o domínio (ex.: empresa.com.br) e salve.</li>
+                    <li>Nas configurações deste projeto, em Domínios, clique em Conectar domínio e adicione <b>empresa.com.br</b> e também <b>www.empresa.com.br</b>.</li>
+                    <li>No registrador do cliente (Registro.br, GoDaddy, Hostinger…), crie dois registros A: nome <b>@</b> e nome <b>www</b>, ambos com o valor <b>185.158.133.1</b>.</li>
+                    <li>Crie o registro TXT <b>_lovable</b> com o código de verificação mostrado na tela de conexão.</li>
+                    <li>Apague registros A ou CNAME antigos desses nomes. A propagação leva de minutos a 72 horas; o cadeado (https) é gerado sozinho.</li>
+                    <li>Importante: não defina nenhum domínio como principal, senão os outros domínios são redirecionados para ele.</li>
+                  </ol>
+                  <p className="mt-3 text-muted-foreground"><b>Alternativa:</b> se preferir não conectar o domínio aqui, configure no registrador um redirecionamento do domínio do cliente para <b>{typeof window !== "undefined" ? window.location.origin : ""}/s/{s.slug}</b>.</p>
+                </details>
                 {campoSite("prefixo_pedido", "Prefixo do código do pedido")}
                 <label className="flex items-center gap-3 text-sm"><Switch checked={s.mostrar_personalizador} onCheckedChange={(v) => set({ mostrar_personalizador: v })} />Mostrar personalizador de cores</label>
                 <Uploader label="Imagem de compartilhamento" multiplo={false} enviar={enviar} itens={s.og_image_url ? [{ ref: s.og_image_url }] : []} onChange={(a) => set({ og_image_url: a[0]?.ref ?? null })} />

@@ -1,7 +1,23 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { SiteBundle } from "@/lib/site/tipos";
 
-export async function enviarArquivo(file: File, pasta: string): Promise<string> {
+/** Converts photos to WebP (max 1600px) in the browser before upload. */
+async function paraWebp(file: File): Promise<File> {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.type === "image/png" && file.size < 60_000) return file;
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/webp", 0.8));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.\w+$/, "") + ".webp", { type: "image/webp" });
+  } catch { return file; }
+}
+
+export async function enviarArquivo(original: File, pasta: string): Promise<string> {
+  const file = await paraWebp(original);
   const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
   const path = `${pasta}/${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage.from("sites").upload(path, file, { contentType: file.type, upsert: false });

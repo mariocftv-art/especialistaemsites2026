@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as EncomendaRouteImport } from './routes/encomenda'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as SSlugRouteImport } from './routes/s.$slug'
 import { Route as AuthenticatedPainelIndexRouteImport } from './routes/_authenticated/painel.index'
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EncomendaRoute = EncomendaRouteImport.update({
+  id: '/encomenda',
+  path: '/encomenda',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -74,6 +80,7 @@ const ApiPublicManifestSlugRoute = ApiPublicManifestSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/painel': typeof AuthenticatedPainelIndexRoute
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/encomenda'
     | '/login'
     | '/s/$slug'
     | '/s/$slug/encomenda'
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/encomenda'
     | '/login'
     | '/s/$slug/encomenda'
     | '/painel'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/encomenda'
     | '/login'
     | '/s/$slug'
     | '/s/$slug/encomenda'
@@ -145,6 +157,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  EncomendaRoute: typeof EncomendaRoute
   LoginRoute: typeof LoginRoute
   SSlugRoute: typeof SSlugRouteWithChildren
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/encomenda': {
+      id: '/encomenda'
+      path: '/encomenda'
+      fullPath: '/encomenda'
+      preLoaderRoute: typeof EncomendaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -254,6 +274,7 @@ const SSlugRouteWithChildren = SSlugRoute._addFileChildren(SSlugRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  EncomendaRoute: EncomendaRoute,
   LoginRoute: LoginRoute,
   SSlugRoute: SSlugRouteWithChildren,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
