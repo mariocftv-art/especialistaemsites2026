@@ -106,6 +106,7 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
   return (
     <form noValidate onSubmit={handleSubmit(enviar, () => setErroItens(calc.itens === 0))} className="space-y-1">
       {erroItens && calc.itens === 0 && <p role="alert" className="rounded-xl bg-s-surface p-3 text-sm font-semibold text-c1">Por favor, selecione pelo menos um item para continuar.</p>}
+      {!ag && alvo.encomenda && <p role="status" className="rounded-xl bg-s-surface p-3 text-sm font-semibold">📅 Encomenda para {alvo.dataTxt}</p>}
       <label className={campo}>Nome completo*<input className="sinput mt-1" autoComplete="name" {...register("nome")} aria-invalid={!!errors.nome} /></label>
       <Erro msg={errors.nome?.message} />
       <label className={campo}>Telefone/WhatsApp com DDD*
