@@ -51,10 +51,10 @@ const PAGAMENTOS = ["Pix", "Dinheiro", "Cartão de crédito", "Cartão de débit
 function schema(ag: boolean) {
   return z.object({
     nome: z.string(), telefone: z.string(),
-    modo: z.string().optional(), endereco: z.string().optional(), numero: z.string().optional(),
-    complemento: z.string().optional(), bairro: z.string().optional(),
-    pagamento: z.string().optional(), troco: z.string().optional(),
-    dia: z.string().optional(), horario: z.string().optional(), observacao: z.string().optional(),
+    modo: z.string().nullish(), endereco: z.string().nullish(), numero: z.string().nullish(),
+    complemento: z.string().nullish(), bairro: z.string().nullish(),
+    pagamento: z.string().nullish(), troco: z.string().nullish(),
+    dia: z.string().nullish(), horario: z.string().nullish(), observacao: z.string().nullish(),
   }).superRefine((d, ctx) => {
     const e = (path: string, message: string) => ctx.addIssue({ code: "custom", path: [path], message });
     if (d.nome.trim().split(/\s+/).length < 2 || d.nome.trim().length < 5) e("nome", "Informe seu nome completo.");
