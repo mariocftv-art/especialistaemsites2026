@@ -63,6 +63,13 @@ export function SemFoto({ p, size = 56 }: { p: Produto; size?: number }) {
   );
 }
 
+/** Product photo; falls back to the niche gradient + icon if the image fails to load. */
+function FotoProduto({ p }: { p: Produto }) {
+  const [falhou, setFalhou] = useState(false);
+  if (!p.foto_url || falhou) return <SemFoto p={p} />;
+  return <img src={img(p.foto_url)} alt={p.nome} loading="lazy" onError={() => setFalhou(true)} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />;
+}
+
 function DiasChip({ p }: { p: Produto }) {
   if (!p.dias?.length) return null;
   return <p className="mt-1 text-xs font-semibold text-c1">{p.dias.map((d) => DIAS_CURTOS[d]).join(" · ")}</p>;
@@ -120,8 +127,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
   return (
     <div className={`scard group flex cursor-pointer flex-col overflow-hidden transition ${sel ? "ring-2 ring-c1 ring-offset-2 ring-offset-[var(--s-bg)]" : ""} ${!ok ? "[&_img]:opacity-60 [&_img]:grayscale" : ""}`} onClick={onOpen}>
       <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(135deg,var(--c1),var(--c2))]">
-        {p.foto_url ? <img src={img(p.foto_url)} alt={p.nome} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-          : <SemFoto p={p} />}
+        <FotoProduto p={p} />
         {p.tag && <span className="absolute left-2 top-2 rounded-full bg-c3 px-2.5 py-1 text-xs font-bold text-on-c3">{p.tag}</span>}
         {sel && <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-c1 px-2.5 py-1 text-xs font-bold text-on-c1"><Check size={12} />Selecionado</span>}
       </div>
