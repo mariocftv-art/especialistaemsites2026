@@ -17,6 +17,7 @@ import { Route as SSlugRouteImport } from './routes/s.$slug'
 import { Route as AuthenticatedPainelIndexRouteImport } from './routes/_authenticated/painel.index'
 import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
 import { Route as SSlugEncomendaRouteImport } from './routes/s.$slug.encomenda'
+import { Route as AuthenticatedPainelModeloIdRouteImport } from './routes/_authenticated/painel.modelo.$id'
 import { Route as AuthenticatedPainelSiteIdRouteImport } from './routes/_authenticated/painel.site.$id'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as ApiPublicManifestSlugRouteImport } from './routes/api/public/manifest.$slug'
@@ -61,6 +62,12 @@ const SSlugEncomendaRoute = SSlugEncomendaRouteImport.update({
   path: '/encomenda',
   getParentRoute: () => SSlugRoute,
 } as any)
+const AuthenticatedPainelModeloIdRoute =
+  AuthenticatedPainelModeloIdRouteImport.update({
+    id: '/painel/modelo/$id',
+    path: '/painel/modelo/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPainelSiteIdRoute =
   AuthenticatedPainelSiteIdRouteImport.update({
     id: '/painel/site/$id',
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/painel/': typeof AuthenticatedPainelIndexRoute
   '/s/$slug/': typeof SSlugIndexRoute
+  '/painel/modelo/$id': typeof AuthenticatedPainelModeloIdRoute
   '/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
@@ -97,6 +105,7 @@ export interface FileRoutesByTo {
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/painel': typeof AuthenticatedPainelIndexRoute
   '/s/$slug': typeof SSlugIndexRoute
+  '/painel/modelo/$id': typeof AuthenticatedPainelModeloIdRoute
   '/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
@@ -111,6 +120,7 @@ export interface FileRoutesById {
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/_authenticated/painel/': typeof AuthenticatedPainelIndexRoute
   '/s/$slug/': typeof SSlugIndexRoute
+  '/_authenticated/painel/modelo/$id': typeof AuthenticatedPainelModeloIdRoute
   '/_authenticated/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
     | '/s/$slug/encomenda'
     | '/painel/'
     | '/s/$slug/'
+    | '/painel/modelo/$id'
     | '/painel/site/$id'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
     | '/s/$slug/encomenda'
     | '/painel'
     | '/s/$slug'
+    | '/painel/modelo/$id'
     | '/painel/site/$id'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
     | '/s/$slug/encomenda'
     | '/_authenticated/painel/'
     | '/s/$slug/'
+    | '/_authenticated/painel/modelo/$id'
     | '/_authenticated/painel/site/$id'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
@@ -222,6 +235,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SSlugEncomendaRouteImport
       parentRoute: typeof SSlugRoute
     }
+    '/_authenticated/painel/modelo/$id': {
+      id: '/_authenticated/painel/modelo/$id'
+      path: '/painel/modelo/$id'
+      fullPath: '/painel/modelo/$id'
+      preLoaderRoute: typeof AuthenticatedPainelModeloIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/painel/site/$id': {
       id: '/_authenticated/painel/site/$id'
       path: '/painel/site/$id'
@@ -248,11 +268,13 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedPainelIndexRoute: typeof AuthenticatedPainelIndexRoute
+  AuthenticatedPainelModeloIdRoute: typeof AuthenticatedPainelModeloIdRoute
   AuthenticatedPainelSiteIdRoute: typeof AuthenticatedPainelSiteIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPainelIndexRoute: AuthenticatedPainelIndexRoute,
+  AuthenticatedPainelModeloIdRoute: AuthenticatedPainelModeloIdRoute,
   AuthenticatedPainelSiteIdRoute: AuthenticatedPainelSiteIdRoute,
 }
 

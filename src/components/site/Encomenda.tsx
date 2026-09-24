@@ -14,7 +14,7 @@ export function Encomenda() {
   const ag = s.tipo === "agendamento";
   return (
     <div className="min-h-screen">
-      <header className="glass sticky top-0 z-40 border-b border-s-line">
+      <header className="glass sticky top-[var(--admin-h,0px)] z-40 border-b border-s-line">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
           {bundle.naRaiz
             ? <Link to="/" className="icon-btn" aria-label="Voltar ao site"><ArrowLeft size={18} /></Link>

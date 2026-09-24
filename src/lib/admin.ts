@@ -63,3 +63,38 @@ export async function salvarBundle(b: SiteBundle) {
 export function linkPublico(slug: string) {
   return `${typeof window !== "undefined" ? window.location.origin : ""}/s/${slug}`;
 }
+
+type Overrides = { site?: Record<string, unknown>; bundle?: Partial<Omit<SiteBundle, "site">> };
+
+/** Creates an independent copy of a site (all child rows). The source is never modified. */
+export async function duplicarSite(id: string, o: Overrides = {}): Promise<{ id: string; slug: string }> {
+  const b = await carregarBundle(id);
+  const novo = crypto.randomUUID();
+  const { id: _i, criado_em: _c, atualizado_em: _a, ...campos } = b.site;
+  const slugBase = String(o.site?.slug || `${b.site.slug}-copia-${novo.slice(0, 4)}`);
+  const linha = {
+    ...campos, fixado: false, eh_modelo: false, dominio_cliente: null, miniatura_url: null,
+    nome: `${b.site.nome} (cópia)`, status: "previa", ...o.site, id: novo, slug: slugBase,
+  };
+  const { error } = await supabase.from("sites").insert(linha as never);
+  if (error) throw new Error(error.message.includes("duplicate") ? "Esse endereço (slug) já está em uso." : "Não foi possível criar a cópia.");
+  const x = { ...b, ...o.bundle };
+  const strip = <T extends { id?: string }>(r: T[]) => r.map(({ id: _x, ...rest }) => ({ ...rest, site_id: novo }));
+  const res = await Promise.all([
+    x.produtos.length ? supabase.from("produtos").insert(strip(x.produtos).map((p, i) => ({ ...p, ordem: i }))) : null,
+    x.avaliacoes.length ? supabase.from("avaliacoes").insert(strip(x.avaliacoes)) : null,
+    x.fotos.length ? supabase.from("fotos").insert(strip(x.fotos)) : null,
+    x.perguntas.length ? supabase.from("perguntas").insert(strip(x.perguntas)) : null,
+    Object.keys(x.textos).length ? supabase.from("secoes_texto").insert(Object.entries(x.textos).map(([chave, valor]) => ({ site_id: novo, chave, valor }))) : null,
+  ]);
+  if (res.find((r) => r?.error)) throw new Error("A cópia foi criada, mas parte do conteúdo não foi copiada.");
+  return { id: novo, slug: slugBase };
+}
+
+/** Remembers which panel tab the admin came from (used by the preview bar). */
+export const ABA_KEY = "painel:aba";
+export function lembrarAba(aba: string) { try { sessionStorage.setItem(ABA_KEY, aba); } catch { /* ignore */ } }
+export function abaAnterior(): "novo" | "meus" | "prontos" | "config" {
+  try { const v = sessionStorage.getItem(ABA_KEY); if (v === "novo" || v === "meus" || v === "config" || v === "prontos") return v; } catch { /* ignore */ }
+  return "prontos";
+}

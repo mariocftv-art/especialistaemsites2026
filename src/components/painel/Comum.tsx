@@ -1,28 +1,78 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUp, ImagePlus, LogOut, X, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUp, ImagePlus, LogOut, X, Sparkles, QrCode, ChevronLeft, ChevronRight } from "lucide-react";
+import { QRCodeCanvas } from "qrcode.react";
 import { supabase } from "@/integrations/supabase/client";
 import { DIAS, type Horarios } from "@/lib/site/horario";
 import { img } from "@/lib/site/tipos";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 
-export function Shell({ children, titulo, acoes }: { children: ReactNode; titulo?: string; acoes?: ReactNode }) {
+export type Migalha = { rotulo: string; aba?: "novo" | "meus" | "prontos" | "config"; siteId?: string };
+
+function QrPainel() {
+  const [aberto, setAberto] = useState(false);
+  const url = typeof window !== "undefined" ? `${window.location.origin}/painel` : "/painel";
+  return (
+    <>
+      <button onClick={() => setAberto(true)} className="hidden h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-sidebar-accent sm:inline-flex"><QrCode size={18} />Abrir painel no celular</button>
+      <button onClick={() => setAberto(true)} aria-label="Abrir painel no celular" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-sidebar-accent sm:hidden"><QrCode size={18} /></button>
+      {aberto && (
+        <div role="dialog" aria-modal="true" aria-label="Abrir painel no celular" className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" onClick={() => setAberto(false)}>
+          <div className="w-full max-w-xs rounded-2xl bg-card p-6 text-center text-card-foreground shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <p className="font-display text-lg font-bold">Abrir painel no celular</p>
+            <p className="mt-1 text-sm text-muted-foreground">Aponte a câmera do celular para o código.</p>
+            <div className="mx-auto mt-4 w-fit rounded-xl border bg-white p-3"><QRCodeCanvas value={url} size={200} /></div>
+            <p className="mt-3 break-all text-xs text-muted-foreground">{url}</p>
+            <button className="mt-4 h-10 w-full rounded-lg border font-semibold" onClick={() => setAberto(false)}>Fechar</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function Shell({ children, titulo, acoes, trilha }: { children: ReactNode; titulo?: string; acoes?: ReactNode; trilha?: Migalha[] }) {
+  const migalhas: Migalha[] = trilha ?? (titulo ? [{ rotulo: titulo }] : []);
+  const anterior = migalhas.length >= 2 ? migalhas[migalhas.length - 2] : migalhas.length === 1 ? { rotulo: "Painel" } : null;
+  const irPara = (m: Migalha) => m.siteId
+    ? <Link to="/painel/site/$id" params={{ id: m.siteId }} className="hover:underline">{m.rotulo}</Link>
+    : <Link to="/painel" search={m.aba ? { aba: m.aba } : {}} className="hover:underline">{m.rotulo}</Link>;
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-30 bg-sidebar text-sidebar-foreground">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
-          <Link to="/painel" className="flex items-center gap-2 font-display text-xl font-black">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground"><Sparkles size={18} /></span>
-            Especialista em Sites
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
+          {anterior && (
+            <span className="md:hidden">
+              {anterior.siteId
+                ? <Link to="/painel/site/$id" params={{ id: anterior.siteId }} aria-label={`Voltar para ${anterior.rotulo}`} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-sidebar-accent"><ChevronLeft /></Link>
+                : <Link to="/painel" search={anterior.aba ? { aba: anterior.aba } : {}} aria-label={`Voltar para ${anterior.rotulo}`} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-sidebar-accent"><ChevronLeft /></Link>}
+            </span>
+          )}
+          <Link to="/painel" className="flex min-w-0 items-center gap-2 font-display text-xl font-black">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground"><Sparkles size={18} /></span>
+            <span className="hidden truncate sm:inline">Especialista em Sites</span>
           </Link>
-          {titulo && <span className="hidden truncate text-sidebar-foreground/70 md:inline">/ {titulo}</span>}
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1">
             {acoes}
+            <QrPainel />
             <button aria-label="Sair" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-sidebar-accent" onClick={async () => { await supabase.auth.signOut(); location.href = "/login"; }}><LogOut size={18} /></button>
           </div>
         </div>
       </header>
+      {migalhas.length > 0 && (
+        <nav aria-label="Você está em" className="mx-auto max-w-7xl px-4 pt-4 text-sm text-muted-foreground">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li><Link to="/painel" className="hover:underline">Painel</Link></li>
+            {migalhas.map((m, i) => (
+              <li key={i} className="flex items-center gap-1.5">
+                <ChevronRight size={14} aria-hidden />
+                {i === migalhas.length - 1 ? <span aria-current="page" className="font-semibold text-foreground">{m.rotulo}</span> : irPara(m)}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
       {children}
     </div>
   );

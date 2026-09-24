@@ -80,7 +80,7 @@ export function Cabecalho() {
     ["#avaliacoes", "Avaliações"], ["#localizacao", "Como chegar"],
   ];
   return (
-    <header className={`${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: topo }}>
+    <header className={`${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
         <a href="#topo" className="flex min-w-0 items-center gap-3">
           <Logo />

@@ -147,6 +147,7 @@ export type Database = {
           categoria: string
           descricao: string | null
           dias: number[]
+          foto_exemplo: boolean
           foto_url: string | null
           id: string
           nome: string
@@ -162,6 +163,7 @@ export type Database = {
           categoria?: string
           descricao?: string | null
           dias?: number[]
+          foto_exemplo?: boolean
           foto_url?: string | null
           id?: string
           nome: string
@@ -177,6 +179,7 @@ export type Database = {
           categoria?: string
           descricao?: string | null
           dias?: number[]
+          foto_exemplo?: boolean
           foto_url?: string | null
           id?: string
           nome?: string
@@ -233,6 +236,7 @@ export type Database = {
           criado_em: string
           descricao: string | null
           dominio_cliente: string | null
+          eh_modelo: boolean
           endereco: string | null
           entrega: boolean
           facebook: string | null
@@ -277,6 +281,7 @@ export type Database = {
           criado_em?: string
           descricao?: string | null
           dominio_cliente?: string | null
+          eh_modelo?: boolean
           endereco?: string | null
           entrega?: boolean
           facebook?: string | null
@@ -321,6 +326,7 @@ export type Database = {
           criado_em?: string
           descricao?: string | null
           dominio_cliente?: string | null
+          eh_modelo?: boolean
           endereco?: string | null
           entrega?: boolean
           facebook?: string | null
