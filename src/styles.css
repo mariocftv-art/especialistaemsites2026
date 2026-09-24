@@ -132,15 +132,39 @@
   -webkit-font-smoothing: antialiased;
 }
 html[data-tema="escuro"] .site {
-  --s-bg: color-mix(in oklab, var(--c2) 88%, #000);
-  --s-surface: color-mix(in oklab, var(--c2) 70%, #000 0%);
-  --s-card: color-mix(in oklab, var(--c2) 78%, var(--c1) 8%);
-  --s-text: color-mix(in oklab, #fff 92%, var(--c3));
-  --s-soft: color-mix(in oklab, #fff 64%, var(--c2));
-  --s-line: color-mix(in oklab, var(--c1) 22%, var(--c2));
-  --depth: color-mix(in oklab, var(--c1) 40%, #000);
+  --base-escura: color-mix(in oklab, var(--c2) 80%, #16161c);
+  --s-bg: color-mix(in oklab, var(--c1) 9%, var(--base-escura));
+  --s-surface: color-mix(in oklab, var(--c1) 12%, color-mix(in oklab, var(--base-escura) 86%, #fff));
+  --s-card: color-mix(in oklab, var(--c1) 10%, color-mix(in oklab, var(--base-escura) 80%, #fff));
+  --s-text: color-mix(in oklab, #fff 94%, var(--c3));
+  --s-soft: color-mix(in oklab, #fff 70%, var(--c2));
+  --s-line: rgb(255 255 255 / 0.12);
+  --depth: color-mix(in oklab, var(--c1) 38%, #0a0000);
   color-scheme: dark;
 }
+/* Alternating section backgrounds with a soft brand glow in alternating corners */
+.site main > section { position: relative; isolation: isolate; }
+.site main > section:nth-of-type(even) { background: radial-gradient(60% 50% at 100% 0%, color-mix(in oklab, var(--c1) 10%, transparent), transparent 70%), var(--s-surface); }
+.site main > section:nth-of-type(odd):not(#topo) { background: radial-gradient(55% 45% at 0% 100%, color-mix(in oklab, var(--c1) 8%, transparent), transparent 70%); }
+html[data-tema="escuro"] .site main > section:nth-of-type(even) { background: radial-gradient(60% 50% at 100% 0%, color-mix(in oklab, var(--c1) 18%, transparent), transparent 70%), var(--s-surface); }
+html[data-tema="escuro"] .site main > section:nth-of-type(odd):not(#topo) { background: radial-gradient(55% 45% at 0% 100%, color-mix(in oklab, var(--c1) 14%, transparent), transparent 70%); }
+/* Photo frame */
+.site .foto, .site .tilt { border: 1px solid rgb(255 255 255 / .55); box-shadow: 0 0 0 1px color-mix(in oklab, var(--c1) 35%, transparent), 0 20px 40px -20px rgb(0 0 0 / .45); }
+html[data-tema="escuro"] .site .foto, html[data-tema="escuro"] .site .tilt { border-color: rgb(255 255 255 / .16); box-shadow: 0 0 0 1px color-mix(in oklab, var(--c1) 45%, transparent), 0 22px 44px -18px rgb(0 0 0 / .7); }
+/* Logo seal */
+.site .logo-selo { display: inline-grid; place-items: center; flex-shrink: 0; overflow: hidden; border-radius: 14px; }
+.site .logo-escuro { background: radial-gradient(circle, color-mix(in oklab, var(--c1) 22%, #2a2a30), #15151a); padding: 3px; box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--c1) 70%, transparent), 0 0 18px -2px color-mix(in oklab, var(--c1) 55%, transparent); }
+html:not([data-tema="escuro"]) .site .logo-escuro { background: #1c1c22; }
+/* Hero over photo */
+.site .hero-veu { background: linear-gradient(to top, color-mix(in oklab, var(--c2) 90%, #111) 0%, color-mix(in oklab, var(--c2) 55%, transparent) 50%, transparent 100%), radial-gradient(70% 60% at 0% 100%, color-mix(in oklab, var(--c1) 30%, transparent), transparent); }
+.site .hero-vidro { background: color-mix(in oklab, var(--c2) 55%, rgb(10 10 14 / .5)); border: 1px solid color-mix(in oklab, var(--c1) 65%, transparent); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--c1) 60%, transparent), 0 30px 60px -30px rgb(0 0 0 / .8); backdrop-filter: blur(14px); }
+.fill-texto > span { color: var(--s-text); }
+html[data-tema="escuro"] .fill-texto > span { color: #fff; }
+.fill-light::before, .fill-texto::before { color: color-mix(in oklab, var(--c2) 70%, #000); }
+/* Themed date/time fields */
+.site input[type="date"].sinput, .site input[type="time"].sinput { appearance: none; -webkit-appearance: none; font-weight: 600; font-family: inherit; }
+.site input[type="date"]::-webkit-calendar-picker-indicator, .site input[type="time"]::-webkit-calendar-picker-indicator { cursor: pointer; border-radius: 8px; padding: 6px; background-color: var(--c1); opacity: .9; }
+html[data-tema="escuro"] .site input::-webkit-calendar-picker-indicator { filter: invert(1); background-color: color-mix(in oklab, var(--c1) 50%, #fff); }
 html[data-tema="escuro"] .site .map-frame { filter: invert(0.9) hue-rotate(180deg) saturate(0.7) brightness(0.9); }
 
 .site :focus-visible { outline: 3px solid var(--c3); outline-offset: 3px; border-radius: 8px; }
@@ -209,6 +233,7 @@ html[data-tema="escuro"] .site .map-frame { filter: invert(0.9) hue-rotate(180de
 .icon-btn:hover { transform: translateY(-1px); }
 
 .scard { background: var(--s-card); border: 1px solid var(--s-line); border-radius: var(--r); box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 12px 30px -18px color-mix(in oklab, var(--c2) 45%, transparent); }
+html[data-tema="escuro"] .site .scard { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--c1) 55%, transparent), 0 16px 34px -18px rgb(0 0 0 / .75); }
 .sinput { width: 100%; height: 48px; padding: 0 .9rem; border-radius: 12px; background: var(--s-bg); color: var(--s-text); border: 1.5px solid var(--s-line); font-size: 16px; }
 textarea.sinput { height: auto; padding: .7rem .9rem; }
 .sinput:focus { outline: none; border-color: var(--c1); box-shadow: 0 0 0 3px var(--glow); }
