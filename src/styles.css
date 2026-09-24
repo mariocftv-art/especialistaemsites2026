@@ -212,7 +212,13 @@ html[data-tema="escuro"] .site .map-frame { filter: invert(0.9) hue-rotate(180de
 .sinput { width: 100%; height: 48px; padding: 0 .9rem; border-radius: 12px; background: var(--s-bg); color: var(--s-text); border: 1.5px solid var(--s-line); font-size: 16px; }
 textarea.sinput { height: auto; padding: .7rem .9rem; }
 .sinput:focus { outline: none; border-color: var(--c1); box-shadow: 0 0 0 3px var(--glow); }
-.glass { background: color-mix(in oklab, var(--s-bg) 78%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+.glass { background: color-mix(in oklab, var(--s-bg) 92%, transparent); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-bottom: 1px solid var(--s-line); }
+.sem-foto {
+  background:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / .14) 1px, transparent 0) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--c1), color-mix(in oklab, var(--c1) 45%, var(--c2)));
+}
+.faixa-previa { height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; background: var(--c2); color: #fff; }
 .tilt { transition: transform .25s ease; transform-style: preserve-3d; }
 .safe-b { padding-bottom: env(safe-area-inset-bottom); }
 

@@ -61,7 +61,7 @@ function Flutuantes() {
 function SeloPrevia() {
   const { bundle } = useSite();
   if (bundle.site.status !== "previa") return null;
-  return <div className="fixed left-1/2 top-[70px] z-30 -translate-x-1/2 rounded-full bg-c2/85 px-3 py-1 text-xs font-semibold text-white backdrop-blur">Prévia do site</div>;
+  return <div className="faixa-previa">Prévia do site</div>;
 }
 
 function NovaVersao() {
@@ -87,8 +87,8 @@ export function Vitrine() {
   return (
     <>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-c1 focus:px-4 focus:py-2 focus:text-on-c1">Pular para o conteúdo</a>
-      <Cabecalho />
       <SeloPrevia />
+      <Cabecalho />
       <main id="conteudo">
         <Hero />
         <ConviteApp />

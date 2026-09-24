@@ -67,12 +67,20 @@ export function Cabecalho() {
   const inst = useInstalar();
   const [aberto, setAberto] = useState(false);
   const ag = s.tipo === "agendamento";
+  const faixa = s.status === "previa" && !preview ? 28 : 0;
+  const [topo, setTopo] = useState(faixa);
+  useEffect(() => {
+    if (!faixa) return;
+    const f = () => setTopo(Math.max(0, faixa - window.scrollY));
+    f(); window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, [faixa]);
   const links = [
     ["#catalogo", ag ? "Serviços" : "Cardápio"], ["#como-funciona", "Como funciona"], ["#sobre", "Sobre"],
     ["#avaliacoes", "Avaliações"], ["#localizacao", "Como chegar"],
   ];
   return (
-    <header className={`${preview ? "sticky" : "fixed"} inset-x-0 top-0 z-40 glass border-b border-s-line`}>
+    <header className={`${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: topo }}>
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
         <a href="#topo" className="flex min-w-0 items-center gap-3">
           <Logo />
