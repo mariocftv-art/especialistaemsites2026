@@ -84,8 +84,8 @@ export function partesNome(nome: string, destaque?: string | null) {
   const [forte, ...r] = nome.trim().split(/\s+/);
   return { forte, resto: r.join(" ") };
 }
-function destaqueDe(s: { personalizacao?: unknown }) {
-  const p = (s.personalizacao ?? {}) as { destaque_nome?: string };
+function destaqueDe(s: object) {
+  const p = ((s as { personalizacao?: unknown }).personalizacao ?? {}) as { destaque_nome?: string };
   return p.destaque_nome;
 }
 
