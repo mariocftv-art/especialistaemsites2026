@@ -157,7 +157,7 @@ export function CardapioSemana() {
           <button key={d} role="tab" aria-selected={dia === d} aria-controls="painel-dia" onClick={() => setDia(d)}
             className={`rounded-2xl px-3 py-3 text-left transition ${dia === d ? "bg-c1 text-on-c1 shadow-lg" : "bg-s-card border border-s-line"}`}>
             <span className="block font-bold">{DIAS[d]}</span>
-            <span className="block text-xs opacity-80">{d === hoje ? "Hoje" : "Ver pratos"}</span>
+            <span className="block text-xs opacity-95">{d === hoje ? "Hoje" : "Ver pratos"}</span>
           </button>
         ))}
       </div>
