@@ -201,6 +201,7 @@ function Editor() {
             <TabsContent value="semana" className="space-y-4">
               <Bloco titulo="Bloqueio por dia">
                 <label className="flex items-center gap-3 text-sm"><Switch checked={s.bloquear_por_dia} onCheckedChange={(v) => set({ bloquear_por_dia: v })} />Só permitir pedir os pratos do dia</label>
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.aceitar_encomendas} onCheckedChange={(v) => set({ aceitar_encomendas: v })} />Aceitar encomendas fora do horário (para o próximo dia de funcionamento)</label>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead><tr><th className="p-2 text-left">Produto</th>{DIAS_CURTOS.map((d) => <th key={d} className="p-2">{d}</th>)}</tr></thead>

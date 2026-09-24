@@ -49,3 +49,22 @@ export function resumoHorario(h: Horarios) {
   return igual ? `${dias}, ${hh(f[0])} às ${hh(f[1])}` : dias;
 }
 export { hh as formatarHora };
+
+/** Day the order is for. When closed (and not opening later today) and the site accepts it, it's an advance order for the next open day. */
+export function alvoPedido(h: Horarios, aceitar: boolean, d = new Date()) {
+  const a = agoraSP(d);
+  const st = statusAberto(h);
+  if (!aceitar || st.aberto || st.texto.startsWith("Abre hoje") || !st.texto.startsWith("Fechado agora")) {
+    return { dia: a.dia, encomenda: false, rotulo: "", dataTxt: "" };
+  }
+  for (let i = 1; i <= 7; i++) {
+    const dd = (a.dia + i) % 7;
+    if (h[String(dd)]) {
+      const alvo = new Date(Date.UTC(+a.ano, +a.mes - 1, +a.diaMes + i, 12));
+      const dm = `${String(alvo.getUTCDate()).padStart(2, "0")}/${String(alvo.getUTCMonth() + 1).padStart(2, "0")}`;
+      const nome = DIAS[dd].toLowerCase();
+      return { dia: dd, encomenda: true, rotulo: i === 1 ? "amanhã" : nome, dataTxt: `${nome}, ${dm}` };
+    }
+  }
+  return { dia: a.dia, encomenda: false, rotulo: "", dataTxt: "" };
+}

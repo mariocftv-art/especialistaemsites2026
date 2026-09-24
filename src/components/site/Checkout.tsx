@@ -1,3 +1,4 @@
+import { CalendarClock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -80,7 +81,7 @@ function Erro({ msg }: { msg?: string }) {
 }
 
 export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
-  const { bundle, calc, limpar } = useSite();
+  const { bundle, calc, limpar, alvo } = useSite();
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
   const [erroItens, setErroItens] = useState(false);
@@ -96,7 +97,7 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
   const enviar = (d: Dados) => {
     if (calc.itens === 0) { setErroItens(true); return; }
     const codigo = gerarCodigo(s);
-    const msg = montarMensagem(s, codigo, calc, d as Parameters<typeof montarMensagem>[3]);
+    const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), encomendaPara: !ag && alvo.encomenda ? alvo.dataTxt : undefined });
     window.open(waLink(s.whatsapp ?? "", msg), "_blank", "noopener");
     limpar();
     onEnviado();
@@ -106,6 +107,7 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
   return (
     <form noValidate onSubmit={handleSubmit(enviar, () => setErroItens(calc.itens === 0))} className="space-y-1">
       {erroItens && calc.itens === 0 && <p role="alert" className="rounded-xl bg-s-surface p-3 text-sm font-semibold text-c1">Por favor, selecione pelo menos um item para continuar.</p>}
+      {!ag && alvo.encomenda && <p role="status" className="flex items-center gap-2 rounded-xl bg-s-surface p-3 text-sm font-semibold"><CalendarClock size={16} className="text-c1" aria-hidden="true" />Encomenda para {alvo.dataTxt}</p>}
       <label className={campo}>Nome completo*<input className="sinput mt-1" autoComplete="name" {...register("nome")} aria-invalid={!!errors.nome} /></label>
       <Erro msg={errors.nome?.message} />
       <label className={campo}>Telefone/WhatsApp com DDD*

@@ -64,6 +64,7 @@ export interface DadosPedido {
   pagamento?: string; troco?: string;
   dia?: string; horario?: string;
   observacao?: string;
+  encomendaPara?: string;
 }
 
 function cap(s: string) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
@@ -73,6 +74,7 @@ export function montarMensagem(site: Site, codigo: string, calc: ReturnType<type
   const out: string[] = [];
   out.push(`${emojiTitulo(site.nicho ?? "", site.tipo)} *${ag ? "AGENDAMENTO" : "PEDIDO"} #${codigo}*`, "");
   out.push(abre, "├ 👤 *CLIENTE*", `├ ${d.nome.trim()}`, `├ 📱 ${d.telefone}`, fecha, "");
+  if (d.encomendaPara) out.push(`📅 Encomenda para: ${d.encomendaPara}`, "");
 
   const preco = (p: Produto) => (p.preco_texto ? p.preco_texto : `${p.a_partir_de ? "a partir de " : ""}${brl(Number(p.preco))}`);
 
