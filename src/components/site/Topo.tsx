@@ -57,7 +57,7 @@ export function Logo({ size = 44 }: { size?: number }) {
 function Relogio() {
   const [t, setT] = useState("");
   useEffect(() => { const f = () => setT(formatarDataHora()); f(); const i = setInterval(f, 30_000); return () => clearInterval(i); }, []);
-  return <span className="hidden text-sm capitalize text-s-soft xl:inline" suppressHydrationWarning>{t}</span>;
+  return <span className="hidden whitespace-nowrap text-sm capitalize text-s-soft 2xl:inline" suppressHydrationWarning>{t}</span>;
 }
 
 export function Cabecalho() {
@@ -81,7 +81,7 @@ export function Cabecalho() {
             <span className="block truncate text-xs text-s-soft">{s.nicho}</span>
           </span>
         </a>
-        <nav aria-label="Principal" className="ml-6 hidden gap-5 text-sm font-semibold lg:flex">
+        <nav aria-label="Principal" className="ml-4 hidden gap-5 whitespace-nowrap text-sm font-semibold lg:flex">
           {links.map(([h, l]) => <a key={h} href={h} className="hover:text-c1">{l}</a>)}
         </nav>
         <div className="ml-auto flex items-center gap-2">
