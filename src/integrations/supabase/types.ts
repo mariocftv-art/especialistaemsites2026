@@ -51,20 +51,26 @@ export type Database = {
       }
       configuracoes: {
         Row: {
+          endereco_publico: string | null
           id: number
           mensagem_envio: string | null
+          mensagem_whatsapp: string | null
           nome_agencia: string | null
           whatsapp: string | null
         }
         Insert: {
+          endereco_publico?: string | null
           id?: number
           mensagem_envio?: string | null
+          mensagem_whatsapp?: string | null
           nome_agencia?: string | null
           whatsapp?: string | null
         }
         Update: {
+          endereco_publico?: string | null
           id?: number
           mensagem_envio?: string | null
+          mensagem_whatsapp?: string | null
           nome_agencia?: string | null
           whatsapp?: string | null
         }
@@ -268,6 +274,7 @@ export type Database = {
           tipo_card: string
           total_avaliacoes: number | null
           url_externa: string | null
+          url_publicada: string | null
           videos: Json
           whatsapp: string | null
         }
@@ -313,6 +320,7 @@ export type Database = {
           tipo_card?: string
           total_avaliacoes?: number | null
           url_externa?: string | null
+          url_publicada?: string | null
           videos?: Json
           whatsapp?: string | null
         }
@@ -358,6 +366,7 @@ export type Database = {
           tipo_card?: string
           total_avaliacoes?: number | null
           url_externa?: string | null
+          url_publicada?: string | null
           videos?: Json
           whatsapp?: string | null
         }
