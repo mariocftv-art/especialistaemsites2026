@@ -1,0 +1,4 @@
+ALTER TABLE public.configuracoes ADD COLUMN IF NOT EXISTS endereco_publico text, ADD COLUMN IF NOT EXISTS mensagem_whatsapp text DEFAULT 'Olá, {nome}! Preparei o site da {empresa}: {link}. Dá uma olhada no celular e me diz o que achou!';
+UPDATE public.configuracoes SET endereco_publico = 'https://especialistaemsites2026.lovable.app' WHERE id = 1 AND endereco_publico IS NULL;
+UPDATE public.configuracoes SET mensagem_whatsapp = 'Olá, {nome}! Preparei o site da {empresa}: {link}. Dá uma olhada no celular e me diz o que achou!' WHERE mensagem_whatsapp IS NULL;
+ALTER TABLE public.sites ADD COLUMN IF NOT EXISTS url_publicada text;
