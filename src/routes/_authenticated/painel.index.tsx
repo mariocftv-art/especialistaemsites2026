@@ -7,7 +7,7 @@ import { z } from "zod";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Shell } from "@/components/painel/Comum";
 import { NovoSite } from "@/components/painel/NovoSite";
-import { MeusSites, SitesProntos } from "@/components/painel/Listas";
+import { AvisoEndereco, MeusSites, SitesProntos } from "@/components/painel/Listas";
 import { Configuracoes } from "@/components/painel/Configuracoes";
 
 const abas = ["novo", "meus", "prontos", "config"] as const;
@@ -34,6 +34,7 @@ function Painel() {
   return (
     <Shell trilha={[{ rotulo: nomes[aba] }]}>
       <main className="mx-auto max-w-7xl px-4 py-6">
+        <AvisoEndereco />
         {aba !== "novo" && (
           <Button size="lg" className="mb-6 h-14 w-full bg-accent text-lg font-bold text-accent-foreground hover:bg-accent/90 sm:w-auto sm:px-10" onClick={() => nav({ search: { aba: "novo" } })}><Plus className="size-6" />Novo site</Button>
         )}

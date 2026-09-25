@@ -64,6 +64,16 @@ export function linkPublico(slug: string) {
   return `${typeof window !== "undefined" ? window.location.origin : ""}/s/${slug}`;
 }
 
+/** Public link for clients: client domain > published URL > <public base>/s/<slug>. Empty when no public base is set. */
+export function linkCliente(s: { slug: string; dominio_cliente?: string | null; url_publicada?: string | null }, base?: string | null) {
+  const d = (s.dominio_cliente || "").trim().replace(/^https?:\/\//, "").replace(/\/+$/, "");
+  if (d) return `https://${d}`;
+  if (s.url_publicada) return s.url_publicada;
+  const b = (base || "").trim().replace(/\/+$/, "");
+  if (!b || /id-preview--|lovable\.dev|lovableproject\.com/.test(b)) return "";
+  return `${b}/s/${s.slug}`;
+}
+
 type Overrides = { site?: Record<string, unknown>; bundle?: Partial<Omit<SiteBundle, "site">> };
 
 /** Creates an independent copy of a site (all child rows). The source is never modified. */
