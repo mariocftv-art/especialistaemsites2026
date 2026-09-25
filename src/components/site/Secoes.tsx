@@ -446,7 +446,7 @@ export function Localizacao() {
           <p className="flex gap-2 font-semibold"><MapPin className="shrink-0 text-c1" />{end}</p>
           <div className="mt-4 grid grid-cols-2 gap-3 md:hidden">
             <a className="sbtn sbtn-sm" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>
-            <a className="sbtn sbtn-sm sbtn-outline" href={`tel:${(s.telefone || s.whatsapp || "").replace(/\D/g, "")}`}><Phone />Ligar</a>
+            <a className="sbtn sbtn-sm sbtn-outline" href={`tel:${(s.whatsapp || "").replace(/\D/g, "")}`}><Phone />Ligar</a>
           </div>
           <details className="group mt-4 md:hidden">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm">
