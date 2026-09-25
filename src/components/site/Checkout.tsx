@@ -280,7 +280,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: () => voi
         {etapa > 1 && <button type="button" className="icon-btn h-[52px] w-[52px] shrink-0" aria-label="Voltar etapa" onClick={() => setEtapa(etapa - 1)}><ArrowLeft size={18} /></button>}
         {etapa < 3
           ? <button type="submit" className="sbtn flex-1">Continuar</button>
-          : <button type="submit" className="sbtn sbtn-wa flex-1"><WhatsIcon /><span className="truncate">{rotuloEnviar}</span></button>}
+          : <button type="submit" className="sbtn sbtn-wa min-w-0 flex-1 px-3"><WhatsIcon /><span className="truncate">{rotuloEnviar}</span></button>}
       </div>
     </form>
   );
