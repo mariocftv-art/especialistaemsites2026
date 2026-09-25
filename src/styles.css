@@ -283,6 +283,5 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
 .site .icon-btn { width: 44px; height: 44px; }
 @media (max-width: 767px) {
   .site .tilt { transform: none !important; rotate: none; translate: none; }
-  .site main { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
   .site footer { padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
 }

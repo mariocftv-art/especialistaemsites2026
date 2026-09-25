@@ -19,10 +19,10 @@ export function Titulo3D({ texto, nivel = "h2", hero = false, className = "" }: 
 
 export function Secao({ id, titulo, sub, children, className = "" }: { id: string; titulo: string; sub?: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-t`} className={`scroll-mt-24 px-4 py-14 md:py-20 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-t`} className={`scroll-mt-28 px-4 py-12 md:py-20 ${className}`}>
       <div className="mx-auto max-w-6xl">
-        <div id={`${id}-t`} className="mb-10 max-w-2xl">
-          <Titulo3D texto={titulo} className="text-4xl md:text-5xl" />
+        <div id={`${id}-t`} className="mb-6 max-w-2xl md:mb-10">
+          <Titulo3D texto={titulo} className="text-3xl sm:text-4xl md:text-5xl" />
           {sub && <p className="mt-4 text-lg text-s-soft">{sub}</p>}
         </div>
         {children}
@@ -44,7 +44,7 @@ export function Estrelas({ n = 5, size = 16 }: { n?: number; size?: number }) {
 export function Quantidade({ valor, onChange, nome, disabled }: { valor: number; onChange: (v: number) => void; nome: string; disabled?: boolean }) {
   return (
     <div className="inline-flex items-center gap-1 rounded-xl border border-s-line bg-s-bg p-1">
-      <button type="button" className="grid h-9 w-9 place-items-center rounded-lg hover:bg-s-surface disabled:opacity-40" aria-label={`Diminuir ${nome}`} disabled={disabled || valor <= 0} onClick={(e) => { e.stopPropagation(); onChange(valor - 1); }}>
+      <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-s-surface disabled:opacity-40" aria-label={`Diminuir ${nome}`} disabled={disabled || valor <= 0} onClick={(e) => { e.stopPropagation(); onChange(valor - 1); }}>
         <Minus size={16} />
       </button>
       <input
@@ -55,7 +55,7 @@ export function Quantidade({ valor, onChange, nome, disabled }: { valor: number;
         onChange={(e) => onChange(parseInt(e.target.value.replace(/\D/g, "") || "0", 10))}
       />
       <span className="sr-only" aria-live="polite">{valor} {nome}</span>
-      <button type="button" className="grid h-9 w-9 place-items-center rounded-lg bg-c1 text-on-c1 disabled:opacity-40" aria-label={`Aumentar ${nome}`} disabled={disabled || valor >= 99} onClick={(e) => { e.stopPropagation(); onChange(valor + 1); }}>
+      <button type="button" className="grid h-11 w-11 place-items-center rounded-lg bg-c1 text-on-c1 disabled:opacity-40" aria-label={`Aumentar ${nome}`} disabled={disabled || valor >= 99} onClick={(e) => { e.stopPropagation(); onChange(valor + 1); }}>
         <Plus size={16} />
       </button>
     </div>
