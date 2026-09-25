@@ -275,7 +275,7 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
 .site .aba-app[aria-current="true"] { color: var(--c1); }
 .site .aba-app[aria-current="true"] .aba-ico { background: color-mix(in oklab, var(--c1) 16%, transparent); }
 .site .cab-app { transition: transform .2s ease; }
-.site .cab-app[data-oculto="true"] { transform: translateY(-110%); }
+@media (max-width: 767px) { .site .cab-app[data-oculto="true"] { transform: translateY(-110%); } }
 .site .alca { width: 44px; height: 5px; border-radius: 99px; background: var(--s-line); }
 .site .chip { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--s-line); background: var(--s-card); font-weight: 700; transition: background .15s, color .15s, border-color .15s; }
 .site .chip[aria-pressed="true"] { background: var(--c1); color: var(--on-c1); border-color: var(--c1); }

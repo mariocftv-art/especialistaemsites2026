@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ShoppingBag, WifiOff } from "lucide-react";
 import { SiteProvider, useSite } from "./SiteContext";
-import { Cabecalho, ConviteApp, Hero } from "./Topo";
+import { Cabecalho, Hero } from "./Topo";
+import { BannerInstalar, BarraApp } from "./App";
 import { Avaliacoes, Catalogo, CardapioSemana, ChamadaFinal, ComoFunciona, Destaques, Galeria, Localizacao, Perguntas, Rodape, Sobre } from "./Secoes";
 import { Checkout } from "./Checkout";
 import { Personalizador } from "./Personalizador";
@@ -43,16 +44,17 @@ function Flutuantes() {
   const pos = preview ? "absolute" : "fixed";
   return (
     <>
-      {offline && <div role="status" className={`${pos} inset-x-0 top-16 z-50 flex items-center justify-center gap-2 bg-c2 py-2 text-sm text-white`}><WifiOff size={16} />Sem internet. Você ainda vê o cardápio salvo.</div>}
+      {offline && <div role="status" className={`${pos} inset-x-0 top-14 z-50 flex md:top-16 items-center justify-center gap-2 bg-c2 py-2 text-sm text-white`}><WifiOff size={16} />Sem internet. Você ainda vê o cardápio salvo.</div>}
       {calc.itens > 0 && (
-        <button onClick={() => abrirCheckout(true)} className={`${pos} bottom-24 right-4 z-50 flex h-12 items-center gap-2 rounded-full bg-c1 px-5 font-bold text-on-c1 shadow-2xl`} style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
+        <button onClick={() => abrirCheckout(true)} className={`${pos} bottom-24 right-4 z-50 hidden h-12 md:flex items-center gap-2 rounded-full bg-c1 px-5 font-bold text-on-c1 shadow-2xl`} style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
           <ShoppingBag size={18} />{calc.itens} {calc.itens === 1 ? "item" : "itens"}{calc.total > 0 ? ` · ${brl(calc.total)}` : ""} · Ver {s.tipo === "agendamento" ? "agendamento" : "pedido"}
         </button>
       )}
       <a href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)} target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp"
-        className={`${pos} bottom-5 right-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-[var(--wa)] text-white shadow-2xl transition hover:scale-105`} style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
+        className={`${pos} bottom-5 right-4 z-50 hidden h-14 w-14 md:grid place-items-center rounded-full bg-[var(--wa)] text-white shadow-2xl transition hover:scale-105`} style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
         <WhatsIcon size={28} />
       </a>
+      <BarraApp />
       {(s.mostrar_personalizador || s.status === "previa") && !preview && <Personalizador trio={trio} original={trioOriginal} onChange={setTrio} />}
     </>
   );
@@ -67,7 +69,14 @@ function SeloPrevia() {
 function NovaVersao() {
   const [nova, setNova] = useState(false);
   useEffect(() => {
-    if (!("serviceWorker" in navigator) || window.self !== window.top || location.hostname.includes("id-preview") || location.hostname === "localhost") return;
+    if (!("serviceWorker" in navigator)) return;
+    const h = location.hostname;
+    const bloqueado = !import.meta.env.PROD || window.self !== window.top || h === "localhost" || h.startsWith("id-preview--") || h.startsWith("preview--")
+      || /(^|\.)lovableproject(-dev)?\.com$/.test(h) || h === "beta.lovable.dev" || h.endsWith(".beta.lovable.dev") || new URLSearchParams(location.search).get("sw") === "off";
+    if (bloqueado) {
+      navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.active?.scriptURL.endsWith("/sw.js") && r.unregister())).catch(() => {});
+      return;
+    }
     navigator.serviceWorker.register("/sw.js").then((reg) => {
       reg.addEventListener("updatefound", () => {
         const w = reg.installing;
@@ -91,7 +100,6 @@ export function Vitrine() {
       <Cabecalho />
       <main id="conteudo">
         <Hero />
-        <ConviteApp />
         <div className="mt-6"><Destaques /></div>
         <Catalogo />
         <CardapioSemana />
@@ -107,6 +115,7 @@ export function Vitrine() {
       <Flutuantes />
       <Checkout />
       <NovaVersao />
+      <BannerInstalar />
     </>
   );
 }
