@@ -19,13 +19,14 @@ export const Route = createFileRoute("/api/public/icone/$slug")({
         let miolo = `<text x="256" y="300" font-family="Arial, sans-serif" font-weight="900" font-size="150" text-anchor="middle" fill="#fff">${esc(s.nome.split(/\s+/).map((p) => p[0]).join("").slice(0, 3).toUpperCase())}</text>`;
         if (s.logo_url) {
           try {
-            const url = s.logo_url.startsWith("storage:")
-              ? (await sb.storage.from("sites").createSignedUrl(s.logo_url.slice(8), 60)).data?.signedUrl
-              : s.logo_url;
-            const r = url ? await fetch(url) : null;
-            if (r?.ok) {
-              const tipo = r.headers.get("content-type") || "image/png";
-              const b64 = Buffer.from(await r.arrayBuffer()).toString("base64");
+            let blob: Blob | null = null;
+            if (s.logo_url.startsWith("storage:")) {
+              const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+              blob = (await supabaseAdmin.storage.from("sites").download(s.logo_url.slice(8))).data;
+            } else { const r = await fetch(s.logo_url); if (r.ok) blob = await r.blob(); }
+            if (blob) {
+              const tipo = blob.type || "image/png";
+              const b64 = Buffer.from(await blob.arrayBuffer()).toString("base64");
               const pad = maskable ? 102 : 40; const t = 512 - pad * 2;
               miolo = `<image href="data:${tipo};base64,${b64}" x="${pad}" y="${pad}" width="${t}" height="${t}" preserveAspectRatio="xMidYMid meet"/>`;
             }
