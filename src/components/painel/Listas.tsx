@@ -7,8 +7,13 @@ import { Copy, CopyPlus, Download, ExternalLink, Eye, Pencil, Pin, CheckCircle2,
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { StatusBadge } from "./Comum";
-import { duplicarSite, enviarArquivo, linkPublico } from "@/lib/admin";
+import { useConfig } from "./Configuracoes";
+import { duplicarSite, enviarArquivo, linkCliente } from "@/lib/admin";
 
 const ID_EXEMPLO = "00000000-0000-0000-0000-000000000001";
 import { img, waLink, type Site } from "@/lib/site/tipos";
@@ -78,10 +83,39 @@ export function MeusSites() {
   );
 }
 
-function CardPronto({ s, msgBase, agencia }: { s: Site & { fotos: { url: string; tipo: string; ordem: number }[] }; msgBase: string; agencia: string }) {
+function EnviarWhats({ s, link, modelo, agencia, desativado }: { s: Site; link: string; modelo: string; agencia: string; desativado: boolean }) {
+  const [aberto, setAberto] = useState(false);
+  const [numero, setNumero] = useState("");
+  const [texto, setTexto] = useState("");
+  const abrir = () => {
+    setNumero(s.whatsapp || "");
+    setTexto(modelo.replace(/\{nome\}/g, s.nome).replace(/\{empresa\}/g, s.nome).replace(/\{link\}/g, link).replace(/\{agencia\}/g, agencia));
+    setAberto(true);
+  };
+  const ok = numero.replace(/\D/g, "").length >= 10;
+  return (
+    <Dialog open={aberto} onOpenChange={setAberto}>
+      <Button size="sm" disabled={desativado} onClick={abrir} className="bg-wa text-primary-foreground hover:bg-wa/90">Enviar pelo WhatsApp</Button>
+      <DialogContent>
+        <DialogHeader><DialogTitle>Enviar {s.nome} pelo WhatsApp</DialogTitle></DialogHeader>
+        <div className="space-y-4">
+          <div><Label htmlFor={`wn-${s.id}`}>WhatsApp do cliente</Label><Input id={`wn-${s.id}`} className="mt-1 h-11" inputMode="tel" value={numero} onChange={(e) => setNumero(e.target.value)} placeholder="5511999999999" /></div>
+          <div><Label htmlFor={`wt-${s.id}`}>Mensagem</Label><Textarea id={`wt-${s.id}`} rows={5} className="mt-1" value={texto} onChange={(e) => setTexto(e.target.value)} /></div>
+        </div>
+        <DialogFooter>
+          <Button asChild disabled={!ok} className="bg-wa text-primary-foreground hover:bg-wa/90">
+            <a href={ok ? waLink(numero, texto) : undefined} target="_blank" rel="noreferrer" aria-disabled={!ok} onClick={() => ok && setAberto(false)}>Enviar</a>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function CardPronto({ s, modelo, agencia, base }: { s: Site & { fotos: { url: string; tipo: string; ordem: number }[] }; modelo: string; agencia: string; base: string }) {
   const qr = useRef<HTMLDivElement>(null);
-  const link = s.tipo_card === "externo" ? s.url_externa ?? "" : linkPublico(s.slug);
-  const msg = msgBase.replace(/\{nome\}/g, s.nome).replace(/\{link\}/g, link).replace(/\{agencia\}/g, agencia);
+  const link = s.tipo_card === "externo" ? s.url_externa ?? "" : linkCliente(s, base);
+  const semLink = !link;
   const thumb = miniatura(s);
   const [falhou, setFalhou] = useState(false);
   const qc = useQueryClient();
@@ -116,14 +150,15 @@ function CardPronto({ s, msgBase, agencia }: { s: Site & { fotos: { url: string;
           <div><p className="font-bold">{s.nome}</p><p className="text-sm text-muted-foreground">{s.nicho}</p></div>
           <StatusBadge status={s.status} />
         </div>
+        {link && <p className="mt-2 truncate text-xs text-muted-foreground" title={link}>{link}</p>}
         <div className="mt-4 flex gap-4">
-          <div ref={qr} className="rounded-lg border bg-white p-1.5"><QRCodeCanvas value={link || "https://lovable.app"} size={84} /></div>
+          <div ref={qr} className="rounded-lg border bg-white p-1.5">{semLink ? <div className="grid size-[84px] place-items-center text-center text-[10px] text-muted-foreground">Sem endereço público</div> : <QRCodeCanvas value={link} size={84} />}</div>
           <div className="grid flex-1 gap-1.5">
-            <Button asChild size="sm"><a href={link} target="_blank" rel="noreferrer"><ExternalLink />Abrir site</a></Button>
-            <Button size="sm" variant="outline" onClick={() => { navigator.clipboard.writeText(link); toast.success("Link copiado"); }}><Copy />Copiar link</Button>
-            <Button asChild size="sm" className="bg-wa text-primary-foreground hover:bg-wa/90"><a href={waLink(s.whatsapp || "", msg)} target="_blank" rel="noreferrer">Enviar pelo WhatsApp</a></Button>
+            <Button asChild size="sm" disabled={semLink}><a href={semLink ? undefined : link} target="_blank" rel="noreferrer" aria-disabled={semLink}><ExternalLink />Abrir site</a></Button>
+            <Button size="sm" variant="outline" disabled={semLink} onClick={() => { navigator.clipboard.writeText(link); toast.success("Link copiado"); }}><Copy />Copiar link</Button>
+            <EnviarWhats s={s} link={link} modelo={modelo} agencia={agencia} desativado={semLink} />
             {s.tipo_card === "interno" && <Button size="sm" variant="ghost" onClick={async () => { try { await duplicarSite(s.id); toast.success("Cópia criada em Prévia"); qc.invalidateQueries({ queryKey: ["admin-sites"] }); } catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível duplicar"); } }}><CopyPlus />Duplicar</Button>}
-            <Button size="sm" variant="ghost" onClick={baixarQR}><Download />Baixar QR Code</Button>
+            <Button size="sm" variant="ghost" disabled={semLink} onClick={baixarQR}><Download />Baixar QR Code</Button>
             <Button size="sm" variant="ghost" onClick={() => arquivo.current?.click()}><ImageUp />Enviar miniatura</Button>
             <input ref={arquivo} type="file" accept="image/*" className="hidden" aria-label="Enviar miniatura" onChange={(e) => { enviarMini(e.target.files?.[0]); e.target.value = ""; }} />
           </div>
@@ -135,12 +170,18 @@ function CardPronto({ s, msgBase, agencia }: { s: Site & { fotos: { url: string;
 
 export function SitesProntos() {
   const { data, isLoading } = useSites();
-  const cfg = useQuery({ queryKey: ["config"], queryFn: async () => (await supabase.from("configuracoes").select("*").eq("id", 1).single()).data });
+  const cfg = useConfig();
   if (isLoading) return <p className="text-muted-foreground">Carregando…</p>;
   const lista = (data ?? []).filter((s) => s.tipo_card === "externo" || s.status !== "rascunho");
   return (
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-      {lista.map((s) => <CardPronto key={s.id} s={s} msgBase={cfg.data?.mensagem_envio ?? "{link}"} agencia={cfg.data?.nome_agencia ?? ""} />)}
+      {lista.map((s) => <CardPronto key={s.id} s={s} base={cfg.data?.endereco_publico ?? ""} modelo={cfg.data?.mensagem_whatsapp || "{link}"} agencia={cfg.data?.nome_agencia ?? ""} />)}
     </div>
   );
+}
+
+export function AvisoEndereco() {
+  const cfg = useConfig();
+  if (cfg.isLoading || cfg.data?.endereco_publico) return null;
+  return <div role="alert" className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm font-medium">Publique o projeto e informe o endereço público em Configurações para os links funcionarem para os clientes.</div>;
 }
