@@ -66,6 +66,7 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride }
     setCarrinho((prev) => {
       const n = { ...prev };
       const v = Math.max(0, Math.min(99, Math.floor(Number.isFinite(qtd) ? qtd : 0)));
+      if (v > (prev[id] ?? 0)) try { navigator.vibrate?.(12); } catch { /* ignore */ }
       if (v === 0) delete n[id]; else n[id] = v;
       persist(n);
       return n;

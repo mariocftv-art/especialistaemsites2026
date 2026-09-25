@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info } from "lucide-react";
+import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Estrelas, Quantidade, Secao, Titulo3D, WhatsIcon } from "./ui";
 import { Marca } from "./Topo";
+import { Carrossel } from "./App";
 import { brl, img, waLink, type Produto } from "@/lib/site/tipos";
 import { agoraSP, DIAS, DIAS_CURTOS, resumoHorario, formatarHora, type Horarios } from "@/lib/site/horario";
 import { disponivelHoje } from "@/lib/site/pedido";
@@ -30,10 +31,10 @@ export function Destaques() {
   ];
   return (
     <div className="px-4">
-      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-3 md:grid-cols-4">
+      <ul aria-label="Destaques" className="rolagem-x -mx-4 flex gap-3 px-4 pb-1 md:mx-auto md:grid md:max-w-6xl md:grid-cols-4 md:px-0">
         {itens.map(({ i: I, t }, k) => (
-          <li key={k} className="scard flex items-center gap-3 p-4 text-sm font-semibold">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-c1 text-on-c1"><I size={18} /></span>{t}
+          <li key={k} className="scard flex w-[64%] max-w-[260px] shrink-0 items-center gap-3 p-3 text-sm font-semibold leading-snug md:w-auto md:max-w-none md:p-4 [&>span:last-child]:line-clamp-2">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-c1 text-on-c1"><I size={18} /></span><span>{t}</span>
           </li>
         ))}
       </ul>
@@ -119,19 +120,15 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
   const ag = bundle.site.tipo === "agendamento";
   if (ag) {
     return (
-      <div className={`scard flex cursor-pointer items-start gap-4 p-5 transition ${sel ? "ring-2 ring-c1" : ""}`} onClick={onOpen}>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-baseline gap-2">
-            <h3 className="font-title text-lg font-bold">{p.nome}</h3>
-            <span className="flex-1 border-b border-dotted border-s-line" aria-hidden="true" />
-            <span className="whitespace-nowrap font-bold">{precoTxt(p)}</span>
-          </div>
-          {p.descricao && <p className="mt-1 text-sm text-s-soft">{p.descricao}</p>}
-          {sel && <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-c1"><Check size={14} />Selecionado</span>}
+      <div className={`scard flex cursor-pointer flex-col p-4 transition md:p-5 ${sel ? "ring-2 ring-c1" : ""}`} onClick={onOpen}>
+        <h3 className="truncate font-title text-lg font-bold">{p.nome}</h3>
+        {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>}
+        <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+          <span className="min-w-0 font-extrabold">{precoTxt(p)}{sel && <span className="ml-2 inline-flex items-center gap-1 text-xs font-bold text-c1"><Check size={14} />Escolhido</span>}</span>
+          <button className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${sel ? "bg-c1 text-on-c1" : "border border-s-line"}`} aria-label={sel ? `Remover ${p.nome}` : `Adicionar ${p.nome}`} aria-pressed={sel} onClick={(e) => { e.stopPropagation(); setQtd(p.id, sel ? 0 : 1); }}>
+            {sel ? <Check size={18} /> : <span className="text-xl leading-none">+</span>}
+          </button>
         </div>
-        <button className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${sel ? "bg-c1 text-on-c1" : "border border-s-line"}`} aria-label={sel ? `Remover ${p.nome}` : `Adicionar ${p.nome}`} aria-pressed={sel} onClick={(e) => { e.stopPropagation(); setQtd(p.id, sel ? 0 : 1); }}>
-          {sel ? <Check size={18} /> : <span className="text-xl leading-none">+</span>}
-        </button>
       </div>
     );
   }
@@ -150,7 +147,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
           <span className="font-extrabold">{precoTxt(p)}</span>
           {q > 0 ? <Quantidade nome={p.nome} valor={q} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />
-            : <button disabled={!ok} className="grid h-10 w-10 place-items-center rounded-xl bg-c1 text-xl font-bold text-on-c1 shadow-md disabled:opacity-40" aria-label={`Adicionar ${p.nome}`} onClick={(e) => { e.stopPropagation(); setQtd(p.id, 1); }}>+</button>}
+            : <button disabled={!ok} className="grid h-11 w-11 place-items-center rounded-xl bg-c1 text-xl font-bold text-on-c1 shadow-md disabled:opacity-40" aria-label={`Adicionar ${p.nome}`} onClick={(e) => { e.stopPropagation(); setQtd(p.id, 1); }}>+</button>}
         </div>
       </div>
     </div>
@@ -172,13 +169,13 @@ export function Catalogo() {
   const doDia = porDia ? lista.filter((p) => !p.dias?.length || p.dias.includes(dia)) : lista;
   const outros = porDia ? lista.filter((p) => p.dias?.length && !p.dias.includes(dia)) : [];
   const grupos = [1, 2, 3, 4, 5, 6, 0].filter((d) => d !== dia).map((d) => ({ d, itens: outros.filter((p) => p.dias?.includes(d)) })).filter((g) => g.itens.length);
-  const grade = ag ? "grid gap-4 md:grid-cols-2" : "grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4";
+  const grade = ag ? "grid gap-3 md:grid-cols-2 md:gap-4" : "grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4";
   const tituloDia = alvo.encomenda ? `Pratos de ${alvo.dataTxt}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || (ag ? "Nossos serviços" : "Cardápio")} sub={bundle.textos.sub_catalogo || (ag ? "Escolha o que você precisa e agende pelo WhatsApp." : "Escolha seus pratos e monte o pedido em segundos.")}>
       {alvo.encomenda && !ag && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica como encomenda para {alvo.dataTxt}.</p>}
       {cats.length > 1 && (
-        <div role="tablist" aria-label="Categorias" className="mb-6 flex gap-2 overflow-x-auto pb-1">
+        <div role="tablist" aria-label="Categorias" className="rolagem-x sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 flex gap-2 bg-s-bg/95 px-4 py-2 backdrop-blur transition-[top] duration-200 md:static md:mx-0 md:mb-6 md:bg-transparent md:px-0 md:backdrop-blur-none">
           {cats.map((c, i) => (
             <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => { setAba(i); setVerOutros(false); }}
               className={`h-11 shrink-0 rounded-full px-5 font-semibold transition ${aba === i ? "bg-c1 text-on-c1 shadow-md" : "border border-s-line bg-s-card"}`}>{c}</button>
@@ -259,12 +256,17 @@ export function ComoFunciona() {
     : [["Escolha seus itens", "Toque no + dos pratos e bebidas que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "O pedido chega pronto para a gente confirmar."]];
   return (
     <Secao id="como-funciona" titulo={bundle.textos.titulo_como || "Como funciona"}>
-      <ol className="grid gap-5 md:grid-cols-3">
+      <ol className="relative grid gap-4 md:grid-cols-3 md:gap-5">
+        <span aria-hidden="true" className="absolute bottom-6 left-[23px] top-6 w-0.5 bg-s-line md:hidden" />
         {passos.map(([t, d], i) => (
-          <li key={t} className="scard p-6">
-            <span aria-hidden="true" className="t3d t3d-hero fill-c1 font-title text-6xl font-black" data-t={String(i + 1)}><span>{i + 1}</span></span>
-            <p className="mt-4 text-xl font-bold">{t}</p>
-            <p className="mt-1 text-s-soft">{d}</p>
+          <li key={t} className="relative flex gap-4 md:scard md:block md:p-6">
+            <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-s-card ring-2 ring-c1 md:block md:h-auto md:w-auto md:rounded-none md:bg-transparent md:ring-0">
+              <span className="t3d t3d-title fill-c1 font-title text-2xl font-black md:t3d-hero md:text-6xl" data-t={String(i + 1)}><span>{i + 1}</span></span>
+            </span>
+            <div className="min-w-0 pt-1 md:pt-0">
+              <p className="text-lg font-bold md:mt-4 md:text-xl">{t}</p>
+              <p className="mt-0.5 text-sm text-s-soft md:mt-1 md:text-base">{d}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -333,7 +335,16 @@ export function Galeria() {
   return (
     <Secao id="galeria" titulo={bundle.textos.titulo_galeria || "Galeria"}>
       {fotos.length > 0 && (
-        <div className={`grid gap-3 ${grade}`}>
+        <div className="md:hidden">
+          <Carrossel rotulo="Fotos" itens={fotos.map((f, i) => (
+            <button key={f.id} onClick={() => setZoom(img(f.url))} aria-label={`Ampliar foto: ${f.legenda || i + 1}`} className="foto block aspect-[4/3] w-full overflow-hidden rounded-[var(--r)]">
+              <img src={img(f.url)} alt={f.legenda || ""} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            </button>
+          ))} />
+        </div>
+      )}
+      {fotos.length > 0 && (
+        <div className={`hidden gap-3 md:grid ${grade}`}>
           {fotos.map((f, i) => (
             <button key={f.id} onClick={() => setZoom(img(f.url))} aria-label={`Ampliar foto: ${f.legenda || i + 1}`}
               className={`foto overflow-hidden rounded-[var(--r)] ${celula(i)}`}>
@@ -371,11 +382,21 @@ export function Avaliacoes() {
   if (!bundle.avaliacoes.length) return null;
   return (
     <Secao id="avaliacoes" titulo={bundle.textos.titulo_avaliacoes || "Quem prova, volta"}>
-      <div className="scard mb-8 inline-flex items-center gap-4 p-4">
+      <div className="scard mb-6 inline-flex items-center gap-4 p-4 md:mb-8">
         <span className="font-title text-4xl font-black">{String(s.nota_google).replace(".", ",")}</span>
         <div><Estrelas n={Number(s.nota_google)} size={18} /><p className="text-sm text-s-soft">{s.total_avaliacoes} avaliações no Google</p></div>
       </div>
-      <ul className="grid gap-5 md:grid-cols-3">
+      <div className="md:hidden">
+        <Carrossel rotulo="Avaliações" itens={bundle.avaliacoes.slice(0, 6).map((a) => (
+          <div key={a.id} className="scard flex h-full flex-col p-5">
+            <Estrelas n={a.estrelas} />
+            <p className="mt-3 line-clamp-5 flex-1">“{a.texto}”</p>
+            <p className="mt-4 font-bold">{a.autor}</p>
+            <p className="text-sm text-s-soft">{a.quando}, no Google</p>
+          </div>
+        ))} />
+      </div>
+      <ul className="hidden gap-5 md:grid md:grid-cols-3">
         {bundle.avaliacoes.slice(0, 3).map((a) => (
           <li key={a.id} className="scard flex flex-col p-6">
             <Estrelas n={a.estrelas} />
@@ -389,6 +410,25 @@ export function Avaliacoes() {
   );
 }
 
+function TabelaHorarios({ h, hoje }: { h: Horarios; hoje: number }) {
+  return (
+    <table className="mt-4 w-full text-sm md:mt-6">
+      <caption className="sr-only">Horários de funcionamento</caption>
+      <tbody>
+        {[1, 2, 3, 4, 5, 6, 0].map((d) => {
+          const x = h[String(d)];
+          return (
+            <tr key={d} className={`border-b border-s-line ${d === hoje ? "font-extrabold text-c1" : ""}`}>
+              <th scope="row" className="py-2 text-left font-inherit">{DIAS[d]}{d === hoje ? " (hoje)" : ""}</th>
+              <td className="py-2 text-right">{x ? `${formatarHora(x[0])} – ${formatarHora(x[1])}` : "Fechado"}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
 export function Localizacao() {
   const { bundle } = useSite();
   const s = bundle.site;
@@ -399,26 +439,24 @@ export function Localizacao() {
     <Secao id="localizacao" titulo={bundle.textos.titulo_local || "Como chegar"} className="bg-s-surface">
       <div className="grid gap-6 md:grid-cols-5">
         <div className="overflow-hidden rounded-[var(--r)] border border-s-line md:col-span-3">
-          <iframe className="map-frame h-[340px] w-full md:h-full md:min-h-[420px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" title={`Mapa: ${end}`}
+          <iframe className="map-frame block h-[220px] w-full md:h-full md:min-h-[420px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" title={`Mapa: ${end}`}
             src={`https://www.google.com/maps?q=${encodeURIComponent(end)}&output=embed`} />
         </div>
-        <div className="scard p-6 md:col-span-2">
+        <div className="scard p-5 md:col-span-2 md:p-6">
           <p className="flex gap-2 font-semibold"><MapPin className="shrink-0 text-c1" />{end}</p>
-          <table className="mt-6 w-full text-sm">
-            <caption className="sr-only">Horários de funcionamento</caption>
-            <tbody>
-              {[1, 2, 3, 4, 5, 6, 0].map((d) => {
-                const x = h[String(d)];
-                return (
-                  <tr key={d} className={`border-b border-s-line ${d === hoje ? "font-extrabold text-c1" : ""}`}>
-                    <th scope="row" className="py-2 text-left font-inherit">{DIAS[d]}{d === hoje ? " (hoje)" : ""}</th>
-                    <td className="py-2 text-right">{x ? `${formatarHora(x[0])} – ${formatarHora(x[1])}` : "Fechado"}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          <div className="mt-6 grid gap-3">
+          <div className="mt-4 grid grid-cols-2 gap-3 md:hidden">
+            <a className="sbtn sbtn-sm" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>
+            <a className="sbtn sbtn-sm sbtn-outline" href={`tel:${(s.whatsapp || "").replace(/\D/g, "")}`}><Phone />Ligar</a>
+          </div>
+          <details className="group mt-4 md:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm">
+              <span><strong>Hoje:</strong> {h[String(hoje)] ? `${formatarHora(h[String(hoje)]![0])} – ${formatarHora(h[String(hoje)]![1])}` : "Fechado"}</span>
+              <span className="inline-flex items-center gap-1 font-bold text-c1">Ver horários<ChevronDown size={16} className="transition group-open:rotate-180" /></span>
+            </summary>
+            <TabelaHorarios h={h} hoje={hoje} />
+          </details>
+          <div className="hidden md:block"><TabelaHorarios h={h} hoje={hoje} /></div>
+          <div className="mt-6 hidden gap-3 md:grid">
             <a className="sbtn" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>
             <a className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />Chamar no WhatsApp</a>
           </div>
@@ -458,7 +496,7 @@ export function ChamadaFinal() {
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
   return (
-    <section className="px-4 py-16">
+    <section id="contato" className="scroll-mt-28 px-4 py-12 md:py-16">
       <div className="mx-auto max-w-6xl overflow-hidden rounded-[calc(var(--r)*1.5)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_oklab,var(--c1)_80%,#fff),var(--c1)_45%,color-mix(in_oklab,var(--c1)_55%,var(--c2)))] p-8 text-center text-on-c1 shadow-2xl md:p-16">
         <Titulo3D texto={bundle.textos.titulo_final || (ag ? "Bora agendar?" : "Bateu a fome?")} className="text-4xl md:text-6xl [&_.fill-c1>span]:text-[var(--on-c1)]" />
         <p className="mx-auto mt-4 max-w-xl text-lg opacity-90">{bundle.textos.texto_final || (ag ? "Escolha o serviço e mande pelo WhatsApp. A gente confirma rapidinho." : "Monte seu pedido e mande pelo WhatsApp. Sai quentinho.")}</p>

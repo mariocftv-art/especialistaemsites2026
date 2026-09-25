@@ -1,14 +1,71 @@
 import { CalendarClock } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, ChevronDown, ChevronUp, Trash2, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, Trash2, WifiOff, X } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Quantidade, WhatsIcon } from "./ui";
 import { brl, waLink } from "@/lib/site/tipos";
 import { gerarCodigo, mascaraTelefone, montarMensagem } from "@/lib/site/pedido";
 import { emojiCategoria } from "@/lib/site/modelos";
+import { type Horarios } from "@/lib/site/horario";
+
+/** Next 7 open days and 30-min slots inside business hours (America/Sao_Paulo). */
+function useAgenda(h: Horarios) {
+  return useMemo(() => {
+    const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", ...o }).format(d);
+    const agora = new Date();
+    const horaAgora = fmt(agora, { hour: "2-digit", minute: "2-digit", hour12: false });
+    const out: { chave: string; curto: string; num: string; texto: string; slots: string[] }[] = [];
+    for (let i = 0; i < 14 && out.length < 7; i++) {
+      const d = new Date(agora.getTime() + i * 864e5);
+      const wd = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"].indexOf(fmt(d, { weekday: "short" }).replace(".", "").toLowerCase());
+      const x = h[String(wd)];
+      if (!x) continue;
+      const [ah, am] = x[0].split(":").map(Number); const [fh, fm] = x[1].split(":").map(Number);
+      const slots: string[] = [];
+      for (let t = ah * 60 + am; t <= fh * 60 + fm - 30; t += 30) {
+        const s = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+        if (i === 0 && s <= horaAgora) continue;
+        slots.push(s);
+      }
+      if (!slots.length) continue;
+      const semana = fmt(d, { weekday: "long" });
+      const ddmm = fmt(d, { day: "2-digit", month: "2-digit" });
+      out.push({ chave: ddmm, curto: i === 0 ? "Hoje" : i === 1 ? "Amanhã" : semana.slice(0, 3), num: fmt(d, { day: "2-digit" }), texto: `${semana[0].toUpperCase()}${semana.slice(1)}, ${ddmm}${i === 0 ? " (hoje)" : ""}`, slots });
+    }
+    return out;
+  }, [h]);
+}
+
+function SeletorHorario({ dia, horario, onDia, onHorario }: { dia?: string | null; horario?: string | null; onDia: (v: string) => void; onHorario: (v: string) => void }) {
+  const { bundle } = useSite();
+  const dias = useAgenda((bundle.site.horarios ?? {}) as Horarios);
+  const atual = dias.find((d) => d.texto === dia);
+  if (!dias.length) return <p className="mt-3 rounded-xl bg-s-surface p-3 text-sm">Sem horários nos próximos dias. Combine pelo WhatsApp.</p>;
+  return (
+    <div>
+      <p className="mt-4 text-sm font-semibold">Dia*</p>
+      <div className="rolagem-x -mx-5 mt-2 flex gap-2 px-5 pb-1" role="group" aria-label="Escolha o dia">
+        {dias.map((d) => (
+          <button key={d.chave} type="button" aria-pressed={d.texto === dia} aria-label={d.texto} onClick={() => { onDia(d.texto); onHorario(""); }}
+            className="chip flex h-[68px] w-16 shrink-0 flex-col items-center justify-center gap-0.5">
+            <span className="text-xs font-semibold capitalize opacity-80">{d.curto}</span><span className="text-xl">{d.num}</span>
+          </button>
+        ))}
+      </div>
+      {atual && (
+        <>
+          <p className="mt-4 text-sm font-semibold">Horário*</p>
+          <div className="mt-2 grid grid-cols-4 gap-2" role="group" aria-label="Escolha o horário">
+            {atual.slots.map((t) => <button key={t} type="button" aria-pressed={horario === t} onClick={() => onHorario(t)} className="chip text-sm">{t}</button>)}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
   const { calc, setQtd, limpar, bundle } = useSite();
@@ -98,14 +155,16 @@ function Erro({ msg }: { msg?: string }) {
   return msg ? <p role="alert" className="mt-1 text-sm font-semibold text-c1">{msg}</p> : null;
 }
 
-export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
+export function FormPedido({ onEnviado, passos = false }: { onEnviado: () => void; passos?: boolean }) {
   const { bundle, calc, limpar, alvo } = useSite();
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
   const [erroItens, setErroItens] = useState(false);
   const opcoesModo = [s.entrega && "entrega", s.retirada && "retirada"].filter(Boolean) as string[];
   const pags = ((s.formas_pagamento as string[] | null) ?? PAGAMENTOS).filter(Boolean);
-  const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<Dados>({
+  const [etapa, setEtapa] = useState(1);
+  const [semRede, setSemRede] = useState(false);
+  const { register, handleSubmit, watch, setValue, trigger, formState: { errors } } = useForm<Dados>({
     resolver: zodResolver(schema(ag)),
     defaultValues: { nome: "", telefone: "", modo: opcoesModo.length === 1 ? opcoesModo[0] : "" },
   });
@@ -114,6 +173,8 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
 
   const enviar = (d: Dados) => {
     if (calc.itens === 0) { setErroItens(true); return; }
+    if (typeof navigator !== "undefined" && !navigator.onLine) { setSemRede(true); return; }
+    setSemRede(false);
     const codigo = gerarCodigo(s);
     const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), encomendaPara: !ag && alvo.encomenda ? alvo.dataTxt : undefined });
     window.open(waLink(s.whatsapp ?? "", msg), "_blank", "noopener");
@@ -122,10 +183,15 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
   };
 
   const campo = "mt-4 block text-sm font-semibold";
-  return (
-    <form noValidate onSubmit={handleSubmit(enviar, () => setErroItens(calc.itens === 0))} className="space-y-1">
+  const alertas = (
+    <>
       {erroItens && calc.itens === 0 && <p role="alert" className="rounded-xl bg-s-surface p-3 text-sm font-semibold text-c1">Por favor, selecione pelo menos um item para continuar.</p>}
       {!ag && alvo.encomenda && <p role="status" className="flex items-center gap-2 rounded-xl bg-s-surface p-3 text-sm font-semibold"><CalendarClock size={16} className="text-c1" aria-hidden="true" />Encomenda para {alvo.dataTxt}</p>}
+      {semRede && <p role="alert" className="flex items-center gap-2 rounded-xl bg-s-surface p-3 text-sm font-semibold text-c1"><WifiOff size={16} />Você está sem internet. Conecte-se para enviar pelo WhatsApp.</p>}
+    </>
+  );
+  const dados = (
+    <>
       <label className={campo}>Nome completo*<input className="sinput mt-1" autoComplete="name" {...register("nome")} aria-invalid={!!errors.nome} /></label>
       <Erro msg={errors.nome?.message} />
       <label className={campo}>Telefone/WhatsApp com DDD*
@@ -133,10 +199,15 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
       </label>
       <Erro msg={errors.telefone?.message} />
 
+      <label className={campo}>Observação<textarea rows={3} className="sinput mt-1" {...register("observacao")} /></label>
+    </>
+  );
+  const opcoes = (
+    <>
       {ag ? (
-        <div className="grid grid-cols-2 gap-3">
-          <div><label className={campo}>Dia preferido*<input type="date" className="sinput mt-1" {...register("dia")} /></label><Erro msg={errors.dia?.message} /></div>
-          <div><label className={campo}>Horário preferido*<input type="time" className="sinput mt-1" {...register("horario")} /></label><Erro msg={errors.horario?.message} /></div>
+        <div>
+          <SeletorHorario dia={watch("dia")} horario={watch("horario")} onDia={(v) => setValue("dia", v, { shouldValidate: !!errors.dia })} onHorario={(v) => setValue("horario", v, { shouldValidate: !!errors.horario })} />
+          <Erro msg={errors.dia?.message} /><Erro msg={errors.horario?.message} />
         </div>
       ) : (
         <>
@@ -174,8 +245,43 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
           {pagamento === "Dinheiro" && <label className={campo}>Troco para<input className="sinput mt-1" placeholder="R$ 100,00" {...register("troco")} /></label>}
         </>
       )}
-      <label className={campo}>Observação<textarea rows={3} className="sinput mt-1" {...register("observacao")} /></label>
-      <button type="submit" className="sbtn sbtn-wa mt-6 w-full"><WhatsIcon />{ag ? "Enviar agendamento pelo WhatsApp" : "Enviar pedido pelo WhatsApp"}</button>
+    </>
+  );
+  const rotuloEnviar = ag ? "Enviar agendamento pelo WhatsApp" : "Enviar pedido pelo WhatsApp";
+  if (!passos) {
+    return (
+      <form noValidate onSubmit={handleSubmit(enviar, () => setErroItens(calc.itens === 0))} className="space-y-1">
+        {alertas}{dados}{opcoes}
+        <button type="submit" className="sbtn sbtn-wa mt-6 w-full"><WhatsIcon />{rotuloEnviar}</button>
+      </form>
+    );
+  }
+  const nomes = ag ? ["Serviços", "Dia e horário", "Seus dados"] : ["Itens", "Entrega e pagamento", "Seus dados"];
+  const avancar = async () => {
+    if (etapa === 1) { if (calc.itens === 0) { setErroItens(true); return; } setErroItens(false); setEtapa(2); return; }
+    if (etapa === 2) {
+      const ok = await trigger(ag ? ["dia", "horario"] : ["modo", "endereco", "numero", "bairro", "pagamento"]);
+      if (ok) setEtapa(3);
+    }
+  };
+  return (
+    <form noValidate onSubmit={(e) => { if (etapa < 3) { e.preventDefault(); void avancar(); return; } void handleSubmit(enviar)(e); }} className="flex min-h-full flex-col">
+      <div className="px-5 pt-1">
+        <div className="flex gap-1.5" aria-hidden="true">{nomes.map((_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors duration-200 ${i < etapa ? "bg-c1" : "bg-s-line"}`} />)}</div>
+        <p className="mt-2 text-sm font-semibold text-s-soft" aria-live="polite">Etapa {etapa} de 3 · {nomes[etapa - 1]}</p>
+      </div>
+      <div className="flex-1 space-y-1 px-5 pb-6 pt-2">
+        {alertas}
+        {etapa === 1 && <Resumo recolhivel={false} />}
+        {etapa === 2 && opcoes}
+        {etapa === 3 && dados}
+      </div>
+      <div className="safe-b sticky bottom-0 z-10 flex gap-2 border-t border-s-line bg-s-bg px-5 py-3">
+        {etapa > 1 && <button type="button" className="icon-btn h-[52px] w-[52px] shrink-0" aria-label="Voltar etapa" onClick={() => setEtapa(etapa - 1)}><ArrowLeft size={18} /></button>}
+        {etapa < 3
+          ? <button type="submit" className="sbtn flex-1">Continuar</button>
+          : <button type="submit" className="sbtn sbtn-wa min-w-0 flex-1 px-3"><WhatsIcon /><span className="truncate">Enviar pelo WhatsApp</span></button>}
+      </div>
     </form>
   );
 }
@@ -207,20 +313,31 @@ export function Checkout() {
   }, [checkoutAberto]);
   if (!checkoutAberto) return null;
   const ag = bundle.site.tipo === "agendamento";
+  return <Folha ag={ag} enviado={enviado} fechar={fechar} onEnviado={() => setEnviado(true)} />;
+}
+
+function Folha({ ag, enviado, fechar, onEnviado }: { ag: boolean; enviado: boolean; fechar: () => void; onEnviado: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inicio = useRef<number | null>(null);
+  const [dy, setDy] = useState(0);
+  const down = (e: React.PointerEvent) => { inicio.current = e.clientY; (e.target as HTMLElement).setPointerCapture(e.pointerId); };
+  const move = (e: React.PointerEvent) => { if (inicio.current !== null) setDy(Math.max(0, e.clientY - inicio.current)); };
+  const up = () => { if (inicio.current === null) return; inicio.current = null; if (dy > 110) fechar(); setDy(0); };
   return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/55 md:items-center md:p-6" onClick={fechar}>
-      <div role="dialog" aria-modal="true" aria-labelledby="checkout-t" onClick={(e) => e.stopPropagation()}
-        className="safe-b max-h-[92vh] w-full overflow-y-auto rounded-t-[calc(var(--r)*1.3)] bg-s-bg shadow-2xl animate-in slide-in-from-bottom md:max-w-3xl md:rounded-[calc(var(--r)*1.3)] md:zoom-in-95 md:slide-in-from-bottom-0">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-s-line bg-s-bg px-5 py-4">
-          <h2 id="checkout-t" className="font-title text-2xl font-bold">{ag ? "Agendamento" : "Finalizar pedido"}</h2>
-          <button className="icon-btn" aria-label="Fechar" onClick={fechar} autoFocus><X size={18} /></button>
-        </div>
-        {enviado ? <Confirmacao onClose={fechar} /> : (
-          <div className="grid gap-6 p-5 md:grid-cols-2">
-            <Resumo />
-            <FormPedido onEnviado={() => setEnviado(true)} />
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/55 animate-in fade-in duration-200 md:items-center md:p-6" onClick={fechar}>
+      <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="checkout-t" onClick={(e) => e.stopPropagation()}
+        style={{ transform: dy ? `translateY(${dy}px)` : undefined, transition: dy ? "none" : undefined }}
+        className="flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-[calc(var(--r)*1.3)] bg-s-bg shadow-2xl animate-in slide-in-from-bottom duration-250 md:h-auto md:max-h-[90vh] md:max-w-xl md:rounded-[calc(var(--r)*1.3)] md:zoom-in-95 md:slide-in-from-bottom-0">
+        <div className="touch-none cursor-grab pb-1 pt-2" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+          <div className="alca mx-auto" aria-hidden="true" />
+          <div className="flex items-center justify-between px-5 pt-2">
+            <h2 id="checkout-t" className="font-title text-2xl font-bold">{ag ? "Agendamento" : "Finalizar pedido"}</h2>
+            <button className="icon-btn" aria-label="Fechar" onClick={fechar} onPointerDown={(e) => e.stopPropagation()}><X size={18} /></button>
           </div>
-        )}
+        </div>
+        <div className="flex-1 overflow-y-auto overscroll-contain">
+          {enviado ? <Confirmacao onClose={fechar} /> : <FormPedido passos onEnviado={onEnviado} />}
+        </div>
       </div>
     </div>
   );

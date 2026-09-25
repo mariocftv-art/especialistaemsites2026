@@ -258,3 +258,30 @@ html:not([data-tema="escuro"]) .site .fill-c3 > span { color: var(--c1); }
 html:not([data-tema="escuro"]) .site .fill-c3::before { color: color-mix(in oklab, var(--c1) 55%, #000); }
 html:not([data-tema="escuro"]) .site .fill-gold > span { background: linear-gradient(180deg, color-mix(in oklab, var(--c3) 55%, var(--c1)) 0%, color-mix(in oklab, var(--c3) 30%, var(--c1)) 55%, color-mix(in oklab, var(--c1) 70%, #3a0a00) 100%); -webkit-background-clip: text; background-clip: text; }
 html:not([data-tema="escuro"]) .site .fill-gold { --depth: color-mix(in oklab, var(--c1) 45%, #1a0500); }
+
+/* =========================================================
+   MOBILE APP SHELL (all sites)
+   ========================================================= */
+html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
+.site { overflow-x: clip; max-width: 100vw; }
+.site main > section, .site footer, .site header { overflow-x: clip; max-width: 100%; }
+.site img, .site iframe, .site video { max-width: 100%; }
+.site .t3d { max-width: 100%; overflow-wrap: anywhere; }
+.rolagem-x { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rolagem-x::-webkit-scrollbar { display: none; }
+.rolagem-x > * { scroll-snap-align: start; }
+.site .barra-app { background: color-mix(in oklab, var(--s-bg) 94%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--s-line); padding-bottom: env(safe-area-inset-bottom); }
+.site .aba-app { min-height: 56px; min-width: 44px; transition: color .15s ease; }
+.site .aba-app[aria-current="true"] { color: var(--c1); }
+.site .aba-app[aria-current="true"] .aba-ico { background: color-mix(in oklab, var(--c1) 16%, transparent); }
+.site .cab-app { transition: transform .2s ease; }
+@media (max-width: 767px) { .site .cab-app[data-oculto="true"] { transform: translateY(-110%); } }
+.site .alca { width: 44px; height: 5px; border-radius: 99px; background: var(--s-line); }
+.site .chip { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--s-line); background: var(--s-card); font-weight: 700; transition: background .15s, color .15s, border-color .15s; }
+.site .chip[aria-pressed="true"] { background: var(--c1); color: var(--on-c1); border-color: var(--c1); }
+.site .chip:disabled { opacity: .4; }
+.site .icon-btn { width: 44px; height: 44px; }
+@media (max-width: 767px) {
+  .site .tilt { transform: none !important; rotate: none; translate: none; }
+  .site footer { padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
+}

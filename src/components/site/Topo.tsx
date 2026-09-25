@@ -95,9 +95,9 @@ export function Marca({ grande = false }: { grande?: boolean }) {
   const { forte, resto } = partesNome(s.nome, destaqueDe(s));
   return (
     <span className="flex min-w-0 items-center gap-3">
-      <Logo size={grande ? 64 : 44} />
+      <Logo size={grande ? 64 : 40} />
       <span className="min-w-0 leading-none">
-        <span className={`t3d t3d-title fill-c1 block font-title font-black ${grande ? "text-4xl" : "text-2xl"}`} data-t={forte}><span>{forte}</span></span>
+        <span className={`t3d t3d-title fill-c1 block font-title font-black ${grande ? "text-4xl" : "text-xl md:text-2xl"}`} data-t={forte}><span>{forte}</span></span>
         {resto && <span className={`mt-1 block truncate font-bold uppercase tracking-[0.18em] ${grande ? "text-sm" : "text-[11px]"}`}>{resto}</span>}
       </span>
     </span>
@@ -125,13 +125,26 @@ export function Cabecalho() {
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, [faixa]);
+  const [oculto, setOculto] = useState(false);
+  useEffect(() => {
+    let ultimo = window.scrollY;
+    const f = () => {
+      const y = window.scrollY; const movil = window.innerWidth < 768;
+      const esconder = movil && y > 120 && y > ultimo + 4;
+      if (esconder) setOculto(true); else if (y < ultimo - 4 || y < 120) setOculto(false);
+      ultimo = y;
+    };
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  useEffect(() => { document.documentElement.style.setProperty("--cab-h", oculto ? "0px" : "56px"); }, [oculto]);
   const links = [
     ["#catalogo", ag ? "Serviços" : "Cardápio"], ["#como-funciona", "Como funciona"], ["#sobre", "Sobre"],
     ["#avaliacoes", "Avaliações"], ["#localizacao", "Como chegar"],
   ];
   return (
-    <header className={`${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+    <header data-oculto={oculto} className={`cab-app ${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 md:h-16">
         <a href="#topo" className="flex min-w-0 items-center" aria-label={`${s.nome}, início`}><Marca /></a>
         <nav aria-label="Principal" className="ml-4 hidden gap-5 whitespace-nowrap text-sm font-semibold lg:flex">
           {links.map(([h, l]) => <a key={h} href={h} className="hover:text-c1">{l}</a>)}
@@ -149,13 +162,13 @@ export function Cabecalho() {
           <button className="sbtn sbtn-sm hidden sm:inline-flex" onClick={() => abrirCheckout(true)}>
             {ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}
           </button>
-          <button className="icon-btn lg:hidden" aria-label={aberto ? "Fechar menu" : "Abrir menu"} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
+          <button className="icon-btn hidden md:inline-grid lg:hidden" aria-label={aberto ? "Fechar menu" : "Abrir menu"} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
             {aberto ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
       {aberto && (
-        <nav aria-label="Menu móvel" className="border-t border-s-line px-4 pb-4 lg:hidden">
+        <nav aria-label="Menu" className="hidden border-t border-s-line px-4 pb-4 md:block lg:hidden">
           {links.map(([h, l]) => <a key={h} href={h} onClick={() => setAberto(false)} className="block border-b border-s-line py-3 font-semibold">{l}</a>)}
           <button className="sbtn mt-4 w-full" onClick={() => { setAberto(false); abrirCheckout(true); }}>
             {ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}
@@ -248,20 +261,21 @@ export function Hero() {
   const f = (i: number) => (fotos[i] ? img(fotos[i].url) : "");
   const alt = (i: number) => fotos[i]?.legenda || s.nome;
 
+  const desktop = (() => {
   if (m.topo === "fundo" && fotos[0]) {
     return (
-      <section id="topo" className="relative flex min-h-[88vh] items-end overflow-hidden px-4 pb-16 pt-28">
-        <img src={f(0)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+      <div className="relative flex min-h-[88vh] items-end overflow-hidden px-4 pb-16 pt-28">
+        <img src={f(0)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" decoding="async" />
         <div className="hero-veu absolute inset-0" />
         <div className="relative mx-auto w-full max-w-6xl">
           <div className="hero-vidro max-w-2xl rounded-[var(--r)] p-6 md:p-10">{bloco(false, true)}</div>
         </div>
-      </section>
+      </div>
     );
   }
   if (m.topo === "gigante3" || m.topo === "centro") {
     return (
-      <section id="topo" className="px-4 pb-12 pt-28 md:pt-36">
+      <div className="px-4 pb-12 pt-28 md:pt-36">
         {bloco(true)}
         {fotos.length > 0 && (
           <div className={`mx-auto mt-14 grid max-w-6xl gap-4 ${m.topo === "gigante3" ? "grid-cols-3" : "grid-cols-1"}`}>
@@ -270,21 +284,21 @@ export function Hero() {
             ))}
           </div>
         )}
-      </section>
+      </div>
     );
   }
   if (m.topo === "sobreposta") {
     return (
-      <section id="topo" className="relative px-4 pb-16 pt-28 md:pt-36">
+      <div className="relative px-4 pb-16 pt-28 md:pt-36">
         <div className="mx-auto grid max-w-6xl items-center md:grid-cols-12">
           <div className="relative z-10 md:col-span-7">{bloco()}</div>
           {fotos[0] && <FotoTilt src={f(0)} alt={alt(0)} prioridade className="mt-10 aspect-[4/5] md:col-span-5 md:-ml-24 md:mt-0 md:rotate-2" />}
         </div>
-      </section>
+      </div>
     );
   }
   return (
-    <section id="topo" className="px-4 pb-16 pt-28 md:pt-36">
+    <div className="px-4 pb-16 pt-28 md:pt-36">
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
         {bloco()}
         {fotos.length > 0 && (
@@ -294,6 +308,30 @@ export function Hero() {
           </div>
         )}
       </div>
+    </div>
+  );
+  })();
+  const nota = Number(s.total_avaliacoes) > 0;
+  return (
+    <section id="topo" className="relative">
+      <div className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-4 pb-[calc(150px+env(safe-area-inset-bottom))] pt-20 md:hidden">
+        {fotos[0] ? <img src={f(0)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" loading="eager" decoding="async" sizes="100vw" />
+          : <div className="sem-foto absolute inset-0" />}
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--c2)_92%,#0a0a0e)_0%,color-mix(in_oklab,var(--c2)_70%,transparent)_45%,transparent_75%)]" />
+        <span className="absolute left-4 top-[calc(var(--admin-h,0px)+68px)] inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
+          <span className={`h-2 w-2 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}
+        </span>
+        <div className="relative">
+          <NomeHero claro className="text-[2.6rem] leading-[1.05] sm:text-6xl" />
+          {texto && <p className="mt-3 line-clamp-3 text-base text-white/90">{texto}</p>}
+          {nota && <p className="mt-2 text-sm font-semibold text-white/90"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <button className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Pedir"}</button>
+            <a className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div className="hidden md:block">{desktop}</div>
     </section>
   );
 }

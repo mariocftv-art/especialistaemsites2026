@@ -19,6 +19,7 @@ import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
 import { Route as SSlugEncomendaRouteImport } from './routes/s.$slug.encomenda'
 import { Route as AuthenticatedPainelModeloIdRouteImport } from './routes/_authenticated/painel.modelo.$id'
 import { Route as AuthenticatedPainelSiteIdRouteImport } from './routes/_authenticated/painel.site.$id'
+import { Route as ApiPublicIconeSlugRouteImport } from './routes/api/public/icone.$slug'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as ApiPublicManifestSlugRouteImport } from './routes/api/public/manifest.$slug'
 
@@ -74,6 +75,11 @@ const AuthenticatedPainelSiteIdRoute =
     path: '/painel/site/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicIconeSlugRoute = ApiPublicIconeSlugRouteImport.update({
+  id: '/api/public/icone/$slug',
+  path: '/api/public/icone/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicImgSplatRoute = ApiPublicImgSplatRouteImport.update({
   id: '/api/public/img/$',
   path: '/api/public/img/$',
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/s/$slug/': typeof SSlugIndexRoute
   '/painel/modelo/$id': typeof AuthenticatedPainelModeloIdRoute
   '/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
+  '/api/public/icone/$slug': typeof ApiPublicIconeSlugRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/s/$slug': typeof SSlugIndexRoute
   '/painel/modelo/$id': typeof AuthenticatedPainelModeloIdRoute
   '/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
+  '/api/public/icone/$slug': typeof ApiPublicIconeSlugRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/s/$slug/': typeof SSlugIndexRoute
   '/_authenticated/painel/modelo/$id': typeof AuthenticatedPainelModeloIdRoute
   '/_authenticated/painel/site/$id': typeof AuthenticatedPainelSiteIdRoute
+  '/api/public/icone/$slug': typeof ApiPublicIconeSlugRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
 }
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/s/$slug/'
     | '/painel/modelo/$id'
     | '/painel/site/$id'
+    | '/api/public/icone/$slug'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/s/$slug'
     | '/painel/modelo/$id'
     | '/painel/site/$id'
+    | '/api/public/icone/$slug'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
   id:
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/s/$slug/'
     | '/_authenticated/painel/modelo/$id'
     | '/_authenticated/painel/site/$id'
+    | '/api/public/icone/$slug'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
   fileRoutesById: FileRoutesById
@@ -173,6 +185,7 @@ export interface RootRouteChildren {
   EncomendaRoute: typeof EncomendaRoute
   LoginRoute: typeof LoginRoute
   SSlugRoute: typeof SSlugRouteWithChildren
+  ApiPublicIconeSlugRoute: typeof ApiPublicIconeSlugRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
   ApiPublicManifestSlugRoute: typeof ApiPublicManifestSlugRoute
 }
@@ -249,6 +262,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPainelSiteIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/icone/$slug': {
+      id: '/api/public/icone/$slug'
+      path: '/api/public/icone/$slug'
+      fullPath: '/api/public/icone/$slug'
+      preLoaderRoute: typeof ApiPublicIconeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/img/$': {
       id: '/api/public/img/$'
       path: '/api/public/img/$'
@@ -299,6 +319,7 @@ const rootRouteChildren: RootRouteChildren = {
   EncomendaRoute: EncomendaRoute,
   LoginRoute: LoginRoute,
   SSlugRoute: SSlugRouteWithChildren,
+  ApiPublicIconeSlugRoute: ApiPublicIconeSlugRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
   ApiPublicManifestSlugRoute: ApiPublicManifestSlugRoute,
 }
