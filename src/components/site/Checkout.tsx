@@ -1,14 +1,71 @@
 import { CalendarClock } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, ChevronDown, ChevronUp, Trash2, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, Trash2, WifiOff, X } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Quantidade, WhatsIcon } from "./ui";
 import { brl, waLink } from "@/lib/site/tipos";
 import { gerarCodigo, mascaraTelefone, montarMensagem } from "@/lib/site/pedido";
 import { emojiCategoria } from "@/lib/site/modelos";
+import { type Horarios } from "@/lib/site/horario";
+
+/** Next 7 open days and 30-min slots inside business hours (America/Sao_Paulo). */
+function useAgenda(h: Horarios) {
+  return useMemo(() => {
+    const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", ...o }).format(d);
+    const agora = new Date();
+    const horaAgora = fmt(agora, { hour: "2-digit", minute: "2-digit", hour12: false });
+    const out: { chave: string; curto: string; num: string; texto: string; slots: string[] }[] = [];
+    for (let i = 0; i < 14 && out.length < 7; i++) {
+      const d = new Date(agora.getTime() + i * 864e5);
+      const wd = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"].indexOf(fmt(d, { weekday: "short" }).replace(".", "").toLowerCase());
+      const x = h[String(wd)];
+      if (!x) continue;
+      const [ah, am] = x[0].split(":").map(Number); const [fh, fm] = x[1].split(":").map(Number);
+      const slots: string[] = [];
+      for (let t = ah * 60 + am; t <= fh * 60 + fm - 30; t += 30) {
+        const s = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+        if (i === 0 && s <= horaAgora) continue;
+        slots.push(s);
+      }
+      if (!slots.length) continue;
+      const semana = fmt(d, { weekday: "long" });
+      const ddmm = fmt(d, { day: "2-digit", month: "2-digit" });
+      out.push({ chave: ddmm, curto: i === 0 ? "Hoje" : i === 1 ? "Amanhã" : semana.slice(0, 3), num: fmt(d, { day: "2-digit" }), texto: `${semana[0].toUpperCase()}${semana.slice(1)}, ${ddmm}${i === 0 ? " (hoje)" : ""}`, slots });
+    }
+    return out;
+  }, [h]);
+}
+
+function SeletorHorario({ dia, horario, onDia, onHorario }: { dia?: string | null; horario?: string | null; onDia: (v: string) => void; onHorario: (v: string) => void }) {
+  const { bundle } = useSite();
+  const dias = useAgenda((bundle.site.horarios ?? {}) as Horarios);
+  const atual = dias.find((d) => d.texto === dia);
+  if (!dias.length) return <p className="mt-3 rounded-xl bg-s-surface p-3 text-sm">Sem horários nos próximos dias. Combine pelo WhatsApp.</p>;
+  return (
+    <div>
+      <p className="mt-4 text-sm font-semibold">Dia*</p>
+      <div className="rolagem-x -mx-5 mt-2 flex gap-2 px-5 pb-1" role="group" aria-label="Escolha o dia">
+        {dias.map((d) => (
+          <button key={d.chave} type="button" aria-pressed={d.texto === dia} aria-label={d.texto} onClick={() => { onDia(d.texto); onHorario(""); }}
+            className="chip flex h-[68px] w-16 shrink-0 flex-col items-center justify-center gap-0.5">
+            <span className="text-xs font-semibold capitalize opacity-80">{d.curto}</span><span className="text-xl">{d.num}</span>
+          </button>
+        ))}
+      </div>
+      {atual && (
+        <>
+          <p className="mt-4 text-sm font-semibold">Horário*</p>
+          <div className="mt-2 grid grid-cols-4 gap-2" role="group" aria-label="Escolha o horário">
+            {atual.slots.map((t) => <button key={t} type="button" aria-pressed={horario === t} onClick={() => onHorario(t)} className="chip text-sm">{t}</button>)}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
   const { calc, setQtd, limpar, bundle } = useSite();
@@ -98,14 +155,16 @@ function Erro({ msg }: { msg?: string }) {
   return msg ? <p role="alert" className="mt-1 text-sm font-semibold text-c1">{msg}</p> : null;
 }
 
-export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
+export function FormPedido({ onEnviado, passos = false }: { onEnviado: () => void; passos?: boolean }) {
   const { bundle, calc, limpar, alvo } = useSite();
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
   const [erroItens, setErroItens] = useState(false);
   const opcoesModo = [s.entrega && "entrega", s.retirada && "retirada"].filter(Boolean) as string[];
   const pags = ((s.formas_pagamento as string[] | null) ?? PAGAMENTOS).filter(Boolean);
-  const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<Dados>({
+  const [etapa, setEtapa] = useState(1);
+  const [semRede, setSemRede] = useState(false);
+  const { register, handleSubmit, watch, setValue, trigger, formState: { errors } } = useForm<Dados>({
     resolver: zodResolver(schema(ag)),
     defaultValues: { nome: "", telefone: "", modo: opcoesModo.length === 1 ? opcoesModo[0] : "" },
   });
@@ -114,6 +173,8 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
 
   const enviar = (d: Dados) => {
     if (calc.itens === 0) { setErroItens(true); return; }
+    if (typeof navigator !== "undefined" && !navigator.onLine) { setSemRede(true); return; }
+    setSemRede(false);
     const codigo = gerarCodigo(s);
     const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), encomendaPara: !ag && alvo.encomenda ? alvo.dataTxt : undefined });
     window.open(waLink(s.whatsapp ?? "", msg), "_blank", "noopener");
@@ -134,9 +195,9 @@ export function FormPedido({ onEnviado }: { onEnviado: () => void }) {
       <Erro msg={errors.telefone?.message} />
 
       {ag ? (
-        <div className="grid grid-cols-2 gap-3">
-          <div><label className={campo}>Dia preferido*<input type="date" className="sinput mt-1" {...register("dia")} /></label><Erro msg={errors.dia?.message} /></div>
-          <div><label className={campo}>Horário preferido*<input type="time" className="sinput mt-1" {...register("horario")} /></label><Erro msg={errors.horario?.message} /></div>
+        <div>
+          <SeletorHorario dia={watch("dia")} horario={watch("horario")} onDia={(v) => setValue("dia", v, { shouldValidate: !!errors.dia })} onHorario={(v) => setValue("horario", v, { shouldValidate: !!errors.horario })} />
+          <Erro msg={errors.dia?.message} /><Erro msg={errors.horario?.message} />
         </div>
       ) : (
         <>
