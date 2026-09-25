@@ -1,0 +1,119 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { CalendarCheck, Download, Home, MapPin, MessageCircle, Share, ShoppingBag, SquarePlus, UtensilsCrossed, Wrench, X } from "lucide-react";
+import { useSite } from "./SiteContext";
+import { Logo, useInstalar } from "./Topo";
+import { brl } from "@/lib/site/tipos";
+
+/** Bottom navigation + main action, mobile only (app-like). */
+export function BarraApp() {
+  const { bundle, calc, abrirCheckout, preview, rotuloPedido } = useSite();
+  const s = bundle.site;
+  const ag = s.tipo === "agendamento";
+  const abas = [
+    { id: "topo", rotulo: "Início", I: Home },
+    { id: "catalogo", rotulo: ag ? "Serviços" : "Cardápio", I: ag ? Wrench : UtensilsCrossed },
+    { id: "localizacao", rotulo: "Local", I: MapPin },
+    { id: "contato", rotulo: "Contato", I: MessageCircle },
+  ];
+  const [ativa, setAtiva] = useState("topo");
+  useEffect(() => {
+    const alvos = ["topo", "catalogo", "localizacao", "contato"].map((i) => document.getElementById(i)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((es) => {
+      const vis = es.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (vis) setAtiva(vis.target.id);
+    }, { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.2, 0.5] });
+    alvos.forEach((a) => io.observe(a));
+    return () => io.disconnect();
+  }, []);
+  const pos = preview ? "absolute" : "fixed";
+  const cta = calc.itens > 0
+    ? `Ver ${ag ? "agendamento" : "pedido"} · ${calc.itens} ${calc.itens === 1 ? "item" : "itens"}${calc.total > 0 ? ` · ${brl(calc.total)}` : ""}`
+    : ag ? "Agendar horário" : rotuloPedido;
+  return (
+    <div className={`${pos} inset-x-0 bottom-0 z-50 md:hidden`}>
+      <div className="px-3 pb-2">
+        <button onClick={() => abrirCheckout(true)} className="sbtn w-full shadow-2xl">
+          {ag ? <CalendarCheck /> : <ShoppingBag />}<span className="truncate">{cta}</span>
+        </button>
+      </div>
+      <nav aria-label="Navegação do app" className="barra-app grid grid-cols-4">
+        {abas.map(({ id, rotulo, I }) => (
+          <a key={id} href={`#${id}`} aria-current={ativa === id} className="aba-app flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-s-soft">
+            <span className="aba-ico grid h-7 w-12 place-items-center rounded-full"><I size={20} /></span>{rotulo}
+          </a>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+const CHAVE_BANNER = "pwa:banner-fechado";
+/** Discreet install banner: after 20 s or 2 scrolls; hidden for 7 days when closed. */
+export function BannerInstalar() {
+  const { bundle, preview } = useSite();
+  const inst = useInstalar();
+  const [ver, setVer] = useState(false);
+  useEffect(() => {
+    if (preview) return;
+    try { const t = Number(localStorage.getItem(CHAVE_BANNER) || 0); if (Date.now() - t < 7 * 864e5) return; } catch { /* ignore */ }
+    let rolagens = 0, ultimo = 0;
+    const mostrar = () => setVer(true);
+    const tm = setTimeout(mostrar, 20_000);
+    const onScroll = () => { const n = Date.now(); if (n - ultimo > 600) { ultimo = n; rolagens++; if (rolagens >= 2) mostrar(); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { clearTimeout(tm); window.removeEventListener("scroll", onScroll); };
+  }, [preview]);
+  if (!ver || inst.instalado || (!inst.pode && !inst.ios)) return null;
+  const fechar = () => { try { localStorage.setItem(CHAVE_BANNER, String(Date.now())); } catch { /* ignore */ } setVer(false); };
+  return (
+    <div role="dialog" aria-label="Instalar aplicativo" className="fixed inset-x-3 bottom-[calc(150px+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md animate-in fade-in slide-in-from-bottom-4 duration-200 md:bottom-6">
+      <div className="scard flex items-start gap-3 p-3">
+        <Logo size={40} />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold">Instale o app da {bundle.site.nome}</p>
+          {inst.ios ? (
+            <p className="mt-0.5 text-xs text-s-soft">Toque em <Share size={13} className="inline align-[-2px]" /> Compartilhar e depois em <SquarePlus size={13} className="inline align-[-2px]" /> Adicionar à Tela de Início.</p>
+          ) : <p className="mt-0.5 text-xs text-s-soft">Abre na hora, até sem internet.</p>}
+          {inst.pode && <button className="sbtn sbtn-sm mt-2" onClick={async () => { await inst.instalar(); fechar(); }}><Download />Instalar</button>}
+        </div>
+        <button className="icon-btn" aria-label="Fechar convite" onClick={fechar}><X size={16} /></button>
+      </div>
+    </div>
+  );
+}
+
+/** Horizontal swipe carousel with dot indicator. */
+export function Carrossel({ itens, rotulo, largura = "85%" }: { itens: ReactNode[]; rotulo: string; largura?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [atual, setAtual] = useState(0);
+  const onScroll = () => {
+    const el = ref.current; if (!el || !el.firstElementChild) return;
+    const w = (el.firstElementChild as HTMLElement).offsetWidth + 12;
+    setAtual(Math.round(el.scrollLeft / w));
+  };
+  const ir = (i: number) => {
+    const el = ref.current; const f = el?.children[i] as HTMLElement | undefined;
+    if (el && f) el.scrollTo({ left: f.offsetLeft - el.offsetLeft, behavior: "smooth" });
+  };
+  return (
+    <div role="region" aria-roledescription="carrossel" aria-label={rotulo}>
+      <div ref={ref} onScroll={onScroll} className="rolagem-x -mx-4 flex gap-3 px-4 pb-2" style={{ scrollPaddingLeft: 16 }}>
+        {itens.map((it, i) => <div key={i} className="shrink-0" style={{ width: largura }}>{it}</div>)}
+      </div>
+      {itens.length > 1 && (
+        <div className="mt-2 flex justify-center">
+          {itens.map((_, i) => (
+            <button key={i} type="button" aria-label={`Ir para o item ${i + 1}`} aria-current={atual === i} onClick={() => ir(i)} className="grid h-11 w-7 place-items-center">
+              <span className={`block h-2 rounded-full transition-all ${atual === i ? "w-5 bg-c1" : "w-2 bg-s-line"}`} />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Short vibration where supported. */
+export function vibrar(ms = 12) {
+  try { navigator.vibrate?.(ms); } catch { /* ignore */ }
+}
