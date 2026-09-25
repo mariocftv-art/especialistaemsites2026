@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info } from "lucide-react";
+import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Users, Gauge, BadgeCheck } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Estrelas, Quantidade, Secao, Titulo3D, WhatsIcon } from "./ui";
 import { Marca } from "./Topo";
@@ -18,7 +18,7 @@ export function Destaques() {
   const pag = { i: CreditCard, t: pags.length ? pags.map((p) => p.replace("Cartão de ", "")).join(", ") : "Pagamento na hora" };
   const itens = oficina ? [
     hor,
-    s.entrega ? { i: Bike, t: "Leva e traz" } : { i: ShieldCheck, t: "Garantia no serviço" },
+    s.entrega ? { i: CarFront, t: "Leva e traz" } : { i: ShieldCheck, t: "Garantia no serviço" },
     { i: Wrench, t: "Orçamento sem compromisso" },
     pag,
   ] : s.tipo === "agendamento" ? [
@@ -275,12 +275,26 @@ export function ComoFunciona() {
 }
 
 const ICONES = [Heart, Flame, Utensils, Bike, ShieldCheck, Store, Leaf, Sparkles];
+const ICONES_AUTO = [SearchCheck, Users, Cog, CarFront, ShieldCheck, Wrench, Gauge, Sparkles];
+/** Icon by meaning of the text for car workshops; fallback by position. */
+function iconeAuto(t: string, i: number) {
+  const n = t.toLowerCase();
+  if (/diagn|scanner|avalia/.test(n)) return SearchCheck;
+  if (/equipe|mec[aâ]nico|especialist|t[eé]cnic/.test(n)) return Users;
+  if (/pe[cç]a|original|qualidade/.test(n)) return Cog;
+  if (/entrega|leva|carro|ve[ií]culo|prazo/.test(n)) return CarFront;
+  if (/garantia|seguran|confian/.test(n)) return ShieldCheck;
+  if (/pre[cç]o|or[cç]amento|justo/.test(n)) return BadgeCheck;
+  if (/r[aá]pid|tempo|agilidade/.test(n)) return Gauge;
+  return ICONES_AUTO[i % ICONES_AUTO.length];
+}
 
 export function Sobre() {
   const { bundle } = useSite();
   const s = bundle.site;
   const foto = bundle.fotos.find((f) => f.tipo === "sobre") ?? bundle.fotos.find((f) => f.tipo === "galeria");
   const difs = (bundle.textos.diferenciais ?? "").split("\n").filter(Boolean).map((l) => l.split("|"));
+  const oficina = /oficina|mec[aâ]n|auto ?center|funilar|borrachar|autope|el[eé]trica auto/i.test(`${s.nicho} ${s.nome}`);
   const nums = [
     [bundle.textos.anos || "5", "anos de casa"],
     [bundle.textos.clientes || `${s.total_avaliacoes}+`, "clientes atendidos"],
@@ -307,7 +321,7 @@ export function Sobre() {
       {difs.length > 0 && (
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {difs.map(([t, d], i) => {
-            const I = ICONES[i % ICONES.length];
+            const I = oficina ? iconeAuto(t, i) : ICONES[i % ICONES.length];
             return (
               <li key={t} className="scard flex gap-4 p-5">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-c3 text-on-c3"><I size={20} /></span>
