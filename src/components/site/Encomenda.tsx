@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useSite } from "./SiteContext";
-import { Confirmacao, FormPedido, Resumo } from "./Checkout";
+import { Confirmacao, FormPedido, Resumo, type PedidoFeito } from "./Checkout";
 import { Catalogo } from "./Secoes";
 import { Logo } from "./Topo";
 import { Titulo3D } from "./ui";
@@ -10,7 +10,7 @@ import { Titulo3D } from "./ui";
 export function Encomenda() {
   const { bundle } = useSite();
   const s = bundle.site;
-  const [enviado, setEnviado] = useState(false);
+  const [enviado, setEnviado] = useState<PedidoFeito | null>(null);
   const ag = s.tipo === "agendamento";
   return (
     <div className="min-h-screen">
@@ -28,7 +28,7 @@ export function Encomenda() {
           <div className="-mx-4 [&_section]:py-0">
             <Catalogo />
             <div className="scard mx-4 mt-10 p-5">
-              {enviado ? <Confirmacao onClose={() => setEnviado(false)} /> : <FormPedido onEnviado={() => setEnviado(true)} />}
+              {enviado ? <Confirmacao pedido={enviado} onNovo={() => setEnviado(null)} /> : <FormPedido onEnviado={setEnviado} />}
             </div>
           </div>
           <aside className="lg:sticky lg:top-24 lg:self-start"><Resumo /></aside>
