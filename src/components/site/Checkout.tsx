@@ -155,7 +155,7 @@ function Erro({ msg }: { msg?: string }) {
   return msg ? <p role="alert" className="mt-1 text-sm font-semibold text-c1">{msg}</p> : null;
 }
 
-export function FormPedido({ onEnviado, passos = false }: { onEnviado: () => void; passos?: boolean }) {
+export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: PedidoFeito) => void; passos?: boolean }) {
   const { bundle, calc, limpar, alvo } = useSite();
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
@@ -178,8 +178,14 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: () => voi
     const codigo = gerarCodigo(s);
     const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), encomendaPara: !ag && alvo.encomenda ? alvo.dataTxt : undefined });
     window.open(waLink(s.whatsapp ?? "", msg), "_blank", "noopener");
+    const consulta = calc.grupos.some((g) => g.itens.some((it) => !Number(it.produto.preco)));
+    const total = ag && consulta ? (calc.total > 0 ? `${brl(calc.total)} + a combinar` : "A combinar") : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`;
+    const extra = ag
+      ? [d.dia && `Dia: ${d.dia}`, d.horario && `Horário: ${d.horario}`].filter(Boolean) as string[]
+      : [d.modo === "entrega" ? `Entrega: ${d.endereco}, ${d.numero}${d.complemento ? ` - ${d.complemento}` : ""} · ${d.bairro}` : "Retirada no local", d.pagamento && `Pagamento: ${d.pagamento}`].filter(Boolean) as string[];
+    const pedido: PedidoFeito = { codigo: String(codigo), ag, total, extra, itens: calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: Number(it.produto.preco) || 0 }))) };
     limpar();
-    onEnviado();
+    onEnviado(pedido);
   };
 
   const campo = "mt-4 block text-sm font-semibold";
@@ -286,22 +292,40 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: () => voi
   );
 }
 
-export function Confirmacao({ onClose }: { onClose: () => void }) {
+export type PedidoFeito = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number }[]; total: string; extra: string[] };
+
+export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito | null; onNovo: () => void; onClose?: () => void }) {
   return (
-    <div role="status" className="p-8 text-center">
-      <CheckCircle2 className="mx-auto h-16 w-16 text-[var(--wa)]" />
-      <p className="mt-4 font-title text-3xl font-bold">Tudo certo</p>
-      <p className="mt-2 text-lg font-semibold">Pedido enviado com sucesso!</p>
-      <p className="mt-2 text-s-soft">Seu pedido foi preparado e aberto no WhatsApp. Agora é só confirmar o envio da mensagem por lá.</p>
-      <button className="sbtn mt-6" onClick={onClose}>Fechar</button>
+    <div role="status" className="p-6 md:p-8">
+      <div className="text-center">
+        <CheckCircle2 className="mx-auto h-14 w-14 text-[var(--wa)]" />
+        <p className="mt-3 font-title text-3xl font-bold">{pedido?.ag ? "Agendamento feito" : "Pedido feito"}</p>
+        <p className="mt-2 text-s-soft">Sua mensagem foi aberta no WhatsApp. Agora é só confirmar o envio por lá.</p>
+      </div>
+      {pedido && (
+        <div className="mt-6 rounded-xl border border-s-line p-4">
+          <p className="flex justify-between text-sm font-semibold text-s-soft"><span>{pedido.ag ? "Seu agendamento" : "Seu pedido"}</span><span>#{pedido.codigo}</span></p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {pedido.itens.map((it, i) => (
+              <li key={i} className="flex justify-between gap-3"><span><strong>{it.qtd}x</strong> {it.nome}</span><span className="shrink-0 font-semibold">{it.preco ? brl(it.preco * it.qtd) : "Sob consulta"}</span></li>
+            ))}
+          </ul>
+          {pedido.extra.length > 0 && <ul className="mt-3 space-y-1 border-t border-s-line pt-3 text-sm text-s-soft">{pedido.extra.map((x) => <li key={x}>{x}</li>)}</ul>}
+          <p className="mt-3 flex justify-between border-t border-s-line pt-3 text-lg font-extrabold"><span>Total</span><span>{pedido.total}</span></p>
+        </div>
+      )}
+      <div className="mt-6 flex flex-col gap-2">
+        <button type="button" className="sbtn w-full" onClick={onNovo}>{pedido?.ag ? "Novo agendamento" : "Novo pedido"}</button>
+        {onClose && <button type="button" className="sbtn sbtn-sm w-full opacity-80" onClick={onClose}>Fechar</button>}
+      </div>
     </div>
   );
 }
 
 export function Checkout() {
   const { checkoutAberto, abrirCheckout, bundle } = useSite();
-  const [enviado, setEnviado] = useState(false);
-  const fechar = () => { abrirCheckout(false); setEnviado(false); };
+  const [pedido, setPedido] = useState<PedidoFeito | null>(null);
+  const fechar = () => { abrirCheckout(false); setPedido(null); };
   useEffect(() => {
     if (!checkoutAberto) return;
     const prev = document.body.style.overflow;
@@ -313,10 +337,10 @@ export function Checkout() {
   }, [checkoutAberto]);
   if (!checkoutAberto) return null;
   const ag = bundle.site.tipo === "agendamento";
-  return <Folha ag={ag} enviado={enviado} fechar={fechar} onEnviado={() => setEnviado(true)} />;
+  return <Folha ag={ag} pedido={pedido} fechar={fechar} onNovo={() => setPedido(null)} onEnviado={setPedido} />;
 }
 
-function Folha({ ag, enviado, fechar, onEnviado }: { ag: boolean; enviado: boolean; fechar: () => void; onEnviado: () => void }) {
+function Folha({ ag, pedido, fechar, onNovo, onEnviado }: { ag: boolean; pedido: PedidoFeito | null; fechar: () => void; onNovo: () => void; onEnviado: (p: PedidoFeito) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const inicio = useRef<number | null>(null);
   const [dy, setDy] = useState(0);
@@ -336,7 +360,7 @@ function Folha({ ag, enviado, fechar, onEnviado }: { ag: boolean; enviado: boole
           </div>
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain">
-          {enviado ? <Confirmacao onClose={fechar} /> : <FormPedido passos onEnviado={onEnviado} />}
+          {pedido ? <Confirmacao pedido={pedido} onNovo={onNovo} onClose={fechar} /> : <FormPedido passos onEnviado={onEnviado} />}
         </div>
       </div>
     </div>
