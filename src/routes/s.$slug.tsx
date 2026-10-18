@@ -20,7 +20,7 @@ export const Route = createFileRoute("/s/$slug")({
     </div>
   ),
   errorComponent: ({ error }) => (
-    <div className="grid min-h-screen place-items-center p-6 text-center"><div><h1 className="text-2xl font-bold">Não foi possível abrir este site</h1><p className="mt-2 text-muted-foreground">{error.message}</p></div></div>
+    <div className="grid min-h-screen place-items-center p-6 text-center"><div><h1 className="text-2xl font-bold">Não foi possível abrir este site</h1><p className="mt-2 text-muted-foreground">{error instanceof Error ? error.message : "Erro inesperado."}</p></div></div>
   ),
 });
 
