@@ -1,6 +1,7 @@
 # Especialista em Sites — Roadmap
 
-- [ ] Recuperação de senha por e-mail e botão mostrar/ocultar senha na entrada — verificar envio e tela pública de nova senha.
+- [x] Recuperação de senha e mostrar/ocultar senha — solicitação aceita e link inválido bloqueado; sem erros na tela.
+- [ ] Confirmar nova senha pelo link recebido — depende de publicar a página nova e o usuário abrir o e-mail; entrega na caixa de entrada não confirmada.
 
 - [x] Etapa 1: motor do site público (/s/:slug, /encomenda), 10 modelos, 3D, temas, personalizador, checkout WhatsApp, PWA
 - [x] Site de exemplo Marmitaria Modelo + Comida de Mãe fixada (externo)
