@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/auth/PasswordInput";
 
 export const Route = createFileRoute("/login")({
   beforeLoad: async ({ context }) => {
@@ -22,6 +23,8 @@ export const Route = createFileRoute("/login")({
       { name: "description", content: "Acesso do administrador ao painel Especialista em Sites." },
       { property: "og:title", content: "Entrar — Especialista em Sites" },
       { property: "og:description", content: "Acesso do administrador ao painel." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -34,10 +37,27 @@ function Login() {
   const nav = useNavigate();
   const [carregando, setCarregando] = useState(false);
   const [liberado, setLiberado] = useState(false);
+  const [recuperando, setRecuperando] = useState(false);
+  const [emailEnviado, setEmailEnviado] = useState(false);
   const checar = useServerFn(precisaPrimeiroAdmin);
   const criar = useServerFn(criarPrimeiroAdmin);
   useEffect(() => { checar().then((r) => setLiberado(r.liberado)).catch(() => {}); }, [checar]);
-  const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, getValues, setError, clearErrors, formState: { errors } } = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
+
+  async function recuperar() {
+    const email = z.string().trim().email().safeParse(getValues("email"));
+    if (!email.success) { setError("email", { message: "Preencha seu e-mail para receber o link." }); return; }
+    clearErrors("email");
+    setRecuperando(true);
+    setEmailEnviado(false);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.data.toLowerCase(), { redirectTo: `${window.location.origin}/reset-password` });
+      if (error) throw error;
+      setEmailEnviado(true);
+    } catch {
+      toast.error("Não foi possível enviar o link agora. Aguarde um pouco e tente novamente.");
+    } finally { setRecuperando(false); }
+  }
 
   const enviar = handleSubmit(async ({ email, senha }) => {
     setCarregando(true);
@@ -47,7 +67,7 @@ function Login() {
         if (!r.ok) { toast.error(r.erro); setLiberado(false); return; }
         toast.success("Conta de administrador criada.");
       }
-      const { error } = await supabase.auth.signInWithPassword({ email, password: senha });
+      const { error } = await supabase.auth.signInWithPassword({ email: email.toLowerCase(), password: senha });
       if (error) throw error;
       nav({ to: "/painel" });
     } catch (e) {
@@ -62,9 +82,11 @@ function Login() {
         <p className="mt-1 text-sm text-muted-foreground">{liberado ? "Criar conta de administrador. A primeira conta vira a única administradora." : "Acesso do administrador."}</p>
         <div className="mt-6 space-y-4">
           <div><Label htmlFor="email">E-mail</Label><Input id="email" type="email" autoComplete="email" defaultValue={liberado ? "rogeriocftv.mr@gmail.com" : undefined} key={String(liberado)} className="mt-1 h-11" {...register("email")} />{errors.email && <p role="alert" className="mt-1 text-sm text-destructive">{errors.email.message}</p>}</div>
-          <div><Label htmlFor="senha">Senha</Label><Input id="senha" type="password" autoComplete={liberado ? "new-password" : "current-password"} className="mt-1 h-11" {...register("senha")} />{errors.senha && <p role="alert" className="mt-1 text-sm text-destructive">{errors.senha.message}</p>}</div>
+          <div><Label htmlFor="senha">Senha</Label><PasswordInput id="senha" autoComplete={liberado ? "new-password" : "current-password"} {...register("senha")} />{errors.senha && <p role="alert" className="mt-1 text-sm text-destructive">{errors.senha.message}</p>}</div>
         </div>
         <Button type="submit" disabled={carregando} className="mt-6 h-11 w-full bg-accent text-accent-foreground hover:bg-accent/90">{carregando ? "Aguarde…" : liberado ? "Criar conta de administrador" : "Entrar"}</Button>
+        {!liberado && <Button type="button" variant="link" className="mt-2 min-h-11 w-full" disabled={recuperando || carregando} onClick={recuperar}>{recuperando ? "Enviando link…" : "Esqueci minha senha"}</Button>}
+        {emailEnviado && <p role="status" className="mt-3 text-sm text-muted-foreground">Se este e-mail tem uma conta, você receberá um link para cadastrar uma nova senha. Confira também o spam.</p>}
       </form>
     </main>
   );

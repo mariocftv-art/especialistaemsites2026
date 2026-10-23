@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as EncomendaRouteImport } from './routes/encomenda'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SSlugRouteImport } from './routes/s.$slug'
 import { Route as AuthenticatedPainelIndexRouteImport } from './routes/_authenticated/painel.index'
 import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
@@ -40,6 +41,11 @@ const EncomendaRoute = EncomendaRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SSlugRoute = SSlugRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/painel/': typeof AuthenticatedPainelIndexRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/painel': typeof AuthenticatedPainelIndexRoute
   '/s/$slug': typeof SSlugIndexRoute
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/_authenticated/painel/': typeof AuthenticatedPainelIndexRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/encomenda'
     | '/login'
+    | '/reset-password'
     | '/s/$slug'
     | '/s/$slug/encomenda'
     | '/painel/'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/'
     | '/encomenda'
     | '/login'
+    | '/reset-password'
     | '/s/$slug/encomenda'
     | '/painel'
     | '/s/$slug'
@@ -168,6 +179,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/encomenda'
     | '/login'
+    | '/reset-password'
     | '/s/$slug'
     | '/s/$slug/encomenda'
     | '/_authenticated/painel/'
@@ -184,6 +196,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   EncomendaRoute: typeof EncomendaRoute
   LoginRoute: typeof LoginRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SSlugRoute: typeof SSlugRouteWithChildren
   ApiPublicIconeSlugRoute: typeof ApiPublicIconeSlugRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
@@ -218,6 +231,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/s/$slug': {
@@ -318,6 +338,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   EncomendaRoute: EncomendaRoute,
   LoginRoute: LoginRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SSlugRoute: SSlugRouteWithChildren,
   ApiPublicIconeSlugRoute: ApiPublicIconeSlugRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
