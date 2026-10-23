@@ -1,5 +1,7 @@
 # Especialista em Sites — Roadmap
 
+- [ ] Recuperação de senha por e-mail e botão mostrar/ocultar senha na entrada — verificar envio e tela pública de nova senha.
+
 - [x] Etapa 1: motor do site público (/s/:slug, /encomenda), 10 modelos, 3D, temas, personalizador, checkout WhatsApp, PWA
 - [x] Site de exemplo Marmitaria Modelo + Comida de Mãe fixada (externo)
 - [x] Etapa 2: login, painel (Novo site, Meus sites, Sites prontos, Configurações), editor com visualização ao vivo
