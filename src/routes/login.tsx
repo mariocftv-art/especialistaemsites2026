@@ -51,7 +51,11 @@ function Login() {
     setRecuperando(true);
     setEmailEnviado(false);
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email.data.toLowerCase(), { redirectTo: `${window.location.origin}/reset-password` });
+      // Preview hosts require a Lovable login; send recovery links to the public address instead.
+      const h = window.location.hostname;
+      const previa = /^(id-preview|preview|project)[^.]*--/.test(h) || /\.lovableproject(-dev)?\.com$/.test(h) || h === "localhost";
+      const origem = previa ? "https://especialistaemsites2026.lovable.app" : window.location.origin;
+      const { error } = await supabase.auth.resetPasswordForEmail(email.data.toLowerCase(), { redirectTo: `${origem}/reset-password` });
       if (error) throw error;
       setEmailEnviado(true);
     } catch {
