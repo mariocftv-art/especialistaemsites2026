@@ -1,3 +1,4 @@
+import { BotaoTema } from "@/components/BotaoTema";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ImagePlus, LogOut, X, Sparkles, QrCode, ChevronLeft, ChevronRight } from "lucide-react";
@@ -56,6 +57,7 @@ export function Shell({ children, titulo, acoes, trilha }: { children: ReactNode
           <div className="ml-auto flex items-center gap-1">
             {acoes}
             <QrPainel />
+            <BotaoTema className="hover:bg-sidebar-accent" />
             <button aria-label="Sair" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-sidebar-accent" onClick={async () => { await supabase.auth.signOut(); location.href = "/login"; }}><LogOut size={18} /></button>
           </div>
         </div>

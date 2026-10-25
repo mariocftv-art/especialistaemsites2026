@@ -286,6 +286,30 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
   .site footer { padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
 }
 
+/* Admin panel dark theme (same data-tema switch as client sites) */
+html[data-tema="escuro"] {
+  color-scheme: dark;
+  --background: oklch(0.17 0.012 50);
+  --foreground: oklch(0.95 0.01 80);
+  --card: oklch(0.215 0.014 50);
+  --card-foreground: oklch(0.95 0.01 80);
+  --popover: oklch(0.23 0.014 50);
+  --popover-foreground: oklch(0.95 0.01 80);
+  --primary: oklch(0.82 0.14 75);
+  --primary-foreground: oklch(0.2 0.03 40);
+  --secondary: oklch(0.28 0.018 50);
+  --secondary-foreground: oklch(0.94 0.01 80);
+  --muted: oklch(0.26 0.014 50);
+  --muted-foreground: oklch(0.74 0.02 70);
+  --accent: oklch(0.8 0.16 75);
+  --accent-foreground: oklch(0.2 0.04 40);
+  --border: oklch(0.33 0.02 50);
+  --input: oklch(0.36 0.02 50);
+  --sidebar: oklch(0.13 0.012 45);
+  --sidebar-accent: oklch(0.25 0.03 40);
+  --sidebar-border: oklch(0.28 0.03 40);
+}
+
 /* Sales demo: everything that orders, buys or contacts the business is hidden. */
 .site-demo [data-pedido] { display: none !important; }
 
@@ -305,7 +329,23 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
   --demo-card: linear-gradient(160deg, color-mix(in oklab, var(--demo-gold) 7%, var(--demo-surface)), var(--demo-surface) 45%, color-mix(in oklab, var(--demo-bg) 60%, var(--demo-surface)));
   --demo-shadow: 0 30px 60px -25px oklch(0 0 0 / 0.75), 0 0 0 1px color-mix(in oklab, var(--demo-gold) 28%, transparent);
   --demo-shadow-hover: 0 40px 80px -25px oklch(0 0 0 / 0.85), 0 0 0 1px color-mix(in oklab, var(--demo-gold) 60%, transparent), 0 0 40px -10px color-mix(in oklab, var(--demo-gold) 35%, transparent);
+  --demo-on: oklch(0.16 0.015 60);
 }
+html:not([data-tema="escuro"]) {
+  --demo-bg: oklch(0.975 0.012 85);
+  --demo-surface: oklch(0.995 0.006 85);
+  --demo-ink: oklch(0.2 0.02 60);
+  --demo-soft: oklch(0.42 0.03 70);
+  --demo-gold: oklch(0.58 0.12 75);
+  --demo-gold-deep: oklch(0.45 0.1 65);
+  --demo-wa: oklch(0.55 0.16 150);
+  --demo-gold-grad: linear-gradient(135deg, oklch(0.62 0.12 80), var(--demo-gold) 40%, var(--demo-gold-deep) 75%, oklch(0.6 0.12 78));
+  --demo-shadow: 0 24px 50px -28px oklch(0.3 0.05 60 / 0.45), 0 0 0 1px color-mix(in oklab, var(--demo-gold) 30%, transparent);
+  --demo-shadow-hover: 0 34px 70px -28px oklch(0.3 0.05 60 / 0.55), 0 0 0 1px color-mix(in oklab, var(--demo-gold) 65%, transparent);
+  --demo-on: oklch(0.99 0.005 85);
+}
+html:not([data-tema="escuro"]) .demo-btn-ouro, html:not([data-tema="escuro"]) .bg-demo-wa { color: var(--demo-on); }
+html[data-tema="escuro"] .demo-btn-ouro, html[data-tema="escuro"] .bg-demo-wa { color: var(--demo-on); }
 .demo-ouro { background-image: var(--demo-gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .demo-btn-ouro { background-image: var(--demo-gold-grad); box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--demo-gold) 60%, transparent); }
 .demo-card { background-image: var(--demo-card); box-shadow: var(--demo-shadow); transition: transform .35s ease, box-shadow .35s ease; }
@@ -321,4 +361,5 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
   --color-demo-rose: var(--demo-rose);
   --color-demo-steel: var(--demo-steel);
   --color-demo-wa: var(--demo-wa);
+  --color-demo-on: var(--demo-on);
 }

@@ -1,3 +1,4 @@
+import { BotaoTema } from "@/components/BotaoTema";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -52,6 +53,7 @@ function Demonstracao() {
   return (
     <main className="min-h-screen overflow-x-clip bg-demo-bg text-demo-ink">
       <header className="relative px-5 pb-14 pt-10 md:pb-20 md:pt-16" style={{ backgroundImage: "var(--demo-glow)" }}>
+        <div className="absolute right-4 top-4 md:right-6 md:top-6"><BotaoTema destaque className="border border-demo-gold/50 bg-demo-surface text-demo-gold shadow-lg hover:border-demo-gold" /></div>
         <div className="mx-auto max-w-5xl text-center">
           <img src={logo.url} alt="Link MR Store" width={300} height={300} className="mx-auto h-36 w-36 object-contain drop-shadow-[0_10px_30px_color-mix(in_oklab,var(--demo-gold)_45%,transparent)] md:h-48 md:w-48" />
           <div className="demo-linha mx-auto mt-6 w-40" />
@@ -59,8 +61,8 @@ function Demonstracao() {
           <p className="mx-auto mt-5 max-w-2xl text-lg text-demo-soft md:text-xl">{data.subtitulo}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <button onClick={copiar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-gold/40 px-6 font-semibold hover:bg-demo-surface"><Copy size={18} />Copiar link da demonstração</button>
-            <button onClick={compartilhar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-6 font-bold text-demo-bg"><WhatsIcon size={20} />Compartilhar no WhatsApp</button>
-            <a href={quero} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 demo-btn-ouro rounded-full px-6 font-bold text-demo-bg">Quero um site assim para o meu negócio</a>
+            <button onClick={compartilhar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-6 font-bold text-demo-on"><WhatsIcon size={20} />Compartilhar no WhatsApp</button>
+            <a href={quero} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 demo-btn-ouro rounded-full px-6 font-bold text-demo-on">Quero um site assim para o meu negócio</a>
           </div>
         </div>
       </header>
@@ -93,7 +95,7 @@ function Demonstracao() {
         <h2 className={H2}>{data.titulo_como}</h2>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PASSOS.map(([t, d], i) => (
-            <li key={t} className="demo-card rounded-3xl p-6"><span className="demo-btn-ouro grid h-10 w-10 place-items-center rounded-full font-black text-demo-bg">{i + 1}</span><h3 className="mt-4 text-xl font-bold">{t}</h3><p className="mt-2 text-demo-soft">{d}</p></li>
+            <li key={t} className="demo-card rounded-3xl p-6"><span className="demo-btn-ouro grid h-10 w-10 place-items-center rounded-full font-black text-demo-on">{i + 1}</span><h3 className="mt-4 text-xl font-bold">{t}</h3><p className="mt-2 text-demo-soft">{d}</p></li>
           ))}
         </ol>
       </section>
@@ -107,7 +109,7 @@ function Demonstracao() {
         <div className="mx-auto max-w-4xl demo-card rounded-3xl p-8 text-center md:p-14" style={{ backgroundImage: "var(--demo-glow)" }}>
           <h2 className="font-display text-3xl font-black md:text-5xl">{data.titulo_final}</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-demo-soft">Escolha um modelo acima ou chame agora no WhatsApp e peça o seu.</p>
-          <a href={quero} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-8 font-bold text-demo-bg"><WhatsIcon size={20} />Quero o meu site</a>
+          <a href={quero} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-8 font-bold text-demo-on"><WhatsIcon size={20} />Quero o meu site</a>
         </div>
       </section>
 
@@ -137,7 +139,7 @@ function Cartao({ c, wa, temValores, consultar, valores, planos }: { c: CardDemo
           {c.externo
             ? <a href={c.externo} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-ink/25 font-semibold hover:bg-demo-bg"><ExternalLink size={18} />Ver site completo</a>
             : <Link to="/demonstracao/$id" params={{ id: c.id }} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-ink/25 font-semibold hover:bg-demo-bg"><Eye size={18} />Ver site completo</Link>}
-          <a href={waLink(wa, mensagemDemo(c.nome))} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa font-bold text-demo-bg"><WhatsIcon size={20} />Quero um site assim</a>
+          <a href={waLink(wa, mensagemDemo(c.nome))} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa font-bold text-demo-on"><WhatsIcon size={20} />Quero um site assim</a>
         </div>
       </div>
     </article>
