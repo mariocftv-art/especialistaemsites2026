@@ -159,7 +159,7 @@ export function Cabecalho() {
           <button className="icon-btn" aria-label={tema === "escuro" ? "Usar tema claro" : "Usar tema escuro"} onClick={alternar}>
             {tema === "escuro" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <button className="sbtn sbtn-sm hidden sm:inline-flex" onClick={() => abrirCheckout(true)}>
+          <button data-pedido className="sbtn sbtn-sm hidden sm:inline-flex" onClick={() => abrirCheckout(true)}>
             {ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}
           </button>
           <button className="icon-btn hidden md:inline-grid lg:hidden" aria-label={aberto ? "Fechar menu" : "Abrir menu"} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
@@ -170,7 +170,7 @@ export function Cabecalho() {
       {aberto && (
         <nav aria-label="Menu" className="hidden border-t border-s-line px-4 pb-4 md:block lg:hidden">
           {links.map(([h, l]) => <a key={h} href={h} onClick={() => setAberto(false)} className="block border-b border-s-line py-3 font-semibold">{l}</a>)}
-          <button className="sbtn mt-4 w-full" onClick={() => { setAberto(false); abrirCheckout(true); }}>
+          <button data-pedido className="sbtn mt-4 w-full" onClick={() => { setAberto(false); abrirCheckout(true); }}>
             {ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}
           </button>
         </nav>
@@ -247,7 +247,7 @@ export function Hero() {
       <NomeHero claro={claro} className={`mt-5 ${m.topo === "gigante3" || m.topo === "sobreposta" ? "text-6xl md:text-8xl lg:text-9xl" : "text-5xl md:text-7xl"}`} />
       {texto && <p className={`mt-6 text-lg md:text-xl ${claro ? "text-white/90" : "text-s-soft"}`}>{texto}</p>}
       <div className={`mt-8 flex flex-wrap gap-3 ${centro ? "justify-center" : ""}`}>
-        <button className="sbtn" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar horário" : rotuloPedido}</button>
+        <button data-pedido className="sbtn" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar horário" : rotuloPedido}</button>
         <a className="sbtn sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />Falar no WhatsApp</a>
       </div>
       {Number(s.total_avaliacoes) > 0 && (
@@ -326,7 +326,7 @@ export function Hero() {
           {texto && <p className="mt-3 line-clamp-3 text-base text-white/90">{texto}</p>}
           {nota && <p className="mt-2 text-sm font-semibold text-white/90"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <button className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Pedir"}</button>
+            <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Pedir"}</button>
             <a className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>
           </div>
         </div>

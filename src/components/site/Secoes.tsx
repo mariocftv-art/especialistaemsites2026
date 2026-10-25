@@ -125,7 +125,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
         {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>}
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           <span className="min-w-0 font-extrabold">{precoTxt(p)}{sel && <span className="ml-2 inline-flex items-center gap-1 text-xs font-bold text-c1"><Check size={14} />Escolhido</span>}</span>
-          <button className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${sel ? "bg-c1 text-on-c1" : "border border-s-line"}`} aria-label={sel ? `Remover ${p.nome}` : `Adicionar ${p.nome}`} aria-pressed={sel} onClick={(e) => { e.stopPropagation(); setQtd(p.id, sel ? 0 : 1); }}>
+          <button data-pedido className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${sel ? "bg-c1 text-on-c1" : "border border-s-line"}`} aria-label={sel ? `Remover ${p.nome}` : `Adicionar ${p.nome}`} aria-pressed={sel} onClick={(e) => { e.stopPropagation(); setQtd(p.id, sel ? 0 : 1); }}>
             {sel ? <Check size={18} /> : <span className="text-xl leading-none">+</span>}
           </button>
         </div>
@@ -147,7 +147,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
           <span className="font-extrabold">{precoTxt(p)}</span>
           {q > 0 ? <Quantidade nome={p.nome} valor={q} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />
-            : <button disabled={!ok} className="grid h-11 w-11 place-items-center rounded-xl bg-c1 text-xl font-bold text-on-c1 shadow-md disabled:opacity-40" aria-label={`Adicionar ${p.nome}`} onClick={(e) => { e.stopPropagation(); setQtd(p.id, 1); }}>+</button>}
+            : <button data-pedido disabled={!ok} className="grid h-11 w-11 place-items-center rounded-xl bg-c1 text-xl font-bold text-on-c1 shadow-md disabled:opacity-40" aria-label={`Adicionar ${p.nome}`} onClick={(e) => { e.stopPropagation(); setQtd(p.id, 1); }}>+</button>}
         </div>
       </div>
     </div>
@@ -472,7 +472,7 @@ export function Localizacao() {
           <div className="hidden md:block"><TabelaHorarios h={h} hoje={hoje} /></div>
           <div className="mt-6 hidden gap-3 md:grid">
             <a className="sbtn" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>
-            <a className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />Chamar no WhatsApp</a>
+            <a data-pedido className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />Chamar no WhatsApp</a>
           </div>
         </div>
       </div>
@@ -515,8 +515,8 @@ export function ChamadaFinal() {
         <Titulo3D texto={bundle.textos.titulo_final || (ag ? "Bora agendar?" : "Bateu a fome?")} className="text-4xl md:text-6xl [&_.fill-c1>span]:text-[var(--on-c1)]" />
         <p className="mx-auto mt-4 max-w-xl text-lg opacity-90">{bundle.textos.texto_final || (ag ? "Escolha o serviço e mande pelo WhatsApp. A gente confirma rapidinho." : "Monte seu pedido e mande pelo WhatsApp. Sai quentinho.")}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <button className="sbtn sbtn-c3" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}</button>
-          <a className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />WhatsApp</a>
+          <button data-pedido className="sbtn sbtn-c3" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}</button>
+          <a data-pedido className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />WhatsApp</a>
           {s.instagram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram />Instagram</a>}
           {s.telegram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send />Telegram</a>}
           {s.facebook && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={s.facebook.startsWith("http") ? s.facebook : `https://facebook.com/${s.facebook}`}><Facebook />Facebook</a>}
@@ -537,7 +537,7 @@ export function Rodape() {
           {s.instagram && <a className="icon-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram size={18} /></a>}
           {s.telegram && <a className="icon-btn" aria-label="Telegram" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send size={18} /></a>}
           {s.facebook && <a className="icon-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer" href={s.facebook.startsWith("http") ? s.facebook : `https://facebook.com/${s.facebook}`}><Facebook size={18} /></a>}
-          <a className="icon-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "")}><WhatsIcon size={18} /></a>
+          <a data-pedido className="icon-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "")}><WhatsIcon size={18} /></a>
         </div>
       </div>
       <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">Pedidos e pagamentos combinados pelo WhatsApp.</p>

@@ -32,7 +32,7 @@ export function BarraApp() {
   return (
     <div className={`${pos} inset-x-0 bottom-0 z-50 md:hidden`}>
       <div className="px-3 pb-2">
-        <button onClick={() => abrirCheckout(true)} className="sbtn w-full shadow-2xl">
+        <button data-pedido onClick={() => abrirCheckout(true)} className="sbtn w-full shadow-2xl">
           {ag ? <CalendarCheck /> : <ShoppingBag />}<span className="truncate">{cta}</span>
         </button>
       </div>
