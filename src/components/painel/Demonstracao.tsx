@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ArrowDown, ArrowUp, ExternalLink, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,42 +10,80 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 
 type Cfg = { ativa: boolean; titulo: string; subtitulo: string; assinatura: string; texto_valores: string; texto_planos: string; whatsapp: string };
+type Item = { id: string; site_id: string; ordem: number; estilo: string };
+
+export const MAX_DEMO = 10;
+export const MSG_LIMITE = "A demonstração aceita até 10 sites. Remova um site para adicionar outro.";
+const sel = "h-11 rounded-md border bg-background px-3";
+
+/** Single source of truth for both the Demonstração tab and the editor switch: table demonstracao_sites. */
+function useItensDemo() {
+  const qc = useQueryClient();
+  const itens = useQuery({ queryKey: ["demo-itens"], queryFn: async () => ((await supabase.from("demonstracao_sites").select("*").order("ordem")).data ?? []) as Item[] });
+  const recarregar = () => { qc.invalidateQueries({ queryKey: ["demo-itens"] }); qc.invalidateQueries({ queryKey: ["demonstracao"] }); };
+  const erro = (e: { message: string } | null) => { if (e) { toast.error(e.message.includes("até 10") ? MSG_LIMITE : e.message); return true; } return false; };
+  const lista = itens.data ?? [];
+  const adicionar = async (site_id: string, estilo = "outro") => {
+    if (lista.some((x) => x.site_id === site_id)) return;
+    if (lista.length >= MAX_DEMO) { toast.error(MSG_LIMITE); return; }
+    if (!erro((await supabase.from("demonstracao_sites").insert({ site_id, estilo, ordem: (lista.at(-1)?.ordem ?? 0) + 1 })).error)) recarregar();
+  };
+  const remover = async (site_id: string) => { if (!erro((await supabase.from("demonstracao_sites").delete().eq("site_id", site_id)).error)) recarregar(); };
+  const estilo = async (id: string, v: string) => { if (!erro((await supabase.from("demonstracao_sites").update({ estilo: v }).eq("id", id)).error)) recarregar(); };
+  return { lista, carregando: itens.isLoading, adicionar, remover, estilo, recarregar };
+}
+
+function SeletorEstilo({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <select aria-label="Estilo" className={sel} value={value} onChange={(e) => onChange(e.target.value)}>
+      <option value="feminino">Feminino</option><option value="masculino">Masculino</option><option value="outro">Outro</option>
+    </select>
+  );
+}
+
+/** Agency-only switch shown in the site editor's Publicação tab. */
+export function ChaveDemonstracao({ siteId }: { siteId: string }) {
+  const d = useItensDemo();
+  const item = d.lista.find((x) => x.site_id === siteId);
+  const [est, setEst] = useState("outro");
+  useEffect(() => { if (item) setEst(item.estilo); }, [item?.estilo]);
+  return (
+    <div className="space-y-2 rounded-xl border p-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="flex items-center gap-3 text-sm font-semibold">
+          <Switch aria-label="Mostrar na demonstração para cliente" disabled={d.carregando} checked={!!item} onCheckedChange={(v) => (v ? d.adicionar(siteId, est) : d.remover(siteId))} />
+          Mostrar na demonstração para cliente
+        </label>
+        <SeletorEstilo value={est} onChange={(v) => { setEst(v); if (item) d.estilo(item.id, v); }} />
+      </div>
+      <p className="text-xs text-muted-foreground">{d.lista.length}/{MAX_DEMO} sites na demonstração.</p>
+    </div>
+  );
+}
 
 /** Agency-only tab: controls the public /demonstracao page. */
 export function DemonstracaoAba() {
   const qc = useQueryClient();
   const cfg = useQuery({ queryKey: ["demo-cfg"], queryFn: async () => (await supabase.from("demonstracao").select("*").eq("id", 1).single()).data });
-  const itens = useQuery({ queryKey: ["demo-itens"], queryFn: async () => (await supabase.from("demonstracao_sites").select("*").order("ordem")).data ?? [] });
   const sites = useQuery({ queryKey: ["demo-sites"], queryFn: async () => (await supabase.from("sites").select("id,nome,nicho,tipo_card").order("nome")).data ?? [] });
+  const d = useItensDemo();
   const [f, setF] = useState<Cfg | null>(null);
-  const [novo, setNovo] = useState("");
   useEffect(() => { if (cfg.data) setF(cfg.data); }, [cfg.data]);
-  const recarregar = () => { qc.invalidateQueries({ queryKey: ["demo-itens"] }); qc.invalidateQueries({ queryKey: ["demonstracao"] }); };
-  const erro = (e: { message: string } | null) => { if (e) { toast.error(e.message); return true; } return false; };
 
   const salvar = async () => {
     if (!f) return;
     const { error } = await supabase.from("demonstracao").update({ ...f, whatsapp: f.whatsapp.replace(/\D/g, "") }).eq("id", 1);
-    if (!erro(error)) { toast.success("Demonstração salva"); qc.invalidateQueries({ queryKey: ["demo-cfg"] }); }
+    if (error) toast.error(error.message); else { toast.success("Demonstração salva"); qc.invalidateQueries({ queryKey: ["demo-cfg"] }); }
   };
-  const lista = itens.data ?? [];
-  const adicionar = async () => {
-    if (!novo) return;
-    const { error } = await supabase.from("demonstracao_sites").insert({ site_id: novo, ordem: (lista.at(-1)?.ordem ?? 0) + 1 });
-    if (!erro(error)) { setNovo(""); recarregar(); }
-  };
-  const trocar = async (id: string, site_id: string) => { if (!erro((await supabase.from("demonstracao_sites").update({ site_id }).eq("id", id)).error)) recarregar(); };
-  const estilo = async (id: string, v: string) => { if (!erro((await supabase.from("demonstracao_sites").update({ estilo: v }).eq("id", id)).error)) recarregar(); };
-  const remover = async (id: string) => { if (!erro((await supabase.from("demonstracao_sites").delete().eq("id", id)).error)) recarregar(); };
-  const mover = async (i: number, d: -1 | 1) => {
-    const a = lista[i], b = lista[i + d]; if (!a || !b) return;
+  const lista = d.lista;
+  const mover = async (i: number, dir: -1 | 1) => {
+    const a = lista[i], b = lista[i + dir]; if (!a || !b) return;
     await supabase.from("demonstracao_sites").update({ ordem: b.ordem }).eq("id", a.id);
-    await supabase.from("demonstracao_sites").update({ ordem: a.ordem === b.ordem ? a.ordem + d : a.ordem }).eq("id", b.id);
-    recarregar();
+    await supabase.from("demonstracao_sites").update({ ordem: a.ordem === b.ordem ? a.ordem + dir : a.ordem }).eq("id", b.id);
+    d.recarregar();
   };
-  const usados = new Set(lista.map((x) => x.site_id));
   const nome = (id: string) => sites.data?.find((s) => s.id === id);
-  const sel = "h-11 rounded-md border bg-background px-3";
+  const fora = (sites.data ?? []).filter((s) => !lista.some((x) => x.site_id === s.id));
 
   if (!f) return <p className="text-muted-foreground">Carregando…</p>;
   return (
@@ -65,35 +103,32 @@ export function DemonstracaoAba() {
         <Button onClick={salvar}>Salvar textos</Button>
       </section>
       <section className="space-y-4 rounded-2xl border bg-card p-6">
-        <h2 className="text-xl font-bold">Sites da demonstração ({lista.length}/6)</h2>
+        <h2 className="text-xl font-bold">Sites da demonstração ({lista.length}/{MAX_DEMO})</h2>
+        <p className="text-sm text-muted-foreground">Escolha de 1 a 10 sites para a demonstração. Os outros você acrescenta conforme for criando novos sites no Especialista.</p>
         <ol className="space-y-3">
           {lista.map((it, i) => (
             <li key={it.id} className="rounded-xl border p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="w-6 font-bold">{i + 1}</span>
-                <select aria-label="Site" className={`${sel} min-w-0 flex-1`} value={it.site_id} onChange={(e) => trocar(it.id, e.target.value)}>
-                  {(sites.data ?? []).filter((s) => s.id === it.site_id || !usados.has(s.id)).map((s) => <option key={s.id} value={s.id}>{s.nome}{s.tipo_card === "externo" ? " (externo)" : ""}</option>)}
-                </select>
-                <select aria-label="Estilo" className={sel} value={it.estilo} onChange={(e) => estilo(it.id, e.target.value)}>
-                  <option value="feminino">Feminino</option><option value="masculino">Masculino</option><option value="outro">Outro</option>
-                </select>
+                <span className="min-w-0 flex-1 font-semibold">{nome(it.site_id)?.nome}{nome(it.site_id)?.tipo_card === "externo" ? " (externo)" : ""}</span>
+                <SeletorEstilo value={it.estilo} onChange={(v) => d.estilo(it.id, v)} />
                 <Button size="icon" variant="outline" aria-label="Subir" disabled={i === 0} onClick={() => mover(i, -1)}><ArrowUp /></Button>
                 <Button size="icon" variant="outline" aria-label="Descer" disabled={i === lista.length - 1} onClick={() => mover(i, 1)}><ArrowDown /></Button>
-                <Button size="icon" variant="outline" aria-label="Tirar da demonstração" onClick={() => remover(it.id)}><Trash2 /></Button>
+                <Button variant="outline" onClick={() => d.remover(it.site_id)}>Remover da demonstração</Button>
               </div>
               <p className="ml-8 mt-1 text-xs text-muted-foreground">{nome(it.site_id)?.nicho}</p>
             </li>
           ))}
         </ol>
-        {lista.length < 6 && (
-          <div className="flex gap-2">
-            <select aria-label="Adicionar site" className={`${sel} min-w-0 flex-1`} value={novo} onChange={(e) => setNovo(e.target.value)}>
-              <option value="">Escolher site…</option>
-              {(sites.data ?? []).filter((s) => !usados.has(s.id)).map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
-            </select>
-            <Button onClick={adicionar} disabled={!novo}>Adicionar</Button>
-          </div>
-        )}
+        {fora.length > 0 && <h3 className="pt-2 font-bold">Outros sites</h3>}
+        <ul className="space-y-2">
+          {fora.map((s) => (
+            <li key={s.id} className="flex flex-wrap items-center gap-2 rounded-xl border p-3">
+              <span className="min-w-0 flex-1">{s.nome}{s.tipo_card === "externo" ? " (externo)" : ""}</span>
+              <Button onClick={() => d.adicionar(s.id)}>Adicionar à demonstração</Button>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

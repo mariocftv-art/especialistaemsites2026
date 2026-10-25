@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone, ChevronLeft } from "lucide-react";
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
+import { ChaveDemonstracao } from "@/components/painel/Demonstracao";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -280,6 +281,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             {!dono && <TabsContent value="donos"><Donos siteId={s.id} /></TabsContent>}
             {!dono && <TabsContent value="publicacao" className="space-y-4">
               <Bloco titulo="Publicação">
+                <ChaveDemonstracao siteId={s.id} />
                 <div><Label>Status</Label><div className="mt-1 flex flex-wrap gap-2">{([["rascunho", "Rascunho"], ["previa", "Prévia"], ["fechado", "Cliente fechado"]] as const).map(([v, l]) => <Button key={v} type="button" size="sm" variant={s.status === v ? "default" : "outline"} onClick={() => set({ status: v, mostrar_personalizador: v === "previa" ? true : v === "fechado" ? false : s.mostrar_personalizador })}>{l}</Button>)}</div>
                   <p className="mt-1 text-xs text-muted-foreground">Rascunho não aparece para o público.</p></div>
                 {campoSite("slug", "Endereço do site (/s/...)")}
