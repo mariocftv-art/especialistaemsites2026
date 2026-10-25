@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Copy, Send } from "lucide-react";
+import { Copy, Download, RotateCcw, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { useSites, miniatura } from "./Listas";
 import { useConfig, ENDERECO_PADRAO } from "./Configuracoes";
 import { erroNumero, linkDoSite, montarMensagem } from "@/lib/envio";
@@ -23,14 +24,29 @@ export function EnviarSite() {
   const link = site ? linkDoSite(site, base) : "";
   const modelo = (cfg?.mensagem_envio ?? "").trim();
   const texto = modelo ? montarMensagem(modelo, { nome: nome || "{nome}", link, agencia: cfg?.nome_agencia ?? "" }) : "";
+  // Per-send message: follows the template until edited; never saved to Configurações.
+  const [editada, setEditada] = useState<string | null>(null);
+  useEffect(() => { setEditada(null); }, [site?.id]);
+  const final = editada ?? texto;
   const errNum = erroNumero(numero);
-  const falta = !site ? "Selecione um site." : !nome.trim() ? "Digite o nome do cliente." : errNum || (!modelo ? "A mensagem padrão de envio está vazia. Preencha abaixo e salve." : "");
+  const falta = !site ? "Selecione um site." : !nome.trim() ? "Digite o nome do cliente." : errNum
+    || (!modelo ? "A mensagem padrão de envio está vazia. Preencha abaixo e salve." : !final.trim() ? "A mensagem deste envio está vazia." : "");
   const foto = site ? miniatura(site) : "";
+  const baixar = async () => {
+    if (!foto || !site) return;
+    try {
+      const r = await fetch(foto); if (!r.ok) throw new Error();
+      const blob = await r.blob();
+      const ext = (blob.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${site.slug}.${ext}`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    } catch { window.open(foto, "_blank", "noopener"); toast.message("A imagem abriu em outra aba. Salve por lá."); }
+  };
   const copiar = async (t: string, ok: string) => { try { await navigator.clipboard.writeText(t); toast.success(ok); } catch { toast.error("Não foi possível copiar"); } };
 
   return (
     <section className="max-w-xl overflow-hidden rounded-2xl border bg-card">
-      <div className="aspect-[16/7] w-full bg-muted">
+      <div className="aspect-video w-full bg-muted">
         {foto ? <img src={foto} alt={site?.nome} className="h-full w-full object-cover" />
           : <div className="grid h-full place-items-center p-4 text-center font-display text-2xl font-black">{site?.nome ?? "—"}</div>}
       </div>
@@ -48,15 +64,21 @@ export function EnviarSite() {
           <Input id="env-num" inputMode="numeric" className="mt-1 h-11" placeholder="5511999999999" maxLength={15} value={numero} onChange={(e) => setNumero(e.target.value.trim())} />
         </div>
         <div>
-          <Label>Prévia da mensagem</Label>
-          <p className="mt-1 whitespace-pre-wrap break-words rounded-lg border bg-background p-3 text-sm" data-testid="previa-msg">{texto || "Sem mensagem padrão de envio."}</p>
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor="env-msg">Mensagem deste envio</Label>
+            {editada !== null && <button type="button" className="inline-flex items-center gap-1 text-xs underline" onClick={() => setEditada(null)}><RotateCcw className="size-3" />Voltar ao modelo</button>}
+          </div>
+          <Textarea id="env-msg" rows={10} className="mt-1" maxLength={4000} placeholder="Sem mensagem padrão de envio." value={final} onChange={(e) => setEditada(e.target.value)} />
+          <p className="mt-1 text-xs text-muted-foreground">Mudar aqui vale só para este envio. O modelo em Configurações não muda.</p>
           <p className="mt-1 break-all text-xs text-muted-foreground">Link: {link}</p>
         </div>
+        <p className="rounded-lg bg-muted p-3 text-xs">Para mandar com imagem: baixe a imagem, envie no WhatsApp com a mensagem como legenda; ou cole a mensagem e espere aparecer a prévia do site antes de enviar.</p>
         {falta && <p className="text-sm text-destructive" role="alert">{falta}</p>}
         <div className="flex flex-wrap gap-2">
-          <Button disabled={!!falta} onClick={() => window.open(waLink(numero, texto), "_blank", "noopener")}><Send className="size-4" />Enviar pelo WhatsApp</Button>
+          <Button disabled={!!falta} onClick={() => window.open(waLink(numero, final), "_blank", "noopener")}><Send className="size-4" />Enviar pelo WhatsApp</Button>
           <Button variant="outline" disabled={!link} onClick={() => copiar(link, "Link copiado")}><Copy className="size-4" />Copiar link do site</Button>
-          <Button variant="outline" disabled={!!falta} onClick={() => copiar(texto, "Mensagem copiada")}><Copy className="size-4" />Copiar mensagem</Button>
+          <Button variant="outline" disabled={!foto} onClick={baixar}><Download className="size-4" />Baixar imagem do site</Button>
+          <Button variant="outline" disabled={!!falta} onClick={() => copiar(final, "Mensagem copiada")}><Copy className="size-4" />Copiar mensagem</Button>
         </div>
         <p className="text-xs text-muted-foreground">Enviar não muda o dono do site nem salva o cliente.</p>
       </div>
