@@ -28,5 +28,5 @@
 - [x] Bloco C3: demonstração sem saídas, botões de envio, página de vendas (testado)
 - [ ] Confeitaria Modelo — próximo bloco
 - [ ] Logo da águia da Link MR Store — arquivo não existe no projeto, aguarda envio
-- [ ] Faltam 3 sites prontos (e um feminino) para completar os 6 da demonstração
+- [x] Bloco F: fotos de exemplo da Confeitaria, demonstração premium, 8 testes (passaram)
 - [ ] Blocos D–I — aguardam aprovação e respostas (formato da mensagem, contagem no celular, Play Store, e-mails dos donos)
