@@ -21,6 +21,11 @@ import { DIAS_CURTOS, type Horarios } from "@/lib/site/horario";
 import { img, slugify, type Produto, type Site, type SiteBundle } from "@/lib/site/tipos";
 import type { Trio } from "@/lib/site/cores";
 
+function Moldura({ children, nome, dono }: { children: ReactNode; nome?: string; dono: boolean }) {
+  if (dono) return <MolduraDono nome={nome}>{children}</MolduraDono>;
+  return <Shell trilha={nome ? [{ rotulo: "Meus sites", aba: "meus" }, { rotulo: nome }] : undefined}>{children}</Shell>;
+}
+
 /** Shared site editor. `dono` hides agency-only fields (slug, domain, status, duplicates, owners). */
 const PAGS = ["Pix", "Dinheiro", "Cartão de crédito", "Cartão de débito"];
 const SECOES: [string, string, boolean][] = [
@@ -46,8 +51,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const melhorar = useServerFn(melhorarFoto);
 
   useEffect(() => { carregarBundle(id).then(setB).catch(() => toast.error("Não foi possível carregar o site")); }, [id]);
-  const Moldura = ({ children, nome }: { children: ReactNode; nome?: string }) => dono ? <MolduraDono nome={nome}>{children}</MolduraDono> : <Shell trilha={nome ? [{ rotulo: "Meus sites", aba: "meus" }, { rotulo: nome }] : undefined}>{children}</Shell>;
-  if (!b) return <Moldura><p className="p-8 text-muted-foreground">Carregando…</p></Moldura>;
+  if (!b) return <Moldura dono={dono}><p className="p-8 text-muted-foreground">Carregando…</p></Moldura>;
 
   const s = b.site;
   const set = (patch: Partial<Site>) => { setB({ ...b, site: { ...s, ...patch } }); setSujo(true); };
@@ -100,7 +104,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   );
 
   return (
-    <Moldura nome={s.nome}>
+    <Moldura dono={dono} nome={s.nome}>
       <div className="sticky top-16 z-20 border-b bg-card/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-2 px-4 py-2">
           {!dono && <Button asChild size="sm" variant="ghost"><Link to="/painel" search={{ aba: "meus" }}><ChevronLeft />Voltar</Link></Button>}
