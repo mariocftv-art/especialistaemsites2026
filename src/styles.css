@@ -329,7 +329,6 @@ html[data-tema="escuro"] {
   --demo-card: linear-gradient(160deg, color-mix(in oklab, var(--demo-gold) 7%, var(--demo-surface)), var(--demo-surface) 45%, color-mix(in oklab, var(--demo-bg) 60%, var(--demo-surface)));
   --demo-shadow: 0 30px 60px -25px oklch(0 0 0 / 0.75), 0 0 0 1px color-mix(in oklab, var(--demo-gold) 28%, transparent);
   --demo-shadow-hover: 0 40px 80px -25px oklch(0 0 0 / 0.85), 0 0 0 1px color-mix(in oklab, var(--demo-gold) 60%, transparent), 0 0 40px -10px color-mix(in oklab, var(--demo-gold) 35%, transparent);
-}
   --demo-on: oklch(0.16 0.015 60);
 }
 html:not([data-tema="escuro"]) {
