@@ -2,7 +2,8 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Copy, ExternalLink, Eye, Sparkles } from "lucide-react";
+import { Copy, ExternalLink, Eye } from "lucide-react";
+import logo from "@/assets/logo-link-mr-store.png.asset.json";
 import { demoQuery, mensagemDemo, type CardDemo, type Estilo } from "@/lib/demo.functions";
 import { waLink } from "@/lib/site/tipos";
 import { WhatsIcon } from "@/components/site/ui";
@@ -41,7 +42,7 @@ function Demonstracao() {
     <main className="min-h-screen overflow-x-clip bg-demo-bg text-demo-ink">
       <header className="relative px-5 pb-14 pt-10 md:pb-20 md:pt-16" style={{ backgroundImage: "var(--demo-glow)" }}>
         <div className="mx-auto max-w-5xl text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-demo-gold/40 px-4 py-1.5 text-sm font-semibold text-demo-gold"><Sparkles size={16} />Link MR Store</p>
+          <img src={logo.url} alt="Link MR Store" width={300} height={300} className="mx-auto h-36 w-36 object-contain md:h-48 md:w-48" />
           <h1 className="mt-6 font-display text-4xl font-black leading-[1.05] md:text-7xl">{data.titulo}</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-demo-soft md:text-xl">{data.subtitulo}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
