@@ -29,7 +29,7 @@ export function useSites() {
   });
 }
 
-function miniatura(s: { miniatura_url?: string | null; fotos?: { url: string; tipo: string }[]; logo_url: string | null; tipo_card: string; url_externa: string | null }) {
+export function miniatura(s: { miniatura_url?: string | null; fotos?: { url: string; tipo: string }[]; logo_url: string | null; tipo_card: string; url_externa: string | null }) {
   if (s.miniatura_url) return img(s.miniatura_url);
   const f = s.fotos?.find((x) => x.tipo === "hero") ?? s.fotos?.find((x) => x.tipo === "galeria");
   if (f) return img(f.url);
