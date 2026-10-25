@@ -9,8 +9,9 @@ import { Shell } from "@/components/painel/Comum";
 import { NovoSite } from "@/components/painel/NovoSite";
 import { AvisoEndereco, MeusSites, SitesProntos } from "@/components/painel/Listas";
 import { Configuracoes } from "@/components/painel/Configuracoes";
+import { DemonstracaoAba } from "@/components/painel/Demonstracao";
 
-const abas = ["novo", "meus", "prontos", "config"] as const;
+const abas = ["novo", "meus", "prontos", "demo", "config"] as const;
 
 export const Route = createFileRoute("/_authenticated/painel/")({
   validateSearch: (s) => z.object({ aba: z.enum(abas).optional() }).parse(s),
@@ -30,7 +31,7 @@ function Painel() {
   const { aba = "prontos" } = Route.useSearch();
   const nav = useNavigate({ from: "/painel/" });
   useEffect(() => { lembrarAba(aba); }, [aba]);
-  const nomes = { novo: "Novo site", meus: "Meus sites", prontos: "Sites prontos", config: "Configurações" } as const;
+  const nomes = { novo: "Novo site", meus: "Meus sites", prontos: "Sites prontos", demo: "Demonstração", config: "Configurações" } as const;
   return (
     <Shell trilha={[{ rotulo: nomes[aba] }]}>
       <main className="mx-auto max-w-7xl px-4 py-6">
@@ -43,11 +44,13 @@ function Painel() {
             <TabsTrigger value="novo" className="h-10 px-4">Novo site</TabsTrigger>
             <TabsTrigger value="meus" className="h-10 px-4">Meus sites</TabsTrigger>
             <TabsTrigger value="prontos" className="h-10 px-4">Sites prontos</TabsTrigger>
+            <TabsTrigger value="demo" className="h-10 px-4">Demonstração</TabsTrigger>
             <TabsTrigger value="config" className="h-10 px-4">Configurações</TabsTrigger>
           </TabsList>
           <TabsContent value="novo"><NovoSite /></TabsContent>
           <TabsContent value="meus"><MeusSites /></TabsContent>
           <TabsContent value="prontos"><SitesProntos /></TabsContent>
+          <TabsContent value="demo"><DemonstracaoAba /></TabsContent>
           <TabsContent value="config"><Configuracoes /></TabsContent>
         </Tabs>
       </main>
