@@ -288,3 +288,26 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
 
 /* Sales demo: everything that orders, buys or contacts the business is hidden. */
 .site-demo [data-pedido] { display: none !important; }
+
+/* Sales demo page (/demonstracao) */
+:root {
+  --demo-bg: oklch(0.17 0.02 265);
+  --demo-surface: oklch(0.22 0.025 265);
+  --demo-ink: oklch(0.97 0.01 85);
+  --demo-soft: oklch(0.78 0.02 85);
+  --demo-gold: oklch(0.8 0.13 80);
+  --demo-rose: oklch(0.72 0.14 10);
+  --demo-steel: oklch(0.68 0.08 240);
+  --demo-wa: oklch(0.68 0.17 150);
+  --demo-glow: radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, var(--demo-gold) 22%, transparent), transparent 70%);
+}
+@theme inline {
+  --color-demo-bg: var(--demo-bg);
+  --color-demo-surface: var(--demo-surface);
+  --color-demo-ink: var(--demo-ink);
+  --color-demo-soft: var(--demo-soft);
+  --color-demo-gold: var(--demo-gold);
+  --color-demo-rose: var(--demo-rose);
+  --color-demo-steel: var(--demo-steel);
+  --color-demo-wa: var(--demo-wa);
+}
