@@ -16,6 +16,8 @@ interface Ctx {
   checkoutAberto: boolean;
   abrirCheckout: (v: boolean) => void;
   preview: boolean;
+  /** Sales demo: browse only, ordering disabled. */
+  demo: boolean;
   alvo: ReturnType<typeof alvoPedido>;
   rotuloPedido: string;
 }
@@ -28,7 +30,7 @@ export function useSite() {
   return c;
 }
 
-export function SiteProvider({ bundle, children, preview = false, trioOverride }: { bundle: SiteBundle; children: ReactNode; preview?: boolean; trioOverride?: Trio }) {
+export function SiteProvider({ bundle, children, preview = false, trioOverride, demo = false }: { bundle: SiteBundle; children: ReactNode; preview?: boolean; trioOverride?: Trio; demo?: boolean }) {
   const { site, produtos } = bundle;
   const key = `${site.slug}:pedido-v1`;
   const [carrinho, setCarrinho] = useState<Carrinho>({});
@@ -46,7 +48,7 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride }
 
   // Load cart; drop removed/disabled/not-today items.
   useEffect(() => {
-    if (preview) return;
+    if (preview || demo) return;
     try {
       const raw = JSON.parse(localStorage.getItem(key) || "{}") as Carrinho;
       const validos: Carrinho = {};
@@ -56,7 +58,7 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride }
       }
       setCarrinho(validos);
     } catch { /* ignore */ }
-  }, [key, produtos, site, preview, alvo.dia]);
+  }, [key, produtos, site, preview, demo, alvo.dia]);
 
   const persist = useCallback((c: Carrinho) => {
     if (!preview) try { localStorage.setItem(key, JSON.stringify(c)); } catch { /* ignore */ }
@@ -77,9 +79,9 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride }
   const calc = useMemo(() => calcular(carrinho, produtos), [carrinho, produtos]);
 
   const value: Ctx = {
-    bundle, carrinho, setQtd, limpar, calc,
+    bundle, carrinho, setQtd: demo ? () => {} : setQtd, limpar, calc,
     trio: trioOverride ?? trioVisitante ?? trioOriginal, setTrio, trioOriginal,
-    checkoutAberto, abrirCheckout, preview, alvo,
+    checkoutAberto: demo ? false : checkoutAberto, abrirCheckout: demo ? () => {} : abrirCheckout, preview, demo, alvo,
     rotuloPedido: site.tipo === "agendamento" ? "Agendar" : alvo.encomenda ? `Encomendar para ${alvo.rotulo}` : "Fazer pedido",
   };
   return <SiteCtx.Provider value={value}>{children}</SiteCtx.Provider>;

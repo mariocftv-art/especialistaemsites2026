@@ -43,7 +43,7 @@ export function Estrelas({ n = 5, size = 16 }: { n?: number; size?: number }) {
 
 export function Quantidade({ valor, onChange, nome, disabled }: { valor: number; onChange: (v: number) => void; nome: string; disabled?: boolean }) {
   return (
-    <div className="inline-flex items-center gap-1 rounded-xl border border-s-line bg-s-bg p-1">
+    <div data-pedido className="inline-flex items-center gap-1 rounded-xl border border-s-line bg-s-bg p-1">
       <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-s-surface disabled:opacity-40" aria-label={`Diminuir ${nome}`} disabled={disabled || valor <= 0} onClick={(e) => { e.stopPropagation(); onChange(valor - 1); }}>
         <Minus size={16} />
       </button>
