@@ -12,7 +12,7 @@ import { fontsHref, getModelo } from "@/lib/site/modelos";
 import { brl, waLink, type SiteBundle } from "@/lib/site/tipos";
 
 function Raiz({ children }: { children: ReactNode }) {
-  const { bundle, trio } = useSite();
+  const { bundle, trio, demo } = useSite();
   const s = bundle.site;
   const m = getModelo(s.modelo_visual);
   const ft = s.fonte_titulo || m.titulo;
@@ -24,7 +24,7 @@ function Raiz({ children }: { children: ReactNode }) {
     "--f-text": `"${fx}", system-ui, sans-serif`,
   } as React.CSSProperties;
   return (
-    <div className="site" style={style}>
+    <div className={demo ? "site site-demo" : "site"} style={style}>
       <link rel="stylesheet" href={fontsHref(ft, m.tituloPeso, fx)} precedence="default" />
       {children}
     </div>
@@ -93,10 +93,11 @@ function NovaVersao() {
 }
 
 export function Vitrine() {
+  const { demo } = useSite();
   return (
     <>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-c1 focus:px-4 focus:py-2 focus:text-on-c1">Pular para o conteúdo</a>
-      <SeloPrevia />
+      {!demo && <SeloPrevia />}
       <Cabecalho />
       <main id="conteudo">
         <Hero />
@@ -112,17 +113,14 @@ export function Vitrine() {
         <ChamadaFinal />
       </main>
       <Rodape />
-      <Flutuantes />
-      <Checkout />
-      <NovaVersao />
-      <BannerInstalar />
+      {demo ? <BarraApp /> : <><Flutuantes /><Checkout /><NovaVersao /><BannerInstalar /></>}
     </>
   );
 }
 
-export function SiteView({ bundle, preview, trio, children }: { bundle: SiteBundle; preview?: boolean; trio?: Trio; children?: ReactNode }) {
+export function SiteView({ bundle, preview, trio, demo, children }: { bundle: SiteBundle; preview?: boolean; trio?: Trio; demo?: boolean; children?: ReactNode }) {
   return (
-    <SiteProvider bundle={bundle} preview={preview} trioOverride={trio}>
+    <SiteProvider bundle={bundle} preview={preview} trioOverride={trio} demo={demo}>
       <Raiz>{children ?? <Vitrine />}</Raiz>
     </SiteProvider>
   );

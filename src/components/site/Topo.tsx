@@ -248,7 +248,7 @@ export function Hero() {
       {texto && <p className={`mt-6 text-lg md:text-xl ${claro ? "text-white/90" : "text-s-soft"}`}>{texto}</p>}
       <div className={`mt-8 flex flex-wrap gap-3 ${centro ? "justify-center" : ""}`}>
         <button data-pedido className="sbtn" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar horário" : rotuloPedido}</button>
-        <a className="sbtn sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />Falar no WhatsApp</a>
+        <a data-pedido className="sbtn sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />Falar no WhatsApp</a>
       </div>
       {Number(s.total_avaliacoes) > 0 && (
         <p className={`mt-6 flex items-center gap-2 text-sm ${centro ? "justify-center" : ""} ${claro ? "text-white/90" : ""}`}>
@@ -337,7 +337,8 @@ export function Hero() {
 }
 
 export function LinkEncomenda({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  const { bundle } = useSite();
+  const { bundle, demo } = useSite();
+  if (demo) return null;
   if (bundle.naRaiz) return <Link to="/encomenda" className={className}>{children}</Link>;
   return <Link to="/s/$slug/encomenda" params={{ slug: bundle.site.slug }} className={className}>{children}</Link>;
 }

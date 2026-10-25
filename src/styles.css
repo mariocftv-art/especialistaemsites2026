@@ -285,3 +285,6 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
   .site .tilt { transform: none !important; rotate: none; translate: none; }
   .site footer { padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
 }
+
+/* Sales demo: everything that orders, buys or contacts the business is hidden. */
+.site-demo [data-pedido] { display: none !important; }
