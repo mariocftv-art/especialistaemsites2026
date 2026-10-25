@@ -13,7 +13,7 @@ export function temaInicial(): "claro" | "escuro" {
   const h = new Date().getHours();
   return h >= 19 || h < 7 ? "escuro" : "claro";
 }
-export const SCRIPT_TEMA = `(function(){document.documentElement.dataset.tema=(${temaInicial.toString().replace(/CHAVE_TEMA/g, JSON.stringify("especialista:tema"))})()})();`;
+export const SCRIPT_TEMA = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("especialista:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){try{if(matchMedia("(prefers-color-scheme: dark)").matches)t="escuro";else if(matchMedia("(prefers-color-scheme: light)").matches)t="claro"}catch(e){}}if(!t){var h=new Date().getHours();t=h>=19||h<7?"escuro":"claro"}d.dataset.tema=t})();`;
 
 /** Shared head() for a client site, used by /s/:slug and by the client's own domain. */
 export function headDoSite(b: SiteBundle & { origem: string }, chaveTema: string) {
