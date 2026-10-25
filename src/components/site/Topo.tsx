@@ -114,7 +114,7 @@ function Relogio() {
 }
 
 export function Cabecalho() {
-  const { bundle, abrirCheckout, preview, rotuloPedido } = useSite();
+  const { bundle, abrirCheckout, preview, rotuloPedido, demo } = useSite();
   const s = bundle.site;
   const { tema, alternar } = useTema(s.slug);
   const inst = useInstalar();
@@ -144,7 +144,7 @@ export function Cabecalho() {
   const links = [
     ["#catalogo", ag ? "Serviços" : "Cardápio"], ["#como-funciona", "Como funciona"], ["#sobre", "Sobre"],
     ["#avaliacoes", "Avaliações"], ["#localizacao", "Como chegar"],
-  ].filter(([h]) => h !== "#avaliacoes" || bundle.avaliacoes.length > 0);
+  ].filter(([h]) => (h !== "#avaliacoes" || bundle.avaliacoes.length > 0) && (h !== "#localizacao" || !demo));
   return (
     <header data-oculto={oculto} className={`cab-app ${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 md:h-16">
