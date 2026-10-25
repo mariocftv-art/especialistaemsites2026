@@ -24,4 +24,7 @@
 - [x] Bloco A: dono por site, regras por site, histórico com gatilhos (testado)
 - [x] Bloco B: painel do cliente em /s/:slug/painel, donos só pela agência (testado)
 - [ ] Mensagem de agradecimento editável pelo dono — fica para o bloco da tela de agradecimento
-- [ ] Blocos C–I — aguardam aprovação e respostas (formato da mensagem, contagem no celular, Play Store, e-mails dos donos)
+- [x] Bloco C: demonstração pública /demonstracao + aba Demonstração (testado)
+- [ ] Logo da águia da Link MR Store — arquivo não existe no projeto, aguarda envio
+- [ ] Faltam 3 sites prontos (e um feminino) para completar os 6 da demonstração
+- [ ] Blocos D–I — aguardam aprovação e respostas (formato da mensagem, contagem no celular, Play Store, e-mails dos donos)
