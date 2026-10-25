@@ -30,7 +30,7 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
   if (!d) return null;
   const base = { ativa: d.ativa, titulo: d.titulo, subtitulo: d.subtitulo, assinatura: d.assinatura, texto_valores: d.texto_valores, texto_planos: d.texto_planos, whatsapp: d.whatsapp };
   if (!d.ativa) return { ...base, cards: [] };
-  const { data: itens } = await sb.from("demonstracao_sites").select("id,site_id,ordem,estilo").order("ordem").limit(6);
+  const { data: itens } = await sb.from("demonstracao_sites").select("id,site_id,ordem,estilo").order("ordem").limit(10);
   const ids = (itens ?? []).map((i) => i.site_id);
   if (!ids.length) return { ...base, cards: [] };
   // Only sites the agency put in the demo; external cards are not readable by anon, so use the server client here.
