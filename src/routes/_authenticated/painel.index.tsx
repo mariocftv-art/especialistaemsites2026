@@ -10,6 +10,7 @@ import { NovoSite } from "@/components/painel/NovoSite";
 import { AvisoEndereco, MeusSites, SitesProntos } from "@/components/painel/Listas";
 import { Configuracoes } from "@/components/painel/Configuracoes";
 import { DemonstracaoAba } from "@/components/painel/Demonstracao";
+import { EnviarSite } from "@/components/painel/EnviarSite";
 
 const abas = ["novo", "meus", "prontos", "demo", "config"] as const;
 
@@ -51,7 +52,7 @@ function Painel() {
           <TabsContent value="meus"><MeusSites /></TabsContent>
           <TabsContent value="prontos"><SitesProntos /></TabsContent>
           <TabsContent value="demo"><DemonstracaoAba /></TabsContent>
-          <TabsContent value="config"><Configuracoes /></TabsContent>
+          <TabsContent value="config" className="space-y-6"><EnviarSite /><Configuracoes /></TabsContent>
         </Tabs>
       </main>
     </Shell>
