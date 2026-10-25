@@ -76,6 +76,68 @@ export type Database = {
         }
         Relationships: []
       }
+      demonstracao: {
+        Row: {
+          assinatura: string
+          ativa: boolean
+          id: number
+          subtitulo: string
+          texto_planos: string
+          texto_valores: string
+          titulo: string
+          whatsapp: string
+        }
+        Insert: {
+          assinatura?: string
+          ativa?: boolean
+          id?: number
+          subtitulo?: string
+          texto_planos?: string
+          texto_valores?: string
+          titulo?: string
+          whatsapp?: string
+        }
+        Update: {
+          assinatura?: string
+          ativa?: boolean
+          id?: number
+          subtitulo?: string
+          texto_planos?: string
+          texto_valores?: string
+          titulo?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      demonstracao_sites: {
+        Row: {
+          estilo: string
+          id: string
+          ordem: number
+          site_id: string
+        }
+        Insert: {
+          estilo?: string
+          id?: string
+          ordem?: number
+          site_id: string
+        }
+        Update: {
+          estilo?: string
+          id?: string
+          ordem?: number
+          site_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demonstracao_sites_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: true
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fotos: {
         Row: {
           id: string

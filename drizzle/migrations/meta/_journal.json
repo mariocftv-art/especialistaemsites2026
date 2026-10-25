@@ -50,6 +50,13 @@
       "when": 1792943849765,
       "tag": "0006_bloco_b_donos_so_agencia",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792944913982,
+      "tag": "0007_bloco_c_demonstracao",
+      "breakpoints": true
     }
   ]
 }
