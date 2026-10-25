@@ -33,9 +33,11 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
   const { data: itens } = await sb.from("demonstracao_sites").select("id,site_id,ordem,estilo").order("ordem").limit(6);
   const ids = (itens ?? []).map((i) => i.site_id);
   if (!ids.length) return { ...base, cards: [] };
+  // Only sites the agency put in the demo; external cards are not readable by anon, so use the server client here.
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const [{ data: sites }, { data: fotos }] = await Promise.all([
-    sb.from("sites").select("id,nome,nicho,logo_url,miniatura_url,tipo_card,url_externa").in("id", ids),
-    sb.from("fotos").select("site_id,url,tipo,ordem").in("site_id", ids).order("ordem"),
+    supabaseAdmin.from("sites").select("id,nome,nicho,logo_url,miniatura_url,tipo_card,url_externa").in("id", ids),
+    supabaseAdmin.from("fotos").select("site_id,url,tipo,ordem").in("site_id", ids).order("ordem"),
   ]);
   const cards: CardDemo[] = [];
   for (const i of itens ?? []) {
