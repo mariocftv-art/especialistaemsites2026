@@ -13,3 +13,5 @@
 - Authentication password fields share PasswordInput so visibility toggles remain consistent without changing the entered value.
 - Site ownership: agency = user_roles admin with site_id NULL; client owner = role 'dono' with site_id. All per-site write policies use pode_editar_site(site_id); protected site fields are locked by trigger travar_campos_site. Why: one engine, many client panels.
 - Change log comes from trigger registrar_historico on every content table into public.historico; never log from app code. Why: the Thaty project had the function but no triggers.
+- Owner management (add/remove/transfer) is agency-only via RPCs adicionar_dono/remover_dono/trocar_dono; new accounts are created by server fn garantirConta. Why: an owner must never remove the agency or change owners.
+- One shared editor (src/components/painel/EditorSite.tsx) serves /painel/site/$id (agency) and /s/$slug/painel (owner, `dono` mode hides agency-only fields). Why: no duplicated editors.
