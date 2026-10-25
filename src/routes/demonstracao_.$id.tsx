@@ -25,7 +25,7 @@ function VerDemo() {
   const { data } = useSuspenseQuery(siteDemoQuery(id));
   const [modo, setModo] = useState<"auto" | "celular" | "computador">("auto");
   if (quadro) return <SiteView bundle={data} demo />;
-  const btn = (m: typeof modo) => `inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${modo === m ? "bg-demo-gold text-demo-bg" : "text-demo-soft"}`;
+  const btn = (m: typeof modo) => `inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${modo === m ? "bg-demo-gold text-demo-on" : "text-demo-soft"}`;
   return (
     <div className="min-h-screen overflow-x-clip bg-demo-bg">
       <div role="status" className="sticky top-0 z-[120] border-b border-demo-gold/30 bg-demo-bg/95 px-3 py-2 text-demo-ink backdrop-blur">
@@ -39,7 +39,7 @@ function VerDemo() {
               <button className={btn("celular")} aria-pressed={modo === "celular"} onClick={() => setModo(modo === "celular" ? "auto" : "celular")}><Smartphone size={15} />Celular</button>
               <button className={btn("computador")} aria-pressed={modo === "computador"} onClick={() => setModo(modo === "computador" ? "auto" : "computador")}><Monitor size={15} />Computador</button>
             </div>
-            <a href={waLink(data.whatsappAgencia, mensagemDemo(data.nome))} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-wa px-4 text-sm font-bold text-demo-bg"><WhatsIcon size={18} />Quero um site assim</a>
+            <a href={waLink(data.whatsappAgencia, mensagemDemo(data.nome))} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-wa px-4 text-sm font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
           </div>
         </div>
       </div>
