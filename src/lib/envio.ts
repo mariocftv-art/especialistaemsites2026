@@ -6,10 +6,13 @@ export function linkDoSite(s: { slug: string; tipo_card: string; url_externa: st
 }
 
 export function montarMensagem(modelo: string, v: { nome: string; link: string; agencia: string }) {
-  return modelo
+  const t = modelo
     .replace(/\{\{?\s*nome\s*\}?\}/g, v.nome.trim())
     .replace(/\{\{?\s*link\s*\}?\}/g, v.link)
-    .replace(/\{\{?\s*agencia\s*\}?\}/g, v.agencia.trim());
+    .replace(/\{\{?\s*agencia\s*\}?\}/g, v.agencia.trim())
+    .replace(/\[\s*colocar link[^\]]*\]/gi, v.link);
+  // Never send without the site link.
+  return v.link && !t.includes(v.link) ? `${t}\n\n👉 ${v.link}` : t;
 }
 
 /** Returns an error message, or "" when the number is valid (digits only, with country code). */
