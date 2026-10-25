@@ -460,6 +460,10 @@ export type Database = {
         Args: { _site_id: string; _user_id: string }
         Returns: string
       }
+      trocar_dono: {
+        Args: { _email: string; _site_id: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "user" | "dono"
