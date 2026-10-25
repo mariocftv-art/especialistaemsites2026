@@ -29,4 +29,7 @@
 - [ ] Confeitaria Modelo — próximo bloco
 - [ ] Logo da águia da Link MR Store — arquivo não existe no projeto, aguarda envio
 - [x] Bloco F: fotos de exemplo da Confeitaria, demonstração premium, 8 testes (passaram)
+- [x] Bloco H + H2: enviar site para cliente (Configurações), testado na tela
+- [x] Demonstração: Confeitaria em 1º
+- [ ] Bloco G — próximo
 - [ ] Blocos D–I — aguardam aprovação e respostas (formato da mensagem, contagem no celular, Play Store, e-mails dos donos)
