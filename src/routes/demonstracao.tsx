@@ -53,13 +53,14 @@ function Demonstracao() {
     <main className="min-h-screen overflow-x-clip bg-demo-bg text-demo-ink">
       <header className="relative px-5 pb-14 pt-10 md:pb-20 md:pt-16" style={{ backgroundImage: "var(--demo-glow)" }}>
         <div className="mx-auto max-w-5xl text-center">
-          <img src={logo.url} alt="Link MR Store" width={300} height={300} className="mx-auto h-36 w-36 object-contain md:h-48 md:w-48" />
-          <h1 className="mt-6 font-display text-4xl font-black leading-[1.05] md:text-7xl">{data.titulo}</h1>
+          <img src={logo.url} alt="Link MR Store" width={300} height={300} className="mx-auto h-36 w-36 object-contain drop-shadow-[0_10px_30px_color-mix(in_oklab,var(--demo-gold)_45%,transparent)] md:h-48 md:w-48" />
+          <div className="demo-linha mx-auto mt-6 w-40" />
+          <h1 className="mt-6 font-display text-4xl font-black leading-[1.05] md:text-7xl"><span className="demo-ouro">{data.titulo}</span></h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-demo-soft md:text-xl">{data.subtitulo}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <button onClick={copiar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-ink/25 px-6 font-semibold hover:bg-demo-surface"><Copy size={18} />Copiar link da demonstração</button>
+            <button onClick={copiar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-gold/40 px-6 font-semibold hover:bg-demo-surface"><Copy size={18} />Copiar link da demonstração</button>
             <button onClick={compartilhar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-6 font-bold text-demo-bg"><WhatsIcon size={20} />Compartilhar no WhatsApp</button>
-            <a href={quero} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-gold px-6 font-bold text-demo-bg">Quero um site assim para o meu negócio</a>
+            <a href={quero} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 demo-btn-ouro rounded-full px-6 font-bold text-demo-bg">Quero um site assim para o meu negócio</a>
           </div>
         </div>
       </header>
@@ -72,7 +73,7 @@ function Demonstracao() {
 
       {temValores && (
         <section className="mx-auto max-w-3xl px-5 pb-16">
-          <div className="rounded-3xl border border-demo-gold/30 bg-demo-surface p-6 md:p-10">
+          <div className="demo-card rounded-3xl p-6 md:p-10">
             <h2 className="font-display text-3xl font-black">Valores e planos</h2>
             {data.texto_valores.trim() && <p className="mt-4 whitespace-pre-line text-demo-soft">{data.texto_valores}</p>}
             {data.texto_planos.trim() && <p className="mt-4 whitespace-pre-line text-demo-soft">{data.texto_planos}</p>}
@@ -84,7 +85,7 @@ function Demonstracao() {
         <h2 className={H2}>{data.titulo_vantagens}</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {VANTAGENS.map(([I, t, d]) => (
-            <div key={t} className="rounded-3xl bg-demo-surface p-6 ring-1 ring-demo-ink/10"><I className="text-demo-gold" size={28} /><h3 className="mt-4 text-xl font-bold">{t}</h3><p className="mt-2 text-demo-soft">{d}</p></div>
+            <div key={t} className="demo-card rounded-3xl p-6"><I className="text-demo-gold" size={28} /><h3 className="mt-4 text-xl font-bold">{t}</h3><p className="mt-2 text-demo-soft">{d}</p></div>
           ))}
         </div>
       </section>
@@ -92,25 +93,25 @@ function Demonstracao() {
         <h2 className={H2}>{data.titulo_como}</h2>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PASSOS.map(([t, d], i) => (
-            <li key={t} className="rounded-3xl border border-demo-gold/30 p-6"><span className="grid h-10 w-10 place-items-center rounded-full bg-demo-gold font-black text-demo-bg">{i + 1}</span><h3 className="mt-4 text-xl font-bold">{t}</h3><p className="mt-2 text-demo-soft">{d}</p></li>
+            <li key={t} className="demo-card rounded-3xl p-6"><span className="demo-btn-ouro grid h-10 w-10 place-items-center rounded-full font-black text-demo-bg">{i + 1}</span><h3 className="mt-4 text-xl font-bold">{t}</h3><p className="mt-2 text-demo-soft">{d}</p></li>
           ))}
         </ol>
       </section>
       <section className="mx-auto max-w-3xl px-5 pb-16">
         <h2 className={H2}>{data.titulo_inclui}</h2>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-          {INCLUI.map((x) => <li key={x} className="flex items-start gap-3 rounded-2xl bg-demo-surface p-4"><Check className="mt-0.5 shrink-0 text-demo-wa" size={20} />{x}</li>)}
+          {INCLUI.map((x) => <li key={x} className="flex items-start gap-3 rounded-2xl bg-demo-surface p-4 ring-1 ring-demo-gold/20"><Check className="mt-0.5 shrink-0 text-demo-wa" size={20} />{x}</li>)}
         </ul>
       </section>
       <section className="px-5 pb-16">
-        <div className="mx-auto max-w-4xl rounded-3xl bg-demo-surface p-8 text-center ring-1 ring-demo-gold/40 md:p-14" style={{ backgroundImage: "var(--demo-glow)" }}>
+        <div className="mx-auto max-w-4xl demo-card rounded-3xl p-8 text-center md:p-14" style={{ backgroundImage: "var(--demo-glow)" }}>
           <h2 className="font-display text-3xl font-black md:text-5xl">{data.titulo_final}</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-demo-soft">Escolha um modelo acima ou chame agora no WhatsApp e peça o seu.</p>
           <a href={quero} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-8 font-bold text-demo-bg"><WhatsIcon size={20} />Quero o meu site</a>
         </div>
       </section>
 
-      <footer className="border-t border-demo-ink/10 px-5 py-8 text-center text-sm text-demo-soft">{data.assinatura}</footer>
+      <footer className="border-t border-demo-gold/20 px-5 py-8 text-center text-sm text-demo-soft">{data.assinatura}</footer>
     </main>
   );
 }
@@ -118,13 +119,15 @@ function Demonstracao() {
 function Cartao({ c, wa, temValores, consultar, valores, planos }: { c: CardDemo; wa: string; temValores: boolean; consultar: string; valores: string; planos: string }) {
   const resumo = (valores.trim() || planos.trim()).split("\n")[0];
   return (
-    <article className="flex flex-col overflow-hidden rounded-3xl bg-demo-surface shadow-2xl ring-1 ring-demo-ink/10">
+    <article className="demo-card group flex flex-col overflow-hidden rounded-3xl">
       <div className="relative aspect-[4/3] bg-demo-bg">
         {c.capa
-          ? <img src={c.capa} alt={`Capa do site ${c.nome}`} loading="lazy" className="h-full w-full object-cover" />
+          ? <img src={c.capa} alt={`Capa do site ${c.nome}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           : <div className="grid h-full place-items-center font-display text-3xl font-black text-demo-gold">{c.nome}</div>}
         {c.externo && <span className="absolute right-3 top-3 rounded-full bg-demo-bg/85 px-3 py-1 text-xs font-semibold">Site externo</span>}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-demo-surface to-transparent" />
       </div>
+      <div className="demo-linha" />
       <div className="flex flex-1 flex-col p-5">
         <h2 className="font-display text-2xl font-black leading-tight">{c.nome}</h2>
         <p className="mt-1 text-demo-soft">{c.nicho}</p>
