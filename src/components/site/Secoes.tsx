@@ -296,10 +296,10 @@ export function Sobre() {
   const difs = (bundle.textos.diferenciais ?? "").split("\n").filter(Boolean).map((l) => l.split("|"));
   const oficina = /oficina|mec[aâ]n|auto ?center|funilar|borrachar|autope|el[eé]trica auto/i.test(`${s.nicho} ${s.nome}`);
   const nums = [
-    [bundle.textos.anos || "5", "anos de casa"],
-    [bundle.textos.clientes || `${s.total_avaliacoes}+`, "clientes atendidos"],
-    [String(s.nota_google ?? 5).replace(".", ","), "nota no Google"],
-  ];
+    [bundle.textos.anos || (Number(s.total_avaliacoes) > 0 ? "5" : ""), "anos de casa"],
+    [bundle.textos.clientes || (Number(s.total_avaliacoes) > 0 ? `${s.total_avaliacoes}+` : ""), "clientes atendidos"],
+    [Number(s.total_avaliacoes) > 0 ? String(s.nota_google ?? 5).replace(".", ",") : "", "nota no Google"],
+  ].filter(([v]) => v); // never show invented numbers
   return (
     <Secao id="sobre" titulo={bundle.textos.titulo_sobre || "Nossa história"}>
       <div className="grid items-center gap-10 md:grid-cols-2">
@@ -307,7 +307,7 @@ export function Sobre() {
         <div>
           <p className="text-lg leading-relaxed">{bundle.textos.sobre || s.descricao}</p>
           {s.frase_marca && <blockquote className="mt-6 border-l-4 border-c3 pl-4 font-title text-2xl italic">“{s.frase_marca}”</blockquote>}
-          <dl className="mt-8 grid grid-cols-3 gap-3">
+          {nums.length > 0 && <dl className="mt-8 grid grid-cols-3 gap-3">
             {nums.map(([v, l]) => (
               <div key={l} className="scard p-4 text-center">
                 <dt className="sr-only">{l}</dt>
@@ -315,7 +315,7 @@ export function Sobre() {
                 <dd className="text-xs text-s-soft">{l}</dd>
               </div>
             ))}
-          </dl>
+          </dl>}
         </div>
       </div>
       {difs.length > 0 && (

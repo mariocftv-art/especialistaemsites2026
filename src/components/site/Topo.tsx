@@ -6,16 +6,19 @@ import { Estrelas, WhatsIcon } from "./ui";
 import { img, iniciais, waLink } from "@/lib/site/tipos";
 import { formatarDataHora, statusAberto, type Horarios } from "@/lib/site/horario";
 import { getModelo } from "@/lib/site/modelos";
+import { CHAVE_TEMA, temaInicial } from "@/lib/site/head";
 
-export function useTema(slug: string) {
+export function useTema(_slug?: string) {
   const [tema, setTema] = useState<"claro" | "escuro">("claro");
   useEffect(() => {
-    setTema((document.documentElement.dataset.tema as "claro" | "escuro") || "claro");
+    const d = document.documentElement;
+    if (d.dataset.tema !== "claro" && d.dataset.tema !== "escuro") d.dataset.tema = temaInicial();
+    setTema(d.dataset.tema as "claro" | "escuro");
   }, []);
   const alternar = () => {
     const n = tema === "escuro" ? "claro" : "escuro";
     document.documentElement.dataset.tema = n;
-    try { localStorage.setItem(`${slug}:tema`, n); } catch { /* ignore */ }
+    try { localStorage.setItem(CHAVE_TEMA, n); } catch { /* ignore */ }
     setTema(n);
   };
   return { tema, alternar };
@@ -141,7 +144,7 @@ export function Cabecalho() {
   const links = [
     ["#catalogo", ag ? "Serviços" : "Cardápio"], ["#como-funciona", "Como funciona"], ["#sobre", "Sobre"],
     ["#avaliacoes", "Avaliações"], ["#localizacao", "Como chegar"],
-  ];
+  ].filter(([h]) => h !== "#avaliacoes" || bundle.avaliacoes.length > 0);
   return (
     <header data-oculto={oculto} className={`cab-app ${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 md:h-16">
