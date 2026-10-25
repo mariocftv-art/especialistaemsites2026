@@ -1,0 +1,326 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
+import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone, ChevronLeft } from "lucide-react";
+import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
+import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { SiteView } from "@/components/site/SiteView";
+import { FerramentasCores } from "@/components/site/Personalizador";
+import { carregarBundle, enviarArquivo, salvarBundle } from "@/lib/admin";
+import { melhorarFoto, reescreverTexto } from "@/lib/ai.functions";
+import { MODELOS, getModelo } from "@/lib/site/modelos";
+import { DIAS_CURTOS, type Horarios } from "@/lib/site/horario";
+import { img, slugify, type Produto, type Site, type SiteBundle } from "@/lib/site/tipos";
+import type { Trio } from "@/lib/site/cores";
+
+function Moldura({ children, nome, dono }: { children: ReactNode; nome?: string; dono: boolean }) {
+  if (dono) return <MolduraDono nome={nome}>{children}</MolduraDono>;
+  return <Shell trilha={nome ? [{ rotulo: "Meus sites", aba: "meus" }, { rotulo: nome }] : undefined}>{children}</Shell>;
+}
+
+/** Shared site editor. `dono` hides agency-only fields (slug, domain, status, duplicates, owners). */
+const PAGS = ["Pix", "Dinheiro", "Cartão de crédito", "Cartão de débito"];
+const SECOES: [string, string, boolean][] = [
+  ["titulo_catalogo", "Título do catálogo", false], ["sub_catalogo", "Subtítulo do catálogo", false],
+  ["titulo_como", "Título Como funciona", false], ["titulo_sobre", "Título Sobre", false], ["sobre", "Texto Sobre", true],
+  ["diferenciais", "Diferenciais (uma linha por item: Título|texto)", true], ["anos", "Anos de casa", false], ["clientes", "Clientes atendidos", false],
+  ["titulo_galeria", "Título Galeria", false], ["titulo_avaliacoes", "Título Avaliações", false], ["titulo_local", "Título Localização", false],
+  ["titulo_faq", "Título Perguntas", false], ["titulo_final", "Título da chamada final", false], ["texto_final", "Texto da chamada final", true],
+];
+
+function Bloco({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return <section className="space-y-4 rounded-2xl border bg-card p-5"><h2 className="font-display text-lg font-bold">{titulo}</h2>{children}</section>;
+}
+
+export function EditorSite({ id, dono = false }: { id: string; dono?: boolean }) {
+  const [b, setB] = useState<SiteBundle | null>(null);
+  const [salvando, setSalvando] = useState(false);
+  const [sujo, setSujo] = useState(false);
+  const [disp, setDisp] = useState<"desk" | "mob">("desk");
+  const [ia, setIa] = useState<string | null>(null);
+  const [arrastando, setArrastando] = useState<number | null>(null);
+  const reescrever = useServerFn(reescreverTexto);
+  const melhorar = useServerFn(melhorarFoto);
+
+  useEffect(() => { carregarBundle(id).then(setB).catch(() => toast.error("Não foi possível carregar o site")); }, [id]);
+  if (!b) return <Moldura dono={dono}><p className="p-8 text-muted-foreground">Carregando…</p></Moldura>;
+
+  const s = b.site;
+  const set = (patch: Partial<Site>) => { setB({ ...b, site: { ...s, ...patch } }); setSujo(true); };
+  const setProdutos = (produtos: Produto[]) => { setB({ ...b, produtos }); setSujo(true); };
+  const setTexto = (k: string, v: string) => { setB({ ...b, textos: { ...b.textos, [k]: v } }); setSujo(true); };
+  const trio: Trio = { c1: s.cor_principal ?? "#C0261E", c2: s.cor_fundo_escuro ?? "#2B1110", c3: s.cor_destaque ?? "#F0B429" };
+  const m = getModelo(s.modelo_visual);
+  const enviar = (f: File) => enviarArquivo(f, s.id);
+
+  const salvar = async () => {
+    setSalvando(true);
+    try { await salvarBundle({ ...b, site: { ...s, slug: slugify(s.slug) || s.slug } }); setSujo(false); toast.success("Alterações salvas"); }
+    catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao salvar"); }
+    finally { setSalvando(false); }
+  };
+
+  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length });
+  const upd = (i: number, patch: Partial<Produto>) => setProdutos(b.produtos.map((p, k) => (k === i ? { ...p, ...patch } : p)));
+
+  const fotosDo = (tipo: string): Arquivo[] => b.fotos.filter((f) => f.tipo === tipo).map((f) => ({ ref: f.url, original: f.url_original ?? undefined }));
+  const setFotosDo = (tipo: string, arr: Arquivo[]) => {
+    const outras = b.fotos.filter((f) => f.tipo !== tipo);
+    setB({ ...b, fotos: [...outras, ...arr.map((a, i) => ({ id: crypto.randomUUID(), site_id: s.id, tipo, url: a.ref, url_original: a.original ?? null, legenda: null, ordem: i }))] });
+    setSujo(true);
+  };
+  const melhorarTipo = async (tipo: string) => {
+    const arr = fotosDo(tipo); if (!arr.length) return;
+    const out: Arquivo[] = [];
+    for (let i = 0; i < arr.length; i++) {
+      setIa(`Melhorando foto ${i + 1} de ${arr.length}…`);
+      try { const r = await melhorar({ data: { ref: arr[i].original ?? arr[i].ref, siteId: s.id } }); out.push({ ref: r.ref, original: arr[i].original ?? arr[i].ref }); }
+      catch (e) { out.push(arr[i]); toast.error(e instanceof Error ? e.message : "Falha"); }
+    }
+    setFotosDo(tipo, out); setIa(null);
+  };
+  const reescreverSecao = async (k: string, rotulo: string) => {
+    setIa(`Reescrevendo ${rotulo.toLowerCase()}…`);
+    try {
+      const atual = k === "slogan" || k === "frase_marca" || k === "descricao" ? String(s[k] ?? "") : b.textos[k] ?? "";
+      const r = await reescrever({ data: { secao: rotulo, atual, nome: s.nome, nicho: s.nicho ?? "" } });
+      if (k === "slogan" || k === "frase_marca" || k === "descricao") set({ [k]: r.texto }); else setTexto(k, r.texto);
+    } catch (e) { toast.error(e instanceof Error ? e.message : "Falha"); }
+    finally { setIa(null); }
+  };
+  const BotaoIA = ({ k, rotulo }: { k: string; rotulo: string }) => dono ? null : (
+    <button type="button" onClick={() => reescreverSecao(k, rotulo)} disabled={!!ia} className="inline-flex items-center gap-1 text-xs font-semibold text-accent-foreground underline decoration-accent decoration-2 underline-offset-2 disabled:opacity-50"><Wand2 size={12} />Reescrever com IA</button>
+  );
+  const campoSite = (k: keyof Site, label: string, extra?: { placeholder?: string; type?: string }) => (
+    <div><Label htmlFor={String(k)}>{label}</Label><Input id={String(k)} className="mt-1" type={extra?.type} placeholder={extra?.placeholder} value={String(s[k] ?? "")} onChange={(e) => set({ [k]: extra?.type === "number" ? Number(e.target.value) : e.target.value } as Partial<Site>)} /></div>
+  );
+
+  return (
+    <Moldura dono={dono} nome={s.nome}>
+      <div className="sticky top-16 z-20 border-b bg-card/95 backdrop-blur">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-2 px-4 py-2">
+          {!dono && <Button asChild size="sm" variant="ghost"><Link to="/painel" search={{ aba: "meus" }}><ChevronLeft />Voltar</Link></Button>}
+          <span className="hidden text-sm text-muted-foreground sm:inline">{sujo ? "Alterações não salvas" : "Tudo salvo"}</span>
+          {ia && <p role="status" className="flex items-center gap-2 text-sm"><Loader2 className="animate-spin" size={16} />{ia}</p>}
+          <div className="ml-auto flex gap-2">
+            <Button asChild size="sm" variant="outline"><a href={`/s/${s.slug}`}><Eye />Ver site</a></Button>
+            <Button size="sm" onClick={salvar} disabled={salvando || !sujo} className="bg-accent text-accent-foreground hover:bg-accent/90">{salvando ? <Loader2 className="animate-spin" /> : <Save />}Salvar alterações</Button>
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto grid max-w-[1600px] gap-6 px-4 py-6 xl:grid-cols-[minmax(0,560px)_1fr]">
+        <div className="pb-10">
+          <Tabs defaultValue="empresa">
+            <TabsList className="mb-4 flex h-auto flex-wrap justify-start gap-1">
+              {[["empresa", "Empresa"], ["marca", "Marca"], ["produtos", "Produtos"], ["semana", "Cardápio da semana"], ["textos", "Textos"], ["fotos", "Fotos e vídeos"], ["avaliacoes", "Avaliações e FAQ"], ...(dono ? [["historico", "Histórico"], ["senha", "Minha senha"]] : [["publicacao", "Publicação"], ["donos", "Donos"], ["historico", "Histórico"]])].map(([v, l]) => <TabsTrigger key={v} value={v}>{l}</TabsTrigger>)}
+            </TabsList>
+
+            <TabsContent value="empresa" className="space-y-4">
+              <Bloco titulo="Dados">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {campoSite("nome", "Nome")}{campoSite("nicho", "Nicho")}
+                  <div><Label>Tipo</Label><div className="mt-1 flex gap-2">{(["pedido", "agendamento"] as const).map((t) => <Button key={t} type="button" size="sm" variant={s.tipo === t ? "default" : "outline"} onClick={() => set({ tipo: t })}>{t === "pedido" ? "Pedido" : "Agendamento"}</Button>)}</div></div>
+                  {campoSite("nota_google", "Nota no Google", { type: "number" })}{campoSite("total_avaliacoes", "Total de avaliações", { type: "number" })}
+                </div>
+              </Bloco>
+              <Bloco titulo="Contatos">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {campoSite("whatsapp", "WhatsApp", { placeholder: "5511999999999" })}{campoSite("instagram", "Instagram")}{campoSite("telegram", "Telegram (opcional)")}{campoSite("facebook", "Facebook (opcional)")}
+                </div>
+              </Bloco>
+              <Bloco titulo="Endereço e horários">
+                {campoSite("endereco", "Endereço")}{campoSite("link_maps", "Link do Google Maps")}
+                <HorariosEditor valor={(s.horarios ?? {}) as Horarios} onChange={(h) => set({ horarios: h })} />
+                <div className="flex flex-wrap gap-6 pt-2">
+                  <label className="flex items-center gap-2 text-sm"><Switch checked={s.entrega} onCheckedChange={(v) => set({ entrega: v })} />Entrega</label>
+                  <label className="flex items-center gap-2 text-sm"><Switch checked={s.retirada} onCheckedChange={(v) => set({ retirada: v })} />Retirada</label>
+                </div>
+                <div className="flex flex-wrap gap-4">{PAGS.map((p) => { const lista = (s.formas_pagamento as string[]) ?? []; return <label key={p} className="flex items-center gap-2 text-sm"><Checkbox checked={lista.includes(p)} onCheckedChange={(v) => set({ formas_pagamento: v ? [...lista, p] : lista.filter((x) => x !== p) })} />{p}</label>; })}</div>
+              </Bloco>
+            </TabsContent>
+
+            <TabsContent value="marca" className="space-y-4">
+              <Bloco titulo="Logo"><Uploader label="Logo" multiplo={false} enviar={enviar} itens={s.logo_url ? [{ ref: s.logo_url }] : []} onChange={(a) => set({ logo_url: a[0]?.ref ?? null })} /></Bloco>
+              <Bloco titulo="Cores">
+                <div className="site rounded-xl p-4" style={{ minHeight: 0 }}>
+                  <FerramentasCores trio={trio} original={{ c1: m.c1, c2: m.c2, c3: m.c3 }} onChange={(t) => set({ cor_principal: t.c1, cor_destaque: t.c3, cor_fundo_escuro: t.c2 })} />
+                </div>
+              </Bloco>
+              <Bloco titulo="Modelo visual">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                  {MODELOS.map((x) => (
+                    <button key={x.id} type="button" aria-pressed={s.modelo_visual === x.id} onClick={() => set({ modelo_visual: x.id, fonte_titulo: null, fonte_texto: null })} className={`overflow-hidden rounded-lg border-2 text-xs font-semibold ${s.modelo_visual === x.id ? "border-accent" : ""}`}>
+                      <div className="flex h-6"><span className="flex-1" style={{ background: x.c1 }} /><span className="flex-1" style={{ background: x.c3 }} /><span className="flex-1" style={{ background: x.c2 }} /></div>
+                      <p className="p-1.5">{x.nome}</p>
+                    </button>
+                  ))}
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div><Label htmlFor="ft">Fonte dos títulos</Label><Input id="ft" className="mt-1" placeholder={m.titulo} value={s.fonte_titulo ?? ""} onChange={(e) => set({ fonte_titulo: e.target.value || null })} /></div>
+                  <div><Label htmlFor="fx">Fonte do texto</Label><Input id="fx" className="mt-1" placeholder={m.texto} value={s.fonte_texto ?? ""} onChange={(e) => set({ fonte_texto: e.target.value || null })} /></div>
+                </div>
+                <div><Label>Tema padrão</Label><div className="mt-1 flex gap-2">{(["claro", "escuro"] as const).map((t) => <Button key={t} size="sm" type="button" variant={s.tema_padrao === t ? "default" : "outline"} onClick={() => set({ tema_padrao: t })}>{t === "claro" ? "Claro" : "Escuro"}</Button>)}</div></div>
+              </Bloco>
+            </TabsContent>
+
+            <TabsContent value="produtos" className="space-y-3">
+              {b.produtos.map((p, i) => (
+                <div key={p.id} draggable onDragStart={() => setArrastando(i)} onDragOver={(e) => e.preventDefault()}
+                  onDrop={() => { if (arrastando === null || arrastando === i) return; const n = [...b.produtos]; const [x] = n.splice(arrastando, 1); n.splice(i, 0, x); setProdutos(n); setArrastando(null); }}
+                  className={`rounded-2xl border bg-card p-4 ${!p.ativo ? "opacity-60" : ""}`}>
+                  <div className="flex items-start gap-3">
+                    <GripVertical className="mt-2 shrink-0 cursor-grab text-muted-foreground" aria-label="Arrastar para ordenar" />
+                    <div className="w-20 shrink-0"><Uploader label="" multiplo={false} enviar={enviar} itens={p.foto_url ? [{ ref: p.foto_url }] : []} onChange={(a) => upd(i, { foto_url: a[0]?.ref ?? null, foto_exemplo: false })} />{p.foto_exemplo && <span className="mt-1 block rounded bg-accent/30 px-1 text-center text-[10px] font-bold">foto de exemplo</span>}</div>
+                    <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
+                      <Input aria-label="Nome" value={p.nome} onChange={(e) => upd(i, { nome: e.target.value })} />
+                      <Input aria-label="Categoria" value={p.categoria} onChange={(e) => upd(i, { categoria: e.target.value })} />
+                      <Textarea aria-label="Descrição" rows={2} className="sm:col-span-2" value={p.descricao ?? ""} onChange={(e) => upd(i, { descricao: e.target.value })} />
+                      <Input aria-label="Preço" type="number" step="0.01" value={p.preco} onChange={(e) => upd(i, { preco: Number(e.target.value) })} />
+                      <Input aria-label="Preço em texto" placeholder='Preço em texto (ex.: "Grátis")' value={p.preco_texto ?? ""} onChange={(e) => upd(i, { preco_texto: e.target.value || null })} />
+                      <Input aria-label="Tag" placeholder='Tag (ex.: "Mais pedido")' value={p.tag ?? ""} onChange={(e) => upd(i, { tag: e.target.value || null })} />
+                      <div className="flex items-center gap-4 text-sm">
+                        <label className="flex items-center gap-2"><Checkbox checked={p.a_partir_de} onCheckedChange={(v) => upd(i, { a_partir_de: !!v })} />A partir de</label>
+                        <label className="flex items-center gap-2"><Switch checked={p.ativo} onCheckedChange={(v) => upd(i, { ativo: v })} />Ativo</label>
+                      </div>
+                      <div className="flex flex-wrap gap-1 sm:col-span-2" role="group" aria-label="Dias da semana">
+                        {DIAS_CURTOS.map((d, k) => { const on = p.dias.includes(k); return <button key={d} type="button" aria-pressed={on} onClick={() => upd(i, { dias: on ? p.dias.filter((x) => x !== k) : [...p.dias, k].sort() })} className={`h-8 rounded-md px-2.5 text-xs font-semibold ${on ? "bg-primary text-primary-foreground" : "border"}`}>{d}</button>; })}
+                        <span className="self-center pl-2 text-xs text-muted-foreground">{p.dias.length ? "" : "Todos os dias"}</span>
+                      </div>
+                    </div>
+                    <Button type="button" size="icon" variant="ghost" aria-label={`Excluir ${p.nome}`} onClick={() => setProdutos(b.produtos.filter((_, k) => k !== i))}><Trash2 /></Button>
+                  </div>
+                </div>
+              ))}
+              <Button type="button" variant="outline" onClick={() => setProdutos([...b.produtos, novoProduto()])}><Plus />Adicionar produto</Button>
+            </TabsContent>
+
+            <TabsContent value="semana" className="space-y-4">
+              <Bloco titulo="Bloqueio por dia">
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.bloquear_por_dia} onCheckedChange={(v) => set({ bloquear_por_dia: v })} />Só permitir pedir os pratos do dia</label>
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.aceitar_encomendas} onCheckedChange={(v) => set({ aceitar_encomendas: v })} />Aceitar encomendas fora do horário (para o próximo dia de funcionamento)</label>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead><tr><th className="p-2 text-left">Produto</th>{DIAS_CURTOS.map((d) => <th key={d} className="p-2">{d}</th>)}</tr></thead>
+                    <tbody>
+                      {b.produtos.map((p, i) => (
+                        <tr key={p.id} className="border-t">
+                          <td className="p-2 font-medium">{p.nome}</td>
+                          {DIAS_CURTOS.map((d, k) => <td key={d} className="p-2 text-center"><Checkbox aria-label={`${p.nome} ${d}`} checked={p.dias.includes(k)} onCheckedChange={(v) => upd(i, { dias: v ? [...p.dias, k].sort() : p.dias.filter((x) => x !== k) })} /></td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Bloco>
+            </TabsContent>
+
+            <TabsContent value="textos" className="space-y-4">
+              <Bloco titulo="Marca">
+                {([["slogan", "Slogan"], ["frase_marca", "Frase da marca"], ["descricao", "Descrição"]] as const).map(([k, l]) => (
+                  <div key={k}><div className="flex items-center justify-between"><Label htmlFor={k}>{l}</Label><BotaoIA k={k} rotulo={l} /></div><Textarea id={k} rows={2} className="mt-1" value={String(s[k] ?? "")} onChange={(e) => set({ [k]: e.target.value })} /></div>
+                ))}
+              </Bloco>
+              <Bloco titulo="Seções">
+                {SECOES.map(([k, l, longo]) => (
+                  <div key={k}>
+                    <div className="flex items-center justify-between"><Label htmlFor={k}>{l}</Label>{longo && <BotaoIA k={k} rotulo={l} />}</div>
+                    {longo ? <Textarea id={k} rows={k === "diferenciais" ? 6 : 3} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} />
+                      : <Input id={k} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} />}
+                  </div>
+                ))}
+              </Bloco>
+            </TabsContent>
+
+            <TabsContent value="fotos" className="space-y-4">
+              {([["hero", "Topo"], ["sobre", "Sobre"], ["galeria", "Galeria (até 6)"], ["print_maps", "Prints do Google Maps"]] as const).map(([t, l]) => (
+                <Bloco key={t} titulo={l}>
+                  <Uploader label="" enviar={enviar} itens={fotosDo(t)} onChange={(a) => setFotosDo(t, a)} />
+                  {t !== "print_maps" && !dono && <Button type="button" size="sm" variant="outline" disabled={!!ia} onClick={() => melhorarTipo(t)}><Wand2 />Melhorar com IA</Button>}
+                </Bloco>
+              ))}
+              <Bloco titulo="Vídeos do YouTube">
+                {[0, 1].map((k) => { const v = ((s.videos as string[]) ?? []); return <Input key={k} placeholder="ID ou link do YouTube" value={v[k] ?? ""} onChange={(e) => { const n = [...v]; n[k] = e.target.value.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1] ?? e.target.value.trim(); set({ videos: n.filter(Boolean) }); }} />; })}
+              </Bloco>
+            </TabsContent>
+
+            <TabsContent value="avaliacoes" className="space-y-4">
+              <Bloco titulo="Avaliações">
+                {b.avaliacoes.map((a, i) => (
+                  <div key={a.id} className="grid gap-2 rounded-xl border p-3 sm:grid-cols-3">
+                    <Textarea aria-label="Texto" rows={2} className="sm:col-span-3" value={a.texto} onChange={(e) => { setB({ ...b, avaliacoes: b.avaliacoes.map((x, k) => k === i ? { ...x, texto: e.target.value } : x) }); setSujo(true); }} />
+                    <Input aria-label="Autor" value={a.autor} onChange={(e) => { setB({ ...b, avaliacoes: b.avaliacoes.map((x, k) => k === i ? { ...x, autor: e.target.value } : x) }); setSujo(true); }} />
+                    <Input aria-label="Quando" value={a.quando ?? ""} onChange={(e) => { setB({ ...b, avaliacoes: b.avaliacoes.map((x, k) => k === i ? { ...x, quando: e.target.value } : x) }); setSujo(true); }} />
+                    <Button type="button" variant="ghost" onClick={() => { setB({ ...b, avaliacoes: b.avaliacoes.filter((_, k) => k !== i) }); setSujo(true); }}><Trash2 />Remover</Button>
+                  </div>
+                ))}
+                <Button type="button" variant="outline" onClick={() => { setB({ ...b, avaliacoes: [...b.avaliacoes, { id: crypto.randomUUID(), site_id: s.id, texto: "", autor: "", quando: "há 1 semana", estrelas: 5 }] }); setSujo(true); }}><Plus />Adicionar avaliação</Button>
+              </Bloco>
+              <Bloco titulo="Perguntas frequentes">
+                {b.perguntas.map((q, i) => (
+                  <div key={q.id} className="space-y-2 rounded-xl border p-3">
+                    <Input aria-label="Pergunta" value={q.pergunta} onChange={(e) => { setB({ ...b, perguntas: b.perguntas.map((x, k) => k === i ? { ...x, pergunta: e.target.value } : x) }); setSujo(true); }} />
+                    <Textarea aria-label="Resposta" rows={2} value={q.resposta} onChange={(e) => { setB({ ...b, perguntas: b.perguntas.map((x, k) => k === i ? { ...x, resposta: e.target.value } : x) }); setSujo(true); }} />
+                    <Button type="button" size="sm" variant="ghost" onClick={() => { setB({ ...b, perguntas: b.perguntas.filter((_, k) => k !== i) }); setSujo(true); }}><Trash2 />Remover</Button>
+                  </div>
+                ))}
+                <Button type="button" variant="outline" onClick={() => { setB({ ...b, perguntas: [...b.perguntas, { id: crypto.randomUUID(), site_id: s.id, pergunta: "", resposta: "", ordem: b.perguntas.length }] }); setSujo(true); }}><Plus />Adicionar pergunta</Button>
+              </Bloco>
+            </TabsContent>
+
+            <TabsContent value="historico"><Historico siteId={s.id} /></TabsContent>
+            {dono && <TabsContent value="senha"><MinhaSenha /></TabsContent>}
+            {!dono && <TabsContent value="donos"><Donos siteId={s.id} /></TabsContent>}
+            {!dono && <TabsContent value="publicacao" className="space-y-4">
+              <Bloco titulo="Publicação">
+                <div><Label>Status</Label><div className="mt-1 flex flex-wrap gap-2">{([["rascunho", "Rascunho"], ["previa", "Prévia"], ["fechado", "Cliente fechado"]] as const).map(([v, l]) => <Button key={v} type="button" size="sm" variant={s.status === v ? "default" : "outline"} onClick={() => set({ status: v, mostrar_personalizador: v === "previa" ? true : v === "fechado" ? false : s.mostrar_personalizador })}>{l}</Button>)}</div>
+                  <p className="mt-1 text-xs text-muted-foreground">Rascunho não aparece para o público.</p></div>
+                {campoSite("slug", "Endereço do site (/s/...)")}
+                {campoSite("dominio_cliente", "Domínio do cliente", { placeholder: "empresa.com.br" })}
+                <details className="rounded-xl border bg-muted/40 p-4 text-sm">
+                  <summary className="cursor-pointer font-semibold">Como ligar o domínio do cliente</summary>
+                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
+                    <li>Preencha o campo acima com o domínio (ex.: empresa.com.br) e salve.</li>
+                    <li>Nas configurações deste projeto, em Domínios, clique em Conectar domínio e adicione <b>empresa.com.br</b> e também <b>www.empresa.com.br</b>.</li>
+                    <li>No registrador do cliente (Registro.br, GoDaddy, Hostinger…), crie dois registros A: nome <b>@</b> e nome <b>www</b>, ambos com o valor <b>185.158.133.1</b>.</li>
+                    <li>Crie o registro TXT <b>_lovable</b> com o código de verificação mostrado na tela de conexão.</li>
+                    <li>Apague registros A ou CNAME antigos desses nomes. A propagação leva de minutos a 72 horas; o cadeado (https) é gerado sozinho.</li>
+                    <li>Importante: não defina nenhum domínio como principal, senão os outros domínios são redirecionados para ele.</li>
+                  </ol>
+                  <p className="mt-3 text-muted-foreground"><b>Alternativa:</b> se preferir não conectar o domínio aqui, configure no registrador um redirecionamento do domínio do cliente para <b>{typeof window !== "undefined" ? window.location.origin : ""}/s/{s.slug}</b>.</p>
+                </details>
+                {campoSite("prefixo_pedido", "Prefixo do código do pedido")}
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.eh_modelo} onCheckedChange={(v) => set({ eh_modelo: v })} />Usar como modelo (aparece com o selo Modelo e o botão "Usar este modelo")</label>
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.mostrar_personalizador} onCheckedChange={(v) => set({ mostrar_personalizador: v })} />Mostrar personalizador de cores</label>
+                <Uploader label="Imagem de compartilhamento" multiplo={false} enviar={enviar} itens={s.og_image_url ? [{ ref: s.og_image_url }] : []} onChange={(a) => set({ og_image_url: a[0]?.ref ?? null })} />
+              </Bloco>
+            </TabsContent>}
+          </Tabs>
+        </div>
+
+        <div className="hidden xl:block">
+          <div className="sticky top-32">
+            <div className="mb-2 flex items-center justify-between">
+              <p className="text-sm font-semibold text-muted-foreground">Visualização ao vivo</p>
+              <div className="flex gap-1">
+                <Button size="icon" variant={disp === "desk" ? "default" : "ghost"} aria-label="Computador" onClick={() => setDisp("desk")}><Monitor /></Button>
+                <Button size="icon" variant={disp === "mob" ? "default" : "ghost"} aria-label="Celular" onClick={() => setDisp("mob")}><Smartphone /></Button>
+              </div>
+            </div>
+            <div className={`relative mx-auto h-[calc(100vh-8rem)] overflow-y-auto overflow-x-hidden rounded-2xl border shadow-xl [transform:translateZ(0)] ${disp === "mob" ? "max-w-[400px]" : ""}`}>
+              <SiteView bundle={{ ...b, produtos: b.produtos.filter((p) => p.ativo) }} preview trio={trio} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </Moldura>
+  );
+}

@@ -71,8 +71,16 @@ function Login() {
         if (!r.ok) { toast.error(r.erro); setLiberado(false); return; }
         toast.success("Conta de administrador criada.");
       }
-      const { error } = await supabase.auth.signInWithPassword({ email: email.toLowerCase(), password: senha });
+      const { data: s, error } = await supabase.auth.signInWithPassword({ email: email.toLowerCase(), password: senha });
       if (error) throw error;
+      const { data: admin } = await supabase.rpc("has_role", { _user_id: s.user.id, _role: "admin" });
+      if (!admin) {
+        // Site owners go straight to their own site's panel.
+        const { data: ids } = await supabase.rpc("meus_sites");
+        const id = (ids as unknown as string[] | null)?.[0];
+        const { data: site } = id ? await supabase.from("sites").select("slug").eq("id", id).maybeSingle() : { data: null };
+        if (site) { nav({ to: "/s/$slug/painel", params: { slug: site.slug } }); return; }
+      }
       nav({ to: "/painel" });
     } catch (e) {
       toast.error(e instanceof Error && /Invalid login/.test(e.message) ? "E-mail ou senha incorretos." : "Não foi possível entrar.");
