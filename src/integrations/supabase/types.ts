@@ -85,6 +85,10 @@ export type Database = {
           texto_planos: string
           texto_valores: string
           titulo: string
+          titulo_como: string
+          titulo_final: string
+          titulo_inclui: string
+          titulo_vantagens: string
           whatsapp: string
         }
         Insert: {
@@ -95,6 +99,10 @@ export type Database = {
           texto_planos?: string
           texto_valores?: string
           titulo?: string
+          titulo_como?: string
+          titulo_final?: string
+          titulo_inclui?: string
+          titulo_vantagens?: string
           whatsapp?: string
         }
         Update: {
@@ -105,6 +113,10 @@ export type Database = {
           texto_planos?: string
           texto_valores?: string
           titulo?: string
+          titulo_como?: string
+          titulo_final?: string
+          titulo_inclui?: string
+          titulo_vantagens?: string
           whatsapp?: string
         }
         Relationships: []
