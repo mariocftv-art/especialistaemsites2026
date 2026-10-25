@@ -9,7 +9,7 @@ export function BotaoTema({ className = "", destaque = false }: { className?: st
     <button
       type="button"
       onClick={alternar}
-      aria-label={escuro ? "Mudar para tema claro" : "Mudar para tema escuro"}
+      aria-label={escuro ? "Usar tema claro" : "Usar tema escuro"}
       title={escuro ? "Tema claro" : "Tema escuro"}
       className={`grid shrink-0 place-items-center rounded-full transition ${destaque ? "h-12 w-12" : "h-10 w-10"} ${className}`}
     >
