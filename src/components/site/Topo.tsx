@@ -327,7 +327,7 @@ export function Hero() {
           {nota && <p className="mt-2 text-sm font-semibold text-white/90"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Pedir"}</button>
-            <a className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>
+            <a data-pedido className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>
           </div>
         </div>
       </div>
