@@ -7,9 +7,10 @@ import type { Database } from "@/integrations/supabase/types";
 import { img, type SiteBundle } from "@/lib/site/tipos";
 
 export type Estilo = "feminino" | "masculino" | "outro";
-export interface CardDemo { id: string; nome: string; nicho: string; capa: string; estilo: Estilo; externo: string | null }
+export interface CardDemo { id: string; nome: string; nicho: string; capa: string; externo: string | null }
 export interface Demo {
   ativa: boolean; titulo: string; subtitulo: string; assinatura: string;
+  titulo_vantagens: string; titulo_como: string; titulo_inclui: string; titulo_final: string;
   texto_valores: string; texto_planos: string; whatsapp: string; cards: CardDemo[];
 }
 
@@ -20,6 +21,8 @@ function cliente() {
 }
 
 /** Message sent to the agency; always carries the exact model name. */
+export const MSG_GERAL = "Olá! Vi a demonstração da Link MR Store e quero um site para o meu negócio. Pode me passar os valores e planos?";
+
 export function mensagemDemo(nome: string) {
   return `Olá! Vi a demonstração da Link MR Store e quero um site como o ${nome}. Pode me passar os valores e planos?`;
 }
@@ -28,7 +31,7 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
   const sb = cliente();
   const { data: d } = await sb.from("demonstracao").select("*").eq("id", 1).maybeSingle();
   if (!d) return null;
-  const base = { ativa: d.ativa, titulo: d.titulo, subtitulo: d.subtitulo, assinatura: d.assinatura, texto_valores: d.texto_valores, texto_planos: d.texto_planos, whatsapp: d.whatsapp };
+  const base = { ativa: d.ativa, titulo: d.titulo, subtitulo: d.subtitulo, assinatura: d.assinatura, texto_valores: d.texto_valores, texto_planos: d.texto_planos, whatsapp: d.whatsapp, titulo_vantagens: d.titulo_vantagens, titulo_como: d.titulo_como, titulo_inclui: d.titulo_inclui, titulo_final: d.titulo_final };
   if (!d.ativa) return { ...base, cards: [] };
   const { data: itens } = await sb.from("demonstracao_sites").select("id,site_id,ordem,estilo").order("ordem").limit(10);
   const ids = (itens ?? []).map((i) => i.site_id);
@@ -48,7 +51,7 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
     const externo = s.tipo_card === "externo" && s.url_externa ? s.url_externa : null;
     const capa = s.miniatura_url ? img(s.miniatura_url) : f ? img(f.url) : s.logo_url ? img(s.logo_url)
       : externo ? `https://image.thum.io/get/width/800/crop/1000/${externo}` : "";
-    cards.push({ id: i.id, nome: s.nome, nicho: s.nicho ?? "", capa, estilo: i.estilo as Estilo, externo });
+    cards.push({ id: i.id, nome: s.nome, nicho: s.nicho ?? "", capa, externo });
   }
   return { ...base, cards };
 });
@@ -74,7 +77,7 @@ export const getSiteDemo = createServerFn({ method: "GET" })
     ]);
     const limpo = {
       ...site, slug: `demo-${data.id.slice(0, 8)}`, dominio_cliente: null, url_externa: null, url_publicada: null,
-      whatsapp: "", status: "fechado", fixado: false, eh_modelo: false, mostrar_personalizador: false,
+      whatsapp: "", instagram: null, telegram: null, facebook: null, status: "fechado", fixado: false, eh_modelo: false, mostrar_personalizador: false,
     } as typeof site;
     if ("personalizacao" in limpo) (limpo as Record<string, unknown>).personalizacao = null;
     return {
