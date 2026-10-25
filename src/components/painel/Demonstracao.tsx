@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ArrowDown, ArrowUp, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, Send } from "lucide-react";
+import { waLink } from "@/lib/site/tipos";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 
-type Cfg = { ativa: boolean; titulo: string; subtitulo: string; assinatura: string; texto_valores: string; texto_planos: string; whatsapp: string };
+type Cfg = { ativa: boolean; titulo: string; titulo_vantagens: string; titulo_como: string; titulo_inclui: string; titulo_final: string; subtitulo: string; assinatura: string; texto_valores: string; texto_planos: string; whatsapp: string };
 type Item = { id: string; site_id: string; ordem: number; estilo: string };
 
 export const MAX_DEMO = 10;
@@ -67,6 +68,9 @@ export function DemonstracaoAba() {
   const cfg = useQuery({ queryKey: ["demo-cfg"], queryFn: async () => (await supabase.from("demonstracao").select("*").eq("id", 1).single()).data });
   const sites = useQuery({ queryKey: ["demo-sites"], queryFn: async () => (await supabase.from("sites").select("id,nome,nicho,tipo_card").order("nome")).data ?? [] });
   const d = useItensDemo();
+  const conf = useQuery({ queryKey: ["demo-endereco"], queryFn: async () => (await supabase.from("configuracoes").select("endereco_publico").eq("id", 1).maybeSingle()).data });
+  const base = (conf.data?.endereco_publico || "https://especialistaemsites2026.lovable.app").replace(/\/+$/, "");
+  const linkDemo = `${base}/demonstracao`;
   const [f, setF] = useState<Cfg | null>(null);
   useEffect(() => { if (cfg.data) setF(cfg.data); }, [cfg.data]);
 
@@ -87,6 +91,9 @@ export function DemonstracaoAba() {
 
   if (!f) return <p className="text-muted-foreground">Carregando…</p>;
   return (
+    <div className="space-y-6">
+    <a href={waLink("", `Olá! Veja os sites prontos da Link MR Store e escolha o modelo que você quer para o seu negócio: ${linkDemo}`)} target="_blank" rel="noopener noreferrer"
+      className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-primary px-6 text-lg font-bold text-primary-foreground"><Send size={20} />Enviar demonstração para cliente no WhatsApp</a>
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="space-y-4 rounded-2xl border bg-card p-6">
         <div className="flex items-center justify-between gap-3">
@@ -100,6 +107,10 @@ export function DemonstracaoAba() {
         <div><Label htmlFor="dv">Texto de valores</Label><Textarea id="dv" rows={3} className="mt-1" value={f.texto_valores} onChange={(e) => setF({ ...f, texto_valores: e.target.value })} /></div>
         <div><Label htmlFor="dp">Texto de planos</Label><Textarea id="dp" rows={3} className="mt-1" value={f.texto_planos} onChange={(e) => setF({ ...f, texto_planos: e.target.value })} /><p className="mt-1 text-xs text-muted-foreground">Vazios: a página mostra "Consultar valores e planos".</p></div>
         <div><Label htmlFor="dw">WhatsApp que recebe os pedidos</Label><Input id="dw" className="mt-1 h-11" value={f.whatsapp} onChange={(e) => setF({ ...f, whatsapp: e.target.value })} /></div>
+        <div><Label htmlFor="t1">Título das vantagens</Label><Input id="t1" className="mt-1 h-11" value={f.titulo_vantagens} onChange={(e) => setF({ ...f, titulo_vantagens: e.target.value })} /></div>
+        <div><Label htmlFor="t2">Título de como funciona</Label><Input id="t2" className="mt-1 h-11" value={f.titulo_como} onChange={(e) => setF({ ...f, titulo_como: e.target.value })} /></div>
+        <div><Label htmlFor="t3">Título do que vem no site</Label><Input id="t3" className="mt-1 h-11" value={f.titulo_inclui} onChange={(e) => setF({ ...f, titulo_inclui: e.target.value })} /></div>
+        <div><Label htmlFor="t4">Título do chamado final</Label><Input id="t4" className="mt-1 h-11" value={f.titulo_final} onChange={(e) => setF({ ...f, titulo_final: e.target.value })} /></div>
         <Button onClick={salvar}>Salvar textos</Button>
       </section>
       <section className="space-y-4 rounded-2xl border bg-card p-6">
@@ -114,6 +125,7 @@ export function DemonstracaoAba() {
                 <SeletorEstilo value={it.estilo} onChange={(v) => d.estilo(it.id, v)} />
                 <Button size="icon" variant="outline" aria-label="Subir" disabled={i === 0} onClick={() => mover(i, -1)}><ArrowUp /></Button>
                 <Button size="icon" variant="outline" aria-label="Descer" disabled={i === lista.length - 1} onClick={() => mover(i, 1)}><ArrowDown /></Button>
+                <a className="inline-flex h-10 items-center gap-1 rounded-md border px-3 text-sm font-semibold" target="_blank" rel="noopener noreferrer" href={waLink("", `Olá! Veja este modelo de site da Link MR Store: ${nome(it.site_id)?.nome ?? ""} — ${nome(it.site_id)?.tipo_card === "externo" ? linkDemo : `${linkDemo}/${it.id}`}`)}><Send size={14} />Enviar este modelo</a>
                 <Button variant="outline" onClick={() => d.remover(it.site_id)}>Remover da demonstração</Button>
               </div>
               <p className="ml-8 mt-1 text-xs text-muted-foreground">{nome(it.site_id)?.nicho}</p>
@@ -130,6 +142,7 @@ export function DemonstracaoAba() {
           ))}
         </ul>
       </section>
+    </div>
     </div>
   );
 }

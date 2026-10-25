@@ -1,10 +1,9 @@
-import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Copy, ExternalLink, Eye } from "lucide-react";
+import { Check, Copy, ExternalLink, Eye, Search, MessageCircle, Clock, BadgeCheck } from "lucide-react";
 import logo from "@/assets/logo-link-mr-store.png.asset.json";
-import { demoQuery, mensagemDemo, type CardDemo, type Estilo } from "@/lib/demo.functions";
+import { demoQuery, mensagemDemo, MSG_GERAL, type CardDemo } from "@/lib/demo.functions";
 import { waLink } from "@/lib/site/tipos";
 import { WhatsIcon } from "@/components/site/ui";
 
@@ -23,16 +22,28 @@ export const Route = createFileRoute("/demonstracao")({
   component: Demonstracao,
 });
 
-const ROTULO: Record<Estilo, string> = { feminino: "Feminino", masculino: "Masculino", outro: "Outro" };
-const COR: Record<Estilo, string> = { feminino: "bg-demo-rose text-demo-bg", masculino: "bg-demo-steel text-demo-bg", outro: "bg-demo-gold text-demo-bg" };
+const VANTAGENS = [
+  [Search, "Seu cliente te encontra", "Quem procura o seu serviço no celular encontra o seu site, com o que você vende, fotos, horários e WhatsApp, sem depender só de rede social."],
+  [MessageCircle, "Pedido direto no WhatsApp", "O cliente monta o pedido ou agenda o horário no site e manda tudo pronto para o seu WhatsApp, sem erro e sem espera."],
+  [Clock, "Aberto o tempo todo", "O site trabalha para você fora do horário de atendimento: mostra o cardápio, os serviços e as informações, mesmo quando você está fechado."],
+  [BadgeCheck, "Cara de empresa profissional", "Um site próprio, com a sua marca, passa confiança e separa o seu negócio de quem só tem perfil em rede social."],
+] as const;
+const PASSOS = [
+  ["Escolha um modelo", "Navegue nos sites prontos acima e veja qual combina mais com o seu negócio."],
+  ["Chame no WhatsApp", "Aperte 'Quero um site assim' e mande o modelo que você escolheu."],
+  ["A agência personaliza", "A Link MR Store coloca o seu nome, logo, produtos, fotos, WhatsApp e horários no site."],
+  ["Seu site entra no ar", "Você aprova e o seu site fica pronto para receber clientes."],
+];
+const INCLUI = ["Capa com a sua marca", "Cardápio ou lista de serviços com preços", "Fotos e galeria", "Avaliações e perguntas frequentes", "Mapa e horários", "Botão de WhatsApp", "Página que abre no celular e no computador"];
+const H2 = "font-display text-3xl font-black md:text-5xl text-center";
 
 function Demonstracao() {
   const { data } = useSuspenseQuery(demoQuery());
-  const [filtro, setFiltro] = useState<Estilo | "todos">("todos");
   if (!data || !data.ativa) {
     return <main className="grid min-h-screen place-items-center bg-demo-bg p-6 text-center text-demo-ink"><div><h1 className="font-display text-3xl font-black">Demonstração indisponível</h1><p className="mt-2 text-demo-soft">Volte em breve.</p></div></main>;
   }
-  const lista = data.cards.filter((c) => filtro === "todos" || c.estilo === filtro);
+  const lista = data.cards;
+  const quero = waLink(data.whatsapp, MSG_GERAL);
   const temValores = !!(data.texto_valores.trim() || data.texto_planos.trim());
   const consultar = waLink(data.whatsapp, "Olá! Vi a demonstração da Link MR Store. Pode me passar os valores e planos?");
   const copiar = async () => { try { await navigator.clipboard.writeText(location.href.split("?")[0]); toast.success("Link copiado"); } catch { toast.error("Não foi possível copiar"); } };
@@ -48,21 +59,14 @@ function Demonstracao() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <button onClick={copiar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-ink/25 px-6 font-semibold hover:bg-demo-surface"><Copy size={18} />Copiar link da demonstração</button>
             <button onClick={compartilhar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-6 font-bold text-demo-bg"><WhatsIcon size={20} />Compartilhar no WhatsApp</button>
+            <a href={quero} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-gold px-6 font-bold text-demo-bg">Quero um site assim para o meu negócio</a>
           </div>
         </div>
       </header>
 
       <section className="mx-auto max-w-6xl px-5 pb-16">
-        <div role="group" aria-label="Filtrar por estilo" className="mb-8 flex flex-wrap justify-center gap-2">
-          {(["todos", "feminino", "masculino", "outro"] as const).map((f) => (
-            <button key={f} aria-pressed={filtro === f} onClick={() => setFiltro(f)}
-              className={`h-11 rounded-full px-5 font-semibold transition ${filtro === f ? "bg-demo-gold text-demo-bg" : "bg-demo-surface text-demo-soft hover:text-demo-ink"}`}>
-              {f === "todos" ? "Todos" : ROTULO[f]}
-            </button>
-          ))}
-        </div>
         {lista.length === 0
-          ? <p className="text-center text-demo-soft">Nenhum modelo neste estilo por enquanto.</p>
+          ? <p className="text-center text-demo-soft">Nenhum modelo por enquanto.</p>
           : <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{lista.map((c) => <Cartao key={c.id} c={c} wa={data.whatsapp} temValores={temValores} consultar={consultar} valores={data.texto_valores} planos={data.texto_planos} />)}</div>}
       </section>
 
@@ -75,6 +79,36 @@ function Demonstracao() {
           </div>
         </section>
       )}
+
+      <section className="mx-auto max-w-6xl px-5 pb-16">
+        <h2 className={H2}>{data.titulo_vantagens}</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {VANTAGENS.map(([I, t, d]) => (
+            <div key={t} className="rounded-3xl bg-demo-surface p-6 ring-1 ring-demo-ink/10"><I className="text-demo-gold" size={28} /><h3 className="mt-4 text-xl font-bold">{t}</h3><p className="mt-2 text-demo-soft">{d}</p></div>
+          ))}
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-5 pb-16">
+        <h2 className={H2}>{data.titulo_como}</h2>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {PASSOS.map(([t, d], i) => (
+            <li key={t} className="rounded-3xl border border-demo-gold/30 p-6"><span className="grid h-10 w-10 place-items-center rounded-full bg-demo-gold font-black text-demo-bg">{i + 1}</span><h3 className="mt-4 text-xl font-bold">{t}</h3><p className="mt-2 text-demo-soft">{d}</p></li>
+          ))}
+        </ol>
+      </section>
+      <section className="mx-auto max-w-3xl px-5 pb-16">
+        <h2 className={H2}>{data.titulo_inclui}</h2>
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          {INCLUI.map((x) => <li key={x} className="flex items-start gap-3 rounded-2xl bg-demo-surface p-4"><Check className="mt-0.5 shrink-0 text-demo-wa" size={20} />{x}</li>)}
+        </ul>
+      </section>
+      <section className="px-5 pb-16">
+        <div className="mx-auto max-w-4xl rounded-3xl bg-demo-surface p-8 text-center ring-1 ring-demo-gold/40 md:p-14" style={{ backgroundImage: "var(--demo-glow)" }}>
+          <h2 className="font-display text-3xl font-black md:text-5xl">{data.titulo_final}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-demo-soft">Escolha um modelo acima ou chame agora no WhatsApp e peça o seu.</p>
+          <a href={quero} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-8 font-bold text-demo-bg"><WhatsIcon size={20} />Quero o meu site</a>
+        </div>
+      </section>
 
       <footer className="border-t border-demo-ink/10 px-5 py-8 text-center text-sm text-demo-soft">{data.assinatura}</footer>
     </main>
@@ -89,7 +123,6 @@ function Cartao({ c, wa, temValores, consultar, valores, planos }: { c: CardDemo
         {c.capa
           ? <img src={c.capa} alt={`Capa do site ${c.nome}`} loading="lazy" className="h-full w-full object-cover" />
           : <div className="grid h-full place-items-center font-display text-3xl font-black text-demo-gold">{c.nome}</div>}
-        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold ${COR[c.estilo]}`}>{ROTULO[c.estilo]}</span>
         {c.externo && <span className="absolute right-3 top-3 rounded-full bg-demo-bg/85 px-3 py-1 text-xs font-semibold">Site externo</span>}
       </div>
       <div className="flex flex-1 flex-col p-5">
