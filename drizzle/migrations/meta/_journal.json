@@ -64,6 +64,13 @@
       "when": 1792951341766,
       "tag": "0008_demonstracao_ate_10",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792955144379,
+      "tag": "0009_demonstracao_titulos_venda",
+      "breakpoints": true
     }
   ]
 }

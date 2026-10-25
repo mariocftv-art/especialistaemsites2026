@@ -446,21 +446,22 @@ function TabelaHorarios({ h, hoje }: { h: Horarios; hoje: number }) {
 export function Localizacao() {
   const { bundle } = useSite();
   const s = bundle.site;
+  const demoSite = useSite().demo;
   const end = s.endereco || s.nome;
   const h = (s.horarios ?? {}) as Horarios;
   const hoje = agoraSP().dia;
   return (
     <Secao id="localizacao" titulo={bundle.textos.titulo_local || "Como chegar"} className="bg-s-surface">
       <div className="grid gap-6 md:grid-cols-5">
-        <div className="overflow-hidden rounded-[var(--r)] border border-s-line md:col-span-3">
+        {!demoSite && <div className="overflow-hidden rounded-[var(--r)] border border-s-line md:col-span-3">
           <iframe className="map-frame block h-[220px] w-full md:h-full md:min-h-[420px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" title={`Mapa: ${end}`}
             src={`https://www.google.com/maps?q=${encodeURIComponent(end)}&output=embed`} />
-        </div>
-        <div className="scard p-5 md:col-span-2 md:p-6">
+        </div>}
+        <div className={`scard p-5 md:p-6 ${demoSite ? "md:col-span-5" : "md:col-span-2"}`}>
           <p className="flex gap-2 font-semibold"><MapPin className="shrink-0 text-c1" />{end}</p>
           <div className="mt-4 grid grid-cols-2 gap-3 md:hidden">
-            <a className="sbtn sbtn-sm" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>
-            <a className="sbtn sbtn-sm sbtn-outline" href={`tel:${(s.whatsapp || "").replace(/\D/g, "")}`}><Phone />Ligar</a>
+            {!demoSite && <a className="sbtn sbtn-sm" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>}
+            {!demoSite && <a className="sbtn sbtn-sm sbtn-outline" href={`tel:${(s.whatsapp || "").replace(/\D/g, "")}`}><Phone />Ligar</a>}
           </div>
           <details className="group mt-4 md:hidden">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm">
@@ -471,8 +472,8 @@ export function Localizacao() {
           </details>
           <div className="hidden md:block"><TabelaHorarios h={h} hoje={hoje} /></div>
           <div className="mt-6 hidden gap-3 md:grid">
-            <a className="sbtn" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>
-            <a data-pedido className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />Chamar no WhatsApp</a>
+            {!demoSite && <a className="sbtn" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>}
+            {!demoSite && <a data-pedido className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />Chamar no WhatsApp</a>}
           </div>
         </div>
       </div>
@@ -508,6 +509,7 @@ export function Perguntas() {
 export function ChamadaFinal() {
   const { bundle, abrirCheckout, rotuloPedido } = useSite();
   const s = bundle.site;
+  const demoSite = useSite().demo;
   const ag = s.tipo === "agendamento";
   return (
     <section id="contato" className="scroll-mt-28 px-4 py-12 md:py-16">
@@ -516,10 +518,10 @@ export function ChamadaFinal() {
         <p className="mx-auto mt-4 max-w-xl text-lg opacity-90">{bundle.textos.texto_final || (ag ? "Escolha o serviço e mande pelo WhatsApp. A gente confirma rapidinho." : "Monte seu pedido e mande pelo WhatsApp. Sai quentinho.")}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button data-pedido className="sbtn sbtn-c3" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}</button>
-          <a data-pedido className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />WhatsApp</a>
-          {s.instagram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram />Instagram</a>}
-          {s.telegram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send />Telegram</a>}
-          {s.facebook && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={s.facebook.startsWith("http") ? s.facebook : `https://facebook.com/${s.facebook}`}><Facebook />Facebook</a>}
+          {!demoSite && <a data-pedido className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />WhatsApp</a>}
+          {!demoSite && s.instagram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram />Instagram</a>}
+          {!demoSite && s.telegram && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send />Telegram</a>}
+          {!demoSite && s.facebook && <a className="sbtn sbtn-outline !text-[var(--on-c1)] ![box-shadow:inset_0_0_0_2px_currentColor]" target="_blank" rel="noopener noreferrer" href={s.facebook.startsWith("http") ? s.facebook : `https://facebook.com/${s.facebook}`}><Facebook />Facebook</a>}
         </div>
       </div>
     </section>
@@ -529,15 +531,16 @@ export function ChamadaFinal() {
 export function Rodape() {
   const { bundle } = useSite();
   const s = bundle.site;
+  const demoSite = useSite().demo;
   return (
     <footer className="border-t border-s-line px-4 pb-32 pt-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div><Marca grande />{s.endereco && <p className="mt-3 text-sm text-s-soft">{s.endereco}</p>}</div>
         <div className="flex gap-2">
-          {s.instagram && <a className="icon-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram size={18} /></a>}
-          {s.telegram && <a className="icon-btn" aria-label="Telegram" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send size={18} /></a>}
-          {s.facebook && <a className="icon-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer" href={s.facebook.startsWith("http") ? s.facebook : `https://facebook.com/${s.facebook}`}><Facebook size={18} /></a>}
-          <a data-pedido className="icon-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "")}><WhatsIcon size={18} /></a>
+          {!demoSite && s.instagram && <a className="icon-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram size={18} /></a>}
+          {!demoSite && s.telegram && <a className="icon-btn" aria-label="Telegram" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send size={18} /></a>}
+          {!demoSite && s.facebook && <a className="icon-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer" href={s.facebook.startsWith("http") ? s.facebook : `https://facebook.com/${s.facebook}`}><Facebook size={18} /></a>}
+          {!demoSite && <a data-pedido className="icon-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "")}><WhatsIcon size={18} /></a>}
         </div>
       </div>
       <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">Pedidos e pagamentos combinados pelo WhatsApp.</p>

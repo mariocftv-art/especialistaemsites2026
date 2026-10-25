@@ -25,6 +25,8 @@
 - [x] Bloco B: painel do cliente em /s/:slug/painel, donos só pela agência (testado)
 - [ ] Mensagem de agradecimento editável pelo dono — fica para o bloco da tela de agradecimento
 - [x] Bloco C: demonstração pública /demonstracao + aba Demonstração (testado)
+- [x] Bloco C3: demonstração sem saídas, botões de envio, página de vendas (testado)
+- [ ] Confeitaria Modelo — próximo bloco
 - [ ] Logo da águia da Link MR Store — arquivo não existe no projeto, aguarda envio
 - [ ] Faltam 3 sites prontos (e um feminino) para completar os 6 da demonstração
 - [ ] Blocos D–I — aguardam aprovação e respostas (formato da mensagem, contagem no celular, Play Store, e-mails dos donos)

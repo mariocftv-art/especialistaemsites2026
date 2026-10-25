@@ -238,6 +238,7 @@ export function Hero() {
   const ag = s.tipo === "agendamento";
   const texto = s.slogan || s.frase_marca || s.descricao?.slice(0, 120);
   const wa = waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`);
+  const demoSite = useSite().demo;
 
   const bloco = (centro = false, claro = false) => (
     <div className={`${centro ? "mx-auto text-center" : ""} max-w-2xl`}>
@@ -248,7 +249,7 @@ export function Hero() {
       {texto && <p className={`mt-6 text-lg md:text-xl ${claro ? "text-white/90" : "text-s-soft"}`}>{texto}</p>}
       <div className={`mt-8 flex flex-wrap gap-3 ${centro ? "justify-center" : ""}`}>
         <button data-pedido className="sbtn" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar horário" : rotuloPedido}</button>
-        <a data-pedido className="sbtn sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />Falar no WhatsApp</a>
+        {!demoSite && <a data-pedido className="sbtn sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />Falar no WhatsApp</a>}
       </div>
       {Number(s.total_avaliacoes) > 0 && (
         <p className={`mt-6 flex items-center gap-2 text-sm ${centro ? "justify-center" : ""} ${claro ? "text-white/90" : ""}`}>
@@ -327,7 +328,7 @@ export function Hero() {
           {nota && <p className="mt-2 text-sm font-semibold text-white/90"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Pedir"}</button>
-            <a data-pedido className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>
+            {!demoSite && <a data-pedido className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>}
           </div>
         </div>
       </div>
