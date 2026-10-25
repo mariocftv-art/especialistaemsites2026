@@ -363,3 +363,7 @@ html[data-tema="escuro"] .demo-btn-ouro, html[data-tema="escuro"] .bg-demo-wa { 
   --color-demo-wa: var(--demo-wa);
   --color-demo-on: var(--demo-on);
 }
+
+#lovable-badge {
+  display: none !important;
+}
