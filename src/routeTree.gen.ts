@@ -18,6 +18,7 @@ import { Route as SSlugRouteImport } from './routes/s.$slug'
 import { Route as AuthenticatedPainelIndexRouteImport } from './routes/_authenticated/painel.index'
 import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
 import { Route as SSlugEncomendaRouteImport } from './routes/s.$slug.encomenda'
+import { Route as SSlugPainelRouteImport } from './routes/s.$slug_.painel'
 import { Route as AuthenticatedPainelModeloIdRouteImport } from './routes/_authenticated/painel.modelo.$id'
 import { Route as AuthenticatedPainelSiteIdRouteImport } from './routes/_authenticated/painel.site.$id'
 import { Route as ApiPublicIconeSlugRouteImport } from './routes/api/public/icone.$slug'
@@ -69,6 +70,11 @@ const SSlugEncomendaRoute = SSlugEncomendaRouteImport.update({
   path: '/encomenda',
   getParentRoute: () => SSlugRoute,
 } as any)
+const SSlugPainelRoute = SSlugPainelRouteImport.update({
+  id: '/s/$slug_/painel',
+  path: '/s/$slug/painel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedPainelModeloIdRoute =
   AuthenticatedPainelModeloIdRouteImport.update({
     id: '/painel/modelo/$id',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug/painel': typeof SSlugPainelRoute
   '/painel/': typeof AuthenticatedPainelIndexRoute
   '/s/$slug/': typeof SSlugIndexRoute
   '/painel/modelo/$id': typeof AuthenticatedPainelModeloIdRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug/painel': typeof SSlugPainelRoute
   '/painel': typeof AuthenticatedPainelIndexRoute
   '/s/$slug': typeof SSlugIndexRoute
   '/painel/modelo/$id': typeof AuthenticatedPainelModeloIdRoute
@@ -135,6 +143,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug_/painel': typeof SSlugPainelRoute
   '/_authenticated/painel/': typeof AuthenticatedPainelIndexRoute
   '/s/$slug/': typeof SSlugIndexRoute
   '/_authenticated/painel/modelo/$id': typeof AuthenticatedPainelModeloIdRoute
@@ -152,6 +161,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/s/$slug'
     | '/s/$slug/encomenda'
+    | '/s/$slug/painel'
     | '/painel/'
     | '/s/$slug/'
     | '/painel/modelo/$id'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/reset-password'
     | '/s/$slug/encomenda'
+    | '/s/$slug/painel'
     | '/painel'
     | '/s/$slug'
     | '/painel/modelo/$id'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/s/$slug'
     | '/s/$slug/encomenda'
+    | '/s/$slug_/painel'
     | '/_authenticated/painel/'
     | '/s/$slug/'
     | '/_authenticated/painel/modelo/$id'
@@ -198,6 +210,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SSlugRoute: typeof SSlugRouteWithChildren
+  SSlugPainelRoute: typeof SSlugPainelRoute
   ApiPublicIconeSlugRoute: typeof ApiPublicIconeSlugRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
   ApiPublicManifestSlugRoute: typeof ApiPublicManifestSlugRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/s/$slug/encomenda'
       preLoaderRoute: typeof SSlugEncomendaRouteImport
       parentRoute: typeof SSlugRoute
+    }
+    '/s/$slug_/painel': {
+      id: '/s/$slug_/painel'
+      path: '/s/$slug/painel'
+      fullPath: '/s/$slug/painel'
+      preLoaderRoute: typeof SSlugPainelRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/painel/modelo/$id': {
       id: '/_authenticated/painel/modelo/$id'
@@ -340,6 +360,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SSlugRoute: SSlugRouteWithChildren,
+  SSlugPainelRoute: SSlugPainelRoute,
   ApiPublicIconeSlugRoute: ApiPublicIconeSlugRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
   ApiPublicManifestSlugRoute: ApiPublicManifestSlugRoute,
