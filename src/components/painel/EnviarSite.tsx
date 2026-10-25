@@ -31,7 +31,8 @@ export function EnviarSite() {
   const errNum = erroNumero(numero);
   const falta = !site ? "Selecione um site." : !nome.trim() ? "Digite o nome do cliente." : errNum
     || (!modelo ? "A mensagem padrão de envio está vazia. Preencha abaixo e salve." : !final.trim() ? "A mensagem deste envio está vazia." : "");
-  const foto = site ? miniatura(site) : "";
+  const m = site ? miniatura(site) : "";
+  const foto = m.includes("image.thum.io") ? "" : m; // never a third-party screenshot
   const baixar = async () => {
     if (!foto || !site) return;
     try {
