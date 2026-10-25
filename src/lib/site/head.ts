@@ -1,6 +1,20 @@
 import { img, type SiteBundle } from "./tipos";
 import { fontsHref, getModelo } from "./modelos";
 
+/** One key for every site of the project: the visitor's choice follows them across sites. */
+export const CHAVE_TEMA = "especialista:tema";
+/** Saved choice > device theme > night (19h–7h) dark. */
+export function temaInicial(): "claro" | "escuro" {
+  try { const v = localStorage.getItem(CHAVE_TEMA); if (v === "claro" || v === "escuro") return v; } catch { /* ignore */ }
+  try {
+    if (matchMedia("(prefers-color-scheme: dark)").matches) return "escuro";
+    if (matchMedia("(prefers-color-scheme: light)").matches) return "claro";
+  } catch { /* ignore */ }
+  const h = new Date().getHours();
+  return h >= 19 || h < 7 ? "escuro" : "claro";
+}
+export const SCRIPT_TEMA = `(function(){document.documentElement.dataset.tema=(${temaInicial.toString().replace(/CHAVE_TEMA/g, JSON.stringify("especialista:tema"))})()})();`;
+
 /** Shared head() for a client site, used by /s/:slug and by the client's own domain. */
 export function headDoSite(b: SiteBundle & { origem: string }, chaveTema: string) {
   const s = b.site;
@@ -9,8 +23,8 @@ export function headDoSite(b: SiteBundle & { origem: string }, chaveTema: string
   const desc = (s.slogan || s.descricao || `${s.nicho} ${s.nome}`).slice(0, 160);
   const hero = s.og_image_url || b.fotos.find((f) => f.tipo === "hero")?.url;
   const imagem = hero ? (img(hero).startsWith("http") ? img(hero) : `${b.origem}${img(hero)}`) : null;
-  const padrao = s.tema_padrao === "escuro" ? "escuro" : "claro";
-  const script = `(function(){var d=document.documentElement;try{d.dataset.tema=localStorage.getItem(${JSON.stringify(chaveTema + ":tema")})||${JSON.stringify(padrao)}}catch(e){d.dataset.tema=${JSON.stringify(padrao)}}})();`;
+  void chaveTema;
+  const script = SCRIPT_TEMA;
   return {
     meta: [
       { title: titulo },
