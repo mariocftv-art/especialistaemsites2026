@@ -1,0 +1,11 @@
+import { describe, expect, it } from "vitest";
+import { erroNumero, linkDoSite, montarMensagem } from "./envio";
+
+describe("envio", () => {
+  it("link interno = base + /s/slug", () => expect(linkDoSite({ slug: "mf", tipo_card: "interno", url_externa: null }, "https://a.app/")).toBe("https://a.app/s/mf"));
+  it("site externo usa endereço externo", () => expect(linkDoSite({ slug: "x", tipo_card: "externo", url_externa: "https://ext.com" }, "https://a.app")).toBe("https://ext.com"));
+  it("substitui nome, link e agência", () => expect(montarMensagem("Oi {nome}, {link} — {{agencia}}", { nome: "Ana", link: "L", agencia: "Link MR" })).toBe("Oi Ana, L — Link MR"));
+  it("aceita 5511999999999", () => expect(erroNumero("5511999999999")).toBe(""));
+  it("recusa número incompleto", () => expect(erroNumero("551199")).not.toBe(""));
+  it("recusa letras", () => expect(erroNumero("55a1199999999")).not.toBe(""));
+});
