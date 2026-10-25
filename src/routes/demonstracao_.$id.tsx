@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { BotaoTema } from "@/components/BotaoTema";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ChevronLeft, Monitor, Smartphone } from "lucide-react";
@@ -24,17 +25,28 @@ function VerDemo() {
   const { quadro } = Route.useSearch();
   const { data } = useSuspenseQuery(siteDemoQuery(id));
   const [modo, setModo] = useState<"auto" | "celular" | "computador">("auto");
+  const faixa = useRef<HTMLDivElement>(null);
+  // The site's fixed header sits right below the demo strip instead of under it.
+  useEffect(() => {
+    const el = faixa.current; if (!el) return;
+    const d = document.documentElement;
+    const ajustar = () => d.style.setProperty("--admin-h", `${el.offsetHeight}px`);
+    ajustar();
+    const ro = new ResizeObserver(ajustar); ro.observe(el);
+    return () => { ro.disconnect(); d.style.removeProperty("--admin-h"); };
+  }, [quadro]);
   if (quadro) return <SiteView bundle={data} demo />;
   const btn = (m: typeof modo) => `inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${modo === m ? "bg-demo-gold text-demo-on" : "text-demo-soft"}`;
   return (
     <div className="min-h-screen overflow-x-clip bg-demo-bg">
-      <div role="status" className="sticky top-0 z-[120] border-b border-demo-gold/30 bg-demo-bg/95 px-3 py-2 text-demo-ink backdrop-blur">
+      <div ref={faixa} role="status" className="sticky top-0 z-[120] border-b border-demo-gold/30 bg-demo-bg/95 px-3 py-2 text-demo-ink backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Link to="/demonstracao" aria-label="Voltar aos modelos" className="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-demo-surface"><ChevronLeft size={20} /></Link>
             <p className="text-sm font-semibold leading-tight">Você está vendo uma demonstração — este site é só para escolher o modelo</p>
           </div>
           <div className="flex items-center gap-2">
+            <BotaoTema className="border border-demo-gold/50 bg-demo-surface text-demo-gold hover:border-demo-gold" />
             <div className="flex rounded-full bg-demo-surface p-0.5" role="group" aria-label="Formato">
               <button className={btn("celular")} aria-pressed={modo === "celular"} onClick={() => setModo(modo === "celular" ? "auto" : "celular")}><Smartphone size={15} />Celular</button>
               <button className={btn("computador")} aria-pressed={modo === "computador"} onClick={() => setModo(modo === "computador" ? "auto" : "computador")}><Monitor size={15} />Computador</button>
