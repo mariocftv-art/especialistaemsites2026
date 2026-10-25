@@ -19,3 +19,8 @@
 - [x] Etapa 1: molde de todos os sites (tema escuro, marca, topo, galeria, preços, destaques, agendamento, data) + logo MF
 - [ ] Serviços com poucos itens em cards largos / juntar em "Todos"
 - [ ] Etapa 2: campo personalizacao + "Destaque do nome" no editor + botões "Pedir alteração" (site, todos, painel)
+
+## Fábrica (padrão Thaty)
+- [x] Bloco A: dono por site, regras por site, histórico com gatilhos (testado)
+- [ ] Bloco B: painel do cliente — aguarda aprovação
+- [ ] Blocos C–I — aguardam aprovação e respostas (formato da mensagem, contagem no celular, Play Store, e-mails dos donos)

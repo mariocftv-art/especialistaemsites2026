@@ -114,6 +114,36 @@ export type Database = {
           },
         ]
       }
+      historico: {
+        Row: {
+          acao: string
+          area: string
+          autor: string | null
+          id: number
+          quando: string
+          rotulo: string | null
+          site_id: string | null
+        }
+        Insert: {
+          acao: string
+          area: string
+          autor?: string | null
+          id?: never
+          quando?: string
+          rotulo?: string | null
+          site_id?: string | null
+        }
+        Update: {
+          acao?: string
+          area?: string
+          autor?: string | null
+          id?: never
+          quando?: string
+          rotulo?: string | null
+          site_id?: string | null
+        }
+        Relationships: []
+      }
       perguntas: {
         Row: {
           id: string
@@ -376,25 +406,40 @@ export type Database = {
         Row: {
           id: string
           role: Database["public"]["Enums"]["app_role"]
+          site_id: string | null
           user_id: string
         }
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
+          site_id?: string | null
           user_id: string
         }
         Update: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
+          site_id?: string | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "user_roles_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      adicionar_dono: {
+        Args: { _email: string; _site_id: string }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -402,9 +447,22 @@ export type Database = {
         }
         Returns: boolean
       }
+      listar_donos: {
+        Args: { _site_id: string }
+        Returns: {
+          email: string
+          user_id: string
+        }[]
+      }
+      meus_sites: { Args: never; Returns: string[] }
+      pode_editar_site: { Args: { _site_id: string }; Returns: boolean }
+      remover_dono: {
+        Args: { _site_id: string; _user_id: string }
+        Returns: string
+      }
     }
     Enums: {
-      app_role: "admin" | "user"
+      app_role: "admin" | "user" | "dono"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -532,7 +590,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "user"],
+      app_role: ["admin", "user", "dono"],
     },
   },
 } as const

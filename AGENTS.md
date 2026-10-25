@@ -11,3 +11,5 @@
 
 - Password recovery uses the public /reset-password route and requires a recovery session before updating the password; ordinary signed-in sessions cannot use this form.
 - Authentication password fields share PasswordInput so visibility toggles remain consistent without changing the entered value.
+- Site ownership: agency = user_roles admin with site_id NULL; client owner = role 'dono' with site_id. All per-site write policies use pode_editar_site(site_id); protected site fields are locked by trigger travar_campos_site. Why: one engine, many client panels.
+- Change log comes from trigger registrar_historico on every content table into public.historico; never log from app code. Why: the Thaty project had the function but no triggers.
