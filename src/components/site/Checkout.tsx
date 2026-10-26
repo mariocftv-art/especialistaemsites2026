@@ -87,7 +87,7 @@ export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
           <ul className="mt-3 max-h-[50vh] space-y-2 overflow-auto pr-1">
             {servicos.map((p) => (
               <li key={p.id} className="flex items-center gap-3 rounded-xl border border-s-line p-3">
-                <span className="min-w-0 flex-1"><span className="block font-semibold">{p.nome}</span><span className="text-sm text-s-soft">{p.preco_texto || (Number(p.preco) ? brl(Number(p.preco)) : "Sob consulta")}</span></span>
+                <span className="min-w-0 flex-1"><span className="block font-semibold">{p.nome}</span><span className="text-sm text-s-soft">{p.preco_texto || (Number(p.preco) ? brl(precoEfetivo(p)) : "Sob consulta")}</span></span>
                 <button type="button" className="sbtn sbtn-sm" onClick={() => setQtd(p.id, 1)}>Escolher</button>
               </li>
             ))}
@@ -108,7 +108,7 @@ export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
             <ul className="mt-2 space-y-2">
               {g.itens.map((it) => (
                 <li key={it.produto.id} className="flex items-center gap-2 text-sm">
-                  <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{it.produto.nome}</span><span className="text-s-soft">{Number(it.produto.preco) ? `${brl(Number(it.produto.preco))} cada` : "Sob consulta"}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{it.produto.nome}</span><span className="text-s-soft">{Number(it.produto.preco) ? `${brl(precoEfetivo(it.produto))} cada` : "Sob consulta"}</span></span>
                   <Quantidade nome={it.produto.nome} valor={it.qtd} onChange={(v) => setQtd(it.produto.id, v)} />
                 </li>
               ))}
@@ -183,7 +183,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
     const extra = ag
       ? [d.dia && `Dia: ${d.dia}`, d.horario && `Horário: ${d.horario}`].filter(Boolean) as string[]
       : [d.modo === "entrega" ? `Entrega: ${d.endereco}, ${d.numero}${d.complemento ? ` - ${d.complemento}` : ""} · ${d.bairro}` : "Retirada no local", d.pagamento && `Pagamento: ${d.pagamento}`].filter(Boolean) as string[];
-    const pedido: PedidoFeito = { codigo: String(codigo), ag, total, extra, itens: calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: Number(it.produto.preco) || 0 }))) };
+    const pedido: PedidoFeito = { codigo: String(codigo), ag, total, extra, itens: calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria }))) };
     limpar();
     onEnviado(pedido);
   };

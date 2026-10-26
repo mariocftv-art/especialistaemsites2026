@@ -1,6 +1,7 @@
 import type { Produto, Site } from "./tipos";
 import { brl, iniciais } from "./tipos";
 import { agoraSP } from "./horario";
+import { precoEfetivo } from "./produto";
 import { emojiCategoria, emojiTitulo } from "./modelos";
 
 export type Carrinho = Record<string, number>;
@@ -21,7 +22,7 @@ export function calcular(carrinho: Carrinho, produtos: Produto[]) {
   for (const p of produtos) {
     const qtd = carrinho[p.id];
     if (!qtd || !porId.has(p.id)) continue;
-    const subtotal = Number(p.preco) * qtd;
+    const subtotal = precoEfetivo(p) * qtd;
     const g = grupos.get(p.categoria) ?? { categoria: p.categoria, itens: [], subtotal: 0 };
     g.itens.push({ produto: p, qtd, subtotal });
     g.subtotal += subtotal;
@@ -76,7 +77,7 @@ export function montarMensagem(site: Site, codigo: string, calc: ReturnType<type
   out.push(abre, "├ 👤 *CLIENTE*", `├ ${d.nome.trim()}`, `├ 📱 ${d.telefone}`, fecha, "");
   if (d.encomendaPara) out.push(`📅 Encomenda para: ${d.encomendaPara}`, "");
 
-  const preco = (p: Produto) => (p.preco_texto ? p.preco_texto : `${p.a_partir_de ? "a partir de " : ""}${brl(Number(p.preco))}`);
+  const preco = (p: Produto) => (p.preco_texto ? p.preco_texto : `${p.a_partir_de ? "a partir de " : ""}${brl(precoEfetivo(p))}`);
 
   if (ag) {
     out.push(abre, `├ ${emojiCategoria(site.nicho ?? "", "serviços")} *SERVIÇOS*`, "├");
@@ -92,7 +93,7 @@ export function montarMensagem(site: Site, codigo: string, calc: ReturnType<type
       const e = emojiCategoria(site.nicho ?? "", g.categoria);
       out.push(abre, `├ ${e} *${g.categoria.toUpperCase()}*`, "├");
       g.itens.forEach((it, i) => {
-        out.push(`├ ● ${it.qtd}x ${it.produto.nome}`, `├   💵 ${brl(Number(it.produto.preco))} cada`, `├   Subtotal: ${brl(it.subtotal)}`);
+        out.push(`├ ● ${it.qtd}x ${it.produto.nome}`, `├   💵 ${brl(precoEfetivo(it.produto))} cada`, `├   Subtotal: ${brl(it.subtotal)}`);
         if (i < g.itens.length - 1) out.push("├");
       });
       out.push(fecha, "");
