@@ -449,7 +449,10 @@ export type Database = {
           logo_url: string | null
           miniatura_url: string | null
           modelo_visual: string
+          mostrar_assinatura: boolean
+          mostrar_datas: boolean
           mostrar_demo: boolean
+          mostrar_mapa: boolean
           mostrar_personalizador: boolean
           nicho: string | null
           nome: string
@@ -508,7 +511,10 @@ export type Database = {
           logo_url?: string | null
           miniatura_url?: string | null
           modelo_visual?: string
+          mostrar_assinatura?: boolean
+          mostrar_datas?: boolean
           mostrar_demo?: boolean
+          mostrar_mapa?: boolean
           mostrar_personalizador?: boolean
           nicho?: string | null
           nome: string
@@ -567,7 +573,10 @@ export type Database = {
           logo_url?: string | null
           miniatura_url?: string | null
           modelo_visual?: string
+          mostrar_assinatura?: boolean
+          mostrar_datas?: boolean
           mostrar_demo?: boolean
+          mostrar_mapa?: boolean
           mostrar_personalizador?: boolean
           nicho?: string | null
           nome?: string
