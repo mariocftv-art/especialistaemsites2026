@@ -7,6 +7,7 @@ import { Carrossel } from "./App";
 import { brl, img, waLink, type Produto } from "@/lib/site/tipos";
 import { agoraSP, DIAS, DIAS_CURTOS, resumoHorario, formatarHora, type Horarios } from "@/lib/site/horario";
 import { disponivelHoje } from "@/lib/site/pedido";
+import { linhaCopyright, AGENCIA } from "@/lib/site/rodape";
 import { gruposDaCategoria, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura } from "@/lib/site/ordem";
 import { dataVisivel, precoEfetivo, sufixoUnidade, temPromo } from "@/lib/site/produto";
 
@@ -609,6 +610,11 @@ export function Rodape() {
       </div>
       <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">Pedidos e pagamentos combinados pelo WhatsApp.</p>
       {bundle.textos.assinatura && <p className="mx-auto mt-2 max-w-6xl text-xs text-s-soft">{bundle.textos.assinatura}</p>}
+      <div className="mx-auto mt-6 max-w-6xl space-y-1 border-t border-s-line pt-4 text-xs text-s-soft">
+        {linhaCopyright(s.nome) && <p>{linhaCopyright(s.nome)}</p>}
+        <p>Site criado por {AGENCIA.nome} · <a className="underline" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${AGENCIA.instagram}`}>@{AGENCIA.instagram}</a></p>
+        <p><a className="font-semibold text-c1 underline" target="_blank" rel="noopener noreferrer" href={waLink(AGENCIA.whatsapp, `Olá! Vi o site ${s.nome} e quero um site assim para o meu negócio.`)}>Quer um site assim para o seu negócio? Fale com a gente</a></p>
+      </div>
     </footer>
   );
 }
