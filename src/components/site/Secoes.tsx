@@ -344,7 +344,7 @@ export function ComoFunciona() {
   const ag = bundle.site.tipo === "agendamento";
   const passos = ag
     ? [["Escolha o serviço", "Veja os serviços e selecione o que quer fazer."], ["Escolha dia e horário", "Diga quando fica melhor para você."], ["Envie pelo WhatsApp", "Confirmamos seu horário rapidinho."]]
-    : [["Escolha seus itens", "Toque no + dos pratos e bebidas que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "O pedido chega pronto para a gente confirmar."]];
+    : [["Escolha seus itens", /restaur|marmit|lanch|comida|pizz|bar\b|hamb|sushi|cozinha|aliment/i.test(bundle.site.nicho ?? "") ? "Toque no + dos pratos e bebidas que quiser." : "Toque no + dos produtos que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "O pedido chega pronto para a gente confirmar."]];
   return (
     <Secao id="como-funciona" titulo={bundle.textos.titulo_como || "Como funciona"}>
       <ol className="relative grid gap-4 md:grid-cols-3 md:gap-5">

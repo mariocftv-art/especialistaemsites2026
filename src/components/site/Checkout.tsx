@@ -283,14 +283,15 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
       </div>
       <div className="flex-1 space-y-1 px-5 pb-6 pt-2">
         {alertas}
-        {etapa === 1 && <Resumo recolhivel={false} />}
+        {etapa === 1 && calc.itens === 0 && <div className="rounded-2xl border border-s-line p-5 text-center"><p className="font-semibold">Seu pedido está vazio — escolha um produto no cardápio.</p><button type="button" className="sbtn mt-4" onClick={verProdutos}>Ver produtos</button></div>}
+        {etapa === 1 && calc.itens > 0 && <Resumo recolhivel={false} />}
         {etapa === 2 && opcoes}
         {etapa === 3 && dados}
       </div>
       <div className="safe-b sticky bottom-0 z-10 flex gap-2 border-t border-s-line bg-s-bg px-5 py-3">
         {etapa > 1 && <button type="button" className="icon-btn h-[52px] w-[52px] shrink-0" aria-label="Voltar etapa" onClick={() => setEtapa(etapa - 1)}><ArrowLeft size={18} /></button>}
         {etapa < 3
-          ? <button type="submit" className="sbtn flex-1">Continuar</button>
+          ? (calc.itens === 0 && etapa === 1 ? null : <button type="submit" className="sbtn flex-1">Continuar</button>)
           : <button type="submit" className="sbtn sbtn-wa min-w-0 flex-1 px-3"><WhatsIcon /><span className="truncate">Enviar pelo WhatsApp</span></button>}
       </div>
     </form>

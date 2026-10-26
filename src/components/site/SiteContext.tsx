@@ -20,6 +20,9 @@ interface Ctx {
   demo: boolean;
   alvo: ReturnType<typeof alvoPedido>;
   rotuloPedido: string;
+  /** Closes checkout, scrolls to the catalog and shows the "choose a product" hint. */
+  verProdutos: () => void;
+  avisoProdutos: boolean;
 }
 
 const SiteCtx = createContext<Ctx | null>(null);
@@ -78,10 +81,22 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride, 
   const limpar = useCallback(() => { setCarrinho({}); persist({}); }, [persist]);
   const calc = useMemo(() => calcular(carrinho, produtos), [carrinho, produtos]);
 
+  const [avisoProdutos, setAviso] = useState(false);
+  const verProdutos = useCallback(() => {
+    abrirCheckout(false);
+    setAviso(true);
+    setTimeout(() => {
+      document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      (document.getElementById("tab-0") as HTMLElement | null)?.focus({ preventScroll: true });
+    }, 50);
+  }, []);
+  // Empty cart never opens a bare checkout: it goes to the products instead.
+  const abrir = useCallback((v: boolean) => { if (v && calc.itens === 0) verProdutos(); else abrirCheckout(v); }, [calc.itens, verProdutos]);
+
   const value: Ctx = {
     bundle, carrinho, setQtd: demo ? () => {} : setQtd, limpar, calc,
     trio: trioOverride ?? trioVisitante ?? trioOriginal, setTrio, trioOriginal,
-    checkoutAberto: demo ? false : checkoutAberto, abrirCheckout: demo ? () => {} : abrirCheckout, preview, demo, alvo,
+    checkoutAberto: demo ? false : checkoutAberto, abrirCheckout: demo ? () => {} : abrir, verProdutos: demo ? () => {} : verProdutos, avisoProdutos, preview, demo, alvo,
     rotuloPedido: site.tipo === "agendamento" ? "Agendar" : alvo.encomenda ? `Encomendar para ${alvo.rotulo}` : "Fazer pedido",
   };
   return <SiteCtx.Provider value={value}>{children}</SiteCtx.Provider>;
