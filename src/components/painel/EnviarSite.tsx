@@ -76,7 +76,7 @@ export function EnviarSite() {
         <p className="rounded-lg bg-muted p-3 text-xs">Para mandar com imagem: baixe a imagem, envie no WhatsApp com a mensagem como legenda; ou cole a mensagem e espere aparecer a prévia do site antes de enviar.</p>
         {falta && <p className="text-sm text-destructive" role="alert">{falta}</p>}
         <div className="flex flex-wrap gap-2">
-          <Button disabled={!!falta} onClick={() => window.open(waLink(numero, final), "_blank", "noopener")}><Send className="size-4" />Enviar pelo WhatsApp</Button>
+          <Button disabled={!!falta} onClick={() => { window.open(waLink(numero, final), "_blank", "noopener"); if (foto) void baixar(); }}><Send className="size-4" />Enviar pelo WhatsApp</Button>
           <Button variant="outline" disabled={!link} onClick={() => copiar(link, "Link copiado")}><Copy className="size-4" />Copiar link do site</Button>
           <Button variant="outline" disabled={!foto} onClick={baixar}><Download className="size-4" />Baixar imagem do site</Button>
           <Button variant="outline" disabled={!!falta} onClick={() => copiar(final, "Mensagem copiada")}><Copy className="size-4" />Copiar mensagem</Button>

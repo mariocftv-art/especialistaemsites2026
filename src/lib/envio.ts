@@ -11,8 +11,14 @@ export function montarMensagem(modelo: string, v: { nome: string; link: string; 
     .replace(/\{\{?\s*link\s*\}?\}/g, v.link)
     .replace(/\{\{?\s*agencia\s*\}?\}/g, v.agencia.trim())
     .replace(/\[\s*colocar link[^\]]*\]/gi, v.link);
-  // Never send without the site link.
-  return v.link && !t.includes(v.link) ? `${t}\n\n👉 ${v.link}` : t;
+  // Always greet by name, include the link and sign with the agency, even if the saved template lacks them.
+  let out = t.trim();
+  const nome = v.nome.trim();
+  if (nome && !out.toLowerCase().includes(nome.toLowerCase())) out = `Olá, ${nome}! 👋\n\n${out}`;
+  if (v.link && !out.includes(v.link)) out = `${out}\n\n🌐 Seu site: ${v.link}`;
+  const ag = v.agencia.trim();
+  if (ag && !out.toLowerCase().includes(ag.toLowerCase())) out = `${out}\n\n✨ ${ag}`;
+  return out;
 }
 
 /** Returns an error message, or "" when the number is valid (digits only, with country code). */

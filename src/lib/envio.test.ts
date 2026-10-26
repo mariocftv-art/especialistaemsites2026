@@ -11,3 +11,13 @@ describe("envio", () => {
   it("recusa número incompleto", () => expect(erroNumero("551199")).not.toBe(""));
   it("recusa letras", () => expect(erroNumero("55a1199999999")).not.toBe(""));
 });
+
+import { montarMensagem as mm } from "./envio";
+describe("mensagem sempre completa", () => {
+  it("acrescenta saudação, link e agência quando o modelo não tem", () => {
+    const r = mm("Seu site ficou pronto.", { nome: "Ana", link: "https://x.app/s/a", agencia: "Link MR Store" });
+    expect(r.startsWith("Olá, Ana! 👋")).toBe(true);
+    expect(r).toContain("🌐 Seu site: https://x.app/s/a");
+    expect(r.endsWith("✨ Link MR Store")).toBe(true);
+  });
+});
