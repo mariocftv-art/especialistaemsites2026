@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Users, Gauge, BadgeCheck } from "lucide-react";
+import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Search, Users, Gauge, BadgeCheck } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Estrelas, Quantidade, Secao, Titulo3D, WhatsIcon } from "./ui";
 import { Marca } from "./Topo";
@@ -7,6 +7,7 @@ import { Carrossel } from "./App";
 import { brl, img, waLink, type Produto } from "@/lib/site/tipos";
 import { agoraSP, DIAS, DIAS_CURTOS, resumoHorario, formatarHora, type Horarios } from "@/lib/site/horario";
 import { disponivelHoje } from "@/lib/site/pedido";
+import { dataVisivel, precoEfetivo, sufixoUnidade, temPromo } from "@/lib/site/produto";
 
 export function Destaques() {
   const { bundle } = useSite();
@@ -46,6 +47,21 @@ function precoTxt(p: Produto) {
   if (p.preco_texto) return p.preco_texto;
   if (!Number(p.preco)) return "Sob consulta";
   return `${p.a_partir_de ? "a partir de " : ""}${brl(Number(p.preco))}`;
+}
+
+function Preco({ p }: { p: Produto }) {
+  if (p.preco_texto || !Number(p.preco) || !temPromo(p)) return <>{precoTxt(p)}{!p.preco_texto && Number(p.preco) ? sufixoUnidade(p) : ""}</>;
+  return (
+    <span className="inline-flex flex-wrap items-baseline gap-x-1.5">
+      <s className="text-sm font-semibold text-s-soft" aria-label={`De ${brl(Number(p.preco))}`}>{brl(Number(p.preco))}</s>
+      <span aria-label={`por ${brl(precoEfetivo(p))}`}>{p.a_partir_de ? "a partir de " : ""}{brl(precoEfetivo(p))}{sufixoUnidade(p)}</span>
+    </span>
+  );
+}
+
+function DataProduto({ p }: { p: Produto }) {
+  const d = dataVisivel(p);
+  return d ? <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-s-soft"><CalendarClock size={12} aria-hidden="true" />{d}</p> : null;
 }
 
 function iconeNicho(nicho: string, categoria: string) {
@@ -99,11 +115,11 @@ function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
             <h3 className="font-title text-2xl font-bold">{p.nome}</h3>
             <button autoFocus className="icon-btn" aria-label="Fechar" onClick={onClose}><X size={16} /></button>
           </div>
-          <DiasChip p={p} />
+          <DiasChip p={p} /><DataProduto p={p} />
           {p.descricao && <p className="mt-3 text-s-soft">{p.descricao}</p>}
           {!ok && <p role="note" className="mt-3 rounded-xl bg-s-surface p-3 text-sm">Não é o dia deste prato. Disponível apenas no dia indicado acima.</p>}
           <div className="mt-6 flex items-center justify-between">
-            <span className="text-xl font-extrabold">{precoTxt(p)}</span>
+            <span className="text-xl font-extrabold"><Preco p={p} /></span>
             <Quantidade nome={p.nome} valor={carrinho[p.id] ?? 0} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />
           </div>
         </div>
@@ -124,7 +140,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
         <h3 className="truncate font-title text-lg font-bold">{p.nome}</h3>
         {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>}
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-          <span className="min-w-0 font-extrabold">{precoTxt(p)}{sel && <span className="ml-2 inline-flex items-center gap-1 text-xs font-bold text-c1"><Check size={14} />Escolhido</span>}</span>
+          <span className="min-w-0 font-extrabold"><Preco p={p} />{sel && <span className="ml-2 inline-flex items-center gap-1 text-xs font-bold text-c1"><Check size={14} />Escolhido</span>}</span>
           <button data-pedido className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${sel ? "bg-c1 text-on-c1" : "border border-s-line"}`} aria-label={sel ? `Remover ${p.nome}` : `Adicionar ${p.nome}`} aria-pressed={sel} onClick={(e) => { e.stopPropagation(); setQtd(p.id, sel ? 0 : 1); }}>
             {sel ? <Check size={18} /> : <span className="text-xl leading-none">+</span>}
           </button>
@@ -141,11 +157,11 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
       </div>
       <div className="flex flex-1 flex-col p-3 md:p-4">
         <h3 className="font-bold leading-snug">{p.nome}</h3>
-        <DiasChip p={p} />
+        <DiasChip p={p} /><DataProduto p={p} />
         {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>}
         {!ok && <p className="mt-2 text-xs text-s-soft">Não é o dia deste prato. Disponível apenas no dia indicado acima.</p>}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
-          <span className="font-extrabold">{precoTxt(p)}</span>
+          <span className="font-extrabold"><Preco p={p} /></span>
           {q > 0 ? <Quantidade nome={p.nome} valor={q} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />
             : <button data-pedido disabled={!ok} className="grid h-11 w-11 place-items-center rounded-xl bg-c1 text-xl font-bold text-on-c1 shadow-md disabled:opacity-40" aria-label={`Adicionar ${p.nome}`} onClick={(e) => { e.stopPropagation(); setQtd(p.id, 1); }}>+</button>}
         </div>
@@ -154,6 +170,8 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
   );
 }
 
+function semAcento(t: string) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
 export function Catalogo() {
   const { bundle, alvo } = useSite();
   const s = bundle.site;
@@ -161,10 +179,12 @@ export function Catalogo() {
   const [aba, setAba] = useState(0);
   const [modal, setModal] = useState<Produto | null>(null);
   const [verOutros, setVerOutros] = useState(false);
+  const [busca, setBusca] = useState("");
   const ag = s.tipo === "agendamento";
   const dia = alvo.dia;
   if (!cats.length) return null;
-  const lista = bundle.produtos.filter((p) => p.categoria === cats[Math.min(aba, cats.length - 1)]);
+  const termo = semAcento(busca.trim());
+  const lista = termo ? bundle.produtos.filter((p) => semAcento(p.nome).includes(termo)) : bundle.produtos.filter((p) => p.categoria === cats[Math.min(aba, cats.length - 1)]);
   const porDia = s.bloquear_por_dia && lista.some((p) => p.dias?.length);
   const doDia = porDia ? lista.filter((p) => !p.dias?.length || p.dias.includes(dia)) : lista;
   const outros = porDia ? lista.filter((p) => p.dias?.length && !p.dias.includes(dia)) : [];
@@ -174,7 +194,15 @@ export function Catalogo() {
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || (ag ? "Nossos serviços" : "Cardápio")} sub={bundle.textos.sub_catalogo || (ag ? "Escolha o que você precisa e agende pelo WhatsApp." : "Escolha seus pratos e monte o pedido em segundos.")}>
       {alvo.encomenda && !ag && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica como encomenda para {alvo.dataTxt}.</p>}
-      {cats.length > 1 && (
+      {bundle.produtos.length > 1 && (
+        <label className="relative mb-3 block md:mb-4">
+          <span className="sr-only">Buscar produto pelo nome</span>
+          <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-s-soft" aria-hidden="true" />
+          <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder={ag ? "Buscar serviço pelo nome" : "Buscar produto pelo nome"} className="sinput h-12 w-full pl-11" />
+        </label>
+      )}
+      {termo && <p role="status" className="mb-4 text-sm text-s-soft">{lista.length ? `${lista.length} resultado${lista.length > 1 ? "s" : ""} para "${busca.trim()}"` : `Nenhum produto encontrado para "${busca.trim()}".`}</p>}
+      {cats.length > 1 && !termo && (
         <div role="tablist" aria-label="Categorias" className="rolagem-x sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 flex gap-2 bg-s-bg/95 px-4 py-2 backdrop-blur transition-[top] duration-200 md:static md:mx-0 md:mb-6 md:bg-transparent md:px-0 md:backdrop-blur-none">
           {cats.map((c, i) => (
             <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => { setAba(i); setVerOutros(false); }}
@@ -528,6 +556,11 @@ export function ChamadaFinal() {
   );
 }
 
+function foneBR(n: string) {
+  const d = n.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+  return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : n;
+}
+
 export function Rodape() {
   const { bundle } = useSite();
   const s = bundle.site;
@@ -535,7 +568,15 @@ export function Rodape() {
   return (
     <footer className="border-t border-s-line px-4 pb-32 pt-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div><Marca grande />{s.endereco && <p className="mt-3 text-sm text-s-soft">{s.endereco}</p>}</div>
+        <div><Marca grande />
+          <div className="mt-3 space-y-0.5 text-sm text-s-soft">
+            {s.razao_social && <p className="font-semibold text-s-text">{s.razao_social}</p>}
+            {s.cnpj && <p>CNPJ {s.cnpj}</p>}
+            {s.endereco && <p>{s.endereco}</p>}
+            {(s.cnpj || s.telefone_fixo) && s.whatsapp && !demoSite && <p>WhatsApp {foneBR(s.whatsapp)}</p>}
+            {s.telefone_fixo && <p>Telefone {s.telefone_fixo}</p>}
+          </div>
+        </div>
         <div className="flex gap-2">
           {!demoSite && s.instagram && <a className="icon-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${s.instagram.replace(/^@/, "")}`}><Instagram size={18} /></a>}
           {!demoSite && s.telegram && <a className="icon-btn" aria-label="Telegram" target="_blank" rel="noopener noreferrer" href={`https://t.me/${s.telegram.replace(/^@/, "")}`}><Send size={18} /></a>}

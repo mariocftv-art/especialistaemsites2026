@@ -1,0 +1,2 @@
+ALTER TABLE public.sites ADD COLUMN IF NOT EXISTS cnpj text, ADD COLUMN IF NOT EXISTS razao_social text, ADD COLUMN IF NOT EXISTS telefone_fixo text;
+ALTER TABLE public.produtos ADD COLUMN IF NOT EXISTS unidade text, ADD COLUMN IF NOT EXISTS preco_promocional numeric, ADD COLUMN IF NOT EXISTS data_produto date, ADD COLUMN IF NOT EXISTS mostrar_data boolean NOT NULL DEFAULT false;

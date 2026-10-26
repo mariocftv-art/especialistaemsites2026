@@ -22,3 +22,5 @@
 - /admin (agency) and /s/$slug/admin are aliases of the panel and owner editor; /painel and /s/$slug/painel stay working. Client logins are set only through server fns definirLoginSite/redefinirSenhaDono, which never change an admin account. Why: agency access can never be removed by a client.
 - /painel is a public showcase (Sites prontos, Demonstração, Enviar site only); agency tabs (Novo site, Meus sites, Configurações) live only in /admin, and old /painel?aba= links redirect there. Why: anyone with the panel link must never create, edit or delete projects.
 - WhatsApp share texts (demo, each ready site, "Quero um site assim") live only in src/lib/compartilhar.ts with tests. Why: one place keeps every message personalized and emoji-correct.
+- Product price shown/charged is precoEfetivo (src/lib/site/produto.ts): promo price when filled, else preco. Why: one rule for card, cart, WhatsApp and receipt.
+- CSV import (src/lib/csv.ts + ImportarCsv) only appends products after preview + confirm; never deletes. Per-site migration ZIP lives in src/lib/exportar.ts. Why: safe catalog migration and easy exit to another host.

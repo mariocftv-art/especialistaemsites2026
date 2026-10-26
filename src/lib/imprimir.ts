@@ -1,0 +1,42 @@
+import { brl } from "@/lib/site/tipos";
+
+export type PedidoImpressao = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
+
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+/** Non-fiscal receipt for 58mm / 80mm thermal printers. Only this order's data. */
+export function cupomHtml(nomeSite: string, p: PedidoImpressao, mm: 58 | 80) {
+  const grupos = new Map<string, PedidoImpressao["itens"]>();
+  for (const it of p.itens) { const k = it.categoria || "Itens"; grupos.set(k, [...(grupos.get(k) ?? []), it]); }
+  const largura = mm === 58 ? 48 : 72;
+  const fonte = mm === 58 ? 11 : 12.5;
+  const linhas = [...grupos].map(([cat, itens]) => `<p class="cat">${esc(cat)}</p>` + itens.map((it) =>
+    `<div class="it"><span>${it.qtd}x ${esc(it.nome)}</span><span>${it.preco ? brl(it.preco * it.qtd) : "Sob consulta"}</span></div>`).join("")).join("");
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Pedido ${esc(p.codigo)}</title><style>
+@page{size:${mm}mm auto;margin:0}*{box-sizing:border-box}
+body{margin:0;padding:3mm;width:${mm}mm;font:${fonte}px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#000;background:#fff}
+.w{width:${largura}mm;max-width:100%}h1{font-size:${fonte + 3}px;margin:0 0 2px;text-align:center;word-break:break-word}
+.c{text-align:center}.hr{border-top:1px dashed #000;margin:6px 0}.cat{font-weight:700;margin:6px 0 2px;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;gap:6px}.it span:first-child{word-break:break-word;min-width:0}.it span:last-child{white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:${fonte + 2}px}p{margin:2px 0;word-break:break-word}
+</style></head><body><div class="w">
+<h1>${esc(nomeSite)}</h1><p class="c">${p.ag ? "AGENDAMENTO" : "PEDIDO"} #${esc(p.codigo)}</p>${p.quando ? `<p class="c">${esc(p.quando)}</p>` : ""}
+<div class="hr"></div>${p.cliente ? `<p>Cliente: ${esc(p.cliente)}</p>` : ""}${p.telefone ? `<p>Telefone: ${esc(p.telefone)}</p>` : ""}
+<div class="hr"></div>${linhas}<div class="hr"></div>
+<div class="tot"><span>TOTAL</span><span>${esc(p.total)}</span></div><div class="hr"></div>
+${p.extra.map((x) => `<p>${esc(x)}</p>`).join("")}<div class="hr"></div>
+<p class="c"><b>DOCUMENTO NÃO FISCAL</b></p><p class="c">Sem valor fiscal</p>
+</div><script>window.onload=function(){setTimeout(function(){window.print()},150)}</script></body></html>`;
+}
+
+/** Opens the receipt in a new tab (must be called directly in a click). Falls back to a hidden frame. */
+export function imprimirPedido(nomeSite: string, p: PedidoImpressao, mm: 58 | 80) {
+  const html = cupomHtml(nomeSite, p, mm);
+  const w = window.open("", "_blank");
+  if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
+  const f = document.createElement("iframe");
+  f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0";
+  document.body.appendChild(f);
+  f.contentDocument!.open(); f.contentDocument!.write(html.replace(/<script>.*<\/script>/, "")); f.contentDocument!.close();
+  setTimeout(() => { f.contentWindow?.print(); setTimeout(() => f.remove(), 2000); }, 200);
+}

@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone, ChevronLeft } from "lucide-react";
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
+import { ImportarCsv, type NovoProdutoCsv } from "@/components/painel/ImportarCsv";
+import { UNIDADES } from "@/lib/site/produto";
 import { ChaveDemonstracao } from "@/components/painel/Demonstracao";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -70,7 +72,13 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
     finally { setSalvando(false); }
   };
 
-  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length });
+  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length, unidade: null, preco_promocional: null, data_produto: null, mostrar_data: false });
+  const importar = async (rows: NovoProdutoCsv[]) => {
+    const novos: Produto[] = rows.map((r, k) => ({ ...novoProduto(), id: crypto.randomUUID(), ordem: b.produtos.length + k, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, foto_url: r.imagem }));
+    const nb = { ...b, produtos: [...b.produtos, ...novos] };
+    await salvarBundle({ ...nb, site: { ...s, slug: slugify(s.slug) || s.slug } });
+    setB(nb); setSujo(false);
+  };
   const upd = (i: number, patch: Partial<Produto>) => setProdutos(b.produtos.map((p, k) => (k === i ? { ...p, ...patch } : p)));
 
   const fotosDo = (tipo: string): Arquivo[] => b.fotos.filter((f) => f.tipo === tipo).map((f) => ({ ref: f.url, original: f.url_original ?? undefined }));
@@ -197,6 +205,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
             {aba === "produtos" && (<div className="space-y-3">
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
+              <ImportarCsv existentes={b.produtos.map((p) => p.nome)} onConfirmar={importar} />
               {b.produtos.map((p, i) => (
                 <div key={p.id} draggable onDragStart={() => setArrastando(i)} onDragOver={(e) => e.preventDefault()}
                   onDrop={() => { if (arrastando === null || arrastando === i) return; const n = [...b.produtos]; const [x] = n.splice(arrastando, 1); n.splice(i, 0, x); setProdutos(n); setArrastando(null); }}
@@ -209,6 +218,12 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                       <Input aria-label="Categoria" list="categorias-site" value={p.categoria} onChange={(e) => upd(i, { categoria: e.target.value })} />
                       <Textarea aria-label="Descrição" rows={2} className="sm:col-span-2" value={p.descricao ?? ""} onChange={(e) => upd(i, { descricao: e.target.value })} />
                       <Input aria-label="Preço" type="number" step="0.01" value={p.preco} onChange={(e) => upd(i, { preco: Number(e.target.value) })} />
+                      <Input aria-label="Preço promocional" type="number" step="0.01" placeholder="Preço promocional (opcional)" value={p.preco_promocional ?? ""} onChange={(e) => upd(i, { preco_promocional: e.target.value === "" ? null : Number(e.target.value) })} />
+                      <select aria-label="Unidade" className="h-10 rounded-md border bg-background px-3 text-sm" value={p.unidade ?? ""} onChange={(e) => upd(i, { unidade: e.target.value || null })}>
+                        <option value="">Unidade (não mostrar)</option>{UNIDADES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                      </select>
+                      <div className="flex items-center gap-3"><Input aria-label="Data do produto" type="date" className="min-w-0 flex-1" value={p.data_produto ?? ""} onChange={(e) => upd(i, { data_produto: e.target.value || null })} />
+                        <label className="flex shrink-0 items-center gap-2 text-sm"><Switch checked={p.mostrar_data} onCheckedChange={(v) => upd(i, { mostrar_data: v })} />Mostrar data</label></div>
                       <Input aria-label="Preço em texto" placeholder='Preço em texto (ex.: "Grátis")' value={p.preco_texto ?? ""} onChange={(e) => upd(i, { preco_texto: e.target.value || null })} />
                       <Input aria-label="Tag" placeholder='Tag (ex.: "Mais pedido")' value={p.tag ?? ""} onChange={(e) => upd(i, { tag: e.target.value || null })} />
                       <div className="flex items-center gap-4 text-sm">
@@ -297,6 +312,8 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               <Bloco titulo="Dados">
                 <div className="grid gap-3 sm:grid-cols-2">
                   {campoSite("nome", "Nome")}{campoSite("nicho", "Nicho")}
+                  {campoSite("razao_social", "Razão social (rodapé)")}{campoSite("cnpj", "CNPJ (rodapé)", { placeholder: "00.000.000/0000-00" })}
+                  {campoSite("telefone_fixo", "Telefone fixo (rodapé)", { placeholder: "(11) 0000-0000" })}
                   <div><Label>Tipo</Label><div className="mt-1 flex gap-2">{(["pedido", "agendamento"] as const).map((t) => <Button key={t} type="button" size="sm" variant={s.tipo === t ? "default" : "outline"} onClick={() => set({ tipo: t })}>{t === "pedido" ? "Pedido" : "Agendamento"}</Button>)}</div></div>
                 </div>
               </Bloco>

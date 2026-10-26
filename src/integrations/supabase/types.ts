@@ -261,49 +261,61 @@ export type Database = {
           a_partir_de: boolean
           ativo: boolean
           categoria: string
+          data_produto: string | null
           descricao: string | null
           dias: number[]
           foto_exemplo: boolean
           foto_url: string | null
           id: string
+          mostrar_data: boolean
           nome: string
           ordem: number
           preco: number
+          preco_promocional: number | null
           preco_texto: string | null
           site_id: string
           tag: string | null
+          unidade: string | null
         }
         Insert: {
           a_partir_de?: boolean
           ativo?: boolean
           categoria?: string
+          data_produto?: string | null
           descricao?: string | null
           dias?: number[]
           foto_exemplo?: boolean
           foto_url?: string | null
           id?: string
+          mostrar_data?: boolean
           nome: string
           ordem?: number
           preco?: number
+          preco_promocional?: number | null
           preco_texto?: string | null
           site_id: string
           tag?: string | null
+          unidade?: string | null
         }
         Update: {
           a_partir_de?: boolean
           ativo?: boolean
           categoria?: string
+          data_produto?: string | null
           descricao?: string | null
           dias?: number[]
           foto_exemplo?: boolean
           foto_url?: string | null
           id?: string
+          mostrar_data?: boolean
           nome?: string
           ordem?: number
           preco?: number
+          preco_promocional?: number | null
           preco_texto?: string | null
           site_id?: string
           tag?: string | null
+          unidade?: string | null
         }
         Relationships: [
           {
@@ -346,6 +358,7 @@ export type Database = {
           aceitar_encomendas: boolean
           atualizado_em: string
           bloquear_por_dia: boolean
+          cnpj: string | null
           cor_destaque: string | null
           cor_fundo_escuro: string | null
           cor_principal: string | null
@@ -378,10 +391,12 @@ export type Database = {
           nota_google: number | null
           og_image_url: string | null
           prefixo_pedido: string | null
+          razao_social: string | null
           retirada: boolean
           slogan: string | null
           slug: string
           status: string
+          telefone_fixo: string | null
           telegram: string | null
           tema_padrao: string
           tipo: string
@@ -396,6 +411,7 @@ export type Database = {
           aceitar_encomendas?: boolean
           atualizado_em?: string
           bloquear_por_dia?: boolean
+          cnpj?: string | null
           cor_destaque?: string | null
           cor_fundo_escuro?: string | null
           cor_principal?: string | null
@@ -428,10 +444,12 @@ export type Database = {
           nota_google?: number | null
           og_image_url?: string | null
           prefixo_pedido?: string | null
+          razao_social?: string | null
           retirada?: boolean
           slogan?: string | null
           slug: string
           status?: string
+          telefone_fixo?: string | null
           telegram?: string | null
           tema_padrao?: string
           tipo?: string
@@ -446,6 +464,7 @@ export type Database = {
           aceitar_encomendas?: boolean
           atualizado_em?: string
           bloquear_por_dia?: boolean
+          cnpj?: string | null
           cor_destaque?: string | null
           cor_fundo_escuro?: string | null
           cor_principal?: string | null
@@ -478,10 +497,12 @@ export type Database = {
           nota_google?: number | null
           og_image_url?: string | null
           prefixo_pedido?: string | null
+          razao_social?: string | null
           retirada?: boolean
           slogan?: string | null
           slug?: string
           status?: string
+          telefone_fixo?: string | null
           telegram?: string | null
           tema_padrao?: string
           tipo?: string
