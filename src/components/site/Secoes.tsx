@@ -64,7 +64,8 @@ function Preco({ p }: { p: Produto }) {
 }
 
 function DataProduto({ p }: { p: Produto }) {
-  const d = dataVisivel(p);
+  const { bundle } = useSite();
+  const d = bundle.site.mostrar_datas === false ? "" : dataVisivel(p);
   return d ? <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-s-soft"><CalendarClock size={12} aria-hidden="true" />{d}</p> : null;
 }
 
@@ -543,11 +544,11 @@ export function Localizacao() {
   return (
     <Secao id="localizacao" titulo={bundle.textos.titulo_local || "Como chegar"} className="bg-s-surface">
       <div className="grid gap-6 md:grid-cols-5">
-        {!demoSite && <div className="overflow-hidden rounded-[var(--r)] border border-s-line md:col-span-3">
+        {!demoSite && s.mostrar_mapa !== false && <div className="overflow-hidden rounded-[var(--r)] border border-s-line md:col-span-3">
           <iframe className="map-frame block h-[220px] w-full md:h-full md:min-h-[420px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" title={`Mapa: ${end}`}
             src={`https://www.google.com/maps?q=${encodeURIComponent(end)}&output=embed`} />
         </div>}
-        <div className={`scard p-5 md:p-6 ${demoSite ? "md:col-span-5" : "md:col-span-2"}`}>
+        <div className={`scard p-5 md:p-6 ${demoSite || s.mostrar_mapa === false ? "md:col-span-5" : "md:col-span-2"}`}>
           <p className="flex gap-2 font-semibold"><MapPin className="shrink-0 text-c1" />{end}</p>
           <div className="mt-4 grid grid-cols-2 gap-3 md:hidden">
             {!demoSite && <a className="sbtn sbtn-sm" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`}><Navigation />Como chegar</a>}
@@ -650,8 +651,8 @@ export function Rodape() {
       {bundle.textos.assinatura && <p className="mx-auto mt-2 max-w-6xl text-xs text-s-soft">{bundle.textos.assinatura}</p>}
       <div className="mx-auto mt-6 max-w-6xl space-y-1 border-t border-s-line pt-4 text-xs text-s-soft">
         {linhaCopyright(s.nome) && <p>{linhaCopyright(s.nome)}</p>}
-        <p>Site criado por {AGENCIA.nome} · <a className="underline" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${AGENCIA.instagram}`}>@{AGENCIA.instagram}</a></p>
-        <p><a className="font-semibold text-c1 underline" target="_blank" rel="noopener noreferrer" href={waLink(AGENCIA.whatsapp, `Olá! Vi o site ${s.nome} e quero um site assim para o meu negócio.`)}>Quer um site assim para o seu negócio? Fale com a gente</a></p>
+        {s.mostrar_assinatura !== false && <><p>Site criado por {AGENCIA.nome} · <a className="underline" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${AGENCIA.instagram}`}>@{AGENCIA.instagram}</a></p>
+        <p><a className="font-semibold text-c1 underline" target="_blank" rel="noopener noreferrer" href={waLink(AGENCIA.whatsapp, `Olá! Vi o site ${s.nome} e quero um site assim para o meu negócio.`)}>Quer um site assim para o seu negócio? Fale com a gente</a></p></>}
       </div>
     </footer>
   );

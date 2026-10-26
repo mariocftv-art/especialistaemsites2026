@@ -125,7 +125,14 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   );
   const estrutura = lerEstrutura(s.estrutura_categorias);
   const categorias = categoriasComEstrutura(b.produtos, estrutura).filter(Boolean);
-  const MENU: [string, string][] = [["visao", "Visão geral"], ["pedidos", "Pedidos"], ["impressao", "Impressão térmica"], ["aparencia", "Aparência"], ["imagens", "Imagens"], ["capa", "Textos da capa"], ["produtos", "Produtos"], ["categorias", "Categorias"], ["colecoes", "Coleções"], ["sabores", "Sabores e recheios"], ["diferenciais", "Diferenciais"], ["instagram", "Instagram"], ["depoimentos", "Depoimentos"], ["empresa", "Informações da empresa"], ["whatsapp", "WhatsApp"], ["agradecimento", "Mensagem de agradecimento"], ["assinatura", "Assinatura do rodapé"], ["admins", "Administradores"], ["historico", "Histórico"], ["senha", "Minha senha"], ["config", dono ? "Configurações" : "Publicação e configurações"]];
+  const GRUPOS: [string, [string, string][]][] = [
+    ["Site", [["visao", "Visão geral"], ["aparencia", "Aparência"], ["capa", "Textos da capa"], ["imagens", "Imagens"]]],
+    ["Produtos", [["produtos", "Produtos e Importar CSV"], ["categorias", "Categorias e subcategorias"]]],
+    ["Conteúdo", [["colecoes", "Coleções e regras de pedido"], ["sabores", "Sabores e recheios"], ["diferenciais", "Diferenciais"], ["instagram", "Instagram"], ["depoimentos", "Depoimentos"]]],
+    ["Pedidos", [["pedidos", "Pedidos"], ["impressao", "Impressão térmica"]]],
+    ["Empresa", [["empresa", "Informações da empresa"], ["whatsapp", "WhatsApp"], ["agradecimento", "Mensagem de agradecimento"], ["assinatura", "Rodapé e copyright"]]],
+    ["Administração", [["admins", "Administradores"], ["historico", "Histórico"], ["senha", "Minha senha"], ...(dono ? [] : [["config", "Publicação e configurações"] as [string, string]])]],
+  ];
   const campoTexto = (k: string, label: string) => (
     <div><Label htmlFor={k}>{label}</Label><Input id={k} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} /></div>
   );
@@ -149,13 +156,20 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
       <div className="mx-auto grid max-w-[1600px] gap-6 px-4 py-6 xl:grid-cols-[minmax(0,820px)_1fr]">
         <div className="pb-10 md:grid md:grid-cols-[210px_minmax(0,1fr)] md:gap-4">
           <nav aria-label="Administrador do site" className="mb-4 md:mb-0">
-            <p className="mb-2 hidden px-2 text-xs font-bold text-muted-foreground md:block">Administrador</p>
-            <ul className="flex gap-1 overflow-x-auto pb-2 md:sticky md:top-32 md:flex-col md:overflow-visible md:pb-0">
-              {MENU.map(([v, l]) => (
-                <li key={v} className="shrink-0"><button type="button" aria-current={aba === v ? "page" : undefined} onClick={() => setAba(v)}
-                  className={`w-full whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium ${aba === v ? "bg-sidebar text-sidebar-foreground" : "hover:bg-muted"}`}>{l}</button></li>
+            <p className="mb-2 px-2 text-xs font-bold text-muted-foreground">Administrador</p>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-3 md:sticky md:top-32 md:grid-cols-1">
+              {GRUPOS.map(([g, itens]) => (
+                <div key={g}>
+                  <p className="px-3 pb-1 text-[11px] font-bold uppercase text-accent">{g}</p>
+                  <ul className="flex flex-col gap-0.5">
+                    {itens.map(([v, l]) => (
+                      <li key={v}><button type="button" aria-current={aba === v ? "page" : undefined} onClick={() => setAba(v)}
+                        className={`w-full rounded-lg px-3 py-1.5 text-left text-sm font-medium ${aba === v ? "bg-sidebar text-sidebar-foreground" : "hover:bg-muted"}`}>{l}</button></li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </nav>
           <div className="min-w-0 space-y-4">
             {aba === "visao" && (
@@ -408,6 +422,8 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               <Bloco titulo="Assinatura do rodapé">
                 <p className="text-sm text-muted-foreground">Linha pequena no fim do site. Deixe vazio para não mostrar.</p>
                 <Input aria-label="Assinatura do rodapé" placeholder="Ex.: © 2026 Nome da empresa" value={b.textos.assinatura ?? ""} onChange={(e) => setTexto("assinatura", e.target.value)} />
+                <p className="rounded-xl bg-muted/50 p-3 text-sm">O copyright "© ano {s.nome || "nome do site"} — Todos os direitos reservados" sai sozinho, com o ano automático.</p>
+                {!dono && <label className="flex items-center gap-3 text-sm"><Switch checked={s.mostrar_assinatura} onCheckedChange={(v) => set({ mostrar_assinatura: v })} />Mostrar "Site criado por Link MR Store" abaixo do copyright</label>}
               </Bloco>
             )}
 
@@ -446,13 +462,6 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             )}
             {aba === "senha" && <MinhaSenha />}
 
-            {aba === "config" && dono && (
-              <Bloco titulo="Configurações">
-                <label className="flex items-center gap-3 text-sm"><Switch checked={s.aceitar_encomendas} onCheckedChange={(v) => set({ aceitar_encomendas: v })} />Aceitar encomendas fora do horário</label>
-                <label className="flex items-center gap-3 text-sm"><Switch checked={s.bloquear_por_dia} onCheckedChange={(v) => set({ bloquear_por_dia: v })} />Só permitir pedir os itens do dia</label>
-                <p className="text-xs text-muted-foreground">Endereço do site, publicação e demonstração são cuidados pela agência.</p>
-              </Bloco>
-            )}
             {aba === "config" && !dono && (
               <Bloco titulo="Publicação">
                 <p className="rounded-xl bg-muted/50 p-3 text-sm">Publicar deixa o site aberto no link <b>/s/{s.slug}</b>. O cliente e os visitantes veem só o site. A agência vê, além disso, a barra de administrador no topo.</p>
