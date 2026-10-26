@@ -200,7 +200,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
 function semAcento(t: string) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 
 export function Catalogo() {
-  const { bundle, alvo } = useSite();
+  const { bundle, alvo, avisoProdutos, calc } = useSite();
   const s = bundle.site;
   const estrutura = useMemo(() => lerEstrutura(s.estrutura_categorias), [s.estrutura_categorias]);
   const todos = useMemo(() => [...bundle.produtos, ...(gerarDemos(bundle.produtos, estrutura, s.mostrar_demo) as unknown as Produto[])], [bundle.produtos, estrutura, s.mostrar_demo]);
