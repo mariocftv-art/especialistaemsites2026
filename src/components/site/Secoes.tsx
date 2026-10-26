@@ -200,7 +200,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
 function semAcento(t: string) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 
 export function Catalogo() {
-  const { bundle, alvo } = useSite();
+  const { bundle, alvo, avisoProdutos, calc } = useSite();
   const s = bundle.site;
   const estrutura = useMemo(() => lerEstrutura(s.estrutura_categorias), [s.estrutura_categorias]);
   const todos = useMemo(() => [...bundle.produtos, ...(gerarDemos(bundle.produtos, estrutura, s.mostrar_demo) as unknown as Produto[])], [bundle.produtos, estrutura, s.mostrar_demo]);
@@ -225,6 +225,7 @@ export function Catalogo() {
   const tituloDia = alvo.encomenda ? `Pratos de ${alvo.dataTxt}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || (ag ? "Nossos serviços" : "Cardápio")} sub={bundle.textos.sub_catalogo || (ag ? "Escolha o que você precisa e agende pelo WhatsApp." : "Escolha seus pratos e monte o pedido em segundos.")}>
+      {avisoProdutos && calc.itens === 0 && <p role="status" className="mb-4 rounded-xl border-2 border-c1 bg-s-surface p-4 font-semibold">Escolha um produto para começar seu pedido. Toque no + para adicionar, depois finalize no carrinho.</p>}
       {alvo.encomenda && !ag && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica como encomenda para {alvo.dataTxt}.</p>}
       {bundle.produtos.length > 1 && (
         <label className="relative mb-3 block md:mb-4">
@@ -344,7 +345,7 @@ export function ComoFunciona() {
   const ag = bundle.site.tipo === "agendamento";
   const passos = ag
     ? [["Escolha o serviço", "Veja os serviços e selecione o que quer fazer."], ["Escolha dia e horário", "Diga quando fica melhor para você."], ["Envie pelo WhatsApp", "Confirmamos seu horário rapidinho."]]
-    : [["Escolha seus itens", "Toque no + dos pratos e bebidas que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "O pedido chega pronto para a gente confirmar."]];
+    : [["Escolha seus itens", /restaur|marmit|lanch|comida|pizz|bar\b|hamb|sushi|cozinha|aliment/i.test(bundle.site.nicho ?? "") ? "Toque no + dos pratos e bebidas que quiser." : "Toque no + dos produtos que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "O pedido chega pronto para a gente confirmar."]];
   return (
     <Secao id="como-funciona" titulo={bundle.textos.titulo_como || "Como funciona"}>
       <ol className="relative grid gap-4 md:grid-cols-3 md:gap-5">
