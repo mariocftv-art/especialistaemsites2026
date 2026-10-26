@@ -224,6 +224,62 @@ export type Database = {
         }
         Relationships: []
       }
+      pedidos: {
+        Row: {
+          atendido: boolean
+          atendido_em: string | null
+          cliente_nome: string
+          cliente_telefone: string
+          codigo: string
+          criado_em: string
+          extra: Json
+          id: string
+          itens: Json
+          mensagem: string
+          site_id: string
+          tipo: string
+          total: string
+        }
+        Insert: {
+          atendido?: boolean
+          atendido_em?: string | null
+          cliente_nome: string
+          cliente_telefone?: string
+          codigo: string
+          criado_em?: string
+          extra?: Json
+          id?: string
+          itens?: Json
+          mensagem?: string
+          site_id: string
+          tipo?: string
+          total?: string
+        }
+        Update: {
+          atendido?: boolean
+          atendido_em?: string | null
+          cliente_nome?: string
+          cliente_telefone?: string
+          codigo?: string
+          criado_em?: string
+          extra?: Json
+          id?: string
+          itens?: Json
+          mensagem?: string
+          site_id?: string
+          tipo?: string
+          total?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedidos_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       perguntas: {
         Row: {
           id: string
@@ -383,6 +439,8 @@ export type Database = {
           gestao: string
           horarios: Json
           id: string
+          impressao_auto: boolean
+          impressao_termica: boolean
           instagram: string | null
           link_maps: string | null
           logo_url: string | null
@@ -436,6 +494,8 @@ export type Database = {
           gestao?: string
           horarios?: Json
           id?: string
+          impressao_auto?: boolean
+          impressao_termica?: boolean
           instagram?: string | null
           link_maps?: string | null
           logo_url?: string | null
@@ -489,6 +549,8 @@ export type Database = {
           gestao?: string
           horarios?: Json
           id?: string
+          impressao_auto?: boolean
+          impressao_termica?: boolean
           instagram?: string | null
           link_maps?: string | null
           logo_url?: string | null
