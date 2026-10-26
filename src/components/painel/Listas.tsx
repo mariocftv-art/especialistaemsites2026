@@ -17,7 +17,7 @@ import { duplicarSite, enviarArquivo, linkCliente } from "@/lib/admin";
 
 const ID_EXEMPLO = "00000000-0000-0000-0000-000000000001";
 import { img, waLink, type Site } from "@/lib/site/tipos";
-import { mensagemSite, baixarFoto } from "@/lib/compartilhar";
+import { mensagemSite, baixarFoto, salvarBlob, compartilharComFoto } from "@/lib/compartilhar";
 
 export function useSites() {
   return useQuery({
@@ -88,18 +88,41 @@ function EnviarWhats({ s, link, agencia, desativado, foto }: { s: Site; link: st
   const [aberto, setAberto] = useState(false);
   const [numero, setNumero] = useState("");
   const [texto, setTexto] = useState("");
+  const blob = useRef<Blob | null>(null);
   const abrir = () => {
     setNumero(s.whatsapp || "");
-    setTexto(mensagemSite(s.nome, s.nicho ?? "", s.slogan || s.descricao || "", link, agencia));
+    setTexto(mensagemSite(s.nome, s.nicho ?? "", "", link, agencia));
     setAberto(true);
+    blob.current = null;
+    if (foto) fetch(foto).then((r) => (r.ok ? r.blob() : null)).then((b) => { blob.current = b; }).catch(() => {});
   };
   const ok = numero.replace(/\D/g, "").length >= 10;
+  const celular = typeof navigator !== "undefined" && /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
+  const enviar = async () => {
+    if (!ok) return;
+    const b = blob.current;
+    if (foto && !b) { toast.error("A foto ainda está carregando. Tente de novo em um instante."); return; }
+    if (b && celular) {
+      try { if (await compartilharComFoto(b, s.nome, texto)) { setAberto(false); return; } } catch (e) { if ((e as Error).name === "AbortError") return; }
+      salvarBlob(b, s.nome);
+      toast.info("Este celular não envia a foto junto. Foto baixada: anexe no WhatsApp antes de enviar.", { duration: 8000 });
+      setTimeout(() => { location.href = waLink(numero, texto); }, 600);
+      return;
+    }
+    if (b) {
+      salvarBlob(b, s.nome);
+      toast.success("Foto baixada. Anexe a foto agora no WhatsApp, antes de enviar.", { duration: 10000 });
+    }
+    window.open(waLink(numero, texto), "_blank", "noopener");
+    setAberto(false);
+  };
   return (
     <Dialog open={aberto} onOpenChange={setAberto}>
       <Button size="sm" disabled={desativado} onClick={abrir} className="bg-wa text-primary-foreground hover:bg-wa/90">Enviar pelo WhatsApp</Button>
       <DialogContent>
         <DialogHeader><DialogTitle>Enviar {s.nome} pelo WhatsApp</DialogTitle></DialogHeader>
         <div className="space-y-4">
+          {foto && <p className="rounded-lg border p-3 text-sm">A foto abaixo vai junto no celular, quando o celular permitir. No computador, clique em Enviar, a foto baixa sozinha, e anexe ela no WhatsApp antes de enviar.</p>}
           {foto && <img src={foto} alt={`Foto de ${s.nome}`} className="aspect-video w-full rounded-xl object-cover object-top" />}
           <p className="text-sm"><b>{s.nome}</b>{s.nicho ? ` · ${s.nicho}` : ""}</p>
           {foto && <Button type="button" variant="outline" className="w-full" onClick={async () => { try { await baixarFoto(foto, s.nome); toast.success("Foto baixada. Anexe no WhatsApp com a mensagem."); } catch { toast.error("Não foi possível baixar a foto"); } }}><Download />Baixar foto</Button>}
@@ -107,9 +130,7 @@ function EnviarWhats({ s, link, agencia, desativado, foto }: { s: Site; link: st
           <div><Label htmlFor={`wt-${s.id}`}>Mensagem</Label><Textarea id={`wt-${s.id}`} rows={5} className="mt-1" value={texto} onChange={(e) => setTexto(e.target.value)} /></div>
         </div>
         <DialogFooter>
-          <Button asChild disabled={!ok} className="bg-wa text-primary-foreground hover:bg-wa/90">
-            <a href={ok ? waLink(numero, texto) : undefined} target="_blank" rel="noreferrer" aria-disabled={!ok} onClick={() => ok && setAberto(false)}>Enviar</a>
-          </Button>
+          <Button type="button" disabled={!ok} onClick={enviar} className="bg-wa text-primary-foreground hover:bg-wa/90">Enviar</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
