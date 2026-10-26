@@ -15,11 +15,13 @@ import { Route as DemonstracaoRouteImport } from './routes/demonstracao'
 import { Route as EncomendaRouteImport } from './routes/encomenda'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as DemonstracaoIdRouteImport } from './routes/demonstracao_.$id'
 import { Route as SSlugRouteImport } from './routes/s.$slug'
 import { Route as AuthenticatedPainelIndexRouteImport } from './routes/_authenticated/painel.index'
 import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
 import { Route as SSlugEncomendaRouteImport } from './routes/s.$slug.encomenda'
+import { Route as SSlugAdminRouteImport } from './routes/s.$slug_.admin'
 import { Route as SSlugPainelRouteImport } from './routes/s.$slug_.painel'
 import { Route as AuthenticatedPainelModeloIdRouteImport } from './routes/_authenticated/painel.modelo.$id'
 import { Route as AuthenticatedPainelSiteIdRouteImport } from './routes/_authenticated/painel.site.$id'
@@ -56,6 +58,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const DemonstracaoIdRoute = DemonstracaoIdRouteImport.update({
   id: '/demonstracao_/$id',
   path: '/demonstracao/$id',
@@ -81,6 +88,11 @@ const SSlugEncomendaRoute = SSlugEncomendaRouteImport.update({
   id: '/encomenda',
   path: '/encomenda',
   getParentRoute: () => SSlugRoute,
+} as any)
+const SSlugAdminRoute = SSlugAdminRouteImport.update({
+  id: '/s/$slug_/admin',
+  path: '/s/$slug/admin',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SSlugPainelRoute = SSlugPainelRouteImport.update({
   id: '/s/$slug_/painel',
@@ -121,9 +133,11 @@ export interface FileRoutesByFullPath {
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug/admin': typeof SSlugAdminRoute
   '/s/$slug/painel': typeof SSlugPainelRoute
   '/painel/': typeof AuthenticatedPainelIndexRoute
   '/s/$slug/': typeof SSlugIndexRoute
@@ -139,8 +153,10 @@ export interface FileRoutesByTo {
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug/admin': typeof SSlugAdminRoute
   '/s/$slug/painel': typeof SSlugPainelRoute
   '/painel': typeof AuthenticatedPainelIndexRoute
   '/s/$slug': typeof SSlugIndexRoute
@@ -158,9 +174,11 @@ export interface FileRoutesById {
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/demonstracao_/$id': typeof DemonstracaoIdRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug_/admin': typeof SSlugAdminRoute
   '/s/$slug_/painel': typeof SSlugPainelRoute
   '/_authenticated/painel/': typeof AuthenticatedPainelIndexRoute
   '/s/$slug/': typeof SSlugIndexRoute
@@ -178,9 +196,11 @@ export interface FileRouteTypes {
     | '/encomenda'
     | '/login'
     | '/reset-password'
+    | '/admin'
     | '/demonstracao/$id'
     | '/s/$slug'
     | '/s/$slug/encomenda'
+    | '/s/$slug/admin'
     | '/s/$slug/painel'
     | '/painel/'
     | '/s/$slug/'
@@ -196,8 +216,10 @@ export interface FileRouteTypes {
     | '/encomenda'
     | '/login'
     | '/reset-password'
+    | '/admin'
     | '/demonstracao/$id'
     | '/s/$slug/encomenda'
+    | '/s/$slug/admin'
     | '/s/$slug/painel'
     | '/painel'
     | '/s/$slug'
@@ -214,9 +236,11 @@ export interface FileRouteTypes {
     | '/encomenda'
     | '/login'
     | '/reset-password'
+    | '/_authenticated/admin'
     | '/demonstracao_/$id'
     | '/s/$slug'
     | '/s/$slug/encomenda'
+    | '/s/$slug_/admin'
     | '/s/$slug_/painel'
     | '/_authenticated/painel/'
     | '/s/$slug/'
@@ -236,6 +260,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   DemonstracaoIdRoute: typeof DemonstracaoIdRoute
   SSlugRoute: typeof SSlugRouteWithChildren
+  SSlugAdminRoute: typeof SSlugAdminRoute
   SSlugPainelRoute: typeof SSlugPainelRoute
   ApiPublicIconeSlugRoute: typeof ApiPublicIconeSlugRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
@@ -286,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/demonstracao_/$id': {
       id: '/demonstracao_/$id'
       path: '/demonstracao/$id'
@@ -320,6 +352,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/s/$slug/encomenda'
       preLoaderRoute: typeof SSlugEncomendaRouteImport
       parentRoute: typeof SSlugRoute
+    }
+    '/s/$slug_/admin': {
+      id: '/s/$slug_/admin'
+      path: '/s/$slug/admin'
+      fullPath: '/s/$slug/admin'
+      preLoaderRoute: typeof SSlugAdminRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/s/$slug_/painel': {
       id: '/s/$slug_/painel'
@@ -367,12 +406,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedPainelIndexRoute: typeof AuthenticatedPainelIndexRoute
   AuthenticatedPainelModeloIdRoute: typeof AuthenticatedPainelModeloIdRoute
   AuthenticatedPainelSiteIdRoute: typeof AuthenticatedPainelSiteIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedPainelIndexRoute: AuthenticatedPainelIndexRoute,
   AuthenticatedPainelModeloIdRoute: AuthenticatedPainelModeloIdRoute,
   AuthenticatedPainelSiteIdRoute: AuthenticatedPainelSiteIdRoute,
@@ -402,6 +443,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   DemonstracaoIdRoute: DemonstracaoIdRoute,
   SSlugRoute: SSlugRouteWithChildren,
+  SSlugAdminRoute: SSlugAdminRoute,
   SSlugPainelRoute: SSlugPainelRoute,
   ApiPublicIconeSlugRoute: ApiPublicIconeSlugRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
