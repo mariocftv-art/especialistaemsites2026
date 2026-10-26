@@ -18,7 +18,7 @@ export function MolduraDono({ children, nome }: { children: ReactNode; nome?: st
       <header className="sticky top-0 z-30 bg-sidebar text-sidebar-foreground">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
           <p className="min-w-0 truncate font-display text-xl font-black">{nome ? `Painel · ${nome}` : "Painel do site"}</p>
-          <button aria-label="Sair" className="ml-auto grid h-10 w-10 place-items-center rounded-lg hover:bg-sidebar-accent" onClick={async () => { await supabase.auth.signOut(); location.href = "/login"; }}><LogOut size={18} /></button>
+          <button aria-label="Sair" className="ml-auto grid h-10 w-10 place-items-center rounded-lg hover:bg-sidebar-accent" onClick={async () => { await supabase.auth.signOut(); location.replace("/login"); }}><LogOut size={18} /></button>
         </div>
       </header>
       {children}

@@ -61,7 +61,7 @@ export function Shell({ children, titulo, acoes, trilha }: { children: ReactNode
             {acoes}
             <QrPainel />
             <BotaoTema className="hover:bg-sidebar-accent" />
-            <button aria-label="Sair" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-sidebar-accent" onClick={async () => { await supabase.auth.signOut(); location.href = "/login"; }}><LogOut size={18} /></button>
+            <button aria-label="Sair" className="grid h-10 w-10 place-items-center rounded-lg hover:bg-sidebar-accent" onClick={async () => { await supabase.auth.signOut(); location.replace("/login"); }}><LogOut size={18} /></button>
           </div>
         </div>
       </header>

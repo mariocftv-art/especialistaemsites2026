@@ -135,7 +135,7 @@ function Admin() {
                 <li key={v} className="shrink-0"><button type="button" aria-current={aba === v ? "page" : undefined} onClick={() => nav({ search: { aba: v } })} className={`${item} ${aba === v ? "bg-accent text-accent-foreground" : "hover:bg-muted"}`}>{NOMES[v]}</button></li>
               ))}
               <li className="shrink-0"><a href="/demonstracao" className={`${item} flex items-center gap-2 hover:bg-muted`}><ExternalLink size={14} />Ver o site</a></li>
-              <li className="shrink-0"><button type="button" className={`${item} flex items-center gap-2 hover:bg-muted`} onClick={async () => { await supabase.auth.signOut(); location.href = "/login"; }}><LogOut size={14} />Sair</button></li>
+              <li className="shrink-0"><button type="button" className={`${item} flex items-center gap-2 hover:bg-muted`} onClick={async () => { await supabase.auth.signOut(); location.replace("/login"); }}><LogOut size={14} />Sair</button></li>
             </ul>
           </nav>
           <div className="min-w-0 space-y-4">

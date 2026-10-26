@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 
 export const Route = createFileRoute("/login")({
+  validateSearch: (s) => z.object({ para: z.string().optional().catch(undefined) }).parse(s),
   beforeLoad: async ({ context }) => {
     if (await context.queryClient.ensureQueryData(dominioQuery())) throw redirect({ to: "/" });
   },
@@ -35,6 +36,7 @@ const schema = z.object({ email: z.string().trim().email("E-mail inválido").max
 
 function Login() {
   const nav = useNavigate();
+  const { para } = Route.useSearch();
   const [carregando, setCarregando] = useState(false);
   const [liberado, setLiberado] = useState(false);
   const [recuperando, setRecuperando] = useState(false);
@@ -73,6 +75,7 @@ function Login() {
       }
       const { data: s, error } = await supabase.auth.signInWithPassword({ email: email.toLowerCase(), password: senha });
       if (error) throw error;
+      if (para && para.startsWith("/") && !para.startsWith("//")) { location.replace(para); return; }
       const { data: admin } = await supabase.rpc("has_role", { _user_id: s.user.id, _role: "admin" });
       if (!admin) {
         // Site owners go straight to their own site's panel.

@@ -1,15 +1,15 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { exigirConfirmacao } from "@/lib/acesso";
 import { dominioQuery } from "@/lib/site/site.functions";
 import { EditorSite } from "@/components/painel/EditorSite";
 
 /** Client owner's panel for one site. Gate: signed in + allowed to edit this exact site. Never on a client's domain. */
 export const Route = createFileRoute("/s/$slug_/admin")({
   ssr: false,
-  beforeLoad: async ({ context, params }) => {
+  beforeLoad: async ({ context, params, location }) => {
     if (await context.queryClient.ensureQueryData(dominioQuery())) throw redirect({ to: "/" });
-    const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) throw redirect({ to: "/login" });
+    await exigirConfirmacao(location.href);
     const { data: site } = await supabase.from("sites").select("id").eq("slug", params.slug).maybeSingle();
     const { data: pode } = site ? await supabase.rpc("pode_editar_site", { _site_id: site.id }) : { data: false };
     return { siteId: pode && site ? site.id : null };
@@ -34,7 +34,7 @@ function PainelDono() {
         <div>
           <h1 className="font-display text-3xl font-black">Acesso restrito</h1>
           <p className="mt-2 text-muted-foreground">Sua conta não tem acesso ao painel deste site.</p>
-          <button className="mt-6 underline" onClick={async () => { await supabase.auth.signOut(); location.href = "/login"; }}>Sair</button>
+          <button className="mt-6 underline" onClick={async () => { await supabase.auth.signOut(); location.replace("/login"); }}>Sair</button>
         </div>
       </main>
     );

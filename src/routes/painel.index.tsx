@@ -4,6 +4,7 @@ import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-ro
 import { z } from "zod";
 import { LayoutGrid, MonitorPlay, Send, Sparkles, Smartphone, MessageCircle, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { exigirLogin } from "@/lib/acesso";
 import { dominioQuery } from "@/lib/site/site.functions";
 import { SitesProntos } from "@/components/painel/Listas";
 import { EnviarSite } from "@/components/painel/EnviarSite";
@@ -18,8 +19,9 @@ const antigas = { novo: "novo", meus: "sites", config: "config" } as const;
 export const Route = createFileRoute("/painel/")({
   ssr: false,
   validateSearch: (s) => z.object({ aba: z.enum(["novo", "meus", "prontos", "demo", "enviar", "config"]).optional().catch(undefined) }).parse(s),
-  beforeLoad: async ({ context, search }) => {
+  beforeLoad: async ({ context, search, location }) => {
     if (await context.queryClient.ensureQueryData(dominioQuery())) throw redirect({ to: "/" });
+    await exigirLogin(location.href);
     // Agency-only tabs never open here: always sent to the protected /admin.
     const a = search.aba;
     if (a === "novo" || a === "meus" || a === "config") throw redirect({ to: "/admin", search: { aba: antigas[a] } });
