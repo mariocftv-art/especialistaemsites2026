@@ -45,5 +45,9 @@ export function slugify(s: string) {
 
 export function waLink(numero: string, texto?: string) {
   const n = (numero || "").replace(/\D/g, "");
-  return `https://wa.me/${n}${texto ? `?text=${encodeURIComponent(texto)}` : ""}`;
+  const q = new URLSearchParams();
+  if (n) q.set("phone", n);
+  if (texto) q.set("text", texto);
+  // api.whatsapp.com keeps emojis intact on WhatsApp Desktop/Web (wa.me can break them).
+  return `https://api.whatsapp.com/send?${q.toString().replace(/\+/g, "%20")}`;
 }

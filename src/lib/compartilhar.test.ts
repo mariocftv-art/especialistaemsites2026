@@ -10,11 +10,12 @@ describe("mensagens de compartilhar", () => {
   });
   it("demonstração lista todos os sites e assina Link MR Store", () => {
     const m = mensagemDemoCompleta("T", "S", "https://x/demonstracao", [{ nome: "A", nicho: "a" }, { nome: "B", nicho: "b" }]);
-    expect(m).toContain("✅ A — a");
-    expect(m).toContain("✅ B — b");
+    expect(m).toContain("🌐 *A*\n📝 a");
+    expect(m).toContain("🌐 *B*\n📝 b");
     expect(m).toContain("https://x/demonstracao");
-    expect(m.trim().endsWith("Link MR Store")).toBe(true);
-    expect(m).not.toMatch(/[◆▸★➤]|R\$/);
+    expect(m.trim().endsWith("— Link MR Store · Especialista em Sites")).toBe(true);
+    expect(m).toContain("Abra a página para ver todos os detalhes e garantir o seu.");
+    expect(m).not.toMatch(/[◆▸★➤]|R\$|pay\.cakto|Comprar agora|checkout/i);
   });
   it("envio de site leva o link daquele site", () => {
     expect(mensagemSite("Confeitaria Modelo", "Confeitaria", "", "https://x/s/confeitaria-modelo", "")).toContain("https://x/s/confeitaria-modelo");
