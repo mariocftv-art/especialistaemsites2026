@@ -1,5 +1,5 @@
 import { BotaoTema } from "@/components/BotaoTema";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ImagePlus, LogOut, X, Sparkles, QrCode, ChevronLeft, ChevronRight } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
@@ -8,6 +8,7 @@ import { DIAS, type Horarios } from "@/lib/site/horario";
 import { img } from "@/lib/site/tipos";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import { useConfig } from "@/components/painel/Configuracoes";
 
 export type Migalha = { rotulo: string; aba?: "novo" | "meus" | "prontos" | "config"; siteId?: string };
 
@@ -39,8 +40,10 @@ export function Shell({ children, titulo, acoes, trilha }: { children: ReactNode
   const irPara = (m: Migalha) => m.siteId
     ? <Link to="/painel/site/$id" params={{ id: m.siteId }} className="hover:underline">{m.rotulo}</Link>
     : <Link to="/painel" search={m.aba ? { aba: m.aba } : {}} className="hover:underline">{m.rotulo}</Link>;
+  const cor = useConfig().data?.cor_painel;
+  const estilo = cor ? ({ "--sidebar-primary": cor, "--primary": cor, "--ring": cor } as CSSProperties) : undefined;
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background" style={estilo}>
       <header className="sticky top-0 z-30 bg-sidebar text-sidebar-foreground">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
           {anterior && (

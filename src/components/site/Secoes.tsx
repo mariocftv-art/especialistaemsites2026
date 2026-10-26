@@ -544,6 +544,7 @@ export function Rodape() {
         </div>
       </div>
       <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">Pedidos e pagamentos combinados pelo WhatsApp.</p>
+      {bundle.textos.assinatura && <p className="mx-auto mt-2 max-w-6xl text-xs text-s-soft">{bundle.textos.assinatura}</p>}
     </footer>
   );
 }

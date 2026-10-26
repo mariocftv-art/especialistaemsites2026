@@ -295,12 +295,14 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
 export type PedidoFeito = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number }[]; total: string; extra: string[] };
 
 export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito | null; onNovo: () => void; onClose?: () => void }) {
+  const { bundle } = useSite();
   return (
     <div role="status" className="p-6 md:p-8">
       <div className="text-center">
         <CheckCircle2 className="mx-auto h-14 w-14 text-[var(--wa)]" />
         <p className="mt-3 font-title text-3xl font-bold">{pedido?.ag ? "Agendamento feito" : "Pedido feito"}</p>
         <p className="mt-2 text-s-soft">Sua mensagem foi aberta no WhatsApp. Agora é só confirmar o envio por lá.</p>
+        {bundle.textos.agradecimento && <p className="mt-2 font-semibold">{bundle.textos.agradecimento}</p>}
       </div>
       {pedido && (
         <div className="mt-6 rounded-xl border border-s-line p-4">

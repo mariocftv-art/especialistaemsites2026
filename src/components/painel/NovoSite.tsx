@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useConfig } from "./Configuracoes";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useForm } from "react-hook-form";
@@ -63,6 +64,9 @@ export function NovoSite() {
   const [horarios, setHorarios] = useState<Horarios>({ 0: null, 1: ["10:00", "18:00"], 2: ["10:00", "18:00"], 3: ["10:00", "18:00"], 4: ["10:00", "18:00"], 5: ["10:00", "18:00"], 6: ["10:00", "14:00"] });
   const [pags, setPags] = useState<string[]>(PAGS);
   const [modelo, setModelo] = useState("brasa");
+  const { data: cfgAg } = useConfig();
+  const padraoAplicado = useRef(false);
+  useEffect(() => { const mp = cfgAg?.modelo_padrao; if (!padraoAplicado.current && mp && MODELOS.some((x) => x.id === mp)) { padraoAplicado.current = true; setModelo(mp); } }, [cfgAg]);
   const [trio, setTrio] = useState<Trio | null>(null);
   const [extra, setExtra] = useState<Extra>({});
   const [melhorar, setMelhorar] = useState(true);

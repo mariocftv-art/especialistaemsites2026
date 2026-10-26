@@ -12,7 +12,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SiteView } from "@/components/site/SiteView";
 import { FerramentasCores } from "@/components/site/Personalizador";
 import { carregarBundle, enviarArquivo, salvarBundle } from "@/lib/admin";
@@ -28,12 +27,13 @@ function Moldura({ children, nome, dono }: { children: ReactNode; nome?: string;
 }
 
 /** Shared site editor. `dono` hides agency-only fields (slug, domain, status, duplicates, owners). */
+const STATUS_TXT: Record<string, string> = { rascunho: "Rascunho", previa: "Prévia", fechado: "Cliente fechado" };
 const PAGS = ["Pix", "Dinheiro", "Cartão de crédito", "Cartão de débito"];
 const SECOES: [string, string, boolean][] = [
-  ["titulo_catalogo", "Título do catálogo", false], ["sub_catalogo", "Subtítulo do catálogo", false],
+  
   ["titulo_como", "Título Como funciona", false], ["titulo_sobre", "Título Sobre", false], ["sobre", "Texto Sobre", true],
-  ["diferenciais", "Diferenciais (uma linha por item: Título|texto)", true], ["anos", "Anos de casa", false], ["clientes", "Clientes atendidos", false],
-  ["titulo_galeria", "Título Galeria", false], ["titulo_avaliacoes", "Título Avaliações", false], ["titulo_local", "Título Localização", false],
+  
+  ["titulo_galeria", "Título Galeria", false], ["titulo_local", "Título Localização", false],
   ["titulo_faq", "Título Perguntas", false], ["titulo_final", "Título da chamada final", false], ["texto_final", "Texto da chamada final", true],
 ];
 
@@ -48,6 +48,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const [disp, setDisp] = useState<"desk" | "mob">("desk");
   const [ia, setIa] = useState<string | null>(null);
   const [arrastando, setArrastando] = useState<number | null>(null);
+  const [aba, setAba] = useState("visao");
   const reescrever = useServerFn(reescreverTexto);
   const melhorar = useServerFn(melhorarFoto);
 
@@ -100,6 +101,11 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const BotaoIA = ({ k, rotulo }: { k: string; rotulo: string }) => dono ? null : (
     <button type="button" onClick={() => reescreverSecao(k, rotulo)} disabled={!!ia} className="inline-flex items-center gap-1 text-xs font-semibold text-accent-foreground underline decoration-accent decoration-2 underline-offset-2 disabled:opacity-50"><Wand2 size={12} />Reescrever com IA</button>
   );
+  const categorias = [...new Set(b.produtos.map((p) => p.categoria).filter(Boolean))];
+  const MENU: [string, string][] = [["visao", "Visão geral"], ["aparencia", "Aparência"], ["imagens", "Imagens"], ["capa", "Textos da capa"], ["produtos", "Produtos"], ["categorias", "Categorias"], ["colecoes", "Coleções"], ["sabores", "Sabores e recheios"], ["diferenciais", "Diferenciais"], ["instagram", "Instagram"], ["depoimentos", "Depoimentos"], ["empresa", "Informações da empresa"], ["whatsapp", "WhatsApp"], ["agradecimento", "Mensagem de agradecimento"], ["assinatura", "Assinatura do rodapé"], ["admins", "Administradores"], ["historico", "Histórico"], ["senha", "Minha senha"], ["config", dono ? "Configurações" : "Publicação e configurações"]];
+  const campoTexto = (k: string, label: string) => (
+    <div><Label htmlFor={k}>{label}</Label><Input id={k} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} /></div>
+  );
   const campoSite = (k: keyof Site, label: string, extra?: { placeholder?: string; type?: string }) => (
     <div><Label htmlFor={String(k)}>{label}</Label><Input id={String(k)} className="mt-1" type={extra?.type} placeholder={extra?.placeholder} value={String(s[k] ?? "")} onChange={(e) => set({ [k]: extra?.type === "number" ? Number(e.target.value) : e.target.value } as Partial<Site>)} /></div>
   );
@@ -117,46 +123,41 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
           </div>
         </div>
       </div>
-      <div className="mx-auto grid max-w-[1600px] gap-6 px-4 py-6 xl:grid-cols-[minmax(0,560px)_1fr]">
-        <div className="pb-10">
-          <Tabs defaultValue="empresa">
-            <TabsList className="mb-4 flex h-auto flex-wrap justify-start gap-1">
-              {[["empresa", "Empresa"], ["marca", "Marca"], ["produtos", "Produtos"], ["semana", "Cardápio da semana"], ["textos", "Textos"], ["fotos", "Fotos e vídeos"], ["avaliacoes", "Avaliações e FAQ"], ...(dono ? [["historico", "Histórico"], ["senha", "Minha senha"]] : [["publicacao", "Publicação"], ["donos", "Donos"], ["historico", "Histórico"]])].map(([v, l]) => <TabsTrigger key={v} value={v}>{l}</TabsTrigger>)}
-            </TabsList>
+      <div className="mx-auto grid max-w-[1600px] gap-6 px-4 py-6 xl:grid-cols-[minmax(0,820px)_1fr]">
+        <div className="pb-10 md:grid md:grid-cols-[210px_minmax(0,1fr)] md:gap-4">
+          <nav aria-label="Administrador do site" className="mb-4 md:mb-0">
+            <p className="mb-2 hidden px-2 text-xs font-bold text-muted-foreground md:block">Administrador</p>
+            <ul className="flex gap-1 overflow-x-auto pb-2 md:sticky md:top-32 md:flex-col md:overflow-visible md:pb-0">
+              {MENU.map(([v, l]) => (
+                <li key={v} className="shrink-0"><button type="button" aria-current={aba === v ? "page" : undefined} onClick={() => setAba(v)}
+                  className={`w-full whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium ${aba === v ? "bg-sidebar text-sidebar-foreground" : "hover:bg-muted"}`}>{l}</button></li>
+              ))}
+            </ul>
+          </nav>
+          <div className="min-w-0 space-y-4">
+            {aba === "visao" && (
+              <Bloco titulo="Visão geral">
+                <p className="text-sm">{dono ? "Aqui você edita o conteúdo do seu site. Depois de mudar, clique em Salvar alterações." : "Resumo deste site. Escolha um item na barra lateral para editar."}</p>
+                <ul className="grid gap-2 text-sm sm:grid-cols-2">
+                  <li className="rounded-xl border p-3"><b>{b.produtos.filter((p) => p.ativo).length}</b> produtos ativos</li>
+                  <li className="rounded-xl border p-3"><b>{categorias.length}</b> categorias</li>
+                  <li className="rounded-xl border p-3"><b>{b.avaliacoes.length}</b> depoimentos</li>
+                  <li className="rounded-xl border p-3"><b>{b.fotos.length}</b> imagens</li>
+                  {!dono && <li className="rounded-xl border p-3">Status: <b>{STATUS_TXT[s.status] ?? s.status}</b></li>}
+                  {!dono && <li className="rounded-xl border p-3">Quem administra: <b>{s.gestao === "cliente" ? "Cliente" : "Agência"}</b></li>}
+                </ul>
+                <Button asChild variant="outline" size="sm"><a href={`/s/${s.slug}`}><Eye />Ver site</a></Button>
+              </Bloco>
+            )}
 
-            <TabsContent value="empresa" className="space-y-4">
-              <Bloco titulo="Dados">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {campoSite("nome", "Nome")}{campoSite("nicho", "Nicho")}
-                  <div><Label>Tipo</Label><div className="mt-1 flex gap-2">{(["pedido", "agendamento"] as const).map((t) => <Button key={t} type="button" size="sm" variant={s.tipo === t ? "default" : "outline"} onClick={() => set({ tipo: t })}>{t === "pedido" ? "Pedido" : "Agendamento"}</Button>)}</div></div>
-                  {campoSite("nota_google", "Nota no Google", { type: "number" })}{campoSite("total_avaliacoes", "Total de avaliações", { type: "number" })}
-                </div>
-              </Bloco>
-              <Bloco titulo="Contatos">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {campoSite("whatsapp", "WhatsApp", { placeholder: "5511999999999" })}{campoSite("instagram", "Instagram")}{campoSite("telegram", "Telegram (opcional)")}{campoSite("facebook", "Facebook (opcional)")}
-                </div>
-              </Bloco>
-              <Bloco titulo="Endereço e horários">
-                {campoSite("endereco", "Endereço")}{campoSite("link_maps", "Link do Google Maps")}
-                <HorariosEditor valor={(s.horarios ?? {}) as Horarios} onChange={(h) => set({ horarios: h })} />
-                <div className="flex flex-wrap gap-6 pt-2">
-                  <label className="flex items-center gap-2 text-sm"><Switch checked={s.entrega} onCheckedChange={(v) => set({ entrega: v })} />Entrega</label>
-                  <label className="flex items-center gap-2 text-sm"><Switch checked={s.retirada} onCheckedChange={(v) => set({ retirada: v })} />Retirada</label>
-                </div>
-                <div className="flex flex-wrap gap-4">{PAGS.map((p) => { const lista = (s.formas_pagamento as string[]) ?? []; return <label key={p} className="flex items-center gap-2 text-sm"><Checkbox checked={lista.includes(p)} onCheckedChange={(v) => set({ formas_pagamento: v ? [...lista, p] : lista.filter((x) => x !== p) })} />{p}</label>; })}</div>
-              </Bloco>
-            </TabsContent>
-
-            <TabsContent value="marca" className="space-y-4">
-              <Bloco titulo="Logo"><Uploader label="Logo" multiplo={false} enviar={enviar} itens={s.logo_url ? [{ ref: s.logo_url }] : []} onChange={(a) => set({ logo_url: a[0]?.ref ?? null })} /></Bloco>
+            {aba === "aparencia" && (<>
               <Bloco titulo="Cores">
                 <div className="site rounded-xl p-4" style={{ minHeight: 0 }}>
                   <FerramentasCores trio={trio} original={{ c1: m.c1, c2: m.c2, c3: m.c3 }} onChange={(t) => set({ cor_principal: t.c1, cor_destaque: t.c3, cor_fundo_escuro: t.c2 })} />
                 </div>
               </Bloco>
               <Bloco titulo="Modelo visual">
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {MODELOS.map((x) => (
                     <button key={x.id} type="button" aria-pressed={s.modelo_visual === x.id} onClick={() => set({ modelo_visual: x.id, fonte_titulo: null, fonte_texto: null })} className={`overflow-hidden rounded-lg border-2 text-xs font-semibold ${s.modelo_visual === x.id ? "border-accent" : ""}`}>
                       <div className="flex h-6"><span className="flex-1" style={{ background: x.c1 }} /><span className="flex-1" style={{ background: x.c3 }} /><span className="flex-1" style={{ background: x.c2 }} /></div>
@@ -171,9 +172,31 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <div><Label>Tema padrão</Label><div className="mt-1 flex gap-2">{(["claro", "escuro"] as const).map((t) => <Button key={t} size="sm" type="button" variant={s.tema_padrao === t ? "default" : "outline"} onClick={() => set({ tema_padrao: t })}>{t === "claro" ? "Claro" : "Escuro"}</Button>)}</div></div>
                 <div><Label>Estilo da imagem da capa</Label><div className="mt-1 flex flex-wrap gap-2">{([[null, "Do modelo"], ["degrade", "Degradê"], ["cartao", "Cartão foto"], ["cheia", "Foto cheia"], ["arredondado", "Arredondado com sombra"], ["dourada", "Moldura dourada"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.estilo_capa ?? null) === v ? "default" : "outline"} onClick={() => set({ estilo_capa: v })}>{l}</Button>)}</div></div>
               </Bloco>
-            </TabsContent>
+            </>)}
 
-            <TabsContent value="produtos" className="space-y-3">
+            {aba === "imagens" && (<>
+              <Bloco titulo="Logo"><Uploader label="Logo" multiplo={false} enviar={enviar} itens={s.logo_url ? [{ ref: s.logo_url }] : []} onChange={(a) => set({ logo_url: a[0]?.ref ?? null })} /></Bloco>
+              {([["hero", "Capa"], ["sobre", "Sobre"], ["galeria", "Galeria (até 6)"], ["print_maps", "Prints do Google Maps"]] as const).filter(([t]) => !(dono && t === "print_maps")).map(([t, l]) => (
+                <Bloco key={t} titulo={l}>
+                  <Uploader label="" enviar={enviar} itens={fotosDo(t)} onChange={(a) => setFotosDo(t, a)} />
+                  {t !== "print_maps" && !dono && <Button type="button" size="sm" variant="outline" disabled={!!ia} onClick={() => melhorarTipo(t)}><Wand2 />Melhorar com IA</Button>}
+                </Bloco>
+              ))}
+              <Bloco titulo="Vídeos do YouTube">
+                {[0, 1].map((k) => { const v = ((s.videos as string[]) ?? []); return <Input key={k} placeholder="ID ou link do YouTube" value={v[k] ?? ""} onChange={(e) => { const n = [...v]; n[k] = e.target.value.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1] ?? e.target.value.trim(); set({ videos: n.filter(Boolean) }); }} />; })}
+              </Bloco>
+            </>)}
+
+            {aba === "capa" && (
+              <Bloco titulo="Textos da capa">
+                {([["slogan", "Slogan"], ["frase_marca", "Frase da marca"], ["descricao", "Descrição"]] as const).map(([k, l]) => (
+                  <div key={k}><div className="flex items-center justify-between"><Label htmlFor={k}>{l}</Label><BotaoIA k={k} rotulo={l} /></div><Textarea id={k} rows={2} className="mt-1" value={String(s[k] ?? "")} onChange={(e) => set({ [k]: e.target.value })} /></div>
+                ))}
+              </Bloco>
+            )}
+
+            {aba === "produtos" && (<div className="space-y-3">
+              {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
               {b.produtos.map((p, i) => (
                 <div key={p.id} draggable onDragStart={() => setArrastando(i)} onDragOver={(e) => e.preventDefault()}
                   onDrop={() => { if (arrastando === null || arrastando === i) return; const n = [...b.produtos]; const [x] = n.splice(arrastando, 1); n.splice(i, 0, x); setProdutos(n); setArrastando(null); }}
@@ -183,7 +206,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                     <div className="w-20 shrink-0"><Uploader label="" multiplo={false} enviar={enviar} itens={p.foto_url ? [{ ref: p.foto_url }] : []} onChange={(a) => upd(i, { foto_url: a[0]?.ref ?? null, foto_exemplo: false })} />{p.foto_exemplo && <span className="mt-1 block rounded bg-accent/30 px-1 text-center text-[10px] font-bold">foto de exemplo</span>}</div>
                     <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
                       <Input aria-label="Nome" value={p.nome} onChange={(e) => upd(i, { nome: e.target.value })} />
-                      <Input aria-label="Categoria" value={p.categoria} onChange={(e) => upd(i, { categoria: e.target.value })} />
+                      <Input aria-label="Categoria" list="categorias-site" value={p.categoria} onChange={(e) => upd(i, { categoria: e.target.value })} />
                       <Textarea aria-label="Descrição" rows={2} className="sm:col-span-2" value={p.descricao ?? ""} onChange={(e) => upd(i, { descricao: e.target.value })} />
                       <Input aria-label="Preço" type="number" step="0.01" value={p.preco} onChange={(e) => upd(i, { preco: Number(e.target.value) })} />
                       <Input aria-label="Preço em texto" placeholder='Preço em texto (ex.: "Grátis")' value={p.preco_texto ?? ""} onChange={(e) => upd(i, { preco_texto: e.target.value || null })} />
@@ -192,21 +215,31 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                         <label className="flex items-center gap-2"><Checkbox checked={p.a_partir_de} onCheckedChange={(v) => upd(i, { a_partir_de: !!v })} />A partir de</label>
                         <label className="flex items-center gap-2"><Switch checked={p.ativo} onCheckedChange={(v) => upd(i, { ativo: v })} />Ativo</label>
                       </div>
-                      <div className="flex flex-wrap gap-1 sm:col-span-2" role="group" aria-label="Dias da semana">
-                        {DIAS_CURTOS.map((d, k) => { const on = p.dias.includes(k); return <button key={d} type="button" aria-pressed={on} onClick={() => upd(i, { dias: on ? p.dias.filter((x) => x !== k) : [...p.dias, k].sort() })} className={`h-8 rounded-md px-2.5 text-xs font-semibold ${on ? "bg-primary text-primary-foreground" : "border"}`}>{d}</button>; })}
-                        <span className="self-center pl-2 text-xs text-muted-foreground">{p.dias.length ? "" : "Todos os dias"}</span>
-                      </div>
                     </div>
                     <Button type="button" size="icon" variant="ghost" aria-label={`Excluir ${p.nome}`} onClick={() => setProdutos(b.produtos.filter((_, k) => k !== i))}><Trash2 /></Button>
                   </div>
                 </div>
               ))}
+              <datalist id="categorias-site">{categorias.map((c) => <option key={c} value={c} />)}</datalist>
               <Button type="button" variant="outline" onClick={() => setProdutos([...b.produtos, novoProduto()])}><Plus />Adicionar produto</Button>
-            </TabsContent>
+            </div>)}
 
-            <TabsContent value="semana" className="space-y-4">
-              <Bloco titulo="Bloqueio por dia">
-                <label className="flex items-center gap-3 text-sm"><Switch checked={s.bloquear_por_dia} onCheckedChange={(v) => set({ bloquear_por_dia: v })} />Só permitir pedir os pratos do dia</label>
+            {aba === "categorias" && (
+              <Bloco titulo="Categorias">
+                <p className="text-sm text-muted-foreground">Renomeie uma categoria e todos os produtos dela mudam juntos.</p>
+                {categorias.length ? categorias.map((c) => (
+                  <div key={c} className="flex items-center gap-2">
+                    <Input aria-label={`Categoria ${c}`} defaultValue={c} onBlur={(e) => { const n = e.target.value.trim(); if (n && n !== c) setProdutos(b.produtos.map((p) => p.categoria === c ? { ...p, categoria: n } : p)); }} />
+                    <span className="shrink-0 text-xs text-muted-foreground">{b.produtos.filter((p) => p.categoria === c).length} itens</span>
+                  </div>
+                )) : <p className="text-sm">Nenhuma categoria ainda. Crie um produto em Produtos.</p>}
+              </Bloco>
+            )}
+
+            {aba === "colecoes" && (
+              <Bloco titulo="Coleções por dia da semana">
+                <p className="text-sm text-muted-foreground">Marque em que dias cada item aparece. Sem nenhum dia marcado, o item aparece todos os dias.</p>
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.bloquear_por_dia} onCheckedChange={(v) => set({ bloquear_por_dia: v })} />Só permitir pedir os itens do dia</label>
                 <label className="flex items-center gap-3 text-sm"><Switch checked={s.aceitar_encomendas} onCheckedChange={(v) => set({ aceitar_encomendas: v })} />Aceitar encomendas fora do horário (para o próximo dia de funcionamento)</label>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
@@ -222,39 +255,32 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                   </table>
                 </div>
               </Bloco>
-            </TabsContent>
+            )}
 
-            <TabsContent value="textos" className="space-y-4">
-              <Bloco titulo="Marca">
-                {([["slogan", "Slogan"], ["frase_marca", "Frase da marca"], ["descricao", "Descrição"]] as const).map(([k, l]) => (
-                  <div key={k}><div className="flex items-center justify-between"><Label htmlFor={k}>{l}</Label><BotaoIA k={k} rotulo={l} /></div><Textarea id={k} rows={2} className="mt-1" value={String(s[k] ?? "")} onChange={(e) => set({ [k]: e.target.value })} /></div>
-                ))}
+            {aba === "sabores" && (
+              <Bloco titulo="Sabores e recheios">
+                <p className="text-sm text-muted-foreground">Uma opção por linha (sabores, recheios, tamanhos ou adicionais deste site). Deixe vazio se não usar.</p>
+                <Textarea aria-label="Sabores e recheios" rows={8} value={b.textos.sabores ?? ""} onChange={(e) => setTexto("sabores", e.target.value)} />
               </Bloco>
-              <Bloco titulo="Seções">
-                {SECOES.map(([k, l, longo]) => (
-                  <div key={k}>
-                    <div className="flex items-center justify-between"><Label htmlFor={k}>{l}</Label>{longo && <BotaoIA k={k} rotulo={l} />}</div>
-                    {longo ? <Textarea id={k} rows={k === "diferenciais" ? 6 : 3} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} />
-                      : <Input id={k} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} />}
-                  </div>
-                ))}
-              </Bloco>
-            </TabsContent>
+            )}
 
-            <TabsContent value="fotos" className="space-y-4">
-              {([["hero", "Topo"], ["sobre", "Sobre"], ["galeria", "Galeria (até 6)"], ["print_maps", "Prints do Google Maps"]] as const).map(([t, l]) => (
-                <Bloco key={t} titulo={l}>
-                  <Uploader label="" enviar={enviar} itens={fotosDo(t)} onChange={(a) => setFotosDo(t, a)} />
-                  {t !== "print_maps" && !dono && <Button type="button" size="sm" variant="outline" disabled={!!ia} onClick={() => melhorarTipo(t)}><Wand2 />Melhorar com IA</Button>}
-                </Bloco>
-              ))}
-              <Bloco titulo="Vídeos do YouTube">
-                {[0, 1].map((k) => { const v = ((s.videos as string[]) ?? []); return <Input key={k} placeholder="ID ou link do YouTube" value={v[k] ?? ""} onChange={(e) => { const n = [...v]; n[k] = e.target.value.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1] ?? e.target.value.trim(); set({ videos: n.filter(Boolean) }); }} />; })}
+            {aba === "diferenciais" && (
+              <Bloco titulo="Diferenciais">
+                <div><div className="flex items-center justify-between"><Label htmlFor="diferenciais">Um por linha: Título|texto</Label><BotaoIA k="diferenciais" rotulo="Diferenciais" /></div><Textarea id="diferenciais" rows={6} className="mt-1" value={b.textos.diferenciais ?? ""} onChange={(e) => setTexto("diferenciais", e.target.value)} /></div>
+                <div className="grid gap-3 sm:grid-cols-2">{campoTexto("anos", "Anos de casa")}{campoTexto("clientes", "Clientes atendidos")}</div>
               </Bloco>
-            </TabsContent>
+            )}
 
-            <TabsContent value="avaliacoes" className="space-y-4">
-              <Bloco titulo="Avaliações">
+            {aba === "instagram" && (
+              <Bloco titulo="Instagram e redes">
+                <div className="grid gap-3 sm:grid-cols-2">{campoSite("instagram", "Instagram", { placeholder: "@empresa" })}{campoSite("facebook", "Facebook (opcional)")}{campoSite("telegram", "Telegram (opcional)")}</div>
+              </Bloco>
+            )}
+
+            {aba === "depoimentos" && (
+              <Bloco titulo="Depoimentos">
+                {campoTexto("titulo_avaliacoes", "Título da seção")}
+                <div className="grid gap-3 sm:grid-cols-2">{campoSite("nota_google", "Nota no Google", { type: "number" })}{campoSite("total_avaliacoes", "Total de avaliações", { type: "number" })}</div>
                 {b.avaliacoes.map((a, i) => (
                   <div key={a.id} className="grid gap-2 rounded-xl border p-3 sm:grid-cols-3">
                     <Textarea aria-label="Texto" rows={2} className="sm:col-span-3" value={a.texto} onChange={(e) => { setB({ ...b, avaliacoes: b.avaliacoes.map((x, k) => k === i ? { ...x, texto: e.target.value } : x) }); setSujo(true); }} />
@@ -263,7 +289,34 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                     <Button type="button" variant="ghost" onClick={() => { setB({ ...b, avaliacoes: b.avaliacoes.filter((_, k) => k !== i) }); setSujo(true); }}><Trash2 />Remover</Button>
                   </div>
                 ))}
-                <Button type="button" variant="outline" onClick={() => { setB({ ...b, avaliacoes: [...b.avaliacoes, { id: crypto.randomUUID(), site_id: s.id, texto: "", autor: "", quando: "há 1 semana", estrelas: 5 }] }); setSujo(true); }}><Plus />Adicionar avaliação</Button>
+                <Button type="button" variant="outline" onClick={() => { setB({ ...b, avaliacoes: [...b.avaliacoes, { id: crypto.randomUUID(), site_id: s.id, texto: "", autor: "", quando: "há 1 semana", estrelas: 5 }] }); setSujo(true); }}><Plus />Adicionar depoimento</Button>
+              </Bloco>
+            )}
+
+            {aba === "empresa" && (<>
+              <Bloco titulo="Dados">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {campoSite("nome", "Nome")}{campoSite("nicho", "Nicho")}
+                  <div><Label>Tipo</Label><div className="mt-1 flex gap-2">{(["pedido", "agendamento"] as const).map((t) => <Button key={t} type="button" size="sm" variant={s.tipo === t ? "default" : "outline"} onClick={() => set({ tipo: t })}>{t === "pedido" ? "Pedido" : "Agendamento"}</Button>)}</div></div>
+                </div>
+              </Bloco>
+              <Bloco titulo="Endereço e horários">
+                {campoSite("endereco", "Endereço")}{campoSite("link_maps", "Link do Google Maps")}
+                <HorariosEditor valor={(s.horarios ?? {}) as Horarios} onChange={(h) => set({ horarios: h })} />
+                <div className="flex flex-wrap gap-6 pt-2">
+                  <label className="flex items-center gap-2 text-sm"><Switch checked={s.entrega} onCheckedChange={(v) => set({ entrega: v })} />Entrega</label>
+                  <label className="flex items-center gap-2 text-sm"><Switch checked={s.retirada} onCheckedChange={(v) => set({ retirada: v })} />Retirada</label>
+                </div>
+                <div className="flex flex-wrap gap-4">{PAGS.map((p) => { const lista = (s.formas_pagamento as string[]) ?? []; return <label key={p} className="flex items-center gap-2 text-sm"><Checkbox checked={lista.includes(p)} onCheckedChange={(v) => set({ formas_pagamento: v ? [...lista, p] : lista.filter((x) => x !== p) })} />{p}</label>; })}</div>
+              </Bloco>
+              <Bloco titulo="Seções do site">
+                {SECOES.map(([k, l, longo]) => (
+                  <div key={k}>
+                    <div className="flex items-center justify-between"><Label htmlFor={k}>{l}</Label>{longo && <BotaoIA k={k} rotulo={l} />}</div>
+                    {longo ? <Textarea id={k} rows={3} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} />
+                      : <Input id={k} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} />}
+                  </div>
+                ))}
               </Bloco>
               <Bloco titulo="Perguntas frequentes">
                 {b.perguntas.map((q, i) => (
@@ -275,16 +328,69 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 ))}
                 <Button type="button" variant="outline" onClick={() => { setB({ ...b, perguntas: [...b.perguntas, { id: crypto.randomUUID(), site_id: s.id, pergunta: "", resposta: "", ordem: b.perguntas.length }] }); setSujo(true); }}><Plus />Adicionar pergunta</Button>
               </Bloco>
-            </TabsContent>
+            </>)}
 
-            <TabsContent value="historico"><Historico siteId={s.id} /></TabsContent>
-            {dono && <TabsContent value="senha"><MinhaSenha /></TabsContent>}
-            {!dono && <TabsContent value="donos"><Donos siteId={s.id} /></TabsContent>}
-            {!dono && <TabsContent value="publicacao" className="space-y-4">
+            {aba === "whatsapp" && (
+              <Bloco titulo="WhatsApp">
+                <p className="text-sm text-muted-foreground">Número que recebe os pedidos e agendamentos. Só números, com 55 e DDD.</p>
+                {campoSite("whatsapp", "WhatsApp", { placeholder: "5511999999999" })}
+              </Bloco>
+            )}
+
+            {aba === "agradecimento" && (
+              <Bloco titulo="Mensagem de agradecimento">
+                <p className="text-sm text-muted-foreground">Aparece para o cliente logo depois de enviar o pedido ou agendamento.</p>
+                <Textarea aria-label="Mensagem de agradecimento" rows={3} placeholder="Obrigado pela preferência! Já já respondemos no WhatsApp." value={b.textos.agradecimento ?? ""} onChange={(e) => setTexto("agradecimento", e.target.value)} />
+              </Bloco>
+            )}
+
+            {aba === "assinatura" && (
+              <Bloco titulo="Assinatura do rodapé">
+                <p className="text-sm text-muted-foreground">Linha pequena no fim do site. Deixe vazio para não mostrar.</p>
+                <Input aria-label="Assinatura do rodapé" placeholder="Ex.: © 2026 Nome da empresa" value={b.textos.assinatura ?? ""} onChange={(e) => setTexto("assinatura", e.target.value)} />
+              </Bloco>
+            )}
+
+            {aba === "admins" && (dono ? (
+              <Bloco titulo="Administradores">
+                <p className="text-sm">Você é administrador deste site. Para incluir ou trocar quem administra, fale com a agência.</p>
+              </Bloco>
+            ) : (<>
+              <Bloco titulo="Quem administra este site">
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {([["agencia", "Agência administra", "O cliente não recebe o administrador. Só a agência edita, com acesso total."], ["cliente", "Cliente administra", "O dono entra com e-mail e senha e edita só o conteúdo do site dele. Publicação e demonstração ficam com a agência."]] as const).map(([v, t, d]) => (
+                    <button key={v} type="button" aria-pressed={s.gestao === v} onClick={() => set({ gestao: v })} className={`rounded-xl border-2 p-3 text-left ${s.gestao === v ? "border-accent bg-accent/10" : ""}`}>
+                      <p className="font-bold">{t}</p><p className="mt-1 text-xs text-muted-foreground">{d}</p>
+                    </button>
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground">Clique em Salvar alterações para valer.</p>
+              </Bloco>
+              <Bloco titulo="Contato do dono">
+                <div className="grid gap-3 sm:grid-cols-2">{campoSite("dono_nome", "Nome do dono")}{campoSite("dono_telefone", "Telefone do dono", { placeholder: "5511999999999" })}</div>
+                {!s.dono_nome && !s.dono_telefone && <p className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">Nenhum contato do dono preenchido ainda.</p>}
+              </Bloco>
+              {s.gestao === "cliente"
+                ? <Donos siteId={s.id} />
+                : <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">Neste site a agência administra. Para dar acesso ao cliente, escolha "Cliente administra" e salve.</p>}
+            </>))}
+
+            {aba === "historico" && <Historico siteId={s.id} />}
+            {aba === "senha" && <MinhaSenha />}
+
+            {aba === "config" && dono && (
+              <Bloco titulo="Configurações">
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.aceitar_encomendas} onCheckedChange={(v) => set({ aceitar_encomendas: v })} />Aceitar encomendas fora do horário</label>
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.bloquear_por_dia} onCheckedChange={(v) => set({ bloquear_por_dia: v })} />Só permitir pedir os itens do dia</label>
+                <p className="text-xs text-muted-foreground">Endereço do site, publicação e demonstração são cuidados pela agência.</p>
+              </Bloco>
+            )}
+            {aba === "config" && !dono && (
               <Bloco titulo="Publicação">
-                <ChaveDemonstracao siteId={s.id} />
+                <p className="rounded-xl bg-muted/50 p-3 text-sm">Publicar deixa o site aberto no link <b>/s/{s.slug}</b>. O cliente e os visitantes veem só o site. A agência vê, além disso, a barra de administrador no topo.</p>
                 <div><Label>Status</Label><div className="mt-1 flex flex-wrap gap-2">{([["rascunho", "Rascunho"], ["previa", "Prévia"], ["fechado", "Cliente fechado"]] as const).map(([v, l]) => <Button key={v} type="button" size="sm" variant={s.status === v ? "default" : "outline"} onClick={() => set({ status: v, mostrar_personalizador: v === "previa" ? true : v === "fechado" ? false : s.mostrar_personalizador })}>{l}</Button>)}</div>
-                  <p className="mt-1 text-xs text-muted-foreground">Rascunho não aparece para o público.</p></div>
+                  <p className="mt-1 text-xs text-muted-foreground">Rascunho: ninguém de fora vê. Prévia: o cliente vê e pode testar cores. Cliente fechado: site final, sem testar cores.</p></div>
+                <ChaveDemonstracao siteId={s.id} />
                 {campoSite("slug", "Endereço do site (/s/...)")}
                 {campoSite("dominio_cliente", "Domínio do cliente", { placeholder: "empresa.com.br" })}
                 <details className="rounded-xl border bg-muted/40 p-4 text-sm">
@@ -297,15 +403,14 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                     <li>Apague registros A ou CNAME antigos desses nomes. A propagação leva de minutos a 72 horas; o cadeado (https) é gerado sozinho.</li>
                     <li>Importante: não defina nenhum domínio como principal, senão os outros domínios são redirecionados para ele.</li>
                   </ol>
-                  <p className="mt-3 text-muted-foreground"><b>Alternativa:</b> se preferir não conectar o domínio aqui, configure no registrador um redirecionamento do domínio do cliente para <b>{typeof window !== "undefined" ? window.location.origin : ""}/s/{s.slug}</b>.</p>
                 </details>
                 {campoSite("prefixo_pedido", "Prefixo do código do pedido")}
                 <label className="flex items-center gap-3 text-sm"><Switch checked={s.eh_modelo} onCheckedChange={(v) => set({ eh_modelo: v })} />Usar como modelo (aparece com o selo Modelo e o botão "Usar este modelo")</label>
                 <label className="flex items-center gap-3 text-sm"><Switch checked={s.mostrar_personalizador} onCheckedChange={(v) => set({ mostrar_personalizador: v })} />Mostrar personalizador de cores</label>
                 <Uploader label="Imagem de compartilhamento" multiplo={false} enviar={enviar} itens={s.og_image_url ? [{ ref: s.og_image_url }] : []} onChange={(a) => set({ og_image_url: a[0]?.ref ?? null })} />
               </Bloco>
-            </TabsContent>}
-          </Tabs>
+            )}
+          </div>
         </div>
 
         <div className="hidden xl:block">
