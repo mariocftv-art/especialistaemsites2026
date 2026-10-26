@@ -655,7 +655,7 @@ export function Rodape() {
           {!demoSite && <a data-pedido className="icon-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "")}><WhatsIcon size={18} /></a>}
         </div>
       </div>
-      <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">Pedidos e pagamentos combinados pelo WhatsApp.</p>
+      <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">{(s.formas_pagamento ?? []).length > 0 && (s.formas_pagamento ?? []).every((f) => /na loja/i.test(f)) ? "Pedidos pelo WhatsApp. Pagamento na loja." : "Pedidos e pagamentos combinados pelo WhatsApp."}</p>
       {bundle.textos.assinatura && <p className="mx-auto mt-2 max-w-6xl text-xs text-s-soft">{bundle.textos.assinatura}</p>}
       <div className="mx-auto mt-6 max-w-6xl space-y-1 border-t border-s-line pt-4 text-xs text-s-soft">
         {linhaCopyright(s.nome) && <p>{linhaCopyright(s.nome)}</p>}
