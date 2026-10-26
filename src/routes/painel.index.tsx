@@ -1,3 +1,4 @@
+import { linhaCopyright } from "@/lib/site/rodape";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
@@ -130,6 +131,7 @@ function Painel() {
           {aba === "enviar" && <EnviarSite />}
         </div>
       </main>
+      <footer className="px-5 pb-10 text-center text-xs text-[var(--demo-soft)]">{linhaCopyright("Link MR Store")}</footer>
     </div>
   );
 }
