@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone, ChevronLeft } from "lucide-react";
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
+import { Pedidos } from "@/components/painel/Pedidos";
 import { ImportarCsv, type NovoProdutoCsv } from "@/components/painel/ImportarCsv";
 import { UNIDADES } from "@/lib/site/produto";
 import { categoriasEmOrdem, mover, reordenar, subcategoriasEmOrdem } from "@/lib/site/ordem";
@@ -122,7 +123,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
     <button type="button" onClick={() => reescreverSecao(k, rotulo)} disabled={!!ia} className="inline-flex items-center gap-1 text-xs font-semibold text-accent-foreground underline decoration-accent decoration-2 underline-offset-2 disabled:opacity-50"><Wand2 size={12} />Reescrever com IA</button>
   );
   const categorias = [...new Set(b.produtos.map((p) => p.categoria).filter(Boolean))];
-  const MENU: [string, string][] = [["visao", "Visão geral"], ["aparencia", "Aparência"], ["imagens", "Imagens"], ["capa", "Textos da capa"], ["produtos", "Produtos"], ["categorias", "Categorias"], ["colecoes", "Coleções"], ["sabores", "Sabores e recheios"], ["diferenciais", "Diferenciais"], ["instagram", "Instagram"], ["depoimentos", "Depoimentos"], ["empresa", "Informações da empresa"], ["whatsapp", "WhatsApp"], ["agradecimento", "Mensagem de agradecimento"], ["assinatura", "Assinatura do rodapé"], ["admins", "Administradores"], ["historico", "Histórico"], ["senha", "Minha senha"], ["config", dono ? "Configurações" : "Publicação e configurações"]];
+  const MENU: [string, string][] = [["visao", "Visão geral"], ["pedidos", "Pedidos"], ["impressao", "Impressão térmica"], ["aparencia", "Aparência"], ["imagens", "Imagens"], ["capa", "Textos da capa"], ["produtos", "Produtos"], ["categorias", "Categorias"], ["colecoes", "Coleções"], ["sabores", "Sabores e recheios"], ["diferenciais", "Diferenciais"], ["instagram", "Instagram"], ["depoimentos", "Depoimentos"], ["empresa", "Informações da empresa"], ["whatsapp", "WhatsApp"], ["agradecimento", "Mensagem de agradecimento"], ["assinatura", "Assinatura do rodapé"], ["admins", "Administradores"], ["historico", "Histórico"], ["senha", "Minha senha"], ["config", dono ? "Configurações" : "Publicação e configurações"]];
   const campoTexto = (k: string, label: string) => (
     <div><Label htmlFor={k}>{label}</Label><Input id={k} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} /></div>
   );
@@ -423,6 +424,15 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             </>))}
 
             {aba === "historico" && <Historico siteId={s.id} />}
+            {aba === "pedidos" && <Pedidos siteId={s.id} nomeSite={s.nome} termica={s.impressao_termica} auto={s.impressao_auto} />}
+            {aba === "impressao" && (
+              <Bloco titulo="Impressão térmica (não fiscal)">
+                <p className="text-sm text-muted-foreground">Vale só para este site. O pedido sempre vai para o WhatsApp da loja e fica salvo em Pedidos. Depois de mudar, clique em Salvar alterações.</p>
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.impressao_termica} onCheckedChange={(v) => set({ impressao_termica: v, impressao_auto: v ? s.impressao_auto : false })} />Impressão térmica</label>
+                <label className={`flex items-center gap-3 text-sm ${!s.impressao_termica ? "opacity-50" : ""}`}><Switch disabled={!s.impressao_termica} checked={s.impressao_termica && s.impressao_auto} onCheckedChange={(v) => set({ impressao_auto: v })} />Imprimir automático ao receber pedido</label>
+                <p className="text-xs text-muted-foreground">A impressão automática só funciona com a aba Pedidos aberta no computador ou tablet do balcão, ligado à impressora 58mm ou 80mm. O celular do cliente nunca imprime na loja.</p>
+              </Bloco>
+            )}
             {aba === "senha" && <MinhaSenha />}
 
             {aba === "config" && dono && (
