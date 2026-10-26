@@ -27,3 +27,4 @@
 - Store order is the product list order: category → subcategory (optional) → product, by first appearance (src/lib/site/ordem.ts). Why: owner-defined order with no extra tables.
 - Orders: public.pedidos (anon INSERT only for live sites, read/update via pode_editar_site); per-site switches sites.impressao_termica/impressao_auto; auto-print runs in the Pedidos tab via realtime. Why: store counter prints, customer phone never does.
 - Categories/subcategories declared in sites.estrutura_categorias exist on the site and in import suggestions even with no products; extra product categories append after. Why: a store can launch with an empty catalog but a fixed structure.
+- Demo products are virtual (src/lib/site/demoProdutos.ts), generated only for empty declared slots when sites.mostrar_demo; never stored, ordered or printed. Why: real products can never be mixed up or deleted by demo cleanup.
