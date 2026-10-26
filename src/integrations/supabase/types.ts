@@ -437,6 +437,7 @@ export type Database = {
           fonte_titulo: string | null
           formas_pagamento: Json
           frase_marca: string | null
+          fundo_neutro: boolean
           gestao: string
           horarios: Json
           id: string
@@ -444,9 +445,11 @@ export type Database = {
           impressao_termica: boolean
           instagram: string | null
           link_maps: string | null
+          logo_titulo: boolean
           logo_url: string | null
           miniatura_url: string | null
           modelo_visual: string
+          mostrar_demo: boolean
           mostrar_personalizador: boolean
           nicho: string | null
           nome: string
@@ -493,6 +496,7 @@ export type Database = {
           fonte_titulo?: string | null
           formas_pagamento?: Json
           frase_marca?: string | null
+          fundo_neutro?: boolean
           gestao?: string
           horarios?: Json
           id?: string
@@ -500,9 +504,11 @@ export type Database = {
           impressao_termica?: boolean
           instagram?: string | null
           link_maps?: string | null
+          logo_titulo?: boolean
           logo_url?: string | null
           miniatura_url?: string | null
           modelo_visual?: string
+          mostrar_demo?: boolean
           mostrar_personalizador?: boolean
           nicho?: string | null
           nome: string
@@ -549,6 +555,7 @@ export type Database = {
           fonte_titulo?: string | null
           formas_pagamento?: Json
           frase_marca?: string | null
+          fundo_neutro?: boolean
           gestao?: string
           horarios?: Json
           id?: string
@@ -556,9 +563,11 @@ export type Database = {
           impressao_termica?: boolean
           instagram?: string | null
           link_maps?: string | null
+          logo_titulo?: boolean
           logo_url?: string | null
           miniatura_url?: string | null
           modelo_visual?: string
+          mostrar_demo?: boolean
           mostrar_personalizador?: boolean
           nicho?: string | null
           nome?: string
