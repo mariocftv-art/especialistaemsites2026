@@ -54,7 +54,7 @@ function VerDemo() {
               <button className={btn("celular")} aria-pressed={modo === "celular"} onClick={() => setModo(modo === "celular" ? "auto" : "celular")}><Smartphone size={15} />Celular</button>
               <button className={btn("computador")} aria-pressed={modo === "computador"} onClick={() => setModo(modo === "computador" ? "auto" : "computador")}><Monitor size={15} />Computador</button>
             </div>
-            <a href={waLink(data.whatsappAgencia, mensagemQuero(data.nome, data.site.nicho ?? "", typeof location !== "undefined" ? location.href.split("?")[0] : ""))} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-wa px-4 text-sm font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
+            <a href={waLink(data.whatsappAgencia, mensagemQuero(data.nome, data.site.nicho ?? "", typeof location !== "undefined" ? location.href.split("?")[0] : "", data.site.slogan || data.site.descricao || ""))} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-wa px-4 text-sm font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
           </div>
         </div>
       </div>

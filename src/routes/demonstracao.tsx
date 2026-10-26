@@ -148,7 +148,7 @@ function Cartao({ c, origem, wa, temValores, consultar, valores, planos }: { c: 
           {c.externo
             ? <a href={c.externo} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-ink/25 font-semibold hover:bg-demo-bg"><ExternalLink size={18} />Ver site completo</a>
             : <Link to="/demonstracao/$id" params={{ id: c.id }} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-ink/25 font-semibold hover:bg-demo-bg"><Eye size={18} />Ver site completo</Link>}
-          <a href={waLink(wa, mensagemQuero(c.nome, c.nicho, c.externo ?? `${origem}/demonstracao/${c.id}`))} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa font-bold text-demo-on"><WhatsIcon size={20} />Quero um site assim</a>
+          <a href={waLink(wa, mensagemQuero(c.nome, c.nicho, c.externo ?? `${origem}/demonstracao/${c.id}`, c.descricao))} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa font-bold text-demo-on"><WhatsIcon size={20} />Quero um site assim</a>
           <a href={waLink(wa, `Olá! Vi a demonstração da Link MR Store. Pode me passar os valores e planos de um site como o ${c.nome}?`)} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center rounded-full border border-demo-gold/50 text-sm font-semibold text-demo-gold hover:bg-demo-bg">Consultar valores e planos</a>
         </div>
       </div>
