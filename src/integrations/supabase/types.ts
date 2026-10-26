@@ -349,6 +349,7 @@ export type Database = {
           eh_modelo: boolean
           endereco: string | null
           entrega: boolean
+          estilo_capa: string | null
           facebook: string | null
           fixado: boolean
           fonte_texto: string | null
@@ -395,6 +396,7 @@ export type Database = {
           eh_modelo?: boolean
           endereco?: string | null
           entrega?: boolean
+          estilo_capa?: string | null
           facebook?: string | null
           fixado?: boolean
           fonte_texto?: string | null
@@ -441,6 +443,7 @@ export type Database = {
           eh_modelo?: boolean
           endereco?: string | null
           entrega?: boolean
+          estilo_capa?: string | null
           facebook?: string | null
           fixado?: boolean
           fonte_texto?: string | null
