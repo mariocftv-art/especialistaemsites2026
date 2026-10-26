@@ -8,7 +8,7 @@ import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/D
 import { Pedidos } from "@/components/painel/Pedidos";
 import { ImportarCsv, type NovoProdutoCsv } from "@/components/painel/ImportarCsv";
 import { UNIDADES } from "@/lib/site/produto";
-import { categoriasEmOrdem, mover, reordenar, subcategoriasEmOrdem } from "@/lib/site/ordem";
+import { categoriasEmOrdem, mover, reordenar, subcategoriasEmOrdem, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura, estruturaParaTexto, textoParaEstrutura } from "@/lib/site/ordem";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { ChaveDemonstracao } from "@/components/painel/Demonstracao";
 import { Button } from "@/components/ui/button";
@@ -122,7 +122,8 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const BotaoIA = ({ k, rotulo }: { k: string; rotulo: string }) => dono ? null : (
     <button type="button" onClick={() => reescreverSecao(k, rotulo)} disabled={!!ia} className="inline-flex items-center gap-1 text-xs font-semibold text-accent-foreground underline decoration-accent decoration-2 underline-offset-2 disabled:opacity-50"><Wand2 size={12} />Reescrever com IA</button>
   );
-  const categorias = [...new Set(b.produtos.map((p) => p.categoria).filter(Boolean))];
+  const estrutura = lerEstrutura(s.estrutura_categorias);
+  const categorias = categoriasComEstrutura(b.produtos, estrutura).filter(Boolean);
   const MENU: [string, string][] = [["visao", "Visão geral"], ["pedidos", "Pedidos"], ["impressao", "Impressão térmica"], ["aparencia", "Aparência"], ["imagens", "Imagens"], ["capa", "Textos da capa"], ["produtos", "Produtos"], ["categorias", "Categorias"], ["colecoes", "Coleções"], ["sabores", "Sabores e recheios"], ["diferenciais", "Diferenciais"], ["instagram", "Instagram"], ["depoimentos", "Depoimentos"], ["empresa", "Informações da empresa"], ["whatsapp", "WhatsApp"], ["agradecimento", "Mensagem de agradecimento"], ["assinatura", "Assinatura do rodapé"], ["admins", "Administradores"], ["historico", "Histórico"], ["senha", "Minha senha"], ["config", dono ? "Configurações" : "Publicação e configurações"]];
   const campoTexto = (k: string, label: string) => (
     <div><Label htmlFor={k}>{label}</Label><Input id={k} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} /></div>
@@ -218,7 +219,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
             {aba === "produtos" && (<div className="space-y-3">
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
-              <ImportarCsv existentes={b.produtos} onConfirmar={importar} />
+              <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e) => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} />
               {b.produtos.map((p, i) => (
                 <div key={p.id} draggable onDragStart={() => setArrastando(i)} onDragOver={(e) => e.preventDefault()}
                   onDrop={() => { if (arrastando === null || arrastando === i) return; const n = [...b.produtos]; const [x] = n.splice(arrastando, 1); n.splice(i, 0, x); setProdutos(n); setArrastando(null); }}
@@ -230,7 +231,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                       <Input aria-label="Nome" value={p.nome} onChange={(e) => upd(i, { nome: e.target.value })} />
                       <Input aria-label="Categoria" list="categorias-site" value={p.categoria} onChange={(e) => upd(i, { categoria: e.target.value })} />
                       <Input aria-label="Subcategoria" placeholder="Subcategoria (opcional)" list={`subs-${i}`} value={p.subcategoria ?? ""} onChange={(e) => upd(i, { subcategoria: e.target.value || null })} />
-                      <datalist id={`subs-${i}`}>{subcategoriasEmOrdem(b.produtos, p.categoria).map((x) => <option key={x} value={x} />)}</datalist>
+                      <datalist id={`subs-${i}`}>{subcategoriasComEstrutura(b.produtos, estrutura, p.categoria).map((x) => <option key={x} value={x} />)}</datalist>
                       <Textarea aria-label="Descrição" rows={2} className="sm:col-span-2" value={p.descricao ?? ""} onChange={(e) => upd(i, { descricao: e.target.value })} />
                       <Input aria-label="Preço" type="number" step="0.01" value={p.preco} onChange={(e) => upd(i, { preco: Number(e.target.value) })} />
                       <Input aria-label="Preço promocional" type="number" step="0.01" placeholder="Preço promocional (opcional)" value={p.preco_promocional ?? ""} onChange={(e) => upd(i, { preco_promocional: e.target.value === "" ? null : Number(e.target.value) })} />
@@ -256,16 +257,19 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
             {aba === "categorias" && (
               <Bloco titulo="Categorias e subcategorias">
+                <label className="block space-y-1 text-sm"><span className="font-semibold">Lista fixa de categorias da loja</span>
+                  <span className="block text-muted-foreground">Uma categoria por linha. Subcategorias depois de dois-pontos, separadas por vírgula. Ex.: Padaria: Pães, Frios, Doces. Aparecem no site mesmo sem produto e são as únicas que a importação sugere.</span>
+                  <textarea className="min-h-32 w-full rounded-md border bg-background p-2 text-sm" defaultValue={estruturaParaTexto(estrutura)} key={s.id} onBlur={(e) => set({ estrutura_categorias: textoParaEstrutura(e.target.value) })} /></label>
                 <p className="text-sm text-muted-foreground">A ordem daqui é a ordem da loja. Use as setas ou digite a posição; salva na hora. Renomear muda todos os produtos juntos. Para pôr um produto numa subcategoria, preencha "Subcategoria" no produto.</p>
-                {categorias.length ? categorias.map((c, ci) => {
+                {categoriasEmOrdem(b.produtos).length ? categoriasEmOrdem(b.produtos).map((c, ci) => {
                   const subs = subcategoriasEmOrdem(b.produtos, c);
                   return (
                     <div key={c} className="space-y-2 rounded-xl border p-3">
                       <div className="flex items-center gap-2">
-                        <Input aria-label={`Posição da categoria ${c}`} type="number" min={1} max={categorias.length} className="w-16 shrink-0" defaultValue={ci + 1} key={`${c}-${ci}`} onBlur={(e) => { const n = Number(e.target.value) - 1; if (n !== ci && n >= 0) moverCat(ci, Math.min(n, categorias.length - 1)); }} />
+                        <Input aria-label={`Posição da categoria ${c}`} type="number" min={1} max={categoriasEmOrdem(b.produtos).length} className="w-16 shrink-0" defaultValue={ci + 1} key={`${c}-${ci}`} onBlur={(e) => { const n = Number(e.target.value) - 1; if (n !== ci && n >= 0) moverCat(ci, Math.min(n, categoriasEmOrdem(b.produtos).length - 1)); }} />
                         <Input aria-label={`Categoria ${c}`} defaultValue={c} onBlur={(e) => { const n = e.target.value.trim(); if (n && n !== c) setProdutos(b.produtos.map((p) => p.categoria === c ? { ...p, categoria: n } : p)); }} />
                         <Button type="button" size="icon" variant="ghost" aria-label={`Subir ${c}`} disabled={ci === 0} onClick={() => moverCat(ci, ci - 1)}><ArrowUp /></Button>
-                        <Button type="button" size="icon" variant="ghost" aria-label={`Descer ${c}`} disabled={ci === categorias.length - 1} onClick={() => moverCat(ci, ci + 1)}><ArrowDown /></Button>
+                        <Button type="button" size="icon" variant="ghost" aria-label={`Descer ${c}`} disabled={ci === categoriasEmOrdem(b.produtos).length - 1} onClick={() => moverCat(ci, ci + 1)}><ArrowDown /></Button>
                         <span className="shrink-0 text-xs text-muted-foreground">{b.produtos.filter((p) => p.categoria === c).length} itens</span>
                       </div>
                       {subs.map((sb, si) => (

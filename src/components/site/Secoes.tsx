@@ -7,7 +7,7 @@ import { Carrossel } from "./App";
 import { brl, img, waLink, type Produto } from "@/lib/site/tipos";
 import { agoraSP, DIAS, DIAS_CURTOS, resumoHorario, formatarHora, type Horarios } from "@/lib/site/horario";
 import { disponivelHoje } from "@/lib/site/pedido";
-import { gruposDaCategoria } from "@/lib/site/ordem";
+import { gruposDaCategoria, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura } from "@/lib/site/ordem";
 import { dataVisivel, precoEfetivo, sufixoUnidade, temPromo } from "@/lib/site/produto";
 
 export function Destaques() {
@@ -176,8 +176,10 @@ function semAcento(t: string) { return t.normalize("NFD").replace(/[\u0300-\u036
 export function Catalogo() {
   const { bundle, alvo } = useSite();
   const s = bundle.site;
-  const cats = useMemo(() => [...new Set(bundle.produtos.map((p) => p.categoria))], [bundle.produtos]);
+  const estrutura = useMemo(() => lerEstrutura(s.estrutura_categorias), [s.estrutura_categorias]);
+  const cats = useMemo(() => categoriasComEstrutura(bundle.produtos, estrutura), [bundle.produtos, estrutura]);
   const [aba, setAba] = useState(0);
+  const [subSel, setSubSel] = useState<string | null>(null);
   const [modal, setModal] = useState<Produto | null>(null);
   const [verOutros, setVerOutros] = useState(false);
   const [busca, setBusca] = useState("");
@@ -185,7 +187,9 @@ export function Catalogo() {
   const dia = alvo.dia;
   if (!cats.length) return null;
   const termo = semAcento(busca.trim());
-  const lista = termo ? bundle.produtos.filter((p) => semAcento(p.nome).includes(termo)) : bundle.produtos.filter((p) => p.categoria === cats[Math.min(aba, cats.length - 1)]);
+  const catAtual = cats[Math.min(aba, cats.length - 1)];
+  const subsCat = estrutura.length ? subcategoriasComEstrutura(bundle.produtos, estrutura, catAtual) : [];
+  const lista = termo ? bundle.produtos.filter((p) => semAcento(p.nome).includes(termo)) : bundle.produtos.filter((p) => p.categoria === catAtual && (!subSel || p.subcategoria === subSel));
   const porDia = s.bloquear_por_dia && lista.some((p) => p.dias?.length);
   const doDia = porDia ? lista.filter((p) => !p.dias?.length || p.dias.includes(dia)) : lista;
   const outros = porDia ? lista.filter((p) => p.dias?.length && !p.dias.includes(dia)) : [];
@@ -206,18 +210,27 @@ export function Catalogo() {
       {cats.length > 1 && !termo && (
         <div role="tablist" aria-label="Categorias" className="rolagem-x sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 flex gap-2 bg-s-bg/95 px-4 py-2 backdrop-blur transition-[top] duration-200 md:static md:mx-0 md:mb-6 md:bg-transparent md:px-0 md:backdrop-blur-none">
           {cats.map((c, i) => (
-            <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => { setAba(i); setVerOutros(false); }}
+            <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => { setAba(i); setSubSel(null); setVerOutros(false); }}
               className={`h-11 shrink-0 rounded-full px-5 font-semibold transition ${aba === i ? "bg-c1 text-on-c1 shadow-md" : "border border-s-line bg-s-card"}`}>{c}</button>
           ))}
         </div>
       )}
+      {subsCat.length > 0 && !termo && (
+        <div aria-label={`Subcategorias de ${catAtual}`} className="rolagem-x -mx-4 mb-4 flex gap-2 px-4 md:mx-0 md:px-0">
+          {[null, ...subsCat].map((sb) => (
+            <button key={sb ?? "_todos"} aria-pressed={subSel === sb} onClick={() => setSubSel(sb)}
+              className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition ${subSel === sb ? "bg-c3 text-on-c3" : "border border-s-line bg-s-card"}`}>{sb ?? `Tudo em ${catAtual}`}</button>
+          ))}
+        </div>
+      )}
       <div role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`}>
+        {!termo && !lista.length && <p role="status" className="rounded-xl bg-s-surface p-4 text-s-soft">Ainda não há produtos {subSel ? `em ${subSel}` : `em ${catAtual}`}. Em breve.</p>}
         {porDia && <h3 className="mb-4 font-title text-2xl font-bold">{tituloDia}</h3>}
         {porDia && !doDia.length && <p role="status" className="mb-4 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><Info size={18} className="text-c1" />Nenhum prato para este dia. Veja os dos outros dias abaixo.</p>}
         {(() => {
-          const comSub = !termo && doDia.some((p) => p.subcategoria);
+          const comSub = !termo && !subSel && doDia.some((p) => p.subcategoria);
           if (!comSub) return <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>;
-          return <div className="space-y-8">{gruposDaCategoria(doDia, doDia[0].categoria).map((g) => (
+          return <div className="space-y-8">{gruposDaCategoria(doDia, catAtual).map((g) => (
             <div key={g.sub ?? "_"}>
               {g.sub && <h3 className="mb-3 font-title text-xl font-bold md:text-2xl">{g.sub}</h3>}
               <div className={grade}>{g.itens.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>

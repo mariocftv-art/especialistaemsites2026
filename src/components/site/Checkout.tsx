@@ -253,7 +253,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
             </div>
             <Erro msg={errors.pagamento?.message} />
           </fieldset>
-          {pagamento === "Dinheiro" && <label className={campo}>Troco para<input className="sinput mt-1" placeholder="R$ 100,00" {...register("troco")} /></label>}
+          {pagamento?.startsWith("Dinheiro") && <label className={campo}>Troco para<input className="sinput mt-1" placeholder="R$ 100,00" {...register("troco")} /></label>}
         </>
       )}
     </>

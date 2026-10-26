@@ -26,3 +26,4 @@
 - CSV import (src/lib/csv.ts + ImportarCsv) only appends products after preview + confirm; never deletes. Per-site migration ZIP lives in src/lib/exportar.ts. Why: safe catalog migration and easy exit to another host.
 - Store order is the product list order: category → subcategory (optional) → product, by first appearance (src/lib/site/ordem.ts). Why: owner-defined order with no extra tables.
 - Orders: public.pedidos (anon INSERT only for live sites, read/update via pode_editar_site); per-site switches sites.impressao_termica/impressao_auto; auto-print runs in the Pedidos tab via realtime. Why: store counter prints, customer phone never does.
+- Categories/subcategories declared in sites.estrutura_categorias exist on the site and in import suggestions even with no products; extra product categories append after. Why: a store can launch with an empty catalog but a fixed structure.
