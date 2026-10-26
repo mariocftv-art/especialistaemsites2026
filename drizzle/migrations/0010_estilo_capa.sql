@@ -1,0 +1,1 @@
+ALTER TABLE public.sites ADD COLUMN IF NOT EXISTS estilo_capa text CHECK (estilo_capa IN ('degrade','cartao','cheia','arredondado','dourada'));

@@ -71,6 +71,13 @@
       "when": 1792955144379,
       "tag": "0009_demonstracao_titulos_venda",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1792973024416,
+      "tag": "0010_estilo_capa",
+      "breakpoints": true
     }
   ]
 }

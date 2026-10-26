@@ -265,8 +265,21 @@ export function Hero() {
   const f = (i: number) => (fotos[i] ? img(fotos[i].url) : "");
   const alt = (i: number) => fotos[i]?.legenda || s.nome;
 
+  const capa = s.estilo_capa;
   const desktop = (() => {
-  if (m.topo === "fundo" && fotos[0]) {
+  if (capa && capa !== "cheia" && fotos[0]) {
+    return (
+      <div className="px-4 pb-16 pt-28 md:pt-36">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+          {bloco()}
+          <div className={`capa-${capa} relative aspect-[4/5] overflow-hidden`}>
+            <img src={f(0)} alt={alt(0)} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if ((m.topo === "fundo" || capa === "cheia") && fotos[0]) {
     return (
       <div className="relative flex min-h-[88vh] items-end overflow-hidden px-4 pb-16 pt-28">
         <img src={f(0)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" decoding="async" />

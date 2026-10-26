@@ -169,6 +169,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                   <div><Label htmlFor="fx">Fonte do texto</Label><Input id="fx" className="mt-1" placeholder={m.texto} value={s.fonte_texto ?? ""} onChange={(e) => set({ fonte_texto: e.target.value || null })} /></div>
                 </div>
                 <div><Label>Tema padrão</Label><div className="mt-1 flex gap-2">{(["claro", "escuro"] as const).map((t) => <Button key={t} size="sm" type="button" variant={s.tema_padrao === t ? "default" : "outline"} onClick={() => set({ tema_padrao: t })}>{t === "claro" ? "Claro" : "Escuro"}</Button>)}</div></div>
+                <div><Label>Estilo da imagem da capa</Label><div className="mt-1 flex flex-wrap gap-2">{([[null, "Do modelo"], ["degrade", "Degradê"], ["cartao", "Cartão foto"], ["cheia", "Foto cheia"], ["arredondado", "Arredondado com sombra"], ["dourada", "Moldura dourada"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.estilo_capa ?? null) === v ? "default" : "outline"} onClick={() => set({ estilo_capa: v })}>{l}</Button>)}</div></div>
               </Bloco>
             </TabsContent>
 

@@ -367,3 +367,10 @@ html[data-tema="escuro"] .demo-btn-ouro, html[data-tema="escuro"] .bg-demo-wa { 
 #lovable-badge {
   display: none !important;
 }
+
+/* Estilos da imagem da capa (sites.estilo_capa) */
+.site .capa-degrade { -webkit-mask-image: radial-gradient(75% 70% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(75% 70% at 50% 50%, #000 55%, transparent 100%); }
+.site .capa-cartao { border-radius: 6px; box-shadow: 0 10px 30px -12px rgb(0 0 0 / .35); }
+.site .capa-arredondado { border-radius: 32px; box-shadow: 0 40px 80px -24px rgb(0 0 0 / .65), 0 12px 24px -12px rgb(0 0 0 / .4); }
+.site .capa-dourada { border-radius: var(--r); padding: 10px; background: linear-gradient(135deg, #E9C46A, #B8860B 45%, #F4D58D 70%, #A97A12); box-shadow: 0 24px 50px -24px rgb(0 0 0 / .6); }
+.site .capa-dourada img { border-radius: calc(var(--r) - 6px); }
