@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { ExternalLink, FileUp, FolderDown, Loader2, LogOut, Pencil } from "lucide-react";
 import { toast } from "sonner";
-import { ImportarCsv, type NovoProdutoCsv } from "@/components/painel/ImportarCsv";
+import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
 import { baixarBlob, gerarPastaSite } from "@/lib/exportar";
 import { supabase } from "@/integrations/supabase/client";
 import { Shell } from "@/components/painel/Comum";
@@ -70,14 +70,14 @@ function BaixarPasta({ id }: { id: string }) {
 }
 
 function ImportarNoSite({ id }: { id: string }) {
-  const [nomes, setNomes] = useState<string[] | null>(null);
-  useEffect(() => { supabase.from("produtos").select("nome").eq("site_id", id).then(({ data }) => setNomes((data ?? []).map((r) => r.nome))); }, [id]);
+  const [nomes, setNomes] = useState<ProdutoExistente[] | null>(null);
+  useEffect(() => { supabase.from("produtos").select("nome, descricao, categoria, subcategoria").eq("site_id", id).order("ordem").then(({ data }) => setNomes(data ?? [])); }, [id]);
   if (!nomes) return <p className="text-sm text-muted-foreground">Carregando…</p>;
   const salvar = async (rows: NovoProdutoCsv[]) => {
     const { count } = await supabase.from("produtos").select("id", { count: "exact", head: true }).eq("site_id", id);
     const { error } = await supabase.from("produtos").insert(rows.map((r, k) => ({ site_id: id, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, subcategoria: r.subcategoria, foto_url: r.imagem, ordem: (count ?? 0) + k })));
     if (error) throw new Error("Não foi possível salvar os produtos.");
-    setNomes([...nomes, ...rows.map((r) => r.nome)]);
+    setNomes([...nomes, ...rows]);
   };
   return <ImportarCsv existentes={nomes} onConfirmar={salvar} />;
 }

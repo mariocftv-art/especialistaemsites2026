@@ -84,10 +84,36 @@ export function lerUnidade(v: string): string | null | undefined {
   return UNI[s] ?? UNI[s.replace(/s$/, "")];
 }
 
-export type LinhaPrevia = { n: number; nome: string; descricao: string; preco: number; preco_promocional: number | null; unidade: string | null; categoria: string; subcategoria: string | null; imagem: string | null; erros: string[]; repetido: boolean };
+type Existente = { nome: string; descricao?: string | null; categoria: string; subcategoria?: string | null };
+const PARADAS = new Set(["com", "sem", "para", "dos", "das", "de", "da", "do", "kg", "und", "unidade", "pacote", "litro", "gramas", "tipo", "cada", "unid", "pct", "lata", "caixa"]);
+function tokens(t: string) {
+  return sem(t).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !PARADAS.has(w) && !/^\d+[a-z]*$/.test(w)).map((w) => w.replace(/(oes|aes|es|s)$/, (m) => (w.length > 4 ? (m === "oes" || m === "aes" ? "ao" : "") : m)));
+}
 
-export function montarPrevia(linhas: string[][], mapa: Record<Coluna, number>, existentes: string[], comCabecalho = true): LinhaPrevia[] {
-  const ja = new Set(existentes.map(sem));
+/** Suggests category/subcategory using ONLY this site's existing categories, subcategories and products. */
+export function sugerir(nome: string, descricao: string, existentes: Existente[]): { categoria: string; subcategoria: string | null } | null {
+  const alvo = tokens(`${nome} ${descricao}`);
+  if (!alvo.length) return null;
+  const bolsas = new Map<string, { categoria: string; subcategoria: string | null; peso: Map<string, number> }>();
+  for (const p of existentes) {
+    const k = `${p.categoria}\u0000${p.subcategoria ?? ""}`;
+    const b = bolsas.get(k) ?? { categoria: p.categoria, subcategoria: p.subcategoria || null, peso: new Map() };
+    const add = (t: string, w: number) => tokens(t).forEach((x) => b.peso.set(x, Math.max(b.peso.get(x) ?? 0, w)));
+    add(p.categoria, 3); if (p.subcategoria) add(p.subcategoria, 4); add(p.nome, 2); if (p.descricao) add(p.descricao, 1);
+    bolsas.set(k, b);
+  }
+  const notas = [...bolsas.values()].map((b) => ({ b, n: alvo.reduce((a, t) => a + (b.peso.get(t) ?? 0), 0) })).filter((x) => x.n > 0).sort((a, z) => z.n - a.n);
+  if (!notas.length) return null;
+  if (notas[1] && notas[1].n === notas[0].n && notas[1].b.categoria !== notas[0].b.categoria) return null;
+  return { categoria: notas[0].b.categoria, subcategoria: notas[1] && notas[1].n === notas[0].n ? null : notas[0].b.subcategoria };
+}
+
+export type LinhaPrevia = { n: number; nome: string; descricao: string; preco: number; preco_promocional: number | null; unidade: string | null; categoria: string; subcategoria: string | null; imagem: string | null; erros: string[]; repetido: boolean; origem: "arquivo" | "sugestao" | "sem_certeza" };
+
+export function montarPrevia(linhas: string[][], mapa: Record<Coluna, number>, existentes: (string | Existente)[], comCabecalho = true): LinhaPrevia[] {
+  const ex = existentes.map((e) => (typeof e === "string" ? { nome: e, categoria: "" } : e));
+  const ja = new Set(ex.map((e) => sem(e.nome)));
+  const comCat = ex.filter((e) => e.categoria);
   const vistos = new Set<string>();
   return linhas.slice(comCabecalho ? 1 : 0).map((l, i) => {
     const pega = (c: Coluna) => (mapa[c] >= 0 ? (l[mapa[c]] ?? "").trim() : "");
@@ -101,13 +127,19 @@ export function montarPrevia(linhas: string[][], mapa: Record<Coluna, number>, e
     if (promo !== null && Number.isNaN(promo)) erros.push(`Preço promocional inválido: "${pega("preco_promocional")}"`);
     const uni = lerUnidade(pega("unidade"));
     if (uni === undefined) erros.push(`Unidade desconhecida: "${pega("unidade")}"`);
-    const categoria = pega("categoria");
-    if (!categoria) erros.push("Sem categoria");
+    let categoria = pega("categoria");
+    let subcategoria = pega("subcategoria") || null;
+    let origem: LinhaPrevia["origem"] = "arquivo";
+    if (!categoria) {
+      const sg = nome ? sugerir(nome, pega("descricao"), comCat) : null;
+      if (sg) { categoria = sg.categoria; subcategoria = subcategoria ?? sg.subcategoria; origem = "sugestao"; }
+      else origem = "sem_certeza";
+    }
     const img = pega("imagem");
     if (img && !/^https?:\/\//i.test(img)) erros.push("Link da imagem precisa começar com http");
     const k = sem(nome);
     const repetido = !!nome && (ja.has(k) || vistos.has(k));
     if (nome) vistos.add(k);
-    return { n: i + (comCabecalho ? 2 : 1), nome, descricao: pega("descricao"), preco: preco ?? 0, preco_promocional: promo && !Number.isNaN(promo) ? promo : null, unidade: uni ?? null, categoria, subcategoria: pega("subcategoria") || null, imagem: img || null, erros, repetido };
+    return { n: i + (comCabecalho ? 2 : 1), nome, descricao: pega("descricao"), preco: preco ?? 0, preco_promocional: promo && !Number.isNaN(promo) ? promo : null, unidade: uni ?? null, categoria, subcategoria, imagem: img || null, erros, repetido, origem };
   });
 }

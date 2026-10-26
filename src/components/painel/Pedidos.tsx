@@ -1,0 +1,78 @@
+import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
+import { CheckCircle2, ChevronDown, Printer } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { imprimirPedido, type PedidoImpressao } from "@/lib/imprimir";
+
+type Linha = { id: string; codigo: string; criado_em: string; tipo: string; cliente_nome: string; cliente_telefone: string; itens: PedidoImpressao["itens"]; total: string; extra: string[]; mensagem: string; atendido: boolean };
+
+const quando = (d: string) => new Date(d).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
+const paraImpressao = (p: Linha): PedidoImpressao => ({ codigo: p.codigo, ag: p.tipo === "agendamento", itens: p.itens, total: p.total, extra: p.extra, cliente: p.cliente_nome, telefone: p.cliente_telefone, quando: quando(p.criado_em) });
+
+/** Orders of one site only (RLS: agency or that site's owner). New orders arrive live; auto-print when enabled. */
+export function Pedidos({ siteId, nomeSite, termica, auto }: { siteId: string; nomeSite: string; termica: boolean; auto: boolean }) {
+  const [lista, setLista] = useState<Linha[] | null>(null);
+  const [aberto, setAberto] = useState<string | null>(null);
+  const [mm, setMm] = useState<58 | 80>(() => (typeof localStorage !== "undefined" && localStorage.getItem("impressora:mm") === "58" ? 58 : 80));
+  const cfg = useRef({ termica, auto, mm, nomeSite });
+  cfg.current = { termica, auto, mm, nomeSite };
+
+  useEffect(() => {
+    supabase.from("pedidos").select("*").eq("site_id", siteId).order("criado_em", { ascending: false }).limit(300)
+      .then(({ data }) => setLista((data as unknown as Linha[]) ?? []));
+    const ch = supabase.channel(`pedidos-${siteId}`)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "pedidos", filter: `site_id=eq.${siteId}` }, (ev) => {
+        const p = ev.new as unknown as Linha;
+        setLista((l) => (l?.some((x) => x.id === p.id) ? l : [p, ...(l ?? [])]));
+        toast.success(`Novo pedido #${p.codigo} — ${p.cliente_nome}`);
+        const c = cfg.current;
+        if (c.termica && c.auto) imprimirPedido(c.nomeSite, paraImpressao(p), c.mm, true);
+      })
+      .subscribe();
+    return () => { void supabase.removeChannel(ch); };
+  }, [siteId]);
+
+  const atender = async (p: Linha) => {
+    const { error } = await supabase.from("pedidos").update({ atendido: !p.atendido, atendido_em: p.atendido ? null : new Date().toISOString() }).eq("id", p.id);
+    if (error) { toast.error("Não foi possível atualizar"); return; }
+    setLista((l) => l?.map((x) => (x.id === p.id ? { ...x, atendido: !p.atendido } : x)) ?? null);
+  };
+
+  return (
+    <section className="space-y-4 rounded-2xl border bg-card p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-lg font-bold">Pedidos</h2>
+        {termica && (
+          <label className="flex items-center gap-2 text-sm">Impressora
+            <select className="h-9 rounded-md border bg-background px-2" value={mm} onChange={(e) => { const v = Number(e.target.value) as 58 | 80; setMm(v); localStorage.setItem("impressora:mm", String(v)); }}>
+              <option value={80}>80mm</option><option value={58}>58mm</option>
+            </select>
+          </label>
+        )}
+      </div>
+      {termica && auto && <p role="status" className="rounded-xl bg-accent/20 p-3 text-sm">Impressão automática ligada: deixe esta tela aberta no computador ou tablet do balcão, com a impressora térmica ligada. Cada pedido novo imprime sozinho. Para não aparecer a janela de impressão, configure a térmica como impressora padrão do navegador.</p>}
+      {!lista ? <p className="text-sm text-muted-foreground">Carregando…</p> : !lista.length ? <p className="text-sm text-muted-foreground">Nenhum pedido ainda. Os pedidos feitos no site aparecem aqui na hora.</p> : (
+        <ul className="divide-y rounded-xl border">
+          {lista.map((p) => (
+            <li key={p.id} className={`p-3 text-sm ${p.atendido ? "opacity-60" : ""}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-bold">#{p.codigo}</span>
+                <span className="text-muted-foreground">{quando(p.criado_em)}</span>
+                <span className="min-w-0 flex-1 truncate font-semibold">{p.cliente_nome} · {p.cliente_telefone}</span>
+                <span className="font-bold">{p.total}</span>
+                {p.atendido && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-bold">Atendido</span>}
+              </div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button type="button" size="sm" variant="outline" aria-expanded={aberto === p.id} onClick={() => setAberto(aberto === p.id ? null : p.id)}><ChevronDown className={aberto === p.id ? "rotate-180" : ""} />Ver detalhes</Button>
+                {termica && ([58, 80] as const).map((x) => <Button key={x} type="button" size="sm" variant="outline" onClick={() => imprimirPedido(nomeSite, paraImpressao(p), x)}><Printer />Imprimir {x}mm</Button>)}
+                <Button type="button" size="sm" variant={p.atendido ? "ghost" : "default"} onClick={() => atender(p)}><CheckCircle2 />{p.atendido ? "Desmarcar atendido" : "Marcar como atendido"}</Button>
+              </div>
+              {aberto === p.id && <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-3 font-sans text-xs">{p.mensagem}</pre>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
