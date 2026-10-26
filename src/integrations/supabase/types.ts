@@ -430,6 +430,7 @@ export type Database = {
           endereco: string | null
           entrega: boolean
           estilo_capa: string | null
+          estrutura_categorias: Json
           facebook: string | null
           fixado: boolean
           fonte_texto: string | null
@@ -485,6 +486,7 @@ export type Database = {
           endereco?: string | null
           entrega?: boolean
           estilo_capa?: string | null
+          estrutura_categorias?: Json
           facebook?: string | null
           fixado?: boolean
           fonte_texto?: string | null
@@ -540,6 +542,7 @@ export type Database = {
           endereco?: string | null
           entrega?: boolean
           estilo_capa?: string | null
+          estrutura_categorias?: Json
           facebook?: string | null
           fixado?: boolean
           fonte_texto?: string | null
