@@ -219,7 +219,7 @@ export function Catalogo() {
         <div aria-label={`Subcategorias de ${catAtual}`} className="rolagem-x -mx-4 mb-4 flex gap-2 px-4 md:mx-0 md:px-0">
           {[null, ...subsCat].map((sb) => (
             <button key={sb ?? "_todos"} aria-pressed={subSel === sb} onClick={() => setSubSel(sb)}
-              className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition ${subSel === sb ? "bg-c2 text-on-c2" : "border border-s-line bg-s-card"}`}>{sb ?? `Tudo em ${catAtual}`}</button>
+              className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition ${subSel === sb ? "bg-c3 text-on-c3" : "border border-s-line bg-s-card"}`}>{sb ?? `Tudo em ${catAtual}`}</button>
           ))}
         </div>
       )}
