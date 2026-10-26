@@ -6,6 +6,7 @@ import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartph
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
 import { Pedidos } from "@/components/painel/Pedidos";
+import { gerarDemos } from "@/lib/site/demoProdutos";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
 import { UNIDADES } from "@/lib/site/produto";
 import { categoriasEmOrdem, mover, reordenar, subcategoriasEmOrdem, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura, estruturaParaTexto, textoParaEstrutura } from "@/lib/site/ordem";
@@ -260,6 +261,12 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <label className="block space-y-1 text-sm"><span className="font-semibold">Lista fixa de categorias da loja</span>
                   <span className="block text-muted-foreground">Uma categoria por linha. Subcategorias depois de dois-pontos, separadas por vírgula. Ex.: Padaria: Pães, Frios, Doces. Aparecem no site mesmo sem produto e são as únicas que a importação sugere.</span>
                   <textarea className="min-h-32 w-full rounded-md border bg-background p-2 text-sm" defaultValue={estruturaParaTexto(estrutura)} key={s.id} onBlur={(e) => set({ estrutura_categorias: textoParaEstrutura(e.target.value) })} /></label>
+                <div className="space-y-2 rounded-xl border p-3">
+                  <label className="flex items-center gap-3 text-sm"><Switch checked={s.mostrar_demo} onCheckedChange={(v) => set({ mostrar_demo: v })} />Mostrar produtos de demonstração</label>
+                  <p className="text-xs text-muted-foreground">Aparecem só nas categorias e subcategorias vazias, marcados DEMONSTRAÇÃO, e nunca viram pedido. Somem sozinhos quando você cadastra ou importa um produto real ali. Agora: {s.mostrar_demo ? gerarDemos(b.produtos, estrutura, true).length : 0} na tela.</p>
+                  <Button type="button" size="sm" variant="outline" disabled={!s.mostrar_demo} onClick={() => set({ mostrar_demo: false })}><Trash2 />Apagar todos os produtos de demonstração</Button>
+                  <p className="text-xs text-muted-foreground">Depois clique em Salvar. Produtos reais não são apagados.</p>
+                </div>
                 <p className="text-sm text-muted-foreground">A ordem daqui é a ordem da loja. Use as setas ou digite a posição; salva na hora. Renomear muda todos os produtos juntos. Para pôr um produto numa subcategoria, preencha "Subcategoria" no produto.</p>
                 {categoriasEmOrdem(b.produtos).length ? categoriasEmOrdem(b.produtos).map((c, ci) => {
                   const subs = subcategoriasEmOrdem(b.produtos, c);
@@ -449,7 +456,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             {aba === "config" && !dono && (
               <Bloco titulo="Publicação">
                 <p className="rounded-xl bg-muted/50 p-3 text-sm">Publicar deixa o site aberto no link <b>/s/{s.slug}</b>. O cliente e os visitantes veem só o site. A agência vê, além disso, a barra de administrador no topo.</p>
-                <div><Label>Status</Label><div className="mt-1 flex flex-wrap gap-2">{([["rascunho", "Rascunho"], ["previa", "Prévia"], ["fechado", "Cliente fechado"]] as const).map(([v, l]) => <Button key={v} type="button" size="sm" variant={s.status === v ? "default" : "outline"} onClick={() => set({ status: v, mostrar_personalizador: v === "previa" ? true : v === "fechado" ? false : s.mostrar_personalizador })}>{l}</Button>)}</div>
+                <div><Label>Status</Label><div className="mt-1 flex flex-wrap gap-2">{([["rascunho", "Rascunho"], ["previa", "Prévia"], ["fechado", "Cliente fechado"]] as const).map(([v, l]) => <Button key={v} type="button" size="sm" variant={s.status === v ? "default" : "outline"} onClick={() => { if (v !== "rascunho" && v !== s.status && s.mostrar_demo && gerarDemos(b.produtos, estrutura, true).length && !window.confirm("Ainda tem produtos de demonstração, apagar antes de publicar?\n\nOK = apagar a demonstração e continuar. Cancelar = não mudar.")) return; set({ status: v, ...(v !== "rascunho" && s.mostrar_demo ? { mostrar_demo: false } : {}), mostrar_personalizador: v === "previa" ? true : v === "fechado" ? false : s.mostrar_personalizador }); }}>{l}</Button>)}</div>
                   <p className="mt-1 text-xs text-muted-foreground">Rascunho: ninguém de fora vê. Prévia: o cliente vê e pode testar cores. Cliente fechado: site final, sem testar cores.</p></div>
                 <ChaveDemonstracao siteId={s.id} />
                 {campoSite("slug", "Endereço do site (/s/...)")}
