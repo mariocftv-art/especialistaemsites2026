@@ -33,3 +33,9 @@
 - [x] Demonstração: Confeitaria em 1º
 - [ ] Bloco G — próximo
 - [ ] Blocos D–I — aguardam aprovação e respostas (formato da mensagem, contagem no celular, Play Store, e-mails dos donos)
+
+## Bloco I (instrucoes-31)
+- [x] Parte 3: seletor "Estilo da imagem da capa" com 5 estilos (computador); no celular a capa segue tela cheia
+- [ ] Parte 1 e 2: modelos com identidade própria, troca sem voltar, prévia ao vivo, logo com um clique
+- [ ] Parte 4: admin com barra lateral por site, admin do Especialista, 2 opções de entrega
+- [ ] Partes 5, 6 e 7: botão Atualizar, envio WhatsApp com emojis e foto, painel no celular
