@@ -8,6 +8,7 @@ import { brl, img, waLink, type Produto } from "@/lib/site/tipos";
 import { agoraSP, DIAS, DIAS_CURTOS, resumoHorario, formatarHora, type Horarios } from "@/lib/site/horario";
 import { disponivelHoje } from "@/lib/site/pedido";
 import { linhaCopyright, AGENCIA } from "@/lib/site/rodape";
+import { gerarDemos, ehDemo, AVISO_DEMO } from "@/lib/site/demoProdutos";
 import { gruposDaCategoria, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura } from "@/lib/site/ordem";
 import { dataVisivel, precoEfetivo, sufixoUnidade, temPromo } from "@/lib/site/produto";
 
@@ -130,7 +131,29 @@ function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
   );
 }
 
+function CardDemo({ p }: { p: Produto }) {
+  const [aviso, setAviso] = useState(false);
+  return (
+    <div className="scard relative flex flex-col overflow-hidden border-dashed" onClick={() => setAviso(true)}>
+      <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(135deg,var(--c1),var(--c3))]">
+        <FotoProduto p={p} />
+        <span className="absolute left-2 top-2 rounded-full bg-c3 px-2.5 py-1 text-xs font-black text-on-c3">DEMONSTRAÇÃO</span>
+      </div>
+      <div className="flex flex-1 flex-col p-3 md:p-4">
+        <h3 className="font-bold leading-snug">{p.nome}</h3>
+        <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+          <span className="font-extrabold">{brl(Number(p.preco))}</span>
+          <button className="grid h-11 w-11 place-items-center rounded-xl bg-c1 text-xl font-bold text-on-c1 opacity-70" aria-label={`Adicionar ${p.nome}`} onClick={(e) => { e.stopPropagation(); setAviso(true); }}>+</button>
+        </div>
+        {aviso && <p role="alert" className="mt-2 rounded-lg bg-s-surface p-2 text-xs font-semibold">{AVISO_DEMO}</p>}
+      </div>
+    </div>
+  );
+}
+
 function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
+  if (ehDemo(p)) return <CardDemo p={p} />;
   const { carrinho, setQtd, bundle, alvo } = useSite();
   const q = carrinho[p.id] ?? 0;
   const ok = disponivelHoje(bundle.site, p, alvo.dia);
@@ -178,6 +201,7 @@ export function Catalogo() {
   const { bundle, alvo } = useSite();
   const s = bundle.site;
   const estrutura = useMemo(() => lerEstrutura(s.estrutura_categorias), [s.estrutura_categorias]);
+  const todos = useMemo(() => [...bundle.produtos, ...(gerarDemos(bundle.produtos, estrutura, s.mostrar_demo) as unknown as Produto[])], [bundle.produtos, estrutura, s.mostrar_demo]);
   const cats = useMemo(() => categoriasComEstrutura(bundle.produtos, estrutura), [bundle.produtos, estrutura]);
   const [aba, setAba] = useState(0);
   const [subSel, setSubSel] = useState<string | null>(null);
@@ -190,7 +214,7 @@ export function Catalogo() {
   const termo = semAcento(busca.trim());
   const catAtual = cats[Math.min(aba, cats.length - 1)];
   const subsCat = estrutura.length ? subcategoriasComEstrutura(bundle.produtos, estrutura, catAtual) : [];
-  const lista = termo ? bundle.produtos.filter((p) => semAcento(p.nome).includes(termo)) : bundle.produtos.filter((p) => p.categoria === catAtual && (!subSel || p.subcategoria === subSel));
+  const lista = termo ? bundle.produtos.filter((p) => semAcento(p.nome).includes(termo)) : todos.filter((p) => p.categoria === catAtual && (!subSel || p.subcategoria === subSel));
   const porDia = s.bloquear_por_dia && lista.some((p) => p.dias?.length);
   const doDia = porDia ? lista.filter((p) => !p.dias?.length || p.dias.includes(dia)) : lista;
   const outros = porDia ? lista.filter((p) => p.dias?.length && !p.dias.includes(dia)) : [];
@@ -225,10 +249,23 @@ export function Catalogo() {
         </div>
       )}
       <div role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`}>
-        {!termo && !lista.length && <p role="status" className="rounded-xl bg-s-surface p-4 text-s-soft">Ainda não há produtos {subSel ? `em ${subSel}` : `em ${catAtual}`}. Em breve.</p>}
+        {!termo && !lista.length && !estrutura.length && <p role="status" className="rounded-xl bg-s-surface p-4 text-s-soft">Ainda não há produtos {subSel ? `em ${subSel}` : `em ${catAtual}`}. Em breve.</p>}
         {porDia && <h3 className="mb-4 font-title text-2xl font-bold">{tituloDia}</h3>}
         {porDia && !doDia.length && <p role="status" className="mb-4 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><Info size={18} className="text-c1" />Nenhum prato para este dia. Veja os dos outros dias abaixo.</p>}
         {(() => {
+          if (!termo && !subSel && subsCat.length) {
+            const sem = doDia.filter((p) => !p.subcategoria || !subsCat.includes(p.subcategoria));
+            return <div className="space-y-8">
+              <h3 className="font-title text-2xl font-bold md:text-3xl">{catAtual}</h3>
+              {sem.length > 0 && <div className={grade}>{sem.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>}
+              {subsCat.map((sb) => { const it = doDia.filter((p) => p.subcategoria === sb); return (
+                <div key={sb}>
+                  <h4 className="mb-3 font-title text-xl font-bold md:text-2xl">{sb}</h4>
+                  {it.length ? <div className={grade}>{it.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div> : <p className="rounded-xl bg-s-surface p-4 text-sm text-s-soft">Ainda não há produtos em {sb}.</p>}
+                </div>); })}
+            </div>;
+          }
+          if (!termo && estrutura.length) return <div className="space-y-4"><h3 className="font-title text-2xl font-bold md:text-3xl">{subSel ?? catAtual}</h3>{doDia.length ? <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div> : <p className="rounded-xl bg-s-surface p-4 text-sm text-s-soft">Ainda não há produtos em {subSel ?? catAtual}.</p>}</div>;
           const comSub = !termo && !subSel && doDia.some((p) => p.subcategoria);
           if (!comSub) return <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>;
           return <div className="space-y-8">{gruposDaCategoria(doDia, catAtual).map((g) => (

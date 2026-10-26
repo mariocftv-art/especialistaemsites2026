@@ -120,6 +120,13 @@
       "when": 1793005863731,
       "tag": "0016_rosa_de_saron",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1793006441392,
+      "tag": "0017_rosa_visual_e_demo",
+      "breakpoints": true
     }
   ]
 }

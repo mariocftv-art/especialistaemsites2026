@@ -96,6 +96,7 @@ export function Marca({ grande = false }: { grande?: boolean }) {
   const { bundle } = useSite();
   const s = bundle.site;
   const { forte, resto } = partesNome(s.nome, destaqueDe(s));
+  if (s.logo_titulo && s.logo_url) return <img src={img(s.logo_url)} alt={s.nome} className={`logo-titulo w-auto object-contain ${grande ? "h-24" : "h-11 md:h-14"}`} />;
   return (
     <span className="flex min-w-0 items-center gap-3">
       <Logo size={grande ? 64 : 40} />
@@ -223,6 +224,7 @@ function NomeHero({ claro, className }: { claro: boolean; className: string }) {
   const { bundle } = useSite();
   const s = bundle.site;
   const { forte, resto } = partesNome(s.nome, destaqueDe(s));
+  if (s.logo_titulo && s.logo_url) return <h1 className="mt-4"><img src={img(s.logo_url)} alt={s.nome} className={`logo-titulo w-auto max-w-full object-contain ${claro ? "h-40" : "h-48 md:h-64"}`} fetchPriority="high" /></h1>;
   return (
     <h1 className={`font-title font-black ${className}`} aria-label={s.nome}>
       <span className="t3d t3d-hero fill-c1" data-t={forte}><span>{forte}</span></span>
@@ -267,6 +269,16 @@ export function Hero() {
 
   const capa = s.estilo_capa;
   const desktop = (() => {
+  if (capa === "imersiva" && fotos[0]) {
+    return (
+      <div className="relative min-h-[92vh] overflow-hidden">
+        <img src={f(0)} alt={alt(0)} className="capa-imersiva absolute inset-y-0 right-0 h-full w-[62%] object-cover object-center" fetchPriority="high" decoding="async" />
+        <div className="relative mx-auto flex min-h-[92vh] max-w-6xl items-center px-4 pb-16 pt-28">
+          <div className="w-[46%]">{bloco()}</div>
+        </div>
+      </div>
+    );
+  }
   if (capa && capa !== "cheia" && fotos[0]) {
     return (
       <div className="px-4 pb-16 pt-28 md:pt-36">
@@ -331,6 +343,20 @@ export function Hero() {
   const nota = Number(s.total_avaliacoes) > 0;
   return (
     <section id="topo" className="relative">
+      {capa === "imersiva" && fotos[0] ? (
+        <div className="relative px-4 pb-10 pt-16 md:hidden">
+          <img src={f(0)} alt={alt(0)} className="capa-imersiva-m -mx-4 block aspect-[1214/1295] w-[calc(100%+2rem)] max-w-none object-cover" fetchPriority="high" loading="eager" decoding="async" />
+          <div className="relative -mt-10 text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-s-surface px-3 py-1 text-xs font-semibold"><span className={`h-2 w-2 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}</span>
+            <div className="flex justify-center"><NomeHero claro={false} className="" /></div>
+            {texto && <p className="mt-2 text-base text-s-soft">{texto}</p>}
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Pedir"}</button>
+              {!demoSite && <a data-pedido className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>}
+            </div>
+          </div>
+        </div>
+      ) : (
       <div className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-4 pb-[calc(150px+env(safe-area-inset-bottom))] pt-20 md:hidden">
         {fotos[0] ? <img src={f(0)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" loading="eager" decoding="async" sizes="100vw" />
           : <div className="sem-foto absolute inset-0" />}
@@ -348,6 +374,7 @@ export function Hero() {
           </div>
         </div>
       </div>
+      )}
       <div className="hidden md:block">{desktop}</div>
     </section>
   );
