@@ -51,26 +51,32 @@ export type Database = {
       }
       configuracoes: {
         Row: {
+          cor_painel: string | null
           endereco_publico: string | null
           id: number
           mensagem_envio: string | null
           mensagem_whatsapp: string | null
+          modelo_padrao: string | null
           nome_agencia: string | null
           whatsapp: string | null
         }
         Insert: {
+          cor_painel?: string | null
           endereco_publico?: string | null
           id?: number
           mensagem_envio?: string | null
           mensagem_whatsapp?: string | null
+          modelo_padrao?: string | null
           nome_agencia?: string | null
           whatsapp?: string | null
         }
         Update: {
+          cor_painel?: string | null
           endereco_publico?: string | null
           id?: number
           mensagem_envio?: string | null
           mensagem_whatsapp?: string | null
+          modelo_padrao?: string | null
           nome_agencia?: string | null
           whatsapp?: string | null
         }

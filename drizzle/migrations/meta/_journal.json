@@ -85,6 +85,13 @@
       "when": 1792974146384,
       "tag": "0011_entrega_admin_por_site",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1792974277812,
+      "tag": "0012_aparencia_do_especialista",
+      "breakpoints": true
     }
   ]
 }
