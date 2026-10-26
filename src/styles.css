@@ -385,3 +385,5 @@ html[data-tema="escuro"] .site.fundo-neutro { --s-bg: #0a0a0a; --s-surface: #121
 .site .capa-imersiva { -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%); mask-composite: intersect; }
 .site .capa-imersiva-m { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); }
 .site .logo-titulo { filter: drop-shadow(0 6px 18px rgb(0 0 0 / .18)); }
+html .site.fundo-neutro main > section:nth-of-type(odd):not(#topo), html[data-tema] .site.fundo-neutro main > section:nth-of-type(odd):not(#topo) { background: var(--s-bg); }
+html .site.fundo-neutro main > section:nth-of-type(even), html[data-tema] .site.fundo-neutro main > section:nth-of-type(even) { background: var(--s-surface); }
