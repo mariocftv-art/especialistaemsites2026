@@ -38,5 +38,5 @@
 - [x] Parte 3: seletor "Estilo da imagem da capa" com 5 estilos (computador); no celular a capa segue tela cheia
 - [ ] Parte 1 e 2: modelos com identidade própria, troca sem voltar, prévia ao vivo, logo com um clique
 - [x] Parte 4: barra lateral por site (19 itens), barra Administrador no /painel, opção Agência/Cliente administra (testado como agência)
-- [ ] Parte 4: teste na tela entrando como dono — precisa do e-mail de um cliente real
+- [x] Parte 4 corrigida: /admin, /s/:slug/admin, Login do site no Novo site, 2 logins por site (7 testes na tela)
 - [ ] Partes 5, 6 e 7: botão Atualizar, envio WhatsApp com emojis e foto, painel no celular

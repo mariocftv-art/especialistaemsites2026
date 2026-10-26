@@ -19,3 +19,4 @@
 
 - Per-site delivery mode lives in sites.gestao ('agencia'|'cliente'); pode_editar_site only grants 'dono' when gestao='cliente', and travar_campos_site locks gestao/dono_nome/dono_telefone to the agency. Why: owners lose access instantly when the agency takes the site back.
 - Agency-wide look (configuracoes.cor_painel, modelo_padrao) only touches the panel and new-site defaults, never existing sites. Why: changing the agency must not break client sites.
+- /admin (agency) and /s/$slug/admin are aliases of the panel and owner editor; /painel and /s/$slug/painel stay working. Client logins are set only through server fns definirLoginSite/redefinirSenhaDono, which never change an admin account. Why: agency access can never be removed by a client.
