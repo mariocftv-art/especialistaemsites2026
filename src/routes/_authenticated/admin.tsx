@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
-import { ExternalLink, LogOut, Pencil } from "lucide-react";
+import { ExternalLink, FileUp, FolderDown, Loader2, LogOut, Pencil } from "lucide-react";
+import { toast } from "sonner";
+import { ImportarCsv, type NovoProdutoCsv } from "@/components/painel/ImportarCsv";
+import { baixarBlob, gerarPastaSite } from "@/lib/exportar";
 import { supabase } from "@/integrations/supabase/client";
 import { Shell } from "@/components/painel/Comum";
 import { NovoSite } from "@/components/painel/NovoSite";
@@ -53,8 +56,35 @@ function VisaoGeral() {
   );
 }
 
+function BaixarPasta({ id }: { id: string }) {
+  const [gerando, setGerando] = useState(false);
+  const [pronto, setPronto] = useState<{ blob: Blob; nome: string } | null>(null);
+  if (pronto) return <button type="button" className="inline-flex h-9 items-center gap-1 rounded-md bg-accent px-3 font-semibold text-accent-foreground" onClick={() => { baixarBlob(pronto.blob, pronto.nome); setPronto(null); }}><FolderDown size={14} />Salvar {pronto.nome}</button>;
+  return (
+    <button type="button" disabled={gerando} className="inline-flex h-9 items-center gap-1 rounded-md border px-3 font-semibold hover:bg-muted disabled:opacity-60" onClick={async () => {
+      setGerando(true);
+      try { const r = await gerarPastaSite(id); setPronto(r); toast.success(`Pasta pronta: ${r.resumo.produtos} produtos, ${r.resumo.imagens} imagens${r.resumo.falhas ? `, ${r.resumo.falhas} imagem(ns) não baixada(s)` : ""}`); }
+      catch { toast.error("Não foi possível gerar a pasta"); } finally { setGerando(false); }
+    }}>{gerando ? <Loader2 size={14} className="animate-spin" /> : <FolderDown size={14} />}Baixar pasta do site</button>
+  );
+}
+
+function ImportarNoSite({ id }: { id: string }) {
+  const [nomes, setNomes] = useState<string[] | null>(null);
+  useEffect(() => { supabase.from("produtos").select("nome").eq("site_id", id).then(({ data }) => setNomes((data ?? []).map((r) => r.nome))); }, [id]);
+  if (!nomes) return <p className="text-sm text-muted-foreground">Carregando…</p>;
+  const salvar = async (rows: NovoProdutoCsv[]) => {
+    const { count } = await supabase.from("produtos").select("id", { count: "exact", head: true }).eq("site_id", id);
+    const { error } = await supabase.from("produtos").insert(rows.map((r, k) => ({ site_id: id, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, foto_url: r.imagem, ordem: (count ?? 0) + k })));
+    if (error) throw new Error("Não foi possível salvar os produtos.");
+    setNomes([...nomes, ...rows.map((r) => r.nome)]);
+  };
+  return <ImportarCsv existentes={nomes} onConfirmar={salvar} />;
+}
+
 function ListaSites({ donos = false }: { donos?: boolean }) {
   const sites = useSites();
+  const [csv, setCsv] = useState<string | null>(null);
   if (!sites) return <p className="text-sm text-muted-foreground">Carregando…</p>;
   return (
     <ul className="divide-y rounded-xl border bg-card">
@@ -64,6 +94,8 @@ function ListaSites({ donos = false }: { donos?: boolean }) {
           {donos && <span className="text-muted-foreground">{s.gestao === "cliente" ? `Cliente administra${s.dono_nome ? ` · ${s.dono_nome}` : ""}` : "Agência administra"}</span>}
           <Link to="/painel/site/$id" params={{ id: s.id }} className="inline-flex h-9 items-center gap-1 rounded-md border px-3 font-semibold hover:bg-muted"><Pencil size={14} />{donos ? "Logins" : "Entrar no admin"}</Link>
           <a href={`/s/${s.slug}`} className="inline-flex h-9 items-center gap-1 rounded-md px-3 hover:bg-muted"><ExternalLink size={14} />Ver</a>
+          {!donos && <><button type="button" aria-expanded={csv === s.id} className="inline-flex h-9 items-center gap-1 rounded-md border px-3 font-semibold hover:bg-muted" onClick={() => setCsv(csv === s.id ? null : s.id)}><FileUp size={14} />Importar CSV</button><BaixarPasta id={s.id} /></>}
+          {csv === s.id && <div className="basis-full"><ImportarNoSite id={s.id} /></div>}
         </li>
       ))}
     </ul>
