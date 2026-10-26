@@ -234,6 +234,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
             {aba === "produtos" && (<div className="space-y-3">
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
+              <label className="flex items-center gap-3 rounded-xl border p-3 text-sm"><Switch checked={s.mostrar_datas} onCheckedChange={(v) => set({ mostrar_datas: v })} />Mostrar data do produto no site (só nos produtos que têm data e "Mostrar data" ligado)</label>
               <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e): ProdutoExistente[] => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} />
               {b.produtos.map((p, i) => (
                 <div key={p.id} draggable onDragStart={() => setArrastando(i)} onDragOver={(e) => e.preventDefault()}
@@ -376,6 +377,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               </Bloco>
               <Bloco titulo="Endereço e horários">
                 {campoSite("endereco", "Endereço")}{campoSite("link_maps", "Link do Google Maps")}
+                <label className={`flex items-center gap-3 text-sm ${!s.endereco ? "opacity-50" : ""}`}><Switch disabled={!s.endereco} checked={!!s.endereco && s.mostrar_mapa} onCheckedChange={(v) => set({ mostrar_mapa: v })} />Mostrar mapa no site{!s.endereco && " (preencha o endereço)"}</label>
                 <HorariosEditor valor={(s.horarios ?? {}) as Horarios} onChange={(h) => set({ horarios: h })} />
                 <div className="flex flex-wrap gap-6 pt-2">
                   <label className="flex items-center gap-2 text-sm"><Switch checked={s.entrega} onCheckedChange={(v) => set({ entrega: v })} />Entrega</label>
