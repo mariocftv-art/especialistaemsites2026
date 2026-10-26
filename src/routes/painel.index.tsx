@@ -100,7 +100,7 @@ function Painel() {
       </section>
 
       <main className="mx-auto max-w-7xl px-4 pb-16">
-        {aba !== "prontos" && <div className="mb-4"><VoltarPainel /></div>}
+        <div className="mb-4"><VoltarPainel /></div>
         <nav aria-label="Painel" className="sticky top-16 z-20 -mx-4 mb-6 bg-[color-mix(in_oklab,var(--demo-bg)_92%,transparent)] px-4 py-3 backdrop-blur">
           <ul className="grid grid-cols-3 gap-2 sm:flex">
             {abas.map((v) => {
