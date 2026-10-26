@@ -23,8 +23,31 @@ export function mensagemDemoCompleta(titulo: string, subtitulo: string, link: st
   ].filter(Boolean).join("\n\n");
 }
 
-export function mensagemSite(nome: string, nicho: string, descricao: string, link: string, _agencia = "") {
-  return [bloco(nome, nicho, descricao, link), FOTO, FECHO].join("\n\n");
+/** Ready-site share: segment only (the hero welcome text never goes here); the photo travels via the Enviar button. */
+export function mensagemSite(nome: string, nicho: string, _descricao: string, link: string, _agencia = "") {
+  return [bloco(nome, nicho, "", link), FECHO].join("\n\n");
+}
+
+function nomeArquivo(nome: string, tipo: string) {
+  return `${nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${tipo.includes("png") ? "png" : tipo.includes("webp") ? "webp" : "jpg"}`;
+}
+
+/** Saves an already-fetched photo to the device, synchronously (keeps the click gesture for opening WhatsApp). */
+export function salvarBlob(b: Blob, nome: string) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = nomeArquivo(nome, b.type);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/** Native share with photo + text when the device supports files; returns false otherwise. */
+export async function compartilharComFoto(b: Blob, nome: string, texto: string) {
+  const arq = new File([b], nomeArquivo(nome, b.type), { type: b.type || "image/jpeg" });
+  const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+  if (!nav.share || !nav.canShare?.({ files: [arq] })) return false;
+  await nav.share({ files: [arq], text: texto });
+  return true;
 }
 
 /** Downloads an image so it can be attached in WhatsApp with the message as caption. */
