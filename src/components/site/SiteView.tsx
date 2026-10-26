@@ -10,6 +10,7 @@ import { WhatsIcon } from "./ui";
 import { cssVars, type Trio } from "@/lib/site/cores";
 import { fontsHref, getModelo } from "@/lib/site/modelos";
 import { brl, waLink, type SiteBundle } from "@/lib/site/tipos";
+import { getSitePublico } from "@/lib/site/site.functions";
 
 function Raiz({ children }: { children: ReactNode }) {
   const { bundle, trio, demo } = useSite();
@@ -68,6 +69,8 @@ function SeloPrevia() {
 
 function NovaVersao() {
   const [nova, setNova] = useState(false);
+  const { bundle } = useSite();
+  const slug = bundle.site.slug;
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
     const h = location.hostname;
@@ -77,17 +80,28 @@ function NovaVersao() {
       navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.active?.scriptURL.endsWith("/sw.js") && r.unregister())).catch(() => {});
       return;
     }
+    // The service worker compares cached content with the network copy and tells us when it changed.
+    const aoMsg = (e: MessageEvent) => { if (e.data?.tipo === "conteudo-novo") setNova(true); };
+    navigator.serviceWorker.addEventListener("message", aoMsg);
+    const conferir = () => { if (navigator.serviceWorker.controller) getSitePublico({ data: { slug } }).catch(() => {}); };
+    const aoVoltar = () => { if (document.visibilityState === "visible") conferir(); };
     navigator.serviceWorker.register("/sw.js").then((reg) => {
       reg.addEventListener("updatefound", () => {
         const w = reg.installing;
         w?.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) setNova(true); });
       });
+      conferir();
     }).catch(() => {});
-  }, []);
+    document.addEventListener("visibilitychange", aoVoltar);
+    return () => { navigator.serviceWorker.removeEventListener("message", aoMsg); document.removeEventListener("visibilitychange", aoVoltar); };
+  }, [slug]);
   if (!nova) return null;
   return (
-    <div role="status" className="fixed inset-x-4 top-20 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-c2 p-3 text-sm text-white shadow-xl">
-      Nova versão disponível.<button className="sbtn sbtn-sm sbtn-c3" onClick={() => location.reload()}>Atualizar</button>
+    <div role="status" className="fixed inset-x-4 z-[60] mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-c2 p-3 text-sm text-white shadow-xl" style={{ top: "calc(env(safe-area-inset-top) + 4.5rem)" }}>
+      Este site foi atualizado.<button className="sbtn sbtn-sm sbtn-c3" onClick={async () => {
+        try { const ks = await caches.keys(); await Promise.all(ks.filter((k) => k.startsWith("vitrine-v")).map((k) => caches.delete(k))); } catch { /* ignore */ }
+        location.reload();
+      }}>Atualizar</button>
     </div>
   );
 }
