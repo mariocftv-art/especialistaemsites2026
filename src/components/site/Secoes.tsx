@@ -522,13 +522,21 @@ function TabelaHorarios({ h, hoje }: { h: Horarios; hoje: number }) {
       <tbody>
         {[1, 2, 3, 4, 5, 6, 0].map((d) => {
           const x = h[String(d)];
+          // A day missing from the list was never confirmed by the owner: never show it as closed.
+          const txt = x ? `${formatarHora(x[0])} – ${formatarHora(x[1])}` : String(d) in h ? "Fechado" : "A confirmar";
           return (
             <tr key={d} className={`border-b border-s-line ${d === hoje ? "font-extrabold text-c1" : ""}`}>
               <th scope="row" className="py-2 text-left font-inherit">{DIAS[d]}{d === hoje ? " (hoje)" : ""}</th>
-              <td className="py-2 text-right">{x ? `${formatarHora(x[0])} – ${formatarHora(x[1])}` : "Fechado"}</td>
+              <td className="py-2 text-right">{txt}</td>
             </tr>
           );
         })}
+        {h.feriado && (
+          <tr className="border-b border-s-line">
+            <th scope="row" className="py-2 text-left font-inherit">Feriado</th>
+            <td className="py-2 text-right">{`${formatarHora(h.feriado[0])} – ${formatarHora(h.feriado[1])}`}</td>
+          </tr>
+        )}
       </tbody>
     </table>
   );
@@ -647,7 +655,7 @@ export function Rodape() {
           {!demoSite && <a data-pedido className="icon-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "")}><WhatsIcon size={18} /></a>}
         </div>
       </div>
-      <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">Pedidos e pagamentos combinados pelo WhatsApp.</p>
+      <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">{Array.isArray(s.formas_pagamento) && s.formas_pagamento.length > 0 && s.formas_pagamento.every((f) => /na loja/i.test(String(f))) ? "Pedidos pelo WhatsApp. Pagamento na loja." : "Pedidos e pagamentos combinados pelo WhatsApp."}</p>
       {bundle.textos.assinatura && <p className="mx-auto mt-2 max-w-6xl text-xs text-s-soft">{bundle.textos.assinatura}</p>}
       <div className="mx-auto mt-6 max-w-6xl space-y-1 border-t border-s-line pt-4 text-xs text-s-soft">
         {linhaCopyright(s.nome) && <p>{linhaCopyright(s.nome)}</p>}
