@@ -346,6 +346,8 @@ export type Database = {
           criado_em: string
           descricao: string | null
           dominio_cliente: string | null
+          dono_nome: string | null
+          dono_telefone: string | null
           eh_modelo: boolean
           endereco: string | null
           entrega: boolean
@@ -356,6 +358,7 @@ export type Database = {
           fonte_titulo: string | null
           formas_pagamento: Json
           frase_marca: string | null
+          gestao: string
           horarios: Json
           id: string
           instagram: string | null
@@ -393,6 +396,8 @@ export type Database = {
           criado_em?: string
           descricao?: string | null
           dominio_cliente?: string | null
+          dono_nome?: string | null
+          dono_telefone?: string | null
           eh_modelo?: boolean
           endereco?: string | null
           entrega?: boolean
@@ -403,6 +408,7 @@ export type Database = {
           fonte_titulo?: string | null
           formas_pagamento?: Json
           frase_marca?: string | null
+          gestao?: string
           horarios?: Json
           id?: string
           instagram?: string | null
@@ -440,6 +446,8 @@ export type Database = {
           criado_em?: string
           descricao?: string | null
           dominio_cliente?: string | null
+          dono_nome?: string | null
+          dono_telefone?: string | null
           eh_modelo?: boolean
           endereco?: string | null
           entrega?: boolean
@@ -450,6 +458,7 @@ export type Database = {
           fonte_titulo?: string | null
           formas_pagamento?: Json
           frase_marca?: string | null
+          gestao?: string
           horarios?: Json
           id?: string
           instagram?: string | null

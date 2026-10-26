@@ -78,6 +78,13 @@
       "when": 1792973024416,
       "tag": "0010_estilo_capa",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1792974146384,
+      "tag": "0011_entrega_admin_por_site",
+      "breakpoints": true
     }
   ]
 }
