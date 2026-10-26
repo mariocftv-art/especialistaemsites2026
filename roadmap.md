@@ -48,3 +48,5 @@
 - [x] Parte 4 + adendo: importação CSV/lista colada com mapa de colunas, no /admin e no editor (aba Produtos) — regras com testes automáticos; confirmar na tela depende de login
 - [x] Parte 5: imprimir pedido 58/80mm não fiscal — testado
 - [ ] Prompt 2: site Rosa de Saron — próximo (dados em user-uploads instrucoes-40.md; fixo (11) 2093-2111 aguarda confirmação do dono; outros dias de horário, entrega/retirada a confirmar)
+- [x] Adendo subcategorias (categoria → subcategoria → produto, ordem do dono, CSV) — testado na tela
+- [ ] Rosa de Saron: subcategorias Hortifruti (Frutas, Legumes), Padaria (Pães, Doces), Açougue (Carnes, Aves); demais sem subcategoria
