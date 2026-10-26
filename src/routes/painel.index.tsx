@@ -83,8 +83,8 @@ function Painel() {
               <a href="/demonstracao" className="inline-flex h-12 items-center rounded-xl border border-[color-mix(in_oklab,var(--demo-gold)_50%,transparent)] px-6 font-bold">Abrir demonstração</a>
             </div>
           </div>
-          <div className="mx-auto grid aspect-square w-full max-w-[340px] place-items-center rounded-full animate-in zoom-in-95 fade-in duration-1000" style={{ background: "radial-gradient(circle, color-mix(in oklab, var(--demo-gold) 22%, transparent), transparent 65%)" }}>
-            <img src={logo.url} alt="" className="w-4/5 object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]" />
+          <div className="mx-auto grid aspect-square w-full max-w-[200px] md:max-w-[340px] place-items-center rounded-full animate-in zoom-in-95 fade-in duration-1000" style={{ background: "radial-gradient(circle, color-mix(in oklab, var(--demo-gold) 22%, transparent), transparent 65%)" }}>
+            <img src={logo.url} alt="" className="w-4/5 object-contain" />
           </div>
         </div>
         <ul className="mx-auto grid max-w-7xl gap-4 px-4 pb-14 sm:grid-cols-3">
@@ -100,14 +100,14 @@ function Painel() {
 
       <main className="mx-auto max-w-7xl px-4 pb-16">
         <nav aria-label="Painel" className="sticky top-16 z-20 -mx-4 mb-6 bg-[color-mix(in_oklab,var(--demo-bg)_92%,transparent)] px-4 py-3 backdrop-blur">
-          <ul className="flex gap-2 overflow-x-auto">
+          <ul className="grid grid-cols-3 gap-2 sm:flex">
             {abas.map((v) => {
               const I = ICONES[v];
               const ativo = aba === v;
               return (
-                <li key={v} className="shrink-0">
+                <li key={v} className="min-w-0">
                   <button type="button" aria-current={ativo ? "page" : undefined} onClick={() => nav({ search: { aba: v } })}
-                    className={`inline-flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold ${ativo ? "demo-btn-ouro" : "border border-[color-mix(in_oklab,var(--demo-gold)_30%,transparent)]"}`}>
+                    className={`flex h-12 w-full flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-xs font-bold sm:h-11 sm:flex-row sm:gap-2 sm:px-4 sm:text-sm ${ativo ? "demo-btn-ouro" : "border border-[color-mix(in_oklab,var(--demo-gold)_30%,transparent)]"}`}>
                     <I size={16} />{NOMES[v]}
                   </button>
                 </li>
