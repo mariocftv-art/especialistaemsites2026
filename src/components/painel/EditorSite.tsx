@@ -370,9 +370,8 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <div className="grid gap-3 sm:grid-cols-2">{campoSite("dono_nome", "Nome do dono")}{campoSite("dono_telefone", "Telefone do dono", { placeholder: "5511999999999" })}</div>
                 {!s.dono_nome && !s.dono_telefone && <p className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">Nenhum contato do dono preenchido ainda.</p>}
               </Bloco>
-              {s.gestao === "cliente"
-                ? <Donos siteId={s.id} />
-                : <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">Neste site a agência administra. Para dar acesso ao cliente, escolha "Cliente administra" e salve.</p>}
+              {s.gestao !== "cliente" && <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">Agência administra: o login do cliente fica bloqueado, mesmo que exista. Escolha "Cliente administra" e salve para liberar.</p>}
+              <Donos siteId={s.id} />
             </>))}
 
             {aba === "historico" && <Historico siteId={s.id} />}
