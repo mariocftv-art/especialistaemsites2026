@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useConfig } from "./Configuracoes";
+import { PasswordInput } from "@/components/auth/PasswordInput";
+import { definirLoginSite } from "@/lib/donos.functions";
+
+/** Agency start login shown on every new site; not a client owner. */
+const LOGIN_INICIAL = "mariocftv@gmail.com";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useForm } from "react-hook-form";
@@ -64,6 +69,9 @@ export function NovoSite() {
   const [horarios, setHorarios] = useState<Horarios>({ 0: null, 1: ["10:00", "18:00"], 2: ["10:00", "18:00"], 3: ["10:00", "18:00"], 4: ["10:00", "18:00"], 5: ["10:00", "18:00"], 6: ["10:00", "14:00"] });
   const [pags, setPags] = useState<string[]>(PAGS);
   const [modelo, setModelo] = useState("brasa");
+  const [loginEmail, setLoginEmail] = useState(LOGIN_INICIAL);
+  const [loginSenha, setLoginSenha] = useState("");
+  const definirLogin = useServerFn(definirLoginSite);
   const { data: cfgAg } = useConfig();
   const padraoAplicado = useRef(false);
   useEffect(() => { const mp = cfgAg?.modelo_padrao; if (!padraoAplicado.current && mp && MODELOS.some((x) => x.id === mp)) { padraoAplicado.current = true; setModelo(mp); } }, [cfgAg]);
@@ -159,6 +167,13 @@ export function NovoSite() {
         extra.perguntas?.length ? supabase.from("perguntas").insert(extra.perguntas.map((q, i) => ({ site_id: pasta, pergunta: q.pergunta, resposta: q.resposta, ordem: i }))) : null,
         supabase.from("secoes_texto").insert(Object.entries(textos).filter(([, v]) => v).map(([chave, valor]) => ({ site_id: pasta, chave, valor }))),
       ]);
+      const em = loginEmail.trim().toLowerCase();
+      if (em) {
+        try {
+          const r = await definirLogin({ data: { siteId: pasta, email: em, senha: loginSenha } });
+          if (r.tipo === "cliente") await supabase.from("sites").update({ gestao: "cliente" }).eq("id", pasta);
+        } catch (e) { toast.error(e instanceof Error ? `Site criado, mas o login não: ${e.message}` : "Site criado, mas o login não foi salvo."); }
+      }
       toast.success("Site gerado em prévia!");
       nav({ to: "/painel/site/$id", params: { id: pasta } });
     } catch (e) {
@@ -297,6 +312,12 @@ export function NovoSite() {
             {trio && <p className="flex items-center gap-2">Cores do logo: {[trio.c1, trio.c3, trio.c2].map((c) => <span key={c} className="h-5 w-5 rounded-full border" style={{ background: c }} />)}</p>}
           </div>
         )}
+        <section aria-labelledby="login-site" className="space-y-3 rounded-2xl border bg-card p-4">
+          <h3 id="login-site" className="font-display font-bold">Login do site</h3>
+          <p className="text-xs text-muted-foreground">Começa com o login da agência. Depois, em Administradores, você troca para o e-mail e a senha do cliente.</p>
+          <div><Label htmlFor="login-email">E-mail do login</Label><Input id="login-email" type="email" className="mt-1" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} /></div>
+          <div><Label htmlFor="login-senha">Senha do login</Label><PasswordInput id="login-senha" autoComplete="new-password" value={loginSenha} onChange={(e) => setLoginSenha(e.target.value)} /><p className="mt-1 text-xs text-muted-foreground">Para o login da agência, a senha é a que você já usa para entrar.</p></div>
+        </section>
         <Button type="submit" disabled={gerando || !!etapa} className="h-12 w-full text-base">{gerando ? <Loader2 className="animate-spin" /> : <Rocket />}7. Gerar site</Button>
       </aside>
       <Dialog open={!!previa} onOpenChange={(v) => !v && setPrevia(null)}>
