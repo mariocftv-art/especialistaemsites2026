@@ -7,6 +7,9 @@ import { ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, Trash2, WifiOff, X } f
 import { useSite } from "./SiteContext";
 import { Quantidade, WhatsIcon } from "./ui";
 import { brl, waLink } from "@/lib/site/tipos";
+import { precoEfetivo } from "@/lib/site/produto";
+import { imprimirPedido } from "@/lib/imprimir";
+import { Printer } from "lucide-react";
 import { gerarCodigo, mascaraTelefone, montarMensagem } from "@/lib/site/pedido";
 import { emojiCategoria } from "@/lib/site/modelos";
 import { type Horarios } from "@/lib/site/horario";
@@ -183,7 +186,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
     const extra = ag
       ? [d.dia && `Dia: ${d.dia}`, d.horario && `Horário: ${d.horario}`].filter(Boolean) as string[]
       : [d.modo === "entrega" ? `Entrega: ${d.endereco}, ${d.numero}${d.complemento ? ` - ${d.complemento}` : ""} · ${d.bairro}` : "Retirada no local", d.pagamento && `Pagamento: ${d.pagamento}`].filter(Boolean) as string[];
-    const pedido: PedidoFeito = { codigo: String(codigo), ag, total, extra, itens: calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria }))) };
+    const pedido: PedidoFeito = { codigo: String(codigo), ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria }))) };
     limpar();
     onEnviado(pedido);
   };
@@ -292,7 +295,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   );
 }
 
-export type PedidoFeito = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number }[]; total: string; extra: string[] };
+export type PedidoFeito = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
 
 export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito | null; onNovo: () => void; onClose?: () => void }) {
   const { bundle } = useSite();
@@ -317,6 +320,11 @@ export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito |
         </div>
       )}
       <div className="mt-6 flex flex-col gap-2">
+        {pedido && (
+          <div className="grid grid-cols-2 gap-2">
+            {([58, 80] as const).map((mm) => <button key={mm} type="button" className="sbtn sbtn-outline sbtn-sm w-full" onClick={() => imprimirPedido(bundle.site.nome, pedido, mm)}><Printer size={16} />Imprimir {mm}mm</button>)}
+          </div>
+        )}
         <button type="button" className="sbtn w-full" onClick={onNovo}>{pedido?.ag ? "Novo agendamento" : "Novo pedido"}</button>
         {onClose && <button type="button" className="sbtn sbtn-sm w-full opacity-80" onClick={onClose}>Fechar</button>}
       </div>
