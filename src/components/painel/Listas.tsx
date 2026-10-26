@@ -112,7 +112,7 @@ function EnviarWhats({ s, link, modelo, agencia, desativado }: { s: Site; link: 
   );
 }
 
-function CardPronto({ s, modelo, agencia, base }: { s: Site & { fotos: { url: string; tipo: string; ordem: number }[] }; modelo: string; agencia: string; base: string }) {
+function CardPronto({ s, modelo, agencia, base, admin = true }: { admin?: boolean; s: Site & { fotos: { url: string; tipo: string; ordem: number }[] }; modelo: string; agencia: string; base: string }) {
   const qr = useRef<HTMLDivElement>(null);
   const link = s.tipo_card === "externo" ? s.url_externa ?? "" : linkCliente(s, base);
   const semLink = !link;
@@ -157,9 +157,9 @@ function CardPronto({ s, modelo, agencia, base }: { s: Site & { fotos: { url: st
             <Button asChild size="sm" disabled={semLink}><a href={semLink ? undefined : link} target="_blank" rel="noreferrer" aria-disabled={semLink}><ExternalLink />Abrir site</a></Button>
             <Button size="sm" variant="outline" disabled={semLink} onClick={() => { navigator.clipboard.writeText(link); toast.success("Link copiado"); }}><Copy />Copiar link</Button>
             <EnviarWhats s={s} link={link} modelo={modelo} agencia={agencia} desativado={semLink} />
-            {s.tipo_card === "interno" && <Button size="sm" variant="ghost" onClick={async () => { try { await duplicarSite(s.id); toast.success("Cópia criada em Prévia"); qc.invalidateQueries({ queryKey: ["admin-sites"] }); } catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível duplicar"); } }}><CopyPlus />Duplicar</Button>}
+            {admin && s.tipo_card === "interno" && <Button size="sm" variant="ghost" onClick={async () => { try { await duplicarSite(s.id); toast.success("Cópia criada em Prévia"); qc.invalidateQueries({ queryKey: ["admin-sites"] }); } catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível duplicar"); } }}><CopyPlus />Duplicar</Button>}
             <Button size="sm" variant="ghost" disabled={semLink} onClick={baixarQR}><Download />Baixar QR Code</Button>
-            <Button size="sm" variant="ghost" onClick={() => arquivo.current?.click()}><ImageUp />Enviar miniatura</Button>
+            {admin && <Button size="sm" variant="ghost" onClick={() => arquivo.current?.click()}><ImageUp />Enviar miniatura</Button>}
             <input ref={arquivo} type="file" accept="image/*" className="hidden" aria-label="Enviar miniatura" onChange={(e) => { enviarMini(e.target.files?.[0]); e.target.value = ""; }} />
           </div>
         </div>
@@ -168,14 +168,14 @@ function CardPronto({ s, modelo, agencia, base }: { s: Site & { fotos: { url: st
   );
 }
 
-export function SitesProntos() {
+export function SitesProntos({ admin = true }: { admin?: boolean }) {
   const { data, isLoading } = useSites();
   const cfg = useConfig();
   if (isLoading) return <p className="text-muted-foreground">Carregando…</p>;
   const lista = (data ?? []).filter((s) => s.tipo_card === "externo" || s.status !== "rascunho");
   return (
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-      {lista.map((s) => <CardPronto key={s.id} s={s} base={cfg.data?.endereco_publico ?? ""} modelo={cfg.data?.mensagem_whatsapp || "{link}"} agencia={cfg.data?.nome_agencia ?? ""} />)}
+      {lista.map((s) => <CardPronto key={s.id} admin={admin} s={s} base={cfg.data?.endereco_publico ?? ""} modelo={cfg.data?.mensagem_whatsapp || "{link}"} agencia={cfg.data?.nome_agencia ?? ""} />)}
     </div>
   );
 }
