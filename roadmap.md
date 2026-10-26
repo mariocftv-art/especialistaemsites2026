@@ -37,5 +37,6 @@
 ## Bloco I (instrucoes-31)
 - [x] Parte 3: seletor "Estilo da imagem da capa" com 5 estilos (computador); no celular a capa segue tela cheia
 - [ ] Parte 1 e 2: modelos com identidade própria, troca sem voltar, prévia ao vivo, logo com um clique
-- [ ] Parte 4: admin com barra lateral por site, admin do Especialista, 2 opções de entrega
+- [x] Parte 4: barra lateral por site (19 itens), barra Administrador no /painel, opção Agência/Cliente administra (testado como agência)
+- [ ] Parte 4: teste na tela entrando como dono — precisa do e-mail de um cliente real
 - [ ] Partes 5, 6 e 7: botão Atualizar, envio WhatsApp com emojis e foto, painel no celular
