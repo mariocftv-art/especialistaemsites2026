@@ -17,6 +17,7 @@ import { duplicarSite, enviarArquivo, linkCliente } from "@/lib/admin";
 
 const ID_EXEMPLO = "00000000-0000-0000-0000-000000000001";
 import { img, waLink, type Site } from "@/lib/site/tipos";
+import { mensagemSite, baixarFoto } from "@/lib/compartilhar";
 
 export function useSites() {
   return useQuery({
@@ -83,13 +84,13 @@ export function MeusSites() {
   );
 }
 
-function EnviarWhats({ s, link, modelo, agencia, desativado }: { s: Site; link: string; modelo: string; agencia: string; desativado: boolean }) {
+function EnviarWhats({ s, link, agencia, desativado, foto }: { s: Site; link: string; modelo: string; agencia: string; desativado: boolean; foto: string }) {
   const [aberto, setAberto] = useState(false);
   const [numero, setNumero] = useState("");
   const [texto, setTexto] = useState("");
   const abrir = () => {
     setNumero(s.whatsapp || "");
-    setTexto(modelo.replace(/\{nome\}/g, s.nome).replace(/\{empresa\}/g, s.nome).replace(/\{link\}/g, link).replace(/\{agencia\}/g, agencia));
+    setTexto(mensagemSite(s.nome, s.nicho ?? "", s.slogan || s.descricao || "", link, agencia));
     setAberto(true);
   };
   const ok = numero.replace(/\D/g, "").length >= 10;
@@ -99,6 +100,9 @@ function EnviarWhats({ s, link, modelo, agencia, desativado }: { s: Site; link: 
       <DialogContent>
         <DialogHeader><DialogTitle>Enviar {s.nome} pelo WhatsApp</DialogTitle></DialogHeader>
         <div className="space-y-4">
+          {foto && <img src={foto} alt={`Foto de ${s.nome}`} className="aspect-video w-full rounded-xl object-cover object-top" />}
+          <p className="text-sm"><b>{s.nome}</b>{s.nicho ? ` · ${s.nicho}` : ""}</p>
+          {foto && <Button type="button" variant="outline" className="w-full" onClick={async () => { try { await baixarFoto(foto, s.nome); toast.success("Foto baixada. Anexe no WhatsApp com a mensagem."); } catch { toast.error("Não foi possível baixar a foto"); } }}><Download />Baixar foto</Button>}
           <div><Label htmlFor={`wn-${s.id}`}>WhatsApp do cliente</Label><Input id={`wn-${s.id}`} className="mt-1 h-11" inputMode="tel" value={numero} onChange={(e) => setNumero(e.target.value)} placeholder="5511999999999" /></div>
           <div><Label htmlFor={`wt-${s.id}`}>Mensagem</Label><Textarea id={`wt-${s.id}`} rows={5} className="mt-1" value={texto} onChange={(e) => setTexto(e.target.value)} /></div>
         </div>
@@ -154,9 +158,9 @@ function CardPronto({ s, modelo, agencia, base, admin = true }: { admin?: boolea
         <div className="mt-4 flex gap-4">
           <div ref={qr} className="rounded-lg border bg-white p-1.5">{semLink ? <div className="grid size-[84px] place-items-center text-center text-[10px] text-muted-foreground">Sem endereço público</div> : <QRCodeCanvas value={link} size={84} />}</div>
           <div className="grid flex-1 gap-1.5">
-            <Button asChild size="sm" disabled={semLink}><a href={semLink ? undefined : link} target="_blank" rel="noreferrer" aria-disabled={semLink}><ExternalLink />Abrir site</a></Button>
+            <Button asChild size="sm" disabled={semLink}><a href={semLink ? undefined : s.tipo_card === "externo" ? link : `${link}${link.includes("?") ? "&" : "?"}de=painel`} target="_blank" rel="noreferrer" aria-disabled={semLink}><ExternalLink />Abrir site</a></Button>
             <Button size="sm" variant="outline" disabled={semLink} onClick={() => { navigator.clipboard.writeText(link); toast.success("Link copiado"); }}><Copy />Copiar link</Button>
-            <EnviarWhats s={s} link={link} modelo={modelo} agencia={agencia} desativado={semLink} />
+            <EnviarWhats s={s} link={link} modelo={modelo} agencia={agencia} desativado={semLink} foto={thumb && !thumb.includes("thum.io") ? thumb : ""} />
             {admin && s.tipo_card === "interno" && <Button size="sm" variant="ghost" onClick={async () => { try { await duplicarSite(s.id); toast.success("Cópia criada em Prévia"); qc.invalidateQueries({ queryKey: ["admin-sites"] }); } catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível duplicar"); } }}><CopyPlus />Duplicar</Button>}
             <Button size="sm" variant="ghost" disabled={semLink} onClick={baixarQR}><Download />Baixar QR Code</Button>
             {admin && <Button size="sm" variant="ghost" onClick={() => arquivo.current?.click()}><ImageUp />Enviar miniatura</Button>}
