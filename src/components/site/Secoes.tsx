@@ -249,7 +249,7 @@ export function Catalogo() {
         </div>
       )}
       <div role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`}>
-        {!termo && !lista.length && !subsCat.length && <p role="status" className="rounded-xl bg-s-surface p-4 text-s-soft">Ainda não há produtos {subSel ? `em ${subSel}` : `em ${catAtual}`}. Em breve.</p>}
+        {!termo && !lista.length && !estrutura.length && <p role="status" className="rounded-xl bg-s-surface p-4 text-s-soft">Ainda não há produtos {subSel ? `em ${subSel}` : `em ${catAtual}`}. Em breve.</p>}
         {porDia && <h3 className="mb-4 font-title text-2xl font-bold">{tituloDia}</h3>}
         {porDia && !doDia.length && <p role="status" className="mb-4 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><Info size={18} className="text-c1" />Nenhum prato para este dia. Veja os dos outros dias abaixo.</p>}
         {(() => {
@@ -265,7 +265,7 @@ export function Catalogo() {
                 </div>); })}
             </div>;
           }
-          if (!termo && estrutura.length && doDia.length) return <div className="space-y-4"><h3 className="font-title text-2xl font-bold md:text-3xl">{subSel ?? catAtual}</h3><div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div></div>;
+          if (!termo && estrutura.length) return <div className="space-y-4"><h3 className="font-title text-2xl font-bold md:text-3xl">{subSel ?? catAtual}</h3>{doDia.length ? <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div> : <p className="rounded-xl bg-s-surface p-4 text-sm text-s-soft">Ainda não há produtos em {subSel ?? catAtual}.</p>}</div>;
           const comSub = !termo && !subSel && doDia.some((p) => p.subcategoria);
           if (!comSub) return <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>;
           return <div className="space-y-8">{gruposDaCategoria(doDia, catAtual).map((g) => (
