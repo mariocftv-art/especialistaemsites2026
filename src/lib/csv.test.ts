@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { lerCsv, lerPreco, lerUnidade, mapaInicial, montarPrevia } from "./csv";
+import { dataVisivel, precoEfetivo, sufixoUnidade } from "./site/produto";
+
+describe("preço", () => {
+  it("aceita vírgula, ponto e R$", () => {
+    expect(lerPreco("R$ 16,90")).toBe(16.9);
+    expect(lerPreco("16.90")).toBe(16.9);
+    expect(lerPreco("1.234,56")).toBe(1234.56);
+    expect(lerPreco("1,234.56")).toBe(1234.56);
+    expect(lerPreco("")).toBeNull();
+    expect(lerPreco("abc")).toBeNaN();
+  });
+});
+
+describe("csv", () => {
+  it("separador ponto e vírgula e vírgula", () => {
+    expect(lerCsv("a;b\n1;\"2,5\"")).toEqual([["a", "b"], ["1", "2,5"]]);
+    expect(lerCsv("a,b\n1,2")).toEqual([["a", "b"], ["1", "2"]]);
+    expect(lerCsv("a\tb\n1\t2")).toEqual([["a", "b"], ["1", "2"]]);
+  });
+  it("mapa reconhece colunas fora de ordem sem trocar preço por categoria", () => {
+    const m = mapaInicial(["Categoria", "Valor", "Produto", "Preço promocional"]);
+    expect(m.categoria).toBe(0); expect(m.preco).toBe(1); expect(m.nome).toBe(2); expect(m.preco_promocional).toBe(3);
+  });
+  it("prévia marca erros linha por linha e repetidos", () => {
+    const l = lerCsv("nome;preço;categoria;unidade\nPão;16,90;Padaria;kg\n;5;Padaria;\nLeite;xx;Bebidas;\nBolo;10;;caixa\nPão;3;Padaria;");
+    const p = montarPrevia(l, mapaInicial(l[0]), ["Café"]);
+    expect(p[0].erros).toEqual([]); expect(p[0].preco).toBe(16.9); expect(p[0].unidade).toBe("kg");
+    expect(p[1].erros).toContain("Sem nome");
+    expect(p[2].erros[0]).toMatch(/Preço inválido/);
+    expect(p[3].erros).toEqual(expect.arrayContaining(["Sem categoria", 'Unidade desconhecida: "caixa"']));
+    expect(p[4].repetido).toBe(true);
+  });
+  it("unidade", () => { expect(lerUnidade("Quilo")).toBe("kg"); expect(lerUnidade("")).toBeNull(); });
+});
+
+describe("produto", () => {
+  it("promocional só quando preenchido", () => {
+    expect(precoEfetivo({ preco: 10, preco_promocional: null })).toBe(10);
+    expect(precoEfetivo({ preco: 10, preco_promocional: 8 })).toBe(8);
+  });
+  it("unidade e data", () => {
+    expect(sufixoUnidade({ preco: 1, unidade: "kg" })).toBe(" / kg");
+    expect(sufixoUnidade({ preco: 1 })).toBe("");
+    expect(dataVisivel({ preco: 1, data_produto: "2026-10-30", mostrar_data: true })).toBe("30/10/2026");
+    expect(dataVisivel({ preco: 1, data_produto: "2026-10-30", mostrar_data: false })).toBe("");
+    expect(dataVisivel({ preco: 1, data_produto: null, mostrar_data: true })).toBe("");
+  });
+});
