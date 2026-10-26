@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as ConfirmarRouteImport } from './routes/confirmar'
 import { Route as DemonstracaoRouteImport } from './routes/demonstracao'
 import { Route as EncomendaRouteImport } from './routes/encomenda'
 import { Route as LoginRouteImport } from './routes/login'
@@ -36,6 +37,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfirmarRoute = ConfirmarRouteImport.update({
+  id: '/confirmar',
+  path: '/confirmar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemonstracaoRoute = DemonstracaoRouteImport.update({
@@ -128,6 +134,7 @@ const ApiPublicManifestSlugRoute = ApiPublicManifestSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/confirmar': typeof ConfirmarRoute
   '/demonstracao': typeof DemonstracaoRoute
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
@@ -148,6 +155,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/confirmar': typeof ConfirmarRoute
   '/demonstracao': typeof DemonstracaoRoute
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
@@ -169,6 +177,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/confirmar': typeof ConfirmarRoute
   '/demonstracao': typeof DemonstracaoRoute
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
@@ -191,6 +200,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/confirmar'
     | '/demonstracao'
     | '/encomenda'
     | '/login'
@@ -211,6 +221,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/confirmar'
     | '/demonstracao'
     | '/encomenda'
     | '/login'
@@ -231,6 +242,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/confirmar'
     | '/demonstracao'
     | '/encomenda'
     | '/login'
@@ -253,6 +265,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ConfirmarRoute: typeof ConfirmarRoute
   DemonstracaoRoute: typeof DemonstracaoRoute
   EncomendaRoute: typeof EncomendaRoute
   LoginRoute: typeof LoginRoute
@@ -281,6 +294,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confirmar': {
+      id: '/confirmar'
+      path: '/confirmar'
+      fullPath: '/confirmar'
+      preLoaderRoute: typeof ConfirmarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demonstracao': {
@@ -435,6 +455,7 @@ const SSlugRouteWithChildren = SSlugRoute._addFileChildren(SSlugRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ConfirmarRoute: ConfirmarRoute,
   DemonstracaoRoute: DemonstracaoRoute,
   EncomendaRoute: EncomendaRoute,
   LoginRoute: LoginRoute,
