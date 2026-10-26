@@ -374,3 +374,14 @@ html[data-tema="escuro"] .demo-btn-ouro, html[data-tema="escuro"] .bg-demo-wa { 
 .site .capa-arredondado { border-radius: 32px; box-shadow: 0 40px 80px -24px rgb(0 0 0 / .65), 0 12px 24px -12px rgb(0 0 0 / .4); }
 .site .capa-dourada { border-radius: var(--r); padding: 10px; background: linear-gradient(135deg, #E9C46A, #B8860B 45%, #F4D58D 70%, #A97A12); box-shadow: 0 24px 50px -24px rgb(0 0 0 / .6); }
 .site .capa-dourada img { border-radius: calc(var(--r) - 6px); }
+
+/* Per-site neutral backgrounds (sites.fundo_neutro): no brand tint in bg/surface/card; brand only on details */
+.site.fundo-neutro { --s-bg: #fbf9f6; --s-surface: #f4efe8; --s-card: #ffffff; --s-text: #1a1a1a; --s-soft: #5c5c5c; --s-line: #e6e0d8; }
+html[data-tema="escuro"] .site.fundo-neutro { --s-bg: #0a0a0a; --s-surface: #121212; --s-card: #181818; --s-text: #ffffff; --s-soft: #b8b8b8; --s-line: rgb(255 255 255 / .12); }
+.site.fundo-neutro main > section:nth-of-type(n) { background: var(--s-bg); }
+.site.fundo-neutro main > section:nth-of-type(even) { background: var(--s-surface); }
+.site.fundo-neutro .scard { box-shadow: 0 12px 30px -18px rgb(0 0 0 / .35); }
+/* Full-size cover photo that fades into the page background on every edge (no frame) */
+.site .capa-imersiva { -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%); mask-composite: intersect; }
+.site .capa-imersiva-m { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 70%, transparent 100%); }
+.site .logo-titulo { filter: drop-shadow(0 6px 18px rgb(0 0 0 / .18)); }

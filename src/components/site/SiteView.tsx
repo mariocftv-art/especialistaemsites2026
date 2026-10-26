@@ -25,7 +25,7 @@ function Raiz({ children }: { children: ReactNode }) {
     "--f-text": `"${fx}", system-ui, sans-serif`,
   } as React.CSSProperties;
   return (
-    <div className={demo ? "site site-demo" : "site"} style={style}>
+    <div className={`site${demo ? " site-demo" : ""}${s.fundo_neutro ? " fundo-neutro" : ""}`} style={style}>
       <link rel="stylesheet" href={fontsHref(ft, m.tituloPeso, fx)} precedence="default" />
       {children}
     </div>
