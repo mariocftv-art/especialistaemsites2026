@@ -225,6 +225,7 @@ export function Catalogo() {
   const tituloDia = alvo.encomenda ? `Pratos de ${alvo.dataTxt}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || (ag ? "Nossos serviços" : "Cardápio")} sub={bundle.textos.sub_catalogo || (ag ? "Escolha o que você precisa e agende pelo WhatsApp." : "Escolha seus pratos e monte o pedido em segundos.")}>
+      {avisoProdutos && calc.itens === 0 && <p role="status" className="mb-4 rounded-xl border-2 border-c1 bg-s-surface p-4 font-semibold">Escolha um produto para começar seu pedido. Toque no + para adicionar, depois finalize no carrinho.</p>}
       {alvo.encomenda && !ag && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica como encomenda para {alvo.dataTxt}.</p>}
       {bundle.produtos.length > 1 && (
         <label className="relative mb-3 block md:mb-4">

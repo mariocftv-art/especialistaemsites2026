@@ -160,7 +160,7 @@ function Erro({ msg }: { msg?: string }) {
 }
 
 export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: PedidoFeito) => void; passos?: boolean }) {
-  const { bundle, calc, limpar, alvo, demo, preview } = useSite();
+  const { bundle, calc, limpar, alvo, demo, preview, verProdutos } = useSite();
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
   const [erroItens, setErroItens] = useState(false);
