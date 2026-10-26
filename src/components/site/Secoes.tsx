@@ -1,3 +1,4 @@
+import { imagemDemo } from "@/lib/site/demoImagens";
 import { useMemo, useState } from "react";
 import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Search, Users, Gauge, BadgeCheck } from "lucide-react";
 import { useSite } from "./SiteContext";
