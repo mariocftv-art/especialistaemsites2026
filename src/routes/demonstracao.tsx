@@ -1,3 +1,4 @@
+import { linhaCopyright } from "@/lib/site/rodape";
 import { BotaoTema } from "@/components/BotaoTema";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -121,7 +122,7 @@ function Demonstracao() {
       </section>
 
       <Compartilhar aberto={aberto} setAberto={setAberto} titulo={data.titulo} subtitulo={data.subtitulo} link={`${origem}/demonstracao`} cards={lista} />
-      <footer className="border-t border-demo-gold/20 px-5 py-8 text-center text-sm text-demo-soft">{data.assinatura}</footer>
+      <footer className="border-t border-demo-gold/20 px-5 py-8 text-center text-sm text-demo-soft"><p>{data.assinatura}</p><p className="mt-2 text-xs">{linhaCopyright("Link MR Store")}</p></footer>
     </main>
   );
 }

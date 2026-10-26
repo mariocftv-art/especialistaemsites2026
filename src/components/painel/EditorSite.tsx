@@ -6,7 +6,7 @@ import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartph
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
 import { Pedidos } from "@/components/painel/Pedidos";
-import { ImportarCsv, type NovoProdutoCsv } from "@/components/painel/ImportarCsv";
+import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
 import { UNIDADES } from "@/lib/site/produto";
 import { categoriasEmOrdem, mover, reordenar, subcategoriasEmOrdem, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura, estruturaParaTexto, textoParaEstrutura } from "@/lib/site/ordem";
 import { ArrowDown, ArrowUp } from "lucide-react";
@@ -219,7 +219,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
             {aba === "produtos" && (<div className="space-y-3">
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
-              <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e) => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} />
+              <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e): ProdutoExistente[] => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} />
               {b.produtos.map((p, i) => (
                 <div key={p.id} draggable onDragStart={() => setArrastando(i)} onDragOver={(e) => e.preventDefault()}
                   onDrop={() => { if (arrastando === null || arrastando === i) return; const n = [...b.produtos]; const [x] = n.splice(arrastando, 1); n.splice(i, 0, x); setProdutos(n); setArrastando(null); }}
