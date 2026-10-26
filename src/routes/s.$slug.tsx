@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { siteQuery } from "@/lib/site/site.functions";
@@ -31,5 +32,11 @@ function SiteLayout() {
   const { data: base } = useSuspenseQuery(siteQuery(slug));
   const m = modelo ? getModelo(modelo) : null;
   const data = m ? { ...base, site: { ...base.site, modelo_visual: m.id, cor_principal: m.c1, cor_destaque: m.c3, cor_fundo_escuro: m.c2, tema_padrao: m.tema, fonte_titulo: null, fonte_texto: null } } : base;
-  return <><BarraAdmin site={data.site} />{de && <div className="sticky top-0 z-[97] flex justify-start bg-demo-bg/95 px-3 py-2"><VoltarPainel /></div>}{m && <div role="status" className="sticky top-0 z-[96] bg-foreground py-2 text-center text-sm font-semibold text-background">Prévia do modelo {m.nome} usando o site de exemplo</div>}<SiteView key={m?.id ?? "base"} bundle={data}><Outlet /></SiteView></>;
+  return <><BarraAdmin site={data.site} />{de && <FaixaVoltar />}{m && <div role="status" className="sticky top-0 z-[96] bg-foreground py-2 text-center text-sm font-semibold text-background">Prévia do modelo {m.nome} usando o site de exemplo</div>}<SiteView key={m?.id ?? "base"} bundle={data}><Outlet /></SiteView></>;
+}
+
+function FaixaVoltar() {
+  // The site's fixed header moves below this strip.
+  useEffect(() => { const d = document.documentElement; d.style.setProperty("--admin-h", "56px"); return () => { d.style.removeProperty("--admin-h"); }; }, []);
+  return <div className="fixed inset-x-0 top-0 z-[120] flex h-14 items-center border-b border-demo-gold/30 bg-demo-bg/95 px-3 backdrop-blur"><VoltarPainel /></div>;
 }
