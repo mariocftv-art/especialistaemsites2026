@@ -160,7 +160,7 @@ function Erro({ msg }: { msg?: string }) {
 }
 
 export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: PedidoFeito) => void; passos?: boolean }) {
-  const { bundle, calc, limpar, alvo, demo } = useSite();
+  const { bundle, calc, limpar, alvo, demo, preview } = useSite();
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
   const [erroItens, setErroItens] = useState(false);
@@ -188,7 +188,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
       ? [d.dia && `Dia: ${d.dia}`, d.horario && `Horário: ${d.horario}`].filter(Boolean) as string[]
       : [d.modo === "entrega" ? `Entrega: ${d.endereco}, ${d.numero}${d.complemento ? ` - ${d.complemento}` : ""} · ${d.bairro}` : "Retirada no local", d.pagamento && `Pagamento: ${d.pagamento}`].filter(Boolean) as string[];
     const pedido: PedidoFeito = { codigo: String(codigo), ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria }))) };
-    if (!demo) void supabase.from("pedidos").insert({ site_id: s.id, codigo: pedido.codigo, tipo: ag ? "agendamento" : "pedido", cliente_nome: pedido.cliente ?? "", cliente_telefone: pedido.telefone ?? "", itens: pedido.itens, total: pedido.total, extra: pedido.extra, mensagem: msg }).then(({ error }) => { if (error) console.warn("pedido não salvo no painel", error.message); });
+    if (!demo && !preview) void supabase.from("pedidos").insert({ site_id: s.id, codigo: pedido.codigo, tipo: ag ? "agendamento" : "pedido", cliente_nome: pedido.cliente ?? "", cliente_telefone: pedido.telefone ?? "", itens: pedido.itens, total: pedido.total, extra: pedido.extra, mensagem: msg }).then(({ error }) => { if (error) console.warn("pedido não salvo no painel", error.message); });
     limpar();
     onEnviado(pedido);
   };
