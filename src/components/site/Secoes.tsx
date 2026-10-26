@@ -522,13 +522,21 @@ function TabelaHorarios({ h, hoje }: { h: Horarios; hoje: number }) {
       <tbody>
         {[1, 2, 3, 4, 5, 6, 0].map((d) => {
           const x = h[String(d)];
+          // A day missing from the list was never confirmed by the owner: never show it as closed.
+          const txt = x ? `${formatarHora(x[0])} – ${formatarHora(x[1])}` : String(d) in h ? "Fechado" : "A confirmar";
           return (
             <tr key={d} className={`border-b border-s-line ${d === hoje ? "font-extrabold text-c1" : ""}`}>
               <th scope="row" className="py-2 text-left font-inherit">{DIAS[d]}{d === hoje ? " (hoje)" : ""}</th>
-              <td className="py-2 text-right">{x ? `${formatarHora(x[0])} – ${formatarHora(x[1])}` : "Fechado"}</td>
+              <td className="py-2 text-right">{txt}</td>
             </tr>
           );
         })}
+        {h.feriado && (
+          <tr className="border-b border-s-line">
+            <th scope="row" className="py-2 text-left font-inherit">Feriado</th>
+            <td className="py-2 text-right">{`${formatarHora(h.feriado[0])} – ${formatarHora(h.feriado[1])}`}</td>
+          </tr>
+        )}
       </tbody>
     </table>
   );
