@@ -32,6 +32,12 @@ describe("csv", () => {
     expect(p[3].erros).toEqual(expect.arrayContaining(["Sem categoria", 'Unidade desconhecida: "caixa"']));
     expect(p[4].repetido).toBe(true);
   });
+  it("subcategoria entra junto com a categoria, nunca inventada", () => {
+    const l = lerCsv("nome;preço;categoria;subcategoria\nMaçã;5;Hortifruti;Frutas\nArroz;20;Mercearia;");
+    const p = montarPrevia(l, mapaInicial(l[0]), []);
+    expect(p[0].subcategoria).toBe("Frutas"); expect(p[1].subcategoria).toBeNull();
+    expect(mapaInicial(l[0]).categoria).toBe(2);
+  });
   it("unidade", () => { expect(lerUnidade("Quilo")).toBe("kg"); expect(lerUnidade("")).toBeNull(); });
 });
 

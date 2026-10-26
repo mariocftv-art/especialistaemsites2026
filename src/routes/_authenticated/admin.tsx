@@ -75,7 +75,7 @@ function ImportarNoSite({ id }: { id: string }) {
   if (!nomes) return <p className="text-sm text-muted-foreground">Carregando…</p>;
   const salvar = async (rows: NovoProdutoCsv[]) => {
     const { count } = await supabase.from("produtos").select("id", { count: "exact", head: true }).eq("site_id", id);
-    const { error } = await supabase.from("produtos").insert(rows.map((r, k) => ({ site_id: id, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, foto_url: r.imagem, ordem: (count ?? 0) + k })));
+    const { error } = await supabase.from("produtos").insert(rows.map((r, k) => ({ site_id: id, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, subcategoria: r.subcategoria, foto_url: r.imagem, ordem: (count ?? 0) + k })));
     if (error) throw new Error("Não foi possível salvar os produtos.");
     setNomes([...nomes, ...rows.map((r) => r.nome)]);
   };
