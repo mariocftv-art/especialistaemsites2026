@@ -24,3 +24,4 @@
 - WhatsApp share texts (demo, each ready site, "Quero um site assim") live only in src/lib/compartilhar.ts with tests. Why: one place keeps every message personalized and emoji-correct.
 - Product price shown/charged is precoEfetivo (src/lib/site/produto.ts): promo price when filled, else preco. Why: one rule for card, cart, WhatsApp and receipt.
 - CSV import (src/lib/csv.ts + ImportarCsv) only appends products after preview + confirm; never deletes. Per-site migration ZIP lives in src/lib/exportar.ts. Why: safe catalog migration and easy exit to another host.
+- Store order is the product list order: category → subcategory (optional) → product, by first appearance (src/lib/site/ordem.ts). Why: owner-defined order with no extra tables.

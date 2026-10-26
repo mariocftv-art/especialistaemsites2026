@@ -7,6 +7,8 @@ import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/pain
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
 import { ImportarCsv, type NovoProdutoCsv } from "@/components/painel/ImportarCsv";
 import { UNIDADES } from "@/lib/site/produto";
+import { categoriasEmOrdem, mover, reordenar, subcategoriasEmOrdem } from "@/lib/site/ordem";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { ChaveDemonstracao } from "@/components/painel/Demonstracao";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -72,13 +74,23 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
     finally { setSalvando(false); }
   };
 
-  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length, unidade: null, preco_promocional: null, data_produto: null, mostrar_data: false });
+  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length, unidade: null, preco_promocional: null, data_produto: null, mostrar_data: false, subcategoria: null });
   const importar = async (rows: NovoProdutoCsv[]) => {
-    const novos: Produto[] = rows.map((r, k) => ({ ...novoProduto(), id: crypto.randomUUID(), ordem: b.produtos.length + k, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, foto_url: r.imagem }));
-    const nb = { ...b, produtos: [...b.produtos, ...novos] };
+    const novos: Produto[] = rows.map((r, k) => ({ ...novoProduto(), id: crypto.randomUUID(), ordem: b.produtos.length + k, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, subcategoria: r.subcategoria, foto_url: r.imagem }));
+    const todos = [...b.produtos, ...novos];
+    const nb = { ...b, produtos: reordenar(todos, categoriasEmOrdem(todos)) };
     await salvarBundle({ ...nb, site: { ...s, slug: slugify(s.slug) || s.slug } });
     setB(nb); setSujo(false);
   };
+  /** Reorders and saves right away (owner asked for instant save). */
+  const ordenarESalvar = async (produtos: Produto[]) => {
+    const nb = { ...b, produtos: produtos.map((p, k) => ({ ...p, ordem: k })) };
+    setB(nb);
+    try { await salvarBundle({ ...nb, site: { ...s, slug: slugify(s.slug) || s.slug } }); setSujo(false); toast.success("Ordem salva"); }
+    catch (e) { setSujo(true); toast.error(e instanceof Error ? e.message : "Falha ao salvar a ordem"); }
+  };
+  const moverCat = (de: number, para: number) => ordenarESalvar(reordenar(b.produtos, mover(categoriasEmOrdem(b.produtos), de, para)));
+  const moverSub = (cat: string, de: number, para: number) => ordenarESalvar(reordenar(b.produtos, categoriasEmOrdem(b.produtos), { [cat]: mover(subcategoriasEmOrdem(b.produtos, cat), de, para) }));
   const upd = (i: number, patch: Partial<Produto>) => setProdutos(b.produtos.map((p, k) => (k === i ? { ...p, ...patch } : p)));
 
   const fotosDo = (tipo: string): Arquivo[] => b.fotos.filter((f) => f.tipo === tipo).map((f) => ({ ref: f.url, original: f.url_original ?? undefined }));
@@ -216,6 +228,8 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                     <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
                       <Input aria-label="Nome" value={p.nome} onChange={(e) => upd(i, { nome: e.target.value })} />
                       <Input aria-label="Categoria" list="categorias-site" value={p.categoria} onChange={(e) => upd(i, { categoria: e.target.value })} />
+                      <Input aria-label="Subcategoria" placeholder="Subcategoria (opcional)" list={`subs-${i}`} value={p.subcategoria ?? ""} onChange={(e) => upd(i, { subcategoria: e.target.value || null })} />
+                      <datalist id={`subs-${i}`}>{subcategoriasEmOrdem(b.produtos, p.categoria).map((x) => <option key={x} value={x} />)}</datalist>
                       <Textarea aria-label="Descrição" rows={2} className="sm:col-span-2" value={p.descricao ?? ""} onChange={(e) => upd(i, { descricao: e.target.value })} />
                       <Input aria-label="Preço" type="number" step="0.01" value={p.preco} onChange={(e) => upd(i, { preco: Number(e.target.value) })} />
                       <Input aria-label="Preço promocional" type="number" step="0.01" placeholder="Preço promocional (opcional)" value={p.preco_promocional ?? ""} onChange={(e) => upd(i, { preco_promocional: e.target.value === "" ? null : Number(e.target.value) })} />
@@ -240,14 +254,31 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             </div>)}
 
             {aba === "categorias" && (
-              <Bloco titulo="Categorias">
-                <p className="text-sm text-muted-foreground">Renomeie uma categoria e todos os produtos dela mudam juntos.</p>
-                {categorias.length ? categorias.map((c) => (
-                  <div key={c} className="flex items-center gap-2">
-                    <Input aria-label={`Categoria ${c}`} defaultValue={c} onBlur={(e) => { const n = e.target.value.trim(); if (n && n !== c) setProdutos(b.produtos.map((p) => p.categoria === c ? { ...p, categoria: n } : p)); }} />
-                    <span className="shrink-0 text-xs text-muted-foreground">{b.produtos.filter((p) => p.categoria === c).length} itens</span>
-                  </div>
-                )) : <p className="text-sm">Nenhuma categoria ainda. Crie um produto em Produtos.</p>}
+              <Bloco titulo="Categorias e subcategorias">
+                <p className="text-sm text-muted-foreground">A ordem daqui é a ordem da loja. Use as setas ou digite a posição; salva na hora. Renomear muda todos os produtos juntos. Para pôr um produto numa subcategoria, preencha "Subcategoria" no produto.</p>
+                {categorias.length ? categorias.map((c, ci) => {
+                  const subs = subcategoriasEmOrdem(b.produtos, c);
+                  return (
+                    <div key={c} className="space-y-2 rounded-xl border p-3">
+                      <div className="flex items-center gap-2">
+                        <Input aria-label={`Posição da categoria ${c}`} type="number" min={1} max={categorias.length} className="w-16 shrink-0" defaultValue={ci + 1} key={`${c}-${ci}`} onBlur={(e) => { const n = Number(e.target.value) - 1; if (n !== ci && n >= 0) moverCat(ci, Math.min(n, categorias.length - 1)); }} />
+                        <Input aria-label={`Categoria ${c}`} defaultValue={c} onBlur={(e) => { const n = e.target.value.trim(); if (n && n !== c) setProdutos(b.produtos.map((p) => p.categoria === c ? { ...p, categoria: n } : p)); }} />
+                        <Button type="button" size="icon" variant="ghost" aria-label={`Subir ${c}`} disabled={ci === 0} onClick={() => moverCat(ci, ci - 1)}><ArrowUp /></Button>
+                        <Button type="button" size="icon" variant="ghost" aria-label={`Descer ${c}`} disabled={ci === categorias.length - 1} onClick={() => moverCat(ci, ci + 1)}><ArrowDown /></Button>
+                        <span className="shrink-0 text-xs text-muted-foreground">{b.produtos.filter((p) => p.categoria === c).length} itens</span>
+                      </div>
+                      {subs.map((sb, si) => (
+                        <div key={sb} className="ml-8 flex items-center gap-2">
+                          <span className="w-6 shrink-0 text-right text-xs font-bold text-muted-foreground">{si + 1}.</span>
+                          <Input aria-label={`Subcategoria ${sb}`} defaultValue={sb} onBlur={(e) => { const n = e.target.value.trim(); if (n && n !== sb) setProdutos(b.produtos.map((p) => p.categoria === c && p.subcategoria === sb ? { ...p, subcategoria: n } : p)); }} />
+                          <Button type="button" size="icon" variant="ghost" aria-label={`Subir ${sb}`} disabled={si === 0} onClick={() => moverSub(c, si, si - 1)}><ArrowUp /></Button>
+                          <Button type="button" size="icon" variant="ghost" aria-label={`Descer ${sb}`} disabled={si === subs.length - 1} onClick={() => moverSub(c, si, si + 1)}><ArrowDown /></Button>
+                          <span className="shrink-0 text-xs text-muted-foreground">{b.produtos.filter((p) => p.categoria === c && p.subcategoria === sb).length} itens</span>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                }) : <p className="text-sm">Nenhuma categoria ainda. Crie um produto em Produtos.</p>}
               </Bloco>
             )}
 

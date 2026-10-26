@@ -1,9 +1,9 @@
 /** CSV / pasted-list import of products. Pure helpers (tested in csv.test.ts). */
 
-export const COLUNAS = ["nome", "descricao", "preco", "preco_promocional", "unidade", "categoria", "imagem"] as const;
+export const COLUNAS = ["nome", "descricao", "preco", "preco_promocional", "unidade", "categoria", "subcategoria", "imagem"] as const;
 export type Coluna = (typeof COLUNAS)[number];
-export const ROTULOS: Record<Coluna, string> = { nome: "Nome", descricao: "Descrição", preco: "Preço", preco_promocional: "Preço promocional", unidade: "Unidade", categoria: "Categoria", imagem: "Link da imagem" };
-export const MODELO_CSV = "nome;descrição;preço;preço promocional;unidade;categoria;link da imagem\nPão francês;Fresquinho;R$ 16,90;;kg;Padaria;\n";
+export const ROTULOS: Record<Coluna, string> = { nome: "Nome", descricao: "Descrição", preco: "Preço", preco_promocional: "Preço promocional", unidade: "Unidade", categoria: "Categoria", subcategoria: "Subcategoria", imagem: "Link da imagem" };
+export const MODELO_CSV = "nome;descrição;preço;preço promocional;unidade;categoria;subcategoria;link da imagem\nPão francês;Fresquinho;R$ 16,90;;kg;Padaria;Pães;\n";
 
 function sem(s: string) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
 
@@ -46,6 +46,7 @@ const APELIDOS: Record<Coluna, string[]> = {
   preco_promocional: ["preco promocional", "promocao", "promocional", "preco promo", "oferta"],
   unidade: ["unidade", "un", "medida", "unit"],
   categoria: ["categoria", "grupo", "secao", "departamento", "category"],
+  subcategoria: ["subcategoria", "sub categoria", "subgrupo", "subcategory"],
   imagem: ["link da imagem", "imagem", "foto", "image", "url da imagem"],
 };
 
@@ -54,7 +55,7 @@ export function mapaInicial(cab: string[]): Record<Coluna, number> {
   const h = cab.map(sem);
   const usado = new Set<number>();
   const out = {} as Record<Coluna, number>;
-  for (const c of ["preco_promocional", ...COLUNAS.filter((x) => x !== "preco_promocional")] as Coluna[]) {
+  for (const c of ["preco_promocional", "subcategoria", ...COLUNAS.filter((x) => x !== "preco_promocional" && x !== "subcategoria")] as Coluna[]) {
     let idx = h.findIndex((x, i) => !usado.has(i) && APELIDOS[c].includes(x));
     if (idx < 0 && c !== "descricao") idx = h.findIndex((x, i) => !usado.has(i) && APELIDOS[c].some((a) => a.length > 3 && x.startsWith(a)));
     out[c] = idx;
@@ -83,7 +84,7 @@ export function lerUnidade(v: string): string | null | undefined {
   return UNI[s] ?? UNI[s.replace(/s$/, "")];
 }
 
-export type LinhaPrevia = { n: number; nome: string; descricao: string; preco: number; preco_promocional: number | null; unidade: string | null; categoria: string; imagem: string | null; erros: string[]; repetido: boolean };
+export type LinhaPrevia = { n: number; nome: string; descricao: string; preco: number; preco_promocional: number | null; unidade: string | null; categoria: string; subcategoria: string | null; imagem: string | null; erros: string[]; repetido: boolean };
 
 export function montarPrevia(linhas: string[][], mapa: Record<Coluna, number>, existentes: string[], comCabecalho = true): LinhaPrevia[] {
   const ja = new Set(existentes.map(sem));
@@ -107,6 +108,6 @@ export function montarPrevia(linhas: string[][], mapa: Record<Coluna, number>, e
     const k = sem(nome);
     const repetido = !!nome && (ja.has(k) || vistos.has(k));
     if (nome) vistos.add(k);
-    return { n: i + (comCabecalho ? 2 : 1), nome, descricao: pega("descricao"), preco: preco ?? 0, preco_promocional: promo && !Number.isNaN(promo) ? promo : null, unidade: uni ?? null, categoria, imagem: img || null, erros, repetido };
+    return { n: i + (comCabecalho ? 2 : 1), nome, descricao: pega("descricao"), preco: preco ?? 0, preco_promocional: promo && !Number.isNaN(promo) ? promo : null, unidade: uni ?? null, categoria, subcategoria: pega("subcategoria") || null, imagem: img || null, erros, repetido };
   });
 }
