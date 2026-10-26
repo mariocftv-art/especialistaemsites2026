@@ -7,6 +7,7 @@ import { Carrossel } from "./App";
 import { brl, img, waLink, type Produto } from "@/lib/site/tipos";
 import { agoraSP, DIAS, DIAS_CURTOS, resumoHorario, formatarHora, type Horarios } from "@/lib/site/horario";
 import { disponivelHoje } from "@/lib/site/pedido";
+import { gruposDaCategoria } from "@/lib/site/ordem";
 import { dataVisivel, precoEfetivo, sufixoUnidade, temPromo } from "@/lib/site/produto";
 
 export function Destaques() {
@@ -213,7 +214,16 @@ export function Catalogo() {
       <div role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`}>
         {porDia && <h3 className="mb-4 font-title text-2xl font-bold">{tituloDia}</h3>}
         {porDia && !doDia.length && <p role="status" className="mb-4 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><Info size={18} className="text-c1" />Nenhum prato para este dia. Veja os dos outros dias abaixo.</p>}
-        <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>
+        {(() => {
+          const comSub = !termo && doDia.some((p) => p.subcategoria);
+          if (!comSub) return <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>;
+          return <div className="space-y-8">{gruposDaCategoria(doDia, doDia[0].categoria).map((g) => (
+            <div key={g.sub ?? "_"}>
+              {g.sub && <h3 className="mb-3 font-title text-xl font-bold md:text-2xl">{g.sub}</h3>}
+              <div className={grade}>{g.itens.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>
+            </div>
+          ))}</div>;
+        })()}
         {grupos.length > 0 && (
           <div className="mt-8">
             <button className="sbtn sbtn-outline w-full sm:w-auto" aria-expanded={verOutros} aria-controls="outros-dias" onClick={() => setVerOutros(!verOutros)}>
