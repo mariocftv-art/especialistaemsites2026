@@ -127,6 +127,20 @@
       "when": 1793006441392,
       "tag": "0017_rosa_visual_e_demo",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793009073077,
+      "tag": "0018_interruptores_por_site",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793009130211,
+      "tag": "0019_travar_assinatura_agencia",
+      "breakpoints": true
     }
   ]
 }
