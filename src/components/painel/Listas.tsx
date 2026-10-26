@@ -179,7 +179,7 @@ export function SitesProntos({ admin = true }: { admin?: boolean }) {
   const lista = (data ?? []).filter((s) => s.tipo_card === "externo" || s.status !== "rascunho");
   return (
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-      {lista.map((s) => <CardPronto key={s.id} admin={admin} s={s} base={cfg.data?.endereco_publico ?? ""} modelo={cfg.data?.mensagem_whatsapp || "{link}"} agencia={cfg.data?.nome_agencia ?? ""} />)}
+      {lista.map((s) => <CardPronto key={s.id} admin={admin} s={s} base={cfg.data?.endereco_publico || (typeof window !== "undefined" ? location.origin : "")} modelo={cfg.data?.mensagem_whatsapp || "{link}"} agencia={cfg.data?.nome_agencia ?? ""} />)}
     </div>
   );
 }
