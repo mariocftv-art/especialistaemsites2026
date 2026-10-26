@@ -1,5 +1,5 @@
 import { BotaoTema } from "@/components/BotaoTema";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ImagePlus, LogOut, X, Sparkles, QrCode, ChevronLeft, ChevronRight } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
@@ -41,7 +41,7 @@ export function Shell({ children, titulo, acoes, trilha }: { children: ReactNode
     ? <Link to="/painel/site/$id" params={{ id: m.siteId }} className="hover:underline">{m.rotulo}</Link>
     : <Link to="/painel" search={m.aba ? { aba: m.aba } : {}} className="hover:underline">{m.rotulo}</Link>;
   const cor = useConfig().data?.cor_painel;
-  const estilo = cor ? ({ "--sidebar-primary": cor, "--primary": cor, "--ring": cor } as React.CSSProperties) : undefined;
+  const estilo = cor ? ({ "--sidebar-primary": cor, "--primary": cor, "--ring": cor } as CSSProperties) : undefined;
   return (
     <div className="min-h-screen bg-background" style={estilo}>
       <header className="sticky top-0 z-30 bg-sidebar text-sidebar-foreground">
