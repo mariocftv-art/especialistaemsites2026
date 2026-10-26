@@ -7,6 +7,7 @@ import { dominioQuery } from "@/lib/site/site.functions";
 import { SitesProntos } from "@/components/painel/Listas";
 import { EnviarSite } from "@/components/painel/EnviarSite";
 import { BotaoTema } from "@/components/BotaoTema";
+import { VoltarPainel } from "@/components/VoltarPainel";
 import logo from "@/assets/logo-link-mr-store.png.asset.json";
 
 /** Public showcase panel. Only Sites prontos, Demonstração and Enviar site live here; agency tabs live in /admin. */
@@ -99,6 +100,7 @@ function Painel() {
       </section>
 
       <main className="mx-auto max-w-7xl px-4 pb-16">
+        <div className="mb-4"><VoltarPainel /></div>
         <nav aria-label="Painel" className="sticky top-16 z-20 -mx-4 mb-6 bg-[color-mix(in_oklab,var(--demo-bg)_92%,transparent)] px-4 py-3 backdrop-blur">
           <ul className="grid grid-cols-3 gap-2 sm:flex">
             {abas.map((v) => {

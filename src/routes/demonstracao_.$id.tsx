@@ -3,7 +3,9 @@ import { BotaoTema } from "@/components/BotaoTema";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ChevronLeft, Monitor, Smartphone } from "lucide-react";
-import { siteDemoQuery, mensagemDemo } from "@/lib/demo.functions";
+import { siteDemoQuery } from "@/lib/demo.functions";
+import { mensagemQuero } from "@/lib/compartilhar";
+import { VoltarPainel } from "@/components/VoltarPainel";
 import { waLink } from "@/lib/site/tipos";
 import { SiteView } from "@/components/site/SiteView";
 import { WhatsIcon } from "@/components/site/ui";
@@ -43,7 +45,8 @@ function VerDemo() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Link to="/demonstracao" aria-label="Voltar aos modelos" className="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-demo-surface"><ChevronLeft size={20} /></Link>
-            <p className="text-sm font-semibold leading-tight">Você está vendo uma demonstração — este site é só para escolher o modelo</p>
+            <VoltarPainel />
+            <p className="hidden text-sm font-semibold leading-tight md:block">Você está vendo uma demonstração — este site é só para escolher o modelo</p>
           </div>
           <div className="flex items-center gap-2">
             <BotaoTema className="border border-demo-gold/50 bg-demo-surface text-demo-gold hover:border-demo-gold" />
@@ -51,7 +54,7 @@ function VerDemo() {
               <button className={btn("celular")} aria-pressed={modo === "celular"} onClick={() => setModo(modo === "celular" ? "auto" : "celular")}><Smartphone size={15} />Celular</button>
               <button className={btn("computador")} aria-pressed={modo === "computador"} onClick={() => setModo(modo === "computador" ? "auto" : "computador")}><Monitor size={15} />Computador</button>
             </div>
-            <a href={waLink(data.whatsappAgencia, mensagemDemo(data.nome))} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-wa px-4 text-sm font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
+            <a href={waLink(data.whatsappAgencia, mensagemQuero(data.nome, data.site.nicho ?? "", typeof location !== "undefined" ? location.href.split("?")[0] : ""))} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-wa px-4 text-sm font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
           </div>
         </div>
       </div>

@@ -21,3 +21,4 @@
 - Agency-wide look (configuracoes.cor_painel, modelo_padrao) only touches the panel and new-site defaults, never existing sites. Why: changing the agency must not break client sites.
 - /admin (agency) and /s/$slug/admin are aliases of the panel and owner editor; /painel and /s/$slug/painel stay working. Client logins are set only through server fns definirLoginSite/redefinirSenhaDono, which never change an admin account. Why: agency access can never be removed by a client.
 - /painel is a public showcase (Sites prontos, Demonstração, Enviar site only); agency tabs (Novo site, Meus sites, Configurações) live only in /admin, and old /painel?aba= links redirect there. Why: anyone with the panel link must never create, edit or delete projects.
+- WhatsApp share texts (demo, each ready site, "Quero um site assim") live only in src/lib/compartilhar.ts with tests. Why: one place keeps every message personalized and emoji-correct.
