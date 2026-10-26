@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Users, Gauge, BadgeCheck } from "lucide-react";
+import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Search, Users, Gauge, BadgeCheck } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Estrelas, Quantidade, Secao, Titulo3D, WhatsIcon } from "./ui";
 import { Marca } from "./Topo";
@@ -7,6 +7,7 @@ import { Carrossel } from "./App";
 import { brl, img, waLink, type Produto } from "@/lib/site/tipos";
 import { agoraSP, DIAS, DIAS_CURTOS, resumoHorario, formatarHora, type Horarios } from "@/lib/site/horario";
 import { disponivelHoje } from "@/lib/site/pedido";
+import { dataVisivel, precoEfetivo, sufixoUnidade, temPromo } from "@/lib/site/produto";
 
 export function Destaques() {
   const { bundle } = useSite();
@@ -193,7 +194,7 @@ export function Catalogo() {
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || (ag ? "Nossos serviços" : "Cardápio")} sub={bundle.textos.sub_catalogo || (ag ? "Escolha o que você precisa e agende pelo WhatsApp." : "Escolha seus pratos e monte o pedido em segundos.")}>
       {alvo.encomenda && !ag && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica como encomenda para {alvo.dataTxt}.</p>}
-      {bundle.produtos.length > 5 && (
+      {bundle.produtos.length > 1 && (
         <label className="relative mb-3 block md:mb-4">
           <span className="sr-only">Buscar produto pelo nome</span>
           <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-s-soft" aria-hidden="true" />
