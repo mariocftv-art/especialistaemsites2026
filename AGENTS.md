@@ -25,3 +25,4 @@
 - Product price shown/charged is precoEfetivo (src/lib/site/produto.ts): promo price when filled, else preco. Why: one rule for card, cart, WhatsApp and receipt.
 - CSV import (src/lib/csv.ts + ImportarCsv) only appends products after preview + confirm; never deletes. Per-site migration ZIP lives in src/lib/exportar.ts. Why: safe catalog migration and easy exit to another host.
 - Store order is the product list order: category → subcategory (optional) → product, by first appearance (src/lib/site/ordem.ts). Why: owner-defined order with no extra tables.
+- Orders: public.pedidos (anon INSERT only for live sites, read/update via pode_editar_site); per-site switches sites.impressao_termica/impressao_auto; auto-print runs in the Pedidos tab via realtime. Why: store counter prints, customer phone never does.

@@ -49,4 +49,6 @@
 - [x] Parte 5: imprimir pedido 58/80mm não fiscal — testado
 - [ ] Prompt 2: site Rosa de Saron — próximo (dados em user-uploads instrucoes-40.md; fixo (11) 2093-2111 aguarda confirmação do dono; outros dias de horário, entrega/retirada a confirmar)
 - [x] Adendo subcategorias (categoria → subcategoria → produto, ordem do dono, CSV) — testado na tela
-- [ ] Rosa de Saron: subcategorias Hortifruti (Frutas, Legumes), Padaria (Pães, Doces), Açougue (Carnes, Aves); demais sem subcategoria
+- [ ] Rosa de Saron (corrigido): Padaria (Pães, Frios, Doces), Açougue (Carne bovina, Frango, Outros tipos — dono confirma), Hortifruti (Frutas, Legumes); demais sem subcategoria
+- [x] Importação inteligente (sugestão só com categorias do site, sem certeza, correção 1 a 1 e em lote) — testes automáticos; tela depende de login
+- [x] Pedidos salvos por site + aba Pedidos + impressão térmica liga/desliga + automático — pedido salvo e liga/desliga testados; tela de Pedidos depende de login
