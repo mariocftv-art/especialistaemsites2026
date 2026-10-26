@@ -274,6 +274,7 @@ export type Database = {
           preco_promocional: number | null
           preco_texto: string | null
           site_id: string
+          subcategoria: string | null
           tag: string | null
           unidade: string | null
         }
@@ -294,6 +295,7 @@ export type Database = {
           preco_promocional?: number | null
           preco_texto?: string | null
           site_id: string
+          subcategoria?: string | null
           tag?: string | null
           unidade?: string | null
         }
@@ -314,6 +316,7 @@ export type Database = {
           preco_promocional?: number | null
           preco_texto?: string | null
           site_id?: string
+          subcategoria?: string | null
           tag?: string | null
           unidade?: string | null
         }

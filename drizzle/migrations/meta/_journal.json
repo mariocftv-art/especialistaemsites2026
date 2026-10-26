@@ -99,6 +99,13 @@
       "when": 1793004393843,
       "tag": "0013_campos_cnpj_unidade_promo_data",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793004806701,
+      "tag": "0014_produto_subcategoria",
+      "breakpoints": true
     }
   ]
 }
