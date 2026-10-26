@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lerCsv, lerPreco, lerUnidade, mapaInicial, montarPrevia } from "./csv";
+import { sugerir, lerCsv, lerPreco, lerUnidade, mapaInicial, montarPrevia } from "./csv";
 import { dataVisivel, precoEfetivo, sufixoUnidade } from "./site/produto";
 
 describe("preço", () => {
@@ -29,7 +29,7 @@ describe("csv", () => {
     expect(p[0].erros).toEqual([]); expect(p[0].preco).toBe(16.9); expect(p[0].unidade).toBe("kg");
     expect(p[1].erros).toContain("Sem nome");
     expect(p[2].erros[0]).toMatch(/Preço inválido/);
-    expect(p[3].erros).toEqual(expect.arrayContaining(["Sem categoria", 'Unidade desconhecida: "caixa"']));
+    expect(p[3].erros).toEqual(['Unidade desconhecida: "caixa"']); expect(p[3].origem).toBe("sem_certeza");
     expect(p[4].repetido).toBe(true);
   });
   it("subcategoria entra junto com a categoria, nunca inventada", () => {
@@ -39,6 +39,28 @@ describe("csv", () => {
     expect(mapaInicial(l[0]).categoria).toBe(2);
   });
   it("unidade", () => { expect(lerUnidade("Quilo")).toBe("kg"); expect(lerUnidade("")).toBeNull(); });
+});
+
+describe("sugestão", () => {
+  const ex = [
+    { nome: "Banana prata", categoria: "Hortifruti", subcategoria: "Frutas" },
+    { nome: "Cenoura", categoria: "Hortifruti", subcategoria: "Legumes" },
+    { nome: "Picanha", categoria: "Açougue", subcategoria: "Carne bovina" },
+    { nome: "Coxa de frango", categoria: "Açougue", subcategoria: "Frango" },
+    { nome: "Ração para cães", categoria: "Rações", subcategoria: null },
+  ];
+  it("usa só categorias do site", () => {
+    expect(sugerir("Banana nanica", "", ex)).toEqual({ categoria: "Hortifruti", subcategoria: "Frutas" });
+    expect(sugerir("Peito de frango", "", ex)).toEqual({ categoria: "Açougue", subcategoria: "Frango" });
+    expect(sugerir("Ração gatos", "", ex)?.categoria).toBe("Rações");
+    expect(sugerir("Detergente", "", ex)).toBeNull();
+  });
+  it("categoria do arquivo vence a sugestão", () => {
+    const l = lerCsv("nome;preço;categoria\nBanana;5;Promoções\nBanana;5;");
+    const p = montarPrevia(l, mapaInicial(l[0]), ex);
+    expect(p[0]).toMatchObject({ categoria: "Promoções", origem: "arquivo" });
+    expect(p[1]).toMatchObject({ categoria: "Hortifruti", subcategoria: "Frutas", origem: "sugestao" });
+  });
 });
 
 describe("produto", () => {
