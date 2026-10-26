@@ -30,9 +30,9 @@ ${p.extra.map((x) => `<p>${esc(x)}</p>`).join("")}<div class="hr"></div>
 }
 
 /** Opens the receipt in a new tab (must be called directly in a click). Falls back to a hidden frame. */
-export function imprimirPedido(nomeSite: string, p: PedidoImpressao, mm: 58 | 80) {
+export function imprimirPedido(nomeSite: string, p: PedidoImpressao, mm: 58 | 80, silencioso = false) {
   const html = cupomHtml(nomeSite, p, mm);
-  const w = window.open("", "_blank");
+  const w = silencioso ? null : window.open("", "_blank");
   if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
   const f = document.createElement("iframe");
   f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0";
