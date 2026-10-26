@@ -40,3 +40,11 @@
 - [x] Parte 4: barra lateral por site (19 itens), barra Administrador no /painel, opção Agência/Cliente administra (testado como agência)
 - [x] Parte 4 corrigida: /admin, /s/:slug/admin, Login do site no Novo site, 2 logins por site (7 testes na tela)
 - [ ] Partes 5, 6 e 7: botão Atualizar, envio WhatsApp com emojis e foto, painel no celular
+
+## Instruções 40
+- [x] Parte 1: pasta de migração por site (ZIP) no /admin — testada com site de teste e Confeitaria
+- [x] Parte 2: CNPJ, razão social, telefone fixo, unidade, preço promocional, data + "Mostrar data" — testados na tela
+- [x] Parte 3: busca no catálogo — testada 390/1280
+- [x] Parte 4 + adendo: importação CSV/lista colada com mapa de colunas, no /admin e no editor (aba Produtos) — regras com testes automáticos; confirmar na tela depende de login
+- [x] Parte 5: imprimir pedido 58/80mm não fiscal — testado
+- [ ] Prompt 2: site Rosa de Saron — próximo (dados em user-uploads instrucoes-40.md; fixo (11) 2093-2111 aguarda confirmação do dono; outros dias de horário, entrega/retirada a confirmar)
