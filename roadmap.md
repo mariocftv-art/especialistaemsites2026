@@ -52,3 +52,8 @@
 - [ ] Rosa de Saron (corrigido): Padaria (Pães, Frios, Doces), Açougue (Carne bovina, Frango, Outros tipos — dono confirma), Hortifruti (Frutas, Legumes); demais sem subcategoria
 - [x] Importação inteligente (sugestão só com categorias do site, sem certeza, correção 1 a 1 e em lote) — testes automáticos; tela depende de login
 - [x] Pedidos salvos por site + aba Pedidos + impressão térmica liga/desliga + automático — pedido salvo e liga/desliga testados; tela de Pedidos depende de login
+
+## Instruções 49
+- [x] Segurança: painel pede login; administrador pede a senha de novo (15 min), conferido no servidor; Sair não volta pelo navegador
+- [ ] Testes 3, 4 e 6 de segurança na tela — falta entrar com uma conta de teste (dono e agência); Link MR Store é outro projeto
+- [ ] Criação de site em 7 passos com prévia ao vivo, rascunho, teste/cliente — próximo
