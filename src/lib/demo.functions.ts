@@ -7,7 +7,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { img, type SiteBundle } from "@/lib/site/tipos";
 
 export type Estilo = "feminino" | "masculino" | "outro";
-export interface CardDemo { id: string; nome: string; nicho: string; capa: string; externo: string | null }
+export interface CardDemo { id: string; nome: string; nicho: string; capa: string; externo: string | null; descricao: string }
 export interface Demo {
   ativa: boolean; titulo: string; subtitulo: string; assinatura: string;
   titulo_vantagens: string; titulo_como: string; titulo_inclui: string; titulo_final: string;
@@ -39,7 +39,7 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
   // Only sites the agency put in the demo; external cards are not readable by anon, so use the server client here.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const [{ data: sites }, { data: fotos }] = await Promise.all([
-    supabaseAdmin.from("sites").select("id,nome,nicho,logo_url,miniatura_url,tipo_card,url_externa").in("id", ids),
+    supabaseAdmin.from("sites").select("id,nome,nicho,descricao,slogan,logo_url,miniatura_url,tipo_card,url_externa").in("id", ids),
     supabaseAdmin.from("fotos").select("site_id,url,tipo,ordem").in("site_id", ids).order("ordem"),
   ]);
   const cards: CardDemo[] = [];
@@ -51,7 +51,7 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
     const externo = s.tipo_card === "externo" && s.url_externa ? s.url_externa : null;
     const capa = s.miniatura_url ? img(s.miniatura_url) : f ? img(f.url) : s.logo_url ? img(s.logo_url)
       : externo ? `https://image.thum.io/get/width/800/crop/1000/${externo}` : "";
-    cards.push({ id: i.id, nome: s.nome, nicho: s.nicho ?? "", capa, externo });
+    cards.push({ id: i.id, nome: s.nome, nicho: s.nicho ?? "", capa, externo, descricao: s.slogan || s.descricao || "" });
   }
   return { ...base, cards };
 });
