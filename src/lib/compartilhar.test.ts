@@ -21,3 +21,11 @@ describe("mensagens de compartilhar", () => {
     expect(mensagemSite("Confeitaria Modelo", "Confeitaria", "", "https://x/s/confeitaria-modelo", "")).toContain("https://x/s/confeitaria-modelo");
   });
 });
+
+import { describe as d2, it as i2, expect as e2 } from "vitest";
+d2("mensagemSite sem boas-vindas", () => {
+  i2("traz só nome, segmento, página e fecho", () => {
+    const m = mensagemSite("Rosa de Saron", "Mercado, Mercearia, Padaria e Açougue", "Bem-vindo ao Rosa de Saron! Escolha por categoria", "https://especialistaemsites2026.lovable.app/s/rosa-de-saron");
+    e2(m).toBe("🌐 *Rosa de Saron*\n📝 Mercado, Mercearia, Padaria e Açougue\n📄 Página do site:\nhttps://especialistaemsites2026.lovable.app/s/rosa-de-saron\n\nAbra a página para ver todos os detalhes e garantir o seu.\n— Link MR Store · Especialista em Sites");
+  });
+});
