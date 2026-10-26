@@ -1,3 +1,4 @@
+import { imagemDemo } from "@/lib/site/demoImagens";
 import { useMemo, useState } from "react";
 import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Search, Users, Gauge, BadgeCheck } from "lucide-react";
 import { useSite } from "./SiteContext";
@@ -136,7 +137,7 @@ function CardDemo({ p }: { p: Produto }) {
   return (
     <div className="scard relative flex flex-col overflow-hidden border-dashed" onClick={() => setAviso(true)}>
       <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(135deg,var(--c1),var(--c3))]">
-        <FotoProduto p={p} />
+        {(() => { const src = imagemDemo(p.categoria, p.subcategoria); return src ? <img src={src} alt="" loading="lazy" width={944} height={704} className="h-full w-full object-cover" /> : <FotoProduto p={p} />; })()}
         <span className="absolute left-2 top-2 rounded-full bg-c3 px-2.5 py-1 text-xs font-black text-on-c3">DEMONSTRAÇÃO</span>
       </div>
       <div className="flex flex-1 flex-col p-3 md:p-4">
