@@ -141,6 +141,13 @@
       "when": 1793009130211,
       "tag": "0019_travar_assinatura_agencia",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1793131175647,
+      "tag": "0020_rosa_fotos_produtos_e_categorias_csv",
+      "breakpoints": true
     }
   ]
 }

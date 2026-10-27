@@ -48,7 +48,9 @@ export async function salvarBundle(b: SiteBundle) {
   const up = await supabase.from("sites").update(campos).eq("id", id);
   if (up.error) throw new Error(up.error.message.includes("duplicate") ? "Esse endereço (slug) já está em uso." : "Falha ao salvar o site.");
   const strip = <T extends { id?: string }>(rows: T[]) => rows.map(({ id: _x, ...r }) => ({ ...r, site_id: id }));
-  await Promise.all(["produtos", "avaliacoes", "fotos", "perguntas", "secoes_texto"].map((t) => supabase.from(t as "produtos").delete().eq("site_id", id)));
+  const del = await Promise.all(["produtos", "avaliacoes", "fotos", "perguntas", "secoes_texto"].map((t) => supabase.from(t as "produtos").delete().eq("site_id", id)));
+  const delErr = del.find((r) => r.error);
+  if (delErr?.error) throw new Error(`Falha ao salvar: ${delErr.error.message}`);
   const ins = await Promise.all([
     b.produtos.length ? supabase.from("produtos").insert(strip(b.produtos).map((p, i) => ({ ...p, ordem: i }))) : null,
     b.avaliacoes.length ? supabase.from("avaliacoes").insert(strip(b.avaliacoes)) : null,
@@ -57,7 +59,7 @@ export async function salvarBundle(b: SiteBundle) {
     Object.keys(b.textos).length ? supabase.from("secoes_texto").insert(Object.entries(b.textos).map(([chave, valor]) => ({ site_id: id, chave, valor }))) : null,
   ]);
   const err = ins.find((r) => r?.error);
-  if (err?.error) throw new Error("Falha ao salvar parte do conteúdo.");
+  if (err?.error) throw new Error(/row-level security|permission/i.test(err.error.message) ? "Sem permissão para gravar neste site. Entre com a conta da agência ou do dono liberado." : `Falha ao salvar parte do conteúdo: ${err.error.message}`);
 }
 
 export function linkPublico(slug: string) {

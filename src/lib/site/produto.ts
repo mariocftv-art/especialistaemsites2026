@@ -1,7 +1,7 @@
 import { brl } from "./tipos";
 
-export const UNIDADES: [string, string][] = [["unidade", "Unidade"], ["kg", "Quilo"], ["g", "Grama"], ["litro", "Litro"], ["pacote", "Pacote"]];
-const SUFIXO: Record<string, string> = { unidade: "unidade", kg: "kg", g: "g", litro: "litro", pacote: "pacote" };
+export const UNIDADES: [string, string][] = [["unidade", "Unidade"], ["kg", "Quilo"], ["g", "Grama"], ["litro", "Litro"], ["pacote", "Pacote"], ["duzia", "Dúzia"], ["trinta", "Trinta (30 unid.)"], ["bandeja", "Bandeja"], ["caixa", "Caixa"]];
+const SUFIXO: Record<string, string> = { unidade: "unidade", kg: "kg", g: "g", litro: "litro", pacote: "pacote", duzia: "dúzia", trinta: "trinta", bandeja: "bandeja", caixa: "caixa" };
 
 type P = { preco: number | string; preco_promocional?: number | string | null; unidade?: string | null; data_produto?: string | null; mostrar_data?: boolean | null; preco_texto?: string | null; a_partir_de?: boolean | null };
 

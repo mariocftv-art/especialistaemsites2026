@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ExternalLink, FileUp, FolderDown, Loader2, LogOut, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
+import { conferirNoBanco } from "@/lib/importacao";
 import { baixarBlob, gerarPastaSite } from "@/lib/exportar";
 import { supabase } from "@/integrations/supabase/client";
 import { Shell } from "@/components/painel/Comum";
@@ -73,13 +74,17 @@ function ImportarNoSite({ id }: { id: string }) {
   const [nomes, setNomes] = useState<ProdutoExistente[] | null>(null);
   useEffect(() => { supabase.from("produtos").select("nome, descricao, categoria, subcategoria").eq("site_id", id).order("ordem").then(({ data }) => setNomes(data ?? [])); }, [id]);
   if (!nomes) return <p className="text-sm text-muted-foreground">Carregando…</p>;
+  const recarregar = async () => { const { data } = await supabase.from("produtos").select("nome, descricao, categoria, subcategoria").eq("site_id", id).order("ordem"); setNomes(data ?? []); };
   const salvar = async (rows: NovoProdutoCsv[]) => {
+    const antes = new Set(nomes.map((p) => p.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()));
     const { count } = await supabase.from("produtos").select("id", { count: "exact", head: true }).eq("site_id", id);
     const { error } = await supabase.from("produtos").insert(rows.map((r, k) => ({ site_id: id, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, subcategoria: r.subcategoria, foto_url: r.imagem, ordem: (count ?? 0) + k })));
-    if (error) throw new Error("Não foi possível salvar os produtos.");
-    setNomes([...nomes, ...rows]);
+    if (error) throw new Error(/row-level security|permission/i.test(error.message) ? "Sem permissão para gravar produtos neste site. Entre com a conta da agência ou do dono liberado." : `O banco recusou os produtos: ${error.message}`);
+    const r = await conferirNoBanco(id, rows, antes);
+    await recarregar();
+    return r;
   };
-  return <ImportarCsv existentes={nomes} onConfirmar={salvar} />;
+  return <ImportarCsv existentes={nomes} onConfirmar={salvar} siteId={id} onDepois={recarregar} />;
 }
 
 function ListaSites({ donos = false }: { donos?: boolean }) {

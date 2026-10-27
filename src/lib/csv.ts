@@ -41,7 +41,7 @@ export function lerCsv(texto: string): string[][] {
 
 const APELIDOS: Record<Coluna, string[]> = {
   nome: ["nome", "produto", "descricao do produto", "item", "name"],
-  descricao: ["descricao", "detalhes", "description", "obs"],
+  descricao: ["descricao", "detalhes", "description", "obs", "observacao", "observacoes", "obs."],
   preco: ["preco", "valor", "preco de venda", "price", "preco venda"],
   preco_promocional: ["preco promocional", "promocao", "promocional", "preco promo", "oferta"],
   unidade: ["unidade", "un", "medida", "unit"],
@@ -77,11 +77,15 @@ export function lerPreco(v: string): number | null {
   return Number.isFinite(n) ? Math.round(n * 100) / 100 : NaN;
 }
 
-const UNI: Record<string, string> = { unidade: "unidade", un: "unidade", und: "unidade", unid: "unidade", kg: "kg", quilo: "kg", kilo: "kg", g: "g", grama: "g", gr: "g", litro: "litro", l: "litro", lt: "litro", pacote: "pacote", pct: "pacote", pc: "pacote" };
+const UNI: Record<string, string> = { unidade: "unidade", un: "unidade", und: "unidade", unid: "unidade", kg: "kg", quilo: "kg", kilo: "kg", g: "g", grama: "g", gr: "g", litro: "litro", l: "litro", lt: "litro", pacote: "pacote", pct: "pacote", pc: "pacote", duzia: "duzia", dz: "duzia", trinta: "trinta", bandeja: "bandeja", bdj: "bandeja", caixa: "caixa", cx: "caixa" };
 export function lerUnidade(v: string): string | null | undefined {
-  const s = sem(v ?? "");
+  const s = sem(v ?? "").replace(/\.$/, "");
   if (!s) return null;
   return UNI[s] ?? UNI[s.replace(/s$/, "")];
+}
+/** The price is per kg when the note says so ("R$ 28,00 por kg"), even if the list unit is g. */
+export function unidadeDoPreco(unidade: string | null | undefined, descricao: string) {
+  return /\bpor\s*(kg|quilo)\b/i.test(sem(descricao)) ? "kg" : unidade;
 }
 
 type Existente = { nome: string; descricao?: string | null; categoria: string; subcategoria?: string | null };
@@ -126,7 +130,7 @@ export function montarPrevia(linhas: string[][], mapa: Record<Coluna, number>, e
     const promo = lerPreco(pega("preco_promocional"));
     if (promo !== null && Number.isNaN(promo)) erros.push(`Preço promocional inválido: "${pega("preco_promocional")}"`);
     const uni = lerUnidade(pega("unidade"));
-    if (uni === undefined) erros.push(`Unidade desconhecida: "${pega("unidade")}"`);
+    if (uni === undefined) erros.push(`Unidade desconhecida: "${pega("unidade")}". Use kg, g, unid, litro, pacote, dúzia, trinta, bandeja ou caixa.`);
     let categoria = pega("categoria");
     let subcategoria = pega("subcategoria") || null;
     let origem: LinhaPrevia["origem"] = "arquivo";
@@ -140,6 +144,6 @@ export function montarPrevia(linhas: string[][], mapa: Record<Coluna, number>, e
     const k = sem(nome);
     const repetido = !!nome && (ja.has(k) || vistos.has(k));
     if (nome) vistos.add(k);
-    return { n: i + (comCabecalho ? 2 : 1), nome, descricao: pega("descricao"), preco: preco ?? 0, preco_promocional: promo && !Number.isNaN(promo) ? promo : null, unidade: uni ?? null, categoria, subcategoria, imagem: img || null, erros, repetido, origem };
+    return { n: i + (comCabecalho ? 2 : 1), nome, descricao: pega("descricao"), preco: preco ?? 0, preco_promocional: promo && !Number.isNaN(promo) ? promo : null, unidade: unidadeDoPreco(uni ?? null, pega("descricao")) ?? null, categoria, subcategoria, imagem: img || null, erros, repetido, origem };
   });
 }

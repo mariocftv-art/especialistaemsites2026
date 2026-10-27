@@ -8,6 +8,7 @@ import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/D
 import { Pedidos } from "@/components/painel/Pedidos";
 import { gerarDemos } from "@/lib/site/demoProdutos";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
+import { conferirNoBanco } from "@/lib/importacao";
 import { UNIDADES } from "@/lib/site/produto";
 import { categoriasEmOrdem, mover, reordenar, subcategoriasEmOrdem, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura, estruturaParaTexto, textoParaEstrutura } from "@/lib/site/ordem";
 import { ArrowDown, ArrowUp } from "lucide-react";
@@ -81,8 +82,11 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
     const novos: Produto[] = rows.map((r, k) => ({ ...novoProduto(), id: crypto.randomUUID(), ordem: b.produtos.length + k, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, subcategoria: r.subcategoria, foto_url: r.imagem }));
     const todos = [...b.produtos, ...novos];
     const nb = { ...b, produtos: reordenar(todos, categoriasEmOrdem(todos)) };
+    const antes = new Set(b.produtos.map((p) => p.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()));
     await salvarBundle({ ...nb, site: { ...s, slug: slugify(s.slug) || s.slug } });
-    setB(nb); setSujo(false);
+    const r = await conferirNoBanco(s.id, rows, antes);
+    setB(await carregarBundle(s.id)); setSujo(false);
+    return r;
   };
   /** Reorders and saves right away (owner asked for instant save). */
   const ordenarESalvar = async (produtos: Produto[]) => {
@@ -235,7 +239,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             {aba === "produtos" && (<div className="space-y-3">
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
               <label className="flex items-center gap-3 rounded-xl border p-3 text-sm"><Switch checked={s.mostrar_datas} onCheckedChange={(v) => set({ mostrar_datas: v })} />Mostrar data do produto no site (só nos produtos que têm data e "Mostrar data" ligado)</label>
-              <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e): ProdutoExistente[] => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} />
+              <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e): ProdutoExistente[] => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} siteId={s.id} onDepois={async () => setB(await carregarBundle(s.id))} />
               {b.produtos.map((p, i) => (
                 <div key={p.id} draggable onDragStart={() => setArrastando(i)} onDragOver={(e) => e.preventDefault()}
                   onDrop={() => { if (arrastando === null || arrastando === i) return; const n = [...b.produtos]; const [x] = n.splice(arrastando, 1); n.splice(i, 0, x); setProdutos(n); setArrastando(null); }}
