@@ -130,7 +130,7 @@ export function montarPrevia(linhas: string[][], mapa: Record<Coluna, number>, e
     const promo = lerPreco(pega("preco_promocional"));
     if (promo !== null && Number.isNaN(promo)) erros.push(`Preço promocional inválido: "${pega("preco_promocional")}"`);
     const uni = lerUnidade(pega("unidade"));
-    if (uni === undefined) erros.push(`Unidade desconhecida: "${pega("unidade")}"`);
+    if (uni === undefined) erros.push(`Unidade desconhecida: "${pega("unidade")}". Use kg, g, unid, litro, pacote, dúzia, trinta, bandeja ou caixa.`);
     let categoria = pega("categoria");
     let subcategoria = pega("subcategoria") || null;
     let origem: LinhaPrevia["origem"] = "arquivo";
@@ -144,6 +144,6 @@ export function montarPrevia(linhas: string[][], mapa: Record<Coluna, number>, e
     const k = sem(nome);
     const repetido = !!nome && (ja.has(k) || vistos.has(k));
     if (nome) vistos.add(k);
-    return { n: i + (comCabecalho ? 2 : 1), nome, descricao: pega("descricao"), preco: preco ?? 0, preco_promocional: promo && !Number.isNaN(promo) ? promo : null, unidade: uni ?? null, categoria, subcategoria, imagem: img || null, erros, repetido, origem };
+    return { n: i + (comCabecalho ? 2 : 1), nome, descricao: pega("descricao"), preco: preco ?? 0, preco_promocional: promo && !Number.isNaN(promo) ? promo : null, unidade: unidadeDoPreco(uni ?? null, pega("descricao")) ?? null, categoria, subcategoria, imagem: img || null, erros, repetido, origem };
   });
 }
