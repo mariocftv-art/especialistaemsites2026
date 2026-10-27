@@ -9,9 +9,13 @@ import { baixarBlob } from "@/lib/exportar";
 
 export type NovoProdutoCsv = Omit<LinhaPrevia, "n" | "erros" | "repetido" | "origem">;
 export type ProdutoExistente = { nome: string; descricao?: string | null; categoria: string; subcategoria?: string | null };
+/** What really happened, counted from the database after saving. */
+export type ResultadoImportacao = { entraram: number; ignorados: { linha: number; nome: string; motivo: string }[]; erros: { linha?: number; nome: string; motivo: string }[]; totalNoSite: number; fotos?: { total: number; falhas: string[] } };
 
 /** CSV / pasted-list product import with column map, line-by-line preview and explicit confirm. Never deletes existing products. */
-export function ImportarCsv({ existentes, onConfirmar }: { existentes: ProdutoExistente[]; onConfirmar: (linhas: NovoProdutoCsv[]) => Promise<void> }) {
+export function ImportarCsv({ existentes, onConfirmar, siteId, onDepois }: { existentes: ProdutoExistente[]; onConfirmar: (linhas: NovoProdutoCsv[]) => Promise<Pick<ResultadoImportacao, "entraram" | "erros" | "totalNoSite">>; siteId?: string; onDepois?: () => void | Promise<void> }) {
+  const [resultado, setResultado] = useState<ResultadoImportacao | null>(null);
+  const [fotoProg, setFotoProg] = useState<string | null>(null);
   const [linhas, setLinhas] = useState<string[][] | null>(null);
   const [mapa, setMapa] = useState<Record<Coluna, number> | null>(null);
   const [colar, setColar] = useState("");
@@ -41,13 +45,26 @@ export function ImportarCsv({ existentes, onConfirmar }: { existentes: ProdutoEx
 
   const confirmar = async () => {
     if (!validas.length) return;
+    if (semCerteza) { toast.error("Escolha a categoria dos produtos marcados como sem certeza antes de confirmar."); return; }
     setSalvando(true);
+    const ignorados = previa.filter((p) => !p.erros.length && p.repetido && pularRepetidos).map((p) => ({ linha: p.n, nome: p.nome, motivo: "Já existe um produto com esse nome" }));
+    const errosLinha = previa.filter((p) => p.erros.length).map((p) => ({ linha: p.n, nome: p.nome || "(sem nome)", motivo: p.erros.join(" · ") }));
     try {
-      if (semCerteza) { toast.error("Escolha a categoria dos produtos marcados como sem certeza antes de confirmar."); setSalvando(false); return; }
-      await onConfirmar(validas.map(({ n: _n, erros: _e, repetido: _r, origem: _o, corrigido: _c, ...r }) => r));
-      toast.success(`${validas.length} produto(s) importado(s)`); cancelar();
-    } catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao importar"); }
-    finally { setSalvando(false); }
+      const r = await onConfirmar(validas.map(({ n: _n, erros: _e, repetido: _r, origem: _o, corrigido: _c, ...r }) => r));
+      const res: ResultadoImportacao = { ...r, ignorados, erros: [...errosLinha, ...r.erros] };
+      setResultado(res); cancelar();
+      if (res.entraram > 0) toast.success(`${res.entraram} produto(s) gravado(s) no site`); else toast.error("Nenhum produto entrou no site. Veja o motivo abaixo.");
+      if (res.entraram > 0 && siteId) {
+        const { fotosParaSemFoto } = await import("@/lib/importacao");
+        const f = await fotosParaSemFoto(siteId, (a, t) => setFotoProg(t ? `Criando fotos dos produtos: ${a} de ${t}…` : null));
+        setFotoProg(null);
+        setResultado({ ...res, fotos: f });
+      }
+      await onDepois?.();
+    } catch (e) {
+      setResultado({ entraram: 0, ignorados, erros: [...errosLinha, { nome: "Todos", motivo: e instanceof Error ? e.message : "Falha ao salvar no banco" }], totalNoSite: -1 });
+      toast.error("Nenhum produto foi salvo. Veja o motivo abaixo.");
+    } finally { setSalvando(false); setFotoProg(null); }
   };
 
   return (
@@ -56,6 +73,24 @@ export function ImportarCsv({ existentes, onConfirmar }: { existentes: ProdutoEx
         <h3 className="font-display font-bold">Importar produtos (CSV ou lista colada)</h3>
         <Button type="button" size="sm" variant="outline" onClick={() => baixarBlob(new Blob(["\uFEFF" + MODELO_CSV], { type: "text/csv;charset=utf-8" }), "modelo-produtos.csv")}><Download />Baixar modelo</Button>
       </div>
+      {fotoProg && <p role="status" className="flex items-center gap-2 rounded-xl border p-3 text-sm font-semibold"><Loader2 className="animate-spin" size={16} />{fotoProg} Não feche esta tela.</p>}
+      {resultado && (
+        <div role="alert" className={`space-y-2 rounded-xl border-2 p-3 text-sm ${resultado.entraram > 0 ? "border-primary/50" : "border-destructive bg-destructive/10"}`}>
+          <p className="text-base font-bold">{resultado.entraram > 0 ? `${resultado.entraram} produto(s) entraram no site.` : "0 produtos entraram no site."}</p>
+          <ul className="space-y-0.5">
+            <li><b>{resultado.entraram}</b> gravado(s) e conferido(s) no banco{resultado.totalNoSite >= 0 ? ` · o site tem agora ${resultado.totalNoSite} produto(s)` : ""}</li>
+            <li><b>{resultado.ignorados.length}</b> ignorado(s) por nome repetido</li>
+            <li className={resultado.erros.length ? "text-destructive" : ""}><b>{resultado.erros.length}</b> com erro (não entraram)</li>
+            {resultado.fotos && <li><b>{resultado.fotos.total - resultado.fotos.falhas.length}</b> foto(s) criada(s) para produtos sem foto{resultado.fotos.falhas.length ? <span className="text-destructive"> · sem foto ainda: {resultado.fotos.falhas.join(", ")} (use "Gerar fotos que faltam")</span> : ""}</li>}
+          </ul>
+          {resultado.erros.length > 0 && <div className="max-h-40 overflow-auto rounded border bg-background p-2 text-xs"><p className="font-semibold">O que corrigir no arquivo e enviar de novo:</p>{resultado.erros.map((e, i) => <p key={i} className="text-destructive">{e.linha ? `Linha ${e.linha} · ` : ""}{e.nome}: {e.motivo}</p>)}</div>}
+          {resultado.ignorados.length > 0 && <details className="text-xs"><summary className="cursor-pointer">Ver os ignorados</summary>{resultado.ignorados.map((e) => <p key={e.linha}>Linha {e.linha} · {e.nome}: {e.motivo}</p>)}</details>}
+          <div className="flex flex-wrap gap-2">
+            {siteId && <Button type="button" size="sm" variant="outline" disabled={!!fotoProg} onClick={async () => { const { fotosParaSemFoto } = await import("@/lib/importacao"); const f = await fotosParaSemFoto(siteId, (a, t) => setFotoProg(t ? `Criando fotos dos produtos: ${a} de ${t}…` : null)); setFotoProg(null); setResultado((r) => r && { ...r, fotos: f }); await onDepois?.(); }}>Gerar fotos que faltam</Button>}
+            <Button type="button" size="sm" variant="ghost" onClick={() => setResultado(null)}>Fechar aviso</Button>
+          </div>
+        </div>
+      )}
       {!linhas ? (<>
         <p className="text-sm text-muted-foreground">Traga a lista do sistema do cliente (ERP, PDV ou planilha). Nada é salvo antes de você conferir a prévia e confirmar. Produtos que já existem nunca são apagados.</p>
         <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed p-4 text-sm font-semibold hover:bg-muted">
@@ -81,13 +116,13 @@ export function ImportarCsv({ existentes, onConfirmar }: { existentes: ProdutoEx
         </div>
         <p role="status" className="text-sm"><b className="text-amber-600">{semCerteza}</b> sem certeza (escolha a categoria) · <b>{previa.length}</b> linhas · <b className="text-destructive">{comErro}</b> com erro (não serão salvas) · <b>{repetidos}</b> com nome repetido</p>
         {repetidos > 0 && <label className="flex items-center gap-2 text-sm"><Checkbox checked={pularRepetidos} onCheckedChange={(v) => setPularRepetidos(!!v)} />Pular os que já existem ou se repetem (recomendado). Desmarque para adicionar mesmo assim.</label>}
-        <div className="max-h-80 overflow-auto rounded-xl border">
+        <div className="max-h-[60vh] overflow-auto rounded-xl border">
           <table className="w-full text-left text-xs">
-            <thead className="sticky top-0 bg-muted"><tr><th className="px-2 py-1.5"><span className="sr-only">Marcar</span></th>{["Linha", "Nome", "Preço", "Promo", "Unid.", "Categoria e subcategoria", "Situação"].map((h) => <th key={h} className="px-2 py-1.5">{h}</th>)}</tr></thead>
+            <thead className="sticky top-0 bg-muted"><tr><th className="px-2 py-1.5"><span className="sr-only">Marcar</span></th>{["Linha", "Nome", "Descrição", "Preço", "Promo", "Unid.", "Categoria e subcategoria", "Situação"].map((h) => <th key={h} className="px-2 py-1.5">{h}</th>)}</tr></thead>
             <tbody>{previa.map((p) => (
               <tr key={p.n} className={`border-t ${p.erros.length ? "bg-destructive/10" : !p.categoria ? "bg-amber-400/25" : p.repetido ? "bg-accent/20" : ""}`}>
                 <td className="px-2 py-1"><Checkbox aria-label={`Marcar linha ${p.n}`} checked={marcados.has(p.n)} onCheckedChange={(v) => setMarcados((m) => { const n = new Set(m); if (v) n.add(p.n); else n.delete(p.n); return n; })} /></td>
-                <td className="px-2 py-1">{p.n}</td><td className="px-2 py-1">{p.nome}</td><td className="px-2 py-1">{p.erros.some((e) => e.startsWith("Preço") || e === "Sem preço") ? "—" : p.preco.toFixed(2).replace(".", ",")}</td>
+                <td className="px-2 py-1">{p.n}</td><td className="px-2 py-1">{p.nome}</td><td className="max-w-[200px] px-2 py-1 text-muted-foreground">{p.descricao}</td><td className="px-2 py-1">{p.erros.some((e) => e.startsWith("Preço") || e === "Sem preço") ? "—" : p.preco.toFixed(2).replace(".", ",")}</td>
                 <td className="px-2 py-1">{p.preco_promocional?.toFixed(2).replace(".", ",") ?? ""}</td><td className="px-2 py-1">{p.unidade ?? ""}</td><td className="px-2 py-1">
                   <div className="flex min-w-[220px] gap-1">
                     <input aria-label={`Categoria da linha ${p.n}`} list="imp-cats" className="h-8 w-1/2 rounded border bg-background px-1" value={p.categoria} placeholder="Escolher…" onChange={(e) => corrigir([p.n], e.target.value, null)} />
@@ -110,9 +145,10 @@ export function ImportarCsv({ existentes, onConfirmar }: { existentes: ProdutoEx
           <Button type="button" size="sm" variant="outline" disabled={!marcados.size || !lote.categoria.trim()} onClick={() => { corrigir([...marcados], lote.categoria.trim(), lote.subcategoria.trim() || null); setMarcados(new Set()); }}>Aplicar aos marcados</Button>
           <Button type="button" size="sm" variant="ghost" onClick={() => setMarcados(new Set(previa.filter((p) => !p.categoria).map((p) => p.n)))}>Marcar os sem certeza</Button>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button type="button" onClick={confirmar} disabled={salvando || !validas.length || semCerteza > 0} className="bg-accent text-accent-foreground hover:bg-accent/90">{salvando && <Loader2 className="animate-spin" />}Confirmar e salvar {validas.length} produto(s)</Button>
-          <Button type="button" variant="outline" onClick={cancelar} disabled={salvando}><X />Cancelar</Button>
+        <div className="sticky bottom-0 z-10 flex flex-wrap gap-2 rounded-xl border bg-card p-3 shadow-lg">
+          <Button type="button" size="lg" onClick={confirmar} disabled={salvando || !validas.length || semCerteza > 0} className="bg-accent text-accent-foreground hover:bg-accent/90">{salvando && <Loader2 className="animate-spin" />}Confirmar e salvar {validas.length} produto(s)</Button>
+          <Button type="button" size="lg" variant="outline" onClick={cancelar} disabled={salvando}><X />Cancelar</Button>
+          <p className="w-full text-xs text-muted-foreground">Nada entra no site antes de você apertar Confirmar. Depois de salvar, a lista é conferida direto no banco.</p>
         </div>
       </>)}
     </section>
