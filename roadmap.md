@@ -57,3 +57,9 @@
 - [x] Segurança: painel pede login; administrador pede a senha de novo (15 min), conferido no servidor; Sair não volta pelo navegador
 - [ ] Testes 3, 4 e 6 de segurança na tela — falta entrar com uma conta de teste (dono e agência); Link MR Store é outro projeto
 - [ ] Criação de site em 7 passos com prévia ao vivo, rascunho, teste/cliente — próximo
+
+## Rosa de Saron — lista CSV
+- [x] Importação: aceita a lista do mercado (BOM, ";", Observacao, dúzia/trinta/bandeja/caixa, preço por kg), prévia com descrição, resultado contado no banco, foto automática por produto
+- [x] 61 produtos já gravados ganharam foto própria; Alho/Queijo/Presunto por kg; categorias do CSV
+- [ ] 4 itens que faltam + descrições (Observacao) — aguardando o arquivo lista_mercado_completa.csv
+- [ ] Teste do Confirmar no admin na tela — aguardando saber com qual conta da agência entrar
