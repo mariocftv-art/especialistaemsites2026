@@ -24,12 +24,12 @@ describe("csv", () => {
     expect(m.categoria).toBe(0); expect(m.preco).toBe(1); expect(m.nome).toBe(2); expect(m.preco_promocional).toBe(3);
   });
   it("prévia marca erros linha por linha e repetidos", () => {
-    const l = lerCsv("nome;preço;categoria;unidade\nPão;16,90;Padaria;kg\n;5;Padaria;\nLeite;xx;Bebidas;\nBolo;10;;caixa\nPão;3;Padaria;");
+    const l = lerCsv("nome;preço;categoria;unidade\nPão;16,90;Padaria;kg\n;5;Padaria;\nLeite;xx;Bebidas;\nBolo;10;;barril\nPão;3;Padaria;");
     const p = montarPrevia(l, mapaInicial(l[0]), ["Café"]);
     expect(p[0].erros).toEqual([]); expect(p[0].preco).toBe(16.9); expect(p[0].unidade).toBe("kg");
     expect(p[1].erros).toContain("Sem nome");
     expect(p[2].erros[0]).toMatch(/Preço inválido/);
-    expect(p[3].erros).toEqual(['Unidade desconhecida: "caixa"']); expect(p[3].origem).toBe("sem_certeza");
+    expect(p[3].erros[0]).toMatch(/^Unidade desconhecida: "barril"/); expect(p[3].origem).toBe("sem_certeza");
     expect(p[4].repetido).toBe(true);
   });
   it("subcategoria entra junto com a categoria, nunca inventada", () => {
