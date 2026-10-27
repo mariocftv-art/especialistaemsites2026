@@ -97,7 +97,7 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride, 
     bundle, carrinho, setQtd: demo ? () => {} : setQtd, limpar, calc,
     trio: trioOverride ?? trioVisitante ?? trioOriginal, setTrio, trioOriginal,
     checkoutAberto: demo ? false : checkoutAberto, abrirCheckout: demo ? () => {} : abrir, verProdutos: demo ? () => {} : verProdutos, avisoProdutos, preview, demo, alvo,
-    rotuloPedido: site.tipo === "agendamento" ? "Agendar" : alvo.encomenda ? `Encomendar para ${alvo.rotulo}` : "Fazer pedido",
+    rotuloPedido: site.tipo === "agendamento" ? "Agendar" : alvo.encomenda ? "Pedido para o próximo dia de abertura" : "Pedido para hoje",
   };
   return <SiteCtx.Provider value={value}>{children}</SiteCtx.Provider>;
 }

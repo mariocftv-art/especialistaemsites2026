@@ -1,3 +1,4 @@
+import { textoAlvo } from "@/lib/site/horario";
 import { CalendarClock } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -180,7 +181,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
     if (typeof navigator !== "undefined" && !navigator.onLine) { setSemRede(true); return; }
     setSemRede(false);
     const codigo = gerarCodigo(s);
-    const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), encomendaPara: !ag && alvo.encomenda ? alvo.dataTxt : undefined });
+    const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), encomendaPara: !ag && alvo.encomenda ? (alvo.dataTxt || "próximo dia de abertura") : undefined });
     window.open(waLink(s.whatsapp ?? "", msg), "_blank", "noopener");
     const consulta = calc.grupos.some((g) => g.itens.some((it) => !Number(it.produto.preco)));
     const total = ag && consulta ? (calc.total > 0 ? `${brl(calc.total)} + a combinar` : "A combinar") : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`;
@@ -197,7 +198,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   const alertas = (
     <>
       {erroItens && calc.itens === 0 && <p role="alert" className="rounded-xl bg-s-surface p-3 text-sm font-semibold text-c1">Por favor, selecione pelo menos um item para continuar.</p>}
-      {!ag && alvo.encomenda && <p role="status" className="flex items-center gap-2 rounded-xl bg-s-surface p-3 text-sm font-semibold"><CalendarClock size={16} className="text-c1" aria-hidden="true" />Encomenda para {alvo.dataTxt}</p>}
+      {!ag && <p role="status" className="flex items-center gap-2 rounded-xl bg-s-surface p-3 text-sm font-semibold"><CalendarClock size={16} className="text-c1" aria-hidden="true" />{textoAlvo(alvo)}</p>}
       {semRede && <p role="alert" className="flex items-center gap-2 rounded-xl bg-s-surface p-3 text-sm font-semibold text-c1"><WifiOff size={16} />Você está sem internet. Conecte-se para enviar pelo WhatsApp.</p>}
     </>
   );

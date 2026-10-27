@@ -57,21 +57,33 @@ export function resumoHorario(h: Horarios) {
 }
 export { hh as formatarHora };
 
-/** Day the order is for. When closed (and not opening later today) and the site accepts it, it's an advance order for the next open day. */
+const minutos = (t: string) => { const [a, b] = t.split(":").map(Number); return a * 60 + (b || 0); };
+
+/** Day the order is for. Open now (or opening later today) = today. In the last 10 min before closing or after closing,
+ *  it is for the next open day, computed now. A day with no confirmed hours (missing key) stops the search: "próximo dia de abertura" without date. */
 export function alvoPedido(h: Horarios, aceitar: boolean, d = new Date()) {
   const a = agoraSP(d);
-  const st = statusAberto(h);
-  if (!aceitar || st.aberto || st.texto.startsWith("Abre hoje") || !st.texto.startsWith("Fechado agora")) {
-    return { dia: a.dia, encomenda: false, rotulo: "", dataTxt: "" };
-  }
+  const hojeTxt = { dia: a.dia, encomenda: false, rotulo: "hoje", dataTxt: "" };
+  const hoje = h[String(a.dia)];
+  const agora = minutos(`${a.hora}:${a.minuto}`);
+  if (!aceitar) return hojeTxt;
+  if (hoje && agora < minutos(hoje[1]) - 10) return hojeTxt;
+  if (hoje === undefined) return hojeTxt; // today not confirmed: don't guess
   for (let i = 1; i <= 7; i++) {
     const dd = (a.dia + i) % 7;
-    if (h[String(dd)]) {
+    const x = h[String(dd)];
+    if (x === undefined) return { dia: dd, encomenda: true, rotulo: "próximo dia de abertura", dataTxt: "" };
+    if (x) {
       const alvo = new Date(Date.UTC(+a.ano, +a.mes - 1, +a.diaMes + i, 12));
       const dm = `${String(alvo.getUTCDate()).padStart(2, "0")}/${String(alvo.getUTCMonth() + 1).padStart(2, "0")}`;
-      const nome = DIAS[dd].toLowerCase();
-      return { dia: dd, encomenda: true, rotulo: i === 1 ? "amanhã" : nome, dataTxt: `${nome}, ${dm}` };
+      return { dia: dd, encomenda: true, rotulo: "próximo dia de abertura", dataTxt: `${DIAS[dd].toLowerCase()}, ${dm}, a partir das ${hh(x[0])}` };
     }
   }
-  return { dia: a.dia, encomenda: false, rotulo: "", dataTxt: "" };
+  return hojeTxt;
+}
+
+/** Text shown on the order button and checkout. */
+export function textoAlvo(al: { encomenda: boolean; dataTxt: string }) {
+  if (!al.encomenda) return "Pedido para hoje";
+  return al.dataTxt ? `Pedido para o próximo dia de abertura, ${al.dataTxt}` : "Pedido para o próximo dia de abertura";
 }
