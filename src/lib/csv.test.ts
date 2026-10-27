@@ -76,3 +76,25 @@ describe("produto", () => {
     expect(dataVisivel({ preco: 1, data_produto: null, mostrar_data: true })).toBe("");
   });
 });
+
+describe("lista do mercado (Rosa de Saron)", () => {
+  const arq = "\uFEFFCategoria;Item;Quantidade;Unidade;Preco_Unitario_R$;Comprado (Sim/Nao);Observacao\n"
+    + "Hortifruti;Alho Roxo;300;g;28;;R$ 28,00 por kg\n"
+    + "Laticínios & Frios;Ovos Brancos;1;duzia;12.9;;\n"
+    + "Mercearia;Arroz Agulhinha Tipo 1;1;kg;26.5;;Pacote 5kg\n"
+    + "Limpeza;Sabão em pó;1;caixa;7,5;;\n";
+  const l = lerCsv(arq);
+  const m = mapaInicial(l[0]);
+  const p = montarPrevia(l, m, []);
+  it("lê com BOM e ponto e vírgula", () => { expect(l[0][0]).toBe("Categoria"); expect(p).toHaveLength(4); });
+  it("Observacao vira descrição e Quantidade/Comprado não são usados", () => {
+    expect(p[2].descricao).toBe("Pacote 5kg");
+    expect(Object.values(m)).not.toContain(2);
+    expect(Object.values(m)).not.toContain(5);
+  });
+  it("preço 26.5 vira 26,50 e 7,5 vira 7,50", () => { expect(p[2].preco).toBe(26.5); expect(p[3].preco).toBe(7.5); });
+  it("dúzia e caixa são unidades aceitas", () => { expect(p[1].unidade).toBe("duzia"); expect(p[3].unidade).toBe("caixa"); expect(p.every((x) => !x.erros.length)).toBe(true); });
+  it("preço por kg na observação mostra por kg", () => { expect(p[0].unidade).toBe("kg"); expect(p[0].preco).toBe(28); });
+  it("categoria fica exatamente como no arquivo", () => { expect(p.map((x) => x.categoria)).toEqual(["Hortifruti", "Laticínios & Frios", "Mercearia", "Limpeza"]); });
+  it("nome repetido é marcado", () => { expect(montarPrevia(l, m, ["alho roxo"])[0].repetido).toBe(true); });
+});
