@@ -1,6 +1,6 @@
 // Public sites: instant second open + offline menu/hours. Never caches the admin panel.
 // When the background refresh brings different content, clients are told to show "Atualizar".
-const CACHE = "vitrine-v3";
+const CACHE = "vitrine-v4";
 const FONTES = "vitrine-fontes-v1";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
