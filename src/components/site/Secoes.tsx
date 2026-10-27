@@ -236,18 +236,18 @@ export function Catalogo() {
       )}
       {termo && <p role="status" className="mb-4 text-sm text-s-soft">{lista.length ? `${lista.length} resultado${lista.length > 1 ? "s" : ""} para "${busca.trim()}"` : `Nenhum produto encontrado para "${busca.trim()}".`}</p>}
       {cats.length > 1 && !termo && (
-        <div role="tablist" aria-label="Categorias" className="rolagem-x sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 flex gap-2 bg-s-bg/95 px-4 py-2 backdrop-blur transition-[top] duration-200 md:static md:mx-0 md:mb-6 md:bg-transparent md:px-0 md:backdrop-blur-none">
+        <div role="tablist" aria-label="Categorias" className={estrutura.length ? "mb-4 flex flex-wrap gap-2 md:mb-6" : "rolagem-x sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 flex gap-2 bg-s-bg/95 px-4 py-2 backdrop-blur transition-[top] duration-200 md:static md:mx-0 md:mb-6 md:bg-transparent md:px-0 md:backdrop-blur-none"}>
           {cats.map((c, i) => (
             <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => { setAba(i); setSubSel(null); setVerOutros(false); }}
-              className={`h-11 shrink-0 rounded-full px-5 font-semibold transition ${aba === i ? "bg-c1 text-on-c1 shadow-md" : "border border-s-line bg-s-card"}`}>{c}</button>
+              className={`${estrutura.length ? "h-10 px-4 text-sm md:h-11 md:px-5 md:text-base" : "h-11 px-5"} shrink-0 whitespace-nowrap rounded-full font-semibold transition ${aba === i ? "bg-c1 text-on-c1 shadow-md" : "border border-s-line bg-s-card"}`}>{c}</button>
           ))}
         </div>
       )}
       {subsCat.length > 0 && !termo && (
-        <div aria-label={`Subcategorias de ${catAtual}`} className="rolagem-x -mx-4 mb-4 flex gap-2 px-4 md:mx-0 md:px-0">
+        <div aria-label={`Subcategorias de ${catAtual}`} className={estrutura.length ? "mb-4 flex flex-wrap gap-2" : "rolagem-x -mx-4 mb-4 flex gap-2 px-4 md:mx-0 md:px-0"}>
           {[null, ...subsCat].map((sb) => (
             <button key={sb ?? "_todos"} aria-pressed={subSel === sb} onClick={() => setSubSel(sb)}
-              className={`h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition ${subSel === sb ? "bg-c3 text-on-c3" : "border border-s-line bg-s-card"}`}>{sb ?? `Tudo em ${catAtual}`}</button>
+              className={`h-10 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition ${subSel === sb ? "bg-c3 text-on-c3" : "border border-s-line bg-s-card"}`}>{sb ?? `Tudo em ${catAtual}`}</button>
           ))}
         </div>
       )}
