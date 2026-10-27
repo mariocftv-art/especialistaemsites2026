@@ -136,3 +136,31 @@ export const melhorarFoto = createServerFn({ method: "POST" })
     if (error) throw new Error("Falha ao salvar a foto melhorada.");
     return { ref: `storage:${path}`, original: data.ref };
   });
+
+/** Creates one product-specific catalog photo (no people, text or brands) and stores it for the site. */
+export const gerarFotoProduto = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ siteId: z.string().uuid(), nome: z.string().min(1).max(160), categoria: z.string().max(120).optional() }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { data: pode } = await context.supabase.rpc("pode_editar_site", { _site_id: data.siteId });
+    if (!pode) throw new Error("Sem permissão para editar este site.");
+    const key = process.env["LOVABLE_API_KEY"];
+    if (!key) throw new Error("IA indisponível no momento.");
+    const prompt = `Professional product photo for a neighborhood grocery store catalog: ${data.nome}${data.categoria ? ` (category: ${data.categoria})` : ""}. Show only the generic product itself, realistic, appetizing, clean neutral background, soft natural light, square crop. Absolutely no people, no hands, no text, no letters, no words, no labels, no logos, no brand names, no price tags; plain unbranded packaging if packaging is needed.`;
+    const r = await fetch("https://ai.gateway.lovable.dev/v1/images/generations", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "openai/gpt-image-2.5-sunburst", prompt, size: "1024x1024" }),
+    });
+    if (r.status === 429) throw new Error("Muitas solicitações à IA. Aguarde um instante e tente de novo.");
+    if (r.status === 402) throw new Error("Créditos de IA esgotados. Adicione créditos no workspace.");
+    if (!r.ok) { console.error("AI image error", r.status, await r.text()); throw new Error("A IA não conseguiu criar a foto agora."); }
+    const j = (await r.json()) as { data?: { b64_json?: string }[] };
+    const b64 = j.data?.[0]?.b64_json;
+    if (!b64) throw new Error("A IA não devolveu a foto.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const path = `${data.siteId}/produto-${crypto.randomUUID()}.png`;
+    const { error } = await supabaseAdmin.storage.from("sites").upload(path, Buffer.from(b64, "base64"), { contentType: "image/png" });
+    if (error) throw new Error("Falha ao salvar a foto do produto.");
+    return { ref: `storage:${path}` };
+  });
