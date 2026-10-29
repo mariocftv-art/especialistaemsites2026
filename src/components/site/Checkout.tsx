@@ -1,4 +1,5 @@
 import { textoAlvo } from "@/lib/site/horario";
+import { aproximado, formaVenda, maxQtd, passoInicial, textoPrecoBase, textoQtd } from "@/lib/site/venda";
 import { CalendarClock } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -113,8 +114,8 @@ export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
             <ul className="mt-2 space-y-2">
               {g.itens.map((it) => (
                 <li key={it.produto.id} className="flex items-center gap-2 text-sm">
-                  <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{it.produto.nome}</span><span className="text-s-soft">{Number(it.produto.preco) ? `${brl(precoEfetivo(it.produto))} cada` : "Sob consulta"}</span></span>
-                  <Quantidade nome={it.produto.nome} valor={it.qtd} onChange={(v) => setQtd(it.produto.id, v)} />
+                  <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{it.produto.nome}</span><span className="text-s-soft">{it.produto.forma_venda && formaVenda(it.produto) !== "unidade" ? `${textoQtd(it.produto, it.qtd)} · ${textoPrecoBase(it.produto)} = ${aproximado(it.produto) ? "≈ " : ""}${brl(it.subtotal)}` : Number(it.produto.preco) ? `${brl(precoEfetivo(it.produto))} cada` : "Sob consulta"}</span></span>
+                  <Quantidade nome={it.produto.nome} valor={it.qtd} onChange={(v) => setQtd(it.produto.id, v)} passo={passoInicial(it.produto)} max={maxQtd(it.produto)} sufixo={formaVenda(it.produto) === "fracionado" ? "g" : formaVenda(it.produto) === "quilo" ? "kg" : undefined} />
                 </li>
               ))}
             </ul>
@@ -188,7 +189,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
     const extra = ag
       ? [d.dia && `Dia: ${d.dia}`, d.horario && `Horário: ${d.horario}`].filter(Boolean) as string[]
       : [d.modo === "entrega" ? `Entrega: ${d.endereco}, ${d.numero}${d.complemento ? ` - ${d.complemento}` : ""} · ${d.bairro}` : "Retirada no local", d.pagamento && `Pagamento: ${d.pagamento}`].filter(Boolean) as string[];
-    const pedido: PedidoFeito = { codigo: String(codigo), ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria }))) };
+    const pedido: PedidoFeito = { codigo: String(codigo), ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria, subcategoria: it.produto.subcategoria, subtotal: it.subtotal, qtdTxt: it.produto.forma_venda && formaVenda(it.produto) !== "unidade" ? `${textoQtd(it.produto, it.qtd)} · ${textoPrecoBase(it.produto)}` : undefined }))) };
     if (!demo && !preview) void supabase.from("pedidos").insert({ site_id: s.id, codigo: pedido.codigo, tipo: ag ? "agendamento" : "pedido", cliente_nome: pedido.cliente ?? "", cliente_telefone: pedido.telefone ?? "", itens: pedido.itens, total: pedido.total, extra: pedido.extra, mensagem: msg }).then(({ error }) => { if (error) console.warn("pedido não salvo no painel", error.message); });
     limpar();
     onEnviado(pedido);
@@ -299,7 +300,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   );
 }
 
-export type PedidoFeito = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
+export type PedidoFeito = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string; subcategoria?: string | null; qtdTxt?: string; subtotal?: number }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
 
 export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito | null; onNovo: () => void; onClose?: () => void }) {
   const { bundle } = useSite();
@@ -316,7 +317,7 @@ export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito |
           <p className="flex justify-between text-sm font-semibold text-s-soft"><span>{pedido.ag ? "Seu agendamento" : "Seu pedido"}</span><span>#{pedido.codigo}</span></p>
           <ul className="mt-3 space-y-2 text-sm">
             {pedido.itens.map((it, i) => (
-              <li key={i} className="flex justify-between gap-3"><span><strong>{it.qtd}x</strong> {it.nome}</span><span className="shrink-0 font-semibold">{it.preco ? brl(it.preco * it.qtd) : "Sob consulta"}</span></li>
+              <li key={i} className="flex justify-between gap-3"><span><strong>{it.qtdTxt ?? `${it.qtd}x`}</strong> {it.nome}</span><span className="shrink-0 font-semibold">{it.preco ? brl(it.subtotal ?? it.preco * it.qtd) : "Sob consulta"}</span></li>
             ))}
           </ul>
           {pedido.extra.length > 0 && <ul className="mt-3 space-y-1 border-t border-s-line pt-3 text-sm text-s-soft">{pedido.extra.map((x) => <li key={x}>{x}</li>)}</ul>}

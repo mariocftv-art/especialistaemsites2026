@@ -41,21 +41,22 @@ export function Estrelas({ n = 5, size = 16 }: { n?: number; size?: number }) {
   );
 }
 
-export function Quantidade({ valor, onChange, nome, disabled }: { valor: number; onChange: (v: number) => void; nome: string; disabled?: boolean }) {
+export function Quantidade({ valor, onChange, nome, disabled, passo = 1, max = 99, sufixo }: { valor: number; onChange: (v: number) => void; nome: string; disabled?: boolean; passo?: number; max?: number; sufixo?: string }) {
   return (
     <div data-pedido className="inline-flex items-center gap-1 rounded-xl border border-s-line bg-s-bg p-1">
-      <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-s-surface disabled:opacity-40" aria-label={`Diminuir ${nome}`} disabled={disabled || valor <= 0} onClick={(e) => { e.stopPropagation(); onChange(valor - 1); }}>
+      <button type="button" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-s-surface disabled:opacity-40" aria-label={`Diminuir ${nome}`} disabled={disabled || valor <= 0} onClick={(e) => { e.stopPropagation(); onChange(Math.max(0, valor - passo)); }}>
         <Minus size={16} />
       </button>
       <input
         inputMode="numeric" pattern="[0-9]*" aria-label={`Quantidade de ${nome}`} disabled={disabled}
-        className="w-9 bg-transparent text-center font-bold outline-none"
+        className={`${max > 99 ? "w-14" : "w-9"} bg-transparent text-center font-bold outline-none`}
         value={valor}
         onClick={(e) => e.stopPropagation()}
         onChange={(e) => onChange(parseInt(e.target.value.replace(/\D/g, "") || "0", 10))}
       />
-      <span className="sr-only" aria-live="polite">{valor} {nome}</span>
-      <button type="button" className="grid h-11 w-11 place-items-center rounded-lg bg-c1 text-on-c1 disabled:opacity-40" aria-label={`Aumentar ${nome}`} disabled={disabled || valor >= 99} onClick={(e) => { e.stopPropagation(); onChange(valor + 1); }}>
+      {sufixo && <span className="pr-1 text-xs font-semibold text-s-soft">{sufixo}</span>}
+      <span className="sr-only" aria-live="polite">{valor} {sufixo ?? ""} {nome}</span>
+      <button type="button" className="grid h-11 w-11 place-items-center rounded-lg bg-c1 text-on-c1 disabled:opacity-40" aria-label={`Aumentar ${nome}`} disabled={disabled || valor >= max} onClick={(e) => { e.stopPropagation(); onChange(Math.min(max, valor + passo)); }}>
         <Plus size={16} />
       </button>
     </div>

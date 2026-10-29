@@ -10,6 +10,7 @@ import { gerarDemos } from "@/lib/site/demoProdutos";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
 import { conferirNoBanco } from "@/lib/importacao";
 import { UNIDADES } from "@/lib/site/produto";
+import { FORMAS } from "@/lib/site/venda";
 import { categoriasEmOrdem, mover, reordenar, subcategoriasEmOrdem, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura, estruturaParaTexto, textoParaEstrutura } from "@/lib/site/ordem";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { ChaveDemonstracao } from "@/components/painel/Demonstracao";
@@ -55,12 +56,17 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const [disp, setDisp] = useState<"desk" | "mob">("desk");
   const [ia, setIa] = useState<string | null>(null);
   const [arrastando, setArrastando] = useState<number | null>(null);
+  const [buscaProd, setBuscaProd] = useState("");
+  const [limiteProd, setLimiteProd] = useState(30);
   const [aba, setAba] = useState("visao");
   const reescrever = useServerFn(reescreverTexto);
   const melhorar = useServerFn(melhorarFoto);
 
   useEffect(() => { carregarBundle(id).then(setB).catch(() => toast.error("Não foi possível carregar o site")); }, [id]);
   if (!b) return <Moldura dono={dono}><p className="p-8 text-muted-foreground">Carregando…</p></Moldura>;
+  const termoProd = buscaProd.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const filtradosProd = b.produtos.map((p, i) => [p, i] as const).filter(([p]) => !termoProd || `${p.nome} ${p.categoria} ${p.subcategoria ?? ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(termoProd));
+  const listaEditor = { total: filtradosProd.length, itens: filtradosProd.slice(0, limiteProd) };
 
   const s = b.site;
   const set = (patch: Partial<Site>) => { setB({ ...b, site: { ...s, ...patch } }); setSujo(true); };
@@ -77,7 +83,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
     finally { setSalvando(false); }
   };
 
-  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length, unidade: null, preco_promocional: null, data_produto: null, mostrar_data: false, subcategoria: null });
+  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length, unidade: null, preco_promocional: null, data_produto: null, mostrar_data: false, subcategoria: null, forma_venda: null, peso_unidade_g: null });
   const importar = async (rows: NovoProdutoCsv[]) => {
     const novos: Produto[] = rows.map((r, k) => ({ ...novoProduto(), id: crypto.randomUUID(), ordem: b.produtos.length + k, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, subcategoria: r.subcategoria, foto_url: r.imagem }));
     const todos = [...b.produtos, ...novos];
@@ -240,7 +246,13 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
               <label className="flex items-center gap-3 rounded-xl border p-3 text-sm"><Switch checked={s.mostrar_datas} onCheckedChange={(v) => set({ mostrar_datas: v })} />Mostrar data do produto no site (só nos produtos que têm data e "Mostrar data" ligado)</label>
               <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e): ProdutoExistente[] => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} siteId={s.id} onDepois={async () => setB(await carregarBundle(s.id))} />
-              {b.produtos.map((p, i) => (
+              {b.produtos.length > 30 && (
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border p-3">
+                  <Input aria-label="Buscar produto no editor" placeholder="Buscar produto pelo nome, pasta ou subpasta" className="min-w-0 flex-1" value={buscaProd} onChange={(e) => { setBuscaProd(e.target.value); setLimiteProd(30); }} />
+                  <span className="text-sm text-muted-foreground">{listaEditor.total} de {b.produtos.length} produtos</span>
+                </div>
+              )}
+              {listaEditor.itens.map(([p, i]) => (
                 <div key={p.id} draggable onDragStart={() => setArrastando(i)} onDragOver={(e) => e.preventDefault()}
                   onDrop={() => { if (arrastando === null || arrastando === i) return; const n = [...b.produtos]; const [x] = n.splice(arrastando, 1); n.splice(i, 0, x); setProdutos(n); setArrastando(null); }}
                   className={`rounded-2xl border bg-card p-4 ${!p.ativo ? "opacity-60" : ""}`}>
@@ -258,6 +270,10 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                       <select aria-label="Unidade" className="h-10 rounded-md border bg-background px-3 text-sm" value={p.unidade ?? ""} onChange={(e) => upd(i, { unidade: e.target.value || null })}>
                         <option value="">Unidade (não mostrar)</option>{UNIDADES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                       </select>
+                      <select aria-label="Forma de venda" className="h-10 rounded-md border bg-background px-3 text-sm" value={p.forma_venda ?? ""} onChange={(e) => upd(i, { forma_venda: e.target.value || null })}>
+                        <option value="">Forma de venda (automática)</option>{FORMAS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                      </select>
+                      {p.forma_venda === "unidade_peso" && <Input aria-label="Peso médio de 1 unidade em gramas" type="number" min={1} placeholder="Peso médio de 1 unidade (g)" value={p.peso_unidade_g ?? ""} onChange={(e) => upd(i, { peso_unidade_g: e.target.value === "" ? null : Math.max(1, Math.round(Number(e.target.value))) })} />}
                       <div className="flex items-center gap-3"><Input aria-label="Data do produto" type="date" className="min-w-0 flex-1" value={p.data_produto ?? ""} onChange={(e) => upd(i, { data_produto: e.target.value || null })} />
                         <label className="flex shrink-0 items-center gap-2 text-sm"><Switch checked={p.mostrar_data} onCheckedChange={(v) => upd(i, { mostrar_data: v })} />Mostrar data</label></div>
                       <Input aria-label="Preço em texto" placeholder='Preço em texto (ex.: "Grátis")' value={p.preco_texto ?? ""} onChange={(e) => upd(i, { preco_texto: e.target.value || null })} />
@@ -271,6 +287,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                   </div>
                 </div>
               ))}
+              {listaEditor.total > listaEditor.itens.length && <Button type="button" variant="outline" className="w-full" onClick={() => setLimiteProd(limiteProd + 50)}>Mostrar mais produtos ({listaEditor.total - listaEditor.itens.length})</Button>}
               <datalist id="categorias-site">{categorias.map((c) => <option key={c} value={c} />)}</datalist>
               <Button type="button" variant="outline" onClick={() => setProdutos([...b.produtos, novoProduto()])}><Plus />Adicionar produto</Button>
             </div>)}

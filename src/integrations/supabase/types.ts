@@ -320,12 +320,14 @@ export type Database = {
           data_produto: string | null
           descricao: string | null
           dias: number[]
+          forma_venda: string | null
           foto_exemplo: boolean
           foto_url: string | null
           id: string
           mostrar_data: boolean
           nome: string
           ordem: number
+          peso_unidade_g: number | null
           preco: number
           preco_promocional: number | null
           preco_texto: string | null
@@ -341,12 +343,14 @@ export type Database = {
           data_produto?: string | null
           descricao?: string | null
           dias?: number[]
+          forma_venda?: string | null
           foto_exemplo?: boolean
           foto_url?: string | null
           id?: string
           mostrar_data?: boolean
           nome: string
           ordem?: number
+          peso_unidade_g?: number | null
           preco?: number
           preco_promocional?: number | null
           preco_texto?: string | null
@@ -362,12 +366,14 @@ export type Database = {
           data_produto?: string | null
           descricao?: string | null
           dias?: number[]
+          forma_venda?: string | null
           foto_exemplo?: boolean
           foto_url?: string | null
           id?: string
           mostrar_data?: boolean
           nome?: string
           ordem?: number
+          peso_unidade_g?: number | null
           preco?: number
           preco_promocional?: number | null
           preco_texto?: string | null
@@ -416,6 +422,7 @@ export type Database = {
         Row: {
           aceitar_encomendas: boolean
           atualizado_em: string
+          aviso_sem_foto: boolean
           bloquear_por_dia: boolean
           cnpj: string | null
           cor_destaque: string | null
@@ -478,6 +485,7 @@ export type Database = {
         Insert: {
           aceitar_encomendas?: boolean
           atualizado_em?: string
+          aviso_sem_foto?: boolean
           bloquear_por_dia?: boolean
           cnpj?: string | null
           cor_destaque?: string | null
@@ -540,6 +548,7 @@ export type Database = {
         Update: {
           aceitar_encomendas?: boolean
           atualizado_em?: string
+          aviso_sem_foto?: boolean
           bloquear_por_dia?: boolean
           cnpj?: string | null
           cor_destaque?: string | null

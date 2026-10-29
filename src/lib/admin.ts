@@ -1,3 +1,5 @@
+import type { TablesInsert } from "@/integrations/supabase/types";
+import { buscarTodos } from "@/lib/site/paginar";
 import { supabase } from "@/integrations/supabase/client";
 import type { SiteBundle } from "@/lib/site/tipos";
 
@@ -29,7 +31,7 @@ export async function carregarBundle(id: string): Promise<SiteBundle> {
   const { data: site, error } = await supabase.from("sites").select("*").eq("id", id).single();
   if (error || !site) throw new Error("Site não encontrado");
   const [p, a, f, q, t] = await Promise.all([
-    supabase.from("produtos").select("*").eq("site_id", id).order("ordem"),
+    buscarTodos((de, ate) => supabase.from("produtos").select("*").eq("site_id", id).order("ordem").order("id").range(de, ate)).then((data) => ({ data })),
     supabase.from("avaliacoes").select("*").eq("site_id", id),
     supabase.from("fotos").select("*").eq("site_id", id).order("ordem"),
     supabase.from("perguntas").select("*").eq("site_id", id).order("ordem"),
@@ -52,7 +54,7 @@ export async function salvarBundle(b: SiteBundle) {
   const delErr = del.find((r) => r.error);
   if (delErr?.error) throw new Error(`Falha ao salvar: ${delErr.error.message}`);
   const ins = await Promise.all([
-    b.produtos.length ? supabase.from("produtos").insert(strip(b.produtos).map((p, i) => ({ ...p, ordem: i }))) : null,
+    b.produtos.length ? inserirEmLotes(strip(b.produtos).map((p, i) => ({ ...p, ordem: i }))) : null,
     b.avaliacoes.length ? supabase.from("avaliacoes").insert(strip(b.avaliacoes)) : null,
     b.fotos.length ? supabase.from("fotos").insert(strip(b.fotos)) : null,
     b.perguntas.length ? supabase.from("perguntas").insert(strip(b.perguntas).map((p, i) => ({ ...p, ordem: i }))) : null,
@@ -109,4 +111,13 @@ export function lembrarAba(aba: string) { try { sessionStorage.setItem(ABA_KEY, 
 export function abaAnterior(): "novo" | "meus" | "prontos" | "config" {
   try { const v = sessionStorage.getItem(ABA_KEY); if (v === "novo" || v === "meus" || v === "config" || v === "prontos") return v; } catch { /* ignore */ }
   return "prontos";
+}
+
+/** Large catalogs are inserted in chunks so one request never gets too big. */
+async function inserirEmLotes(rows: TablesInsert<"produtos">[]) {
+  for (let i = 0; i < rows.length; i += 500) {
+    const r = await supabase.from("produtos").insert(rows.slice(i, i + 500));
+    if (r.error) return r;
+  }
+  return { error: null };
 }

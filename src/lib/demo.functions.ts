@@ -1,3 +1,4 @@
+import { buscarTodos } from "@/lib/site/paginar";
 import { createServerFn } from "@tanstack/react-start";
 import { queryOptions } from "@tanstack/react-query";
 import { createClient } from "@supabase/supabase-js";
@@ -69,7 +70,7 @@ export const getSiteDemo = createServerFn({ method: "GET" })
     const { data: site } = await sb.from("sites").select("*").eq("id", item.site_id).maybeSingle();
     if (!site || site.tipo_card === "externo") return null;
     const [p, a, f, q, t] = await Promise.all([
-      sb.from("produtos").select("*").eq("site_id", site.id).eq("ativo", true).order("ordem"),
+      buscarTodos((de, ate) => sb.from("produtos").select("*").eq("site_id", site.id).eq("ativo", true).order("ordem").order("id").range(de, ate)).then((data) => ({ data })),
       sb.from("avaliacoes").select("*").eq("site_id", site.id),
       sb.from("fotos").select("*").eq("site_id", site.id).order("ordem"),
       sb.from("perguntas").select("*").eq("site_id", site.id).order("ordem"),

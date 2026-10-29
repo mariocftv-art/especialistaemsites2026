@@ -12,6 +12,7 @@ import { linhaCopyright, AGENCIA } from "@/lib/site/rodape";
 import { gerarDemos, ehDemo, AVISO_DEMO } from "@/lib/site/demoProdutos";
 import { gruposDaCategoria, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura } from "@/lib/site/ordem";
 import { dataVisivel, precoEfetivo, sufixoUnidade, temPromo } from "@/lib/site/produto";
+import { aproximado, AVISO_BALANCA, formaVenda, GRAMAS, maxQtd, passoInicial, rotuloForma, subtotal, textoPeso, textoQtd } from "@/lib/site/venda";
 
 export function Destaques() {
   const { bundle } = useSite();
@@ -90,8 +91,9 @@ export function SemFoto({ p, size = 56 }: { p: Produto; size?: number }) {
   const { bundle } = useSite();
   const I = iconeNicho(bundle.site.nicho ?? "", p.categoria);
   return (
-    <span className="sem-foto grid h-full w-full place-items-center" role="img" aria-label={p.nome}>
+    <span className="sem-foto relative grid h-full w-full place-items-center" role="img" aria-label={p.nome}>
       <I size={size} strokeWidth={1.5} className="text-on-c1 opacity-35" aria-hidden="true" />
+      {bundle.site.aviso_sem_foto && size >= 40 && <span className="absolute inset-x-2 bottom-2 rounded-md bg-s-bg/90 px-2 py-1 text-center text-[10px] font-bold leading-tight text-s-text">SEM CAPA — AGUARDANDO FOTO REAL DO PRODUTO</span>}
     </span>
   );
 }
@@ -99,8 +101,44 @@ export function SemFoto({ p, size = 56 }: { p: Produto; size?: number }) {
 /** Product photo; falls back to the niche gradient + icon if the image fails to load. */
 function FotoProduto({ p }: { p: Produto }) {
   const [falhou, setFalhou] = useState(false);
+  const { bundle } = useSite();
   if (!p.foto_url || falhou) return <SemFoto p={p} />;
-  return <img src={img(p.foto_url)} alt={p.nome} loading="lazy" onError={() => setFalhou(true)} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />;
+  const embalagem = bundle.site.aviso_sem_foto;
+  return <img src={img(p.foto_url)} alt={p.nome} loading="lazy" onError={() => setFalhou(true)} className={`h-full w-full transition duration-500 ${embalagem ? "bg-white object-contain p-2" : "object-cover group-hover:scale-105"}`} />;
+}
+
+/** Sale-mode tab: only for products whose form of sale was set by the store. */
+function AbaVenda({ p }: { p: Produto }) {
+  if (!p.forma_venda) return null;
+  return <span className="mt-1 inline-flex w-fit rounded-full border border-c1 px-2 py-0.5 text-[11px] font-bold text-c1">{rotuloForma(p)}</span>;
+}
+
+function sufixoQtd(p: Produto) { const f = formaVenda(p); return f === "fracionado" ? "g" : f === "quilo" ? "kg" : undefined; }
+
+/** Quantity picker that follows the product's form of sale. */
+function EscolhaVenda({ p, valor, onChange, disabled }: { p: Produto; valor: number; onChange: (v: number) => void; disabled?: boolean }) {
+  const f = formaVenda(p);
+  return (
+    <div className="space-y-3">
+      {f === "fracionado" && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Escolha os gramas">
+          {GRAMAS.map((g) => <button key={g} type="button" disabled={disabled} aria-pressed={valor === g} onClick={() => onChange(g)} className={`h-10 rounded-full px-4 text-sm font-semibold ${valor === g ? "bg-c1 text-on-c1" : "border border-s-line bg-s-card"}`}>{g} g</button>)}
+          <button type="button" disabled={disabled} aria-pressed={valor === 1000} onClick={() => onChange(1000)} className={`h-10 rounded-full px-4 text-sm font-semibold ${valor === 1000 ? "bg-c1 text-on-c1" : "border border-s-line bg-s-card"}`}>1 kg</button>
+        </div>
+      )}
+      {f === "quilo" && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Escolha os quilos">
+          {[1, 2, 3].map((k) => <button key={k} type="button" disabled={disabled} aria-pressed={valor === k} onClick={() => onChange(k)} className={`h-10 rounded-full px-4 text-sm font-semibold ${valor === k ? "bg-c1 text-on-c1" : "border border-s-line bg-s-card"}`}>{k} kg</button>)}
+        </div>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Quantidade nome={p.nome} valor={valor} onChange={onChange} disabled={disabled} passo={passoInicial(p)} max={maxQtd(p)} sufixo={sufixoQtd(p)} />
+        {valor > 0 && f !== "unidade" && <span className="text-right text-sm"><span className="block text-s-soft">{textoQtd(p, valor)}</span><strong className="text-lg">{aproximado(p) ? "≈ " : ""}{brl(subtotal(p, valor))}</strong></span>}
+      </div>
+      {f === "fracionado" && <p className="text-xs text-s-soft">Ou digite os gramas no campo acima. Total {valor ? textoPeso(valor) : "0 g"}.</p>}
+      {aproximado(p) && <p role="note" className="rounded-xl bg-s-surface p-3 text-xs font-semibold">{AVISO_BALANCA}</p>}
+    </div>
+  );
 }
 
 function DiasChip({ p }: { p: Produto }) {
@@ -114,7 +152,7 @@ function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/55 sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={p.nome} onKeyDown={(e) => e.key === "Escape" && onClose()}>
       <div className="scard w-full max-w-lg overflow-hidden rounded-b-none sm:rounded-[var(--r)]" onClick={(e) => e.stopPropagation()}>
-        {p.foto_url && <img src={img(p.foto_url)} alt={p.nome} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />}
+        {p.foto_url && <img src={img(p.foto_url)} alt={p.nome} loading="lazy" decoding="async" className={`aspect-[4/3] w-full ${bundle.site.aviso_sem_foto ? "bg-white object-contain p-3" : "object-cover"}`} />}
         <div className="p-6">
           <div className="flex items-start justify-between gap-3">
             <h3 className="font-title text-2xl font-bold">{p.nome}</h3>
@@ -123,10 +161,16 @@ function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
           <DiasChip p={p} /><DataProduto p={p} />
           {p.descricao && <p className="mt-3 text-s-soft">{p.descricao}</p>}
           {!ok && <p role="note" className="mt-3 rounded-xl bg-s-surface p-3 text-sm">Não é o dia deste prato. Disponível apenas no dia indicado acima.</p>}
+          {p.forma_venda ? (
+            <div className="mt-5 space-y-3">
+              <div className="flex items-center justify-between gap-2"><span className="text-xl font-extrabold"><Preco p={p} /></span><AbaVenda p={p} /></div>
+              <EscolhaVenda p={p} valor={carrinho[p.id] ?? 0} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />
+            </div>
+          ) : (
           <div className="mt-6 flex items-center justify-between">
             <span className="text-xl font-extrabold"><Preco p={p} /></span>
             <Quantidade nome={p.nome} valor={carrinho[p.id] ?? 0} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />
-          </div>
+          </div>)}
         </div>
       </div>
     </div>
@@ -183,14 +227,17 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
         {sel && <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-c1 px-2.5 py-1 text-xs font-bold text-on-c1"><Check size={12} />Selecionado</span>}
       </div>
       <div className="flex flex-1 flex-col p-3 md:p-4">
-        <h3 className="font-bold leading-snug">{p.nome}</h3>
+        <h3 className={`font-bold leading-snug ${p.forma_venda ? "line-clamp-2 min-h-[2.6em]" : ""}`}>{p.nome}</h3>
+        <AbaVenda p={p} />
         <DiasChip p={p} /><DataProduto p={p} />
         {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>}
         {!ok && <p className="mt-2 text-xs text-s-soft">Não é o dia deste prato. Disponível apenas no dia indicado acima.</p>}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
           <span className="font-extrabold"><Preco p={p} /></span>
-          {q > 0 ? <Quantidade nome={p.nome} valor={q} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />
-            : <button data-pedido disabled={!ok} className="grid h-11 w-11 place-items-center rounded-xl bg-c1 text-xl font-bold text-on-c1 shadow-md disabled:opacity-40" aria-label={`Adicionar ${p.nome}`} onClick={(e) => { e.stopPropagation(); setQtd(p.id, 1); }}>+</button>}
+          {q > 0 ? (p.forma_venda && formaVenda(p) !== "unidade"
+              ? <button data-pedido className="rounded-xl border border-c1 px-3 py-2 text-sm font-bold text-c1" onClick={(e) => { e.stopPropagation(); onOpen(); }}>{textoQtd(p, q)} · {aproximado(p) ? "≈ " : ""}{brl(subtotal(p, q))}</button>
+              : <Quantidade nome={p.nome} valor={q} onChange={(v) => setQtd(p.id, v)} disabled={!ok} />)
+            : <button data-pedido disabled={!ok} className="grid h-11 w-11 place-items-center rounded-xl bg-c1 text-xl font-bold text-on-c1 shadow-md disabled:opacity-40" aria-label={`Adicionar ${p.nome}`} onClick={(e) => { e.stopPropagation(); if (p.forma_venda && formaVenda(p) === "fracionado") onOpen(); else setQtd(p.id, 1); }}>+</button>}
         </div>
       </div>
     </div>
@@ -198,6 +245,17 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
 }
 
 function semAcento(t: string) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
+/** Big catalogs show 24 cards at a time with a "Ver mais" button. */
+function Lote({ itens, grade, onOpen }: { itens: Produto[]; grade: string; onOpen: (p: Produto) => void }) {
+  const [n, setN] = useState(24);
+  return (
+    <>
+      <div className={grade}>{itens.slice(0, n).map((p) => <CardProduto key={p.id} p={p} onOpen={() => onOpen(p)} />)}</div>
+      {itens.length > n && <div className="mt-4 text-center"><button type="button" className="sbtn sbtn-outline" onClick={() => setN(n + 48)}>Ver mais ({itens.length - n})</button></div>}
+    </>
+  );
+}
 
 export function Catalogo() {
   const { bundle, alvo, avisoProdutos, calc } = useSite();
@@ -221,7 +279,8 @@ export function Catalogo() {
   const doDia = porDia ? lista.filter((p) => !p.dias?.length || p.dias.includes(dia)) : lista;
   const outros = porDia ? lista.filter((p) => p.dias?.length && !p.dias.includes(dia)) : [];
   const grupos = [1, 2, 3, 4, 5, 6, 0].filter((d) => d !== dia).map((d) => ({ d, itens: outros.filter((p) => p.dias?.includes(d)) })).filter((g) => g.itens.length);
-  const grade = ag ? "grid gap-3 md:grid-cols-2 md:gap-4" : "grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4";
+  const grade = ag ? "grid gap-3 md:grid-cols-2 md:gap-4" : estrutura.length ? "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4" : "grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4";
+  const lote = (itens: Produto[], chave: string) => <Lote key={`${catAtual}|${subSel}|${termo}|${chave}`} itens={itens} grade={grade} onOpen={setModal} />;
   const tituloDia = alvo.encomenda ? `Pratos do próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || (ag ? "Nossos serviços" : "Cardápio")} sub={bundle.textos.sub_catalogo || (ag ? "Escolha o que você precisa e agende pelo WhatsApp." : "Escolha seus pratos e monte o pedido em segundos.")}>
@@ -260,17 +319,17 @@ export function Catalogo() {
             const sem = doDia.filter((p) => !p.subcategoria || !subsCat.includes(p.subcategoria));
             return <div className="space-y-8">
               <h3 className="font-title text-2xl font-bold md:text-3xl">{catAtual}</h3>
-              {sem.length > 0 && <div className={grade}>{sem.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>}
+              {sem.length > 0 && lote(sem, "_sem")}
               {subsCat.map((sb) => { const it = doDia.filter((p) => p.subcategoria === sb); return (
                 <div key={sb}>
                   <h4 className="mb-3 font-title text-xl font-bold md:text-2xl">{sb}</h4>
-                  {it.length ? <div className={grade}>{it.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div> : <p className="rounded-xl bg-s-surface p-4 text-sm text-s-soft">Ainda não há produtos em {sb}.</p>}
+                  {it.length ? lote(it, sb) : <p className="rounded-xl bg-s-surface p-4 text-sm text-s-soft">Ainda não há produtos em {sb}.</p>}
                 </div>); })}
             </div>;
           }
-          if (!termo && estrutura.length) return <div className="space-y-4"><h3 className="font-title text-2xl font-bold md:text-3xl">{subSel ?? catAtual}</h3>{doDia.length ? <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div> : <p className="rounded-xl bg-s-surface p-4 text-sm text-s-soft">Ainda não há produtos em {subSel ?? catAtual}.</p>}</div>;
+          if (!termo && estrutura.length) return <div className="space-y-4"><h3 className="font-title text-2xl font-bold md:text-3xl">{subSel ?? catAtual}</h3>{doDia.length ? lote(doDia, "_tudo") : <p className="rounded-xl bg-s-surface p-4 text-sm text-s-soft">Ainda não há produtos em {subSel ?? catAtual}.</p>}</div>;
           const comSub = !termo && !subSel && doDia.some((p) => p.subcategoria);
-          if (!comSub) return <div className={grade}>{doDia.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>;
+          if (!comSub) return lote(doDia, "_lista");
           return <div className="space-y-8">{gruposDaCategoria(doDia, catAtual).map((g) => (
             <div key={g.sub ?? "_"}>
               {g.sub && <h3 className="mb-3 font-title text-xl font-bold md:text-2xl">{g.sub}</h3>}
