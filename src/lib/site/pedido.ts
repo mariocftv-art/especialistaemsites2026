@@ -2,6 +2,7 @@ import type { Produto, Site } from "./tipos";
 import { brl, iniciais } from "./tipos";
 import { agoraSP } from "./horario";
 import { precoEfetivo } from "./produto";
+import { aproximado, AVISO_BALANCA, formaVenda, subtotal as subtotalItem, textoPrecoBase, textoQtd } from "./venda";
 import { emojiCategoria, emojiTitulo } from "./modelos";
 
 export type Carrinho = Record<string, number>;
@@ -22,12 +23,12 @@ export function calcular(carrinho: Carrinho, produtos: Produto[]) {
   for (const p of produtos) {
     const qtd = carrinho[p.id];
     if (!qtd || !porId.has(p.id)) continue;
-    const subtotal = precoEfetivo(p) * qtd;
+    const subtotal = subtotalItem(p, qtd);
     const g = grupos.get(p.categoria) ?? { categoria: p.categoria, itens: [], subtotal: 0 };
     g.itens.push({ produto: p, qtd, subtotal });
     g.subtotal += subtotal;
     grupos.set(p.categoria, g);
-    total += subtotal; itens += qtd;
+    total += subtotal; itens += formaVenda(p) === "unidade" ? qtd : 1;
     if (p.a_partir_de) aPartir = true;
   }
   return { grupos: [...grupos.values()], total, itens, aPartir };
@@ -93,7 +94,10 @@ export function montarMensagem(site: Site, codigo: string, calc: ReturnType<type
       const e = emojiCategoria(site.nicho ?? "", g.categoria);
       out.push(abre, `├ ${e} *${g.categoria.toUpperCase()}*`, "├");
       g.itens.forEach((it, i) => {
-        out.push(`├ ● ${it.qtd}x ${it.produto.nome}`, `├   💵 ${brl(precoEfetivo(it.produto))} cada`, `├   Subtotal: ${brl(it.subtotal)}`);
+        const p = it.produto;
+        const sub = p.subcategoria ? ` (${p.subcategoria})` : "";
+        if (p.forma_venda && formaVenda(p) !== "unidade") out.push(`├ ● ${textoQtd(p, it.qtd)} — ${p.nome}${sub}`, `├   💵 ${textoPrecoBase(p)}`, `├   Subtotal: ${aproximado(p) ? "≈ " : ""}${brl(it.subtotal)}`);
+        else out.push(`├ ● ${it.qtd}x ${p.nome}${sub}`, `├   💵 ${brl(precoEfetivo(p))} cada`, `├   Subtotal: ${brl(it.subtotal)}`);
         if (i < g.itens.length - 1) out.push("├");
       });
       out.push(fecha, "");

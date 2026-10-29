@@ -3,6 +3,7 @@ import type { SiteBundle } from "@/lib/site/tipos";
 import { calcular, disponivelHoje, type Carrinho } from "@/lib/site/pedido";
 import type { Trio } from "@/lib/site/cores";
 import { alvoPedido, type Horarios } from "@/lib/site/horario";
+import { maxQtd } from "@/lib/site/venda";
 
 interface Ctx {
   bundle: SiteBundle;
@@ -57,7 +58,7 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride, 
       const validos: Carrinho = {};
       for (const p of produtos) {
         const q = raw[p.id];
-        if (q && q > 0 && p.ativo && disponivelHoje(site, p, alvo.dia)) validos[p.id] = Math.min(99, Math.floor(q));
+        if (q && q > 0 && p.ativo && disponivelHoje(site, p, alvo.dia)) validos[p.id] = Math.min(maxQtd(p), Math.floor(q));
       }
       setCarrinho(validos);
     } catch { /* ignore */ }
@@ -67,16 +68,17 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride, 
     if (!preview) try { localStorage.setItem(key, JSON.stringify(c)); } catch { /* ignore */ }
   }, [key, preview]);
 
+  const limites = useMemo(() => new Map(produtos.map((p) => [p.id, maxQtd(p)])), [produtos]);
   const setQtd = useCallback((id: string, qtd: number) => {
     setCarrinho((prev) => {
       const n = { ...prev };
-      const v = Math.max(0, Math.min(99, Math.floor(Number.isFinite(qtd) ? qtd : 0)));
+      const v = Math.max(0, Math.min(limites.get(id) ?? 99, Math.floor(Number.isFinite(qtd) ? qtd : 0)));
       if (v > (prev[id] ?? 0)) try { navigator.vibrate?.(12); } catch { /* ignore */ }
       if (v === 0) delete n[id]; else n[id] = v;
       persist(n);
       return n;
     });
-  }, [persist]);
+  }, [persist, limites]);
 
   const limpar = useCallback(() => { setCarrinho({}); persist({}); }, [persist]);
   const calc = useMemo(() => calcular(carrinho, produtos), [carrinho, produtos]);
