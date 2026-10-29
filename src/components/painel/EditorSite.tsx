@@ -64,6 +64,9 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
   useEffect(() => { carregarBundle(id).then(setB).catch(() => toast.error("Não foi possível carregar o site")); }, [id]);
   if (!b) return <Moldura dono={dono}><p className="p-8 text-muted-foreground">Carregando…</p></Moldura>;
+  const termoProd = buscaProd.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const filtradosProd = b.produtos.map((p, i) => [p, i] as const).filter(([p]) => !termoProd || `${p.nome} ${p.categoria} ${p.subcategoria ?? ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(termoProd));
+  const listaEditor = { total: filtradosProd.length, itens: filtradosProd.slice(0, limiteProd) };
 
   const s = b.site;
   const set = (patch: Partial<Site>) => { setB({ ...b, site: { ...s, ...patch } }); setSujo(true); };
