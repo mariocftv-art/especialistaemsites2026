@@ -300,7 +300,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   );
 }
 
-export type PedidoFeito = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
+export type PedidoFeito = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string; subcategoria?: string | null; qtdTxt?: string; subtotal?: number }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
 
 export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito | null; onNovo: () => void; onClose?: () => void }) {
   const { bundle } = useSite();
