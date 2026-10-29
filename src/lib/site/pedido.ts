@@ -104,7 +104,9 @@ export function montarMensagem(site: Site, codigo: string, calc: ReturnType<type
     }
     out.push(abre, "├ 💰 *RESUMO*", "├");
     for (const g of calc.grupos) out.push(`├ ${emojiCategoria(site.nicho ?? "", g.categoria)} ${cap(g.categoria)}: ${brl(g.subtotal)}`);
-    out.push("├", `╰── 💵 *TOTAL: ${brl(calc.total)}*`, "");
+    const aprox = calc.grupos.some((g) => g.itens.some((it) => it.produto.forma_venda && aproximado(it.produto)));
+    out.push("├", `╰── 💵 *TOTAL: ${aprox ? "≈ " : ""}${brl(calc.total)}*`, "");
+    if (aprox) out.push(`⚖️ ${AVISO_BALANCA}`, "");
     out.push(abre, "├ 💳 *PAGAMENTO*", `├ ${d.pagamento}`);
     if (d.pagamento === "Dinheiro" && d.troco?.trim()) out.push(`├ Troco para: ${d.troco.trim()}`);
     out.push(fecha, "");

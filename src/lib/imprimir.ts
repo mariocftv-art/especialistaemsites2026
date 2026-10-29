@@ -1,6 +1,6 @@
 import { brl } from "@/lib/site/tipos";
 
-export type PedidoImpressao = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
+export type PedidoImpressao = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string; subcategoria?: string | null; qtdTxt?: string; subtotal?: number }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -11,7 +11,7 @@ export function cupomHtml(nomeSite: string, p: PedidoImpressao, mm: 58 | 80) {
   const largura = mm === 58 ? 48 : 72;
   const fonte = mm === 58 ? 11 : 12.5;
   const linhas = [...grupos].map(([cat, itens]) => `<p class="cat">${esc(cat)}</p>` + itens.map((it) =>
-    `<div class="it"><span>${it.qtd}x ${esc(it.nome)}</span><span>${it.preco ? brl(it.preco * it.qtd) : "Sob consulta"}</span></div>`).join("")).join("");
+    `<div class="it"><span>${it.qtdTxt ? esc(it.qtdTxt) + " — " : `${it.qtd}x `}${esc(it.nome)}${it.subcategoria ? ` (${esc(it.subcategoria)})` : ""}</span><span>${it.preco ? brl(it.subtotal ?? it.preco * it.qtd) : "Sob consulta"}</span></div>`).join("")).join("");
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Pedido ${esc(p.codigo)}</title><style>
 @page{size:${mm}mm auto;margin:0}*{box-sizing:border-box}
 body{margin:0;padding:3mm;width:${mm}mm;font:${fonte}px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#000;background:#fff}
