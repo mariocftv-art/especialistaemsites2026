@@ -10,6 +10,7 @@ import { gerarDemos } from "@/lib/site/demoProdutos";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
 import { conferirNoBanco } from "@/lib/importacao";
 import { UNIDADES } from "@/lib/site/produto";
+import { FORMAS } from "@/lib/site/venda";
 import { categoriasEmOrdem, mover, reordenar, subcategoriasEmOrdem, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura, estruturaParaTexto, textoParaEstrutura } from "@/lib/site/ordem";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { ChaveDemonstracao } from "@/components/painel/Demonstracao";
@@ -55,6 +56,8 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const [disp, setDisp] = useState<"desk" | "mob">("desk");
   const [ia, setIa] = useState<string | null>(null);
   const [arrastando, setArrastando] = useState<number | null>(null);
+  const [buscaProd, setBuscaProd] = useState("");
+  const [limiteProd, setLimiteProd] = useState(30);
   const [aba, setAba] = useState("visao");
   const reescrever = useServerFn(reescreverTexto);
   const melhorar = useServerFn(melhorarFoto);
