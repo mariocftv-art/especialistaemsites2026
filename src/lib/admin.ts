@@ -1,3 +1,4 @@
+import type { TablesInsert } from "@/integrations/supabase/types";
 import { buscarTodos } from "@/lib/site/paginar";
 import { supabase } from "@/integrations/supabase/client";
 import type { SiteBundle } from "@/lib/site/tipos";
@@ -113,7 +114,7 @@ export function abaAnterior(): "novo" | "meus" | "prontos" | "config" {
 }
 
 /** Large catalogs are inserted in chunks so one request never gets too big. */
-async function inserirEmLotes(rows: Parameters<ReturnType<typeof supabase.from<"produtos">>["insert"]>[0] & unknown[]) {
+async function inserirEmLotes(rows: TablesInsert<"produtos">[]) {
   for (let i = 0; i < rows.length; i += 500) {
     const r = await supabase.from("produtos").insert(rows.slice(i, i + 500));
     if (r.error) return r;
