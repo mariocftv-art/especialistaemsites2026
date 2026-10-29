@@ -119,18 +119,19 @@ function EnviarWhats({ s, link, agencia, desativado, foto }: { s: Site; link: st
   return (
     <Dialog open={aberto} onOpenChange={setAberto}>
       <Button size="sm" disabled={desativado} onClick={abrir} className="bg-wa text-primary-foreground hover:bg-wa/90">Enviar pelo WhatsApp</Button>
-      <DialogContent>
+      <DialogContent className="flex max-h-[92dvh] flex-col gap-3 overflow-hidden p-4 sm:p-6">
         <DialogHeader><DialogTitle>Enviar {s.nome} pelo WhatsApp</DialogTitle></DialogHeader>
-        <div className="space-y-4">
-          {foto && <p className="rounded-lg border p-3 text-sm">A foto abaixo vai junto no celular, quando o celular permitir. No computador, clique em Enviar, a foto baixa sozinha, e anexe ela no WhatsApp antes de enviar.</p>}
-          {foto && <img src={foto} alt={`Foto de ${s.nome}`} className="aspect-video w-full rounded-xl object-cover object-top" />}
+        <div className="-mx-1 min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-1">
+          {foto && <p className="rounded-lg border p-3 text-sm">A foto vai junto no celular, quando o celular permitir. No computador, clique em Enviar, a foto baixa sozinha, e anexe ela no WhatsApp antes de enviar.</p>}
+          {foto && <img src={foto} alt={`Foto de ${s.nome}`} className="aspect-video max-h-40 w-full rounded-xl object-cover object-top" />}
           <p className="text-sm"><b>{s.nome}</b>{s.nicho ? ` · ${s.nicho}` : ""}</p>
           {foto && <Button type="button" variant="outline" className="w-full" onClick={async () => { try { await baixarFoto(foto, s.nome); toast.success("Foto baixada. Anexe no WhatsApp com a mensagem."); } catch { toast.error("Não foi possível baixar a foto"); } }}><Download />Baixar foto</Button>}
           <div><Label htmlFor={`wn-${s.id}`}>WhatsApp do cliente</Label><Input id={`wn-${s.id}`} className="mt-1 h-11" inputMode="tel" value={numero} onChange={(e) => setNumero(e.target.value)} placeholder="5511999999999" /></div>
           <div><Label htmlFor={`wt-${s.id}`}>Mensagem</Label><Textarea id={`wt-${s.id}`} rows={5} className="mt-1" value={texto} onChange={(e) => setTexto(e.target.value)} /></div>
         </div>
-        <DialogFooter>
-          <Button type="button" disabled={!ok} onClick={enviar} className="bg-wa text-primary-foreground hover:bg-wa/90">Enviar</Button>
+        <DialogFooter className="shrink-0 flex-row gap-2 border-t pt-3">
+          <Button type="button" variant="outline" className="flex-1" onClick={() => setAberto(false)}>Fechar</Button>
+          <Button type="button" disabled={!ok} onClick={enviar} className="flex-1 bg-wa text-primary-foreground hover:bg-wa/90">Enviar</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
