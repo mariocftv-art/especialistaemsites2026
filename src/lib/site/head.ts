@@ -19,7 +19,8 @@ export const SCRIPT_TEMA = `(function(){var d=document.documentElement,t;try{t=l
 export function headDoSite(b: SiteBundle & { origem: string }, chaveTema: string) {
   const s = b.site;
   const m = getModelo(s.modelo_visual);
-  const titulo = `${s.nome} — ${s.frase_marca || s.slogan || s.nicho}`;
+  const sub = s.frase_marca || (s.slogan && s.slogan.length <= 60 ? s.slogan : null) || s.nicho;
+  const titulo = `${s.nome} — ${sub}`.slice(0, 70);
   const desc = (s.slogan || s.descricao || `${s.nicho} ${s.nome}`).slice(0, 160);
   const hero = s.og_image_url || b.fotos.find((f) => f.tipo === "hero")?.url;
   const imagem = hero ? (img(hero).startsWith("http") ? img(hero) : `${b.origem}${img(hero)}`) : null;
