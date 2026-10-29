@@ -148,6 +148,13 @@
       "when": 1793131175647,
       "tag": "0020_rosa_fotos_produtos_e_categorias_csv",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1793313446465,
+      "tag": "0021_forma_venda_produtos",
+      "breakpoints": true
     }
   ]
 }
