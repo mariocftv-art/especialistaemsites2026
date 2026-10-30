@@ -43,7 +43,7 @@ export function Promocoes({ siteId, produtos }: { siteId: string; produtos: Prod
     setSalvando(true);
     const { error } = await supabase.from("promocoes").insert({ site_id: siteId, produto_nome: escolhido.nome, preco_promo: v, mensagem: msg.trim(), inicio, fim, ativa: true });
     setSalvando(false);
-    if (error) return toast.error("Não foi possível salvar a promoção");
+    if (error) { toast.error("Não foi possível salvar a promoção"); return; }
     toast.success("Promoção salva"); setEscolhido(null); setBusca(""); setValor(""); carregar();
   };
   const alternar = async (pr: Promocao, ativa: boolean) => {
