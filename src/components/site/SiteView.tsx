@@ -1,9 +1,11 @@
+import { useMemo } from "react";
+import { aplicarPromocoes, hojeSP } from "@/lib/site/promocoes";
 import { useEffect, useState, type ReactNode } from "react";
 import { ShoppingBag, WifiOff } from "lucide-react";
 import { SiteProvider, useSite } from "./SiteContext";
 import { Cabecalho, Hero } from "./Topo";
 import { BannerInstalar, BarraApp } from "./App";
-import { Avaliacoes, Catalogo, CardapioSemana, ChamadaFinal, ComoFunciona, Destaques, Galeria, Localizacao, Perguntas, Rodape, Sobre } from "./Secoes";
+import { Avaliacoes, Catalogo, CarrosselPromocoes, CardapioSemana, ChamadaFinal, ComoFunciona, Destaques, Galeria, Localizacao, Perguntas, Rodape, Sobre } from "./Secoes";
 import { Checkout } from "./Checkout";
 import { Personalizador } from "./Personalizador";
 import { WhatsIcon } from "./ui";
@@ -116,6 +118,7 @@ export function Vitrine() {
       <main id="conteudo">
         <Hero />
         <div className="mt-6"><Destaques /></div>
+        <CarrosselPromocoes />
         <Catalogo />
         <CardapioSemana />
         <ComoFunciona />
@@ -132,7 +135,8 @@ export function Vitrine() {
   );
 }
 
-export function SiteView({ bundle, preview, trio, demo, children }: { bundle: SiteBundle; preview?: boolean; trio?: Trio; demo?: boolean; children?: ReactNode }) {
+export function SiteView({ bundle: bruto, preview, trio, demo, children }: { bundle: SiteBundle; preview?: boolean; trio?: Trio; demo?: boolean; children?: ReactNode }) {
+  const bundle = useMemo(() => (bruto.promocoes?.length ? { ...bruto, produtos: aplicarPromocoes(bruto.produtos, bruto.promocoes, hojeSP()) } : bruto), [bruto]);
   return (
     <SiteProvider bundle={bundle} preview={preview} trioOverride={trio} demo={demo}>
       <Raiz>{children ?? <Vitrine />}</Raiz>
