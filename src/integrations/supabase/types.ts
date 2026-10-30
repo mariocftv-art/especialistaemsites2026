@@ -392,6 +392,50 @@ export type Database = {
           },
         ]
       }
+      promocoes: {
+        Row: {
+          ativa: boolean
+          criado_em: string
+          fim: string
+          id: string
+          inicio: string
+          mensagem: string
+          preco_promo: number
+          produto_nome: string
+          site_id: string
+        }
+        Insert: {
+          ativa?: boolean
+          criado_em?: string
+          fim?: string
+          id?: string
+          inicio?: string
+          mensagem?: string
+          preco_promo: number
+          produto_nome: string
+          site_id: string
+        }
+        Update: {
+          ativa?: boolean
+          criado_em?: string
+          fim?: string
+          id?: string
+          inicio?: string
+          mensagem?: string
+          preco_promo?: number
+          produto_nome?: string
+          site_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "promocoes_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       secoes_texto: {
         Row: {
           chave: string
