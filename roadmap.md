@@ -79,3 +79,7 @@
 - [ ] Jornalzinho do Site
 - [ ] Cores: 29 paletas, abas Sol/Lua, cor de fundo, cor dos botões e mais campos
 - [ ] Botão "Editar site" / "Ver site" no /painel + "Voltar para o Especialista"
+- [x] Cores: 29 paletas, abas Sol/Lua, cor de fundo, botões, texto, cabeçalho, rodapé (prompt-11 parte 2)
+- [x] "Editar site" / "Ver site" no painel; agência abre /s/slug/admin com editor completo; "Voltar para o Especialista"
+- [ ] prompt-11 1.1 foto grande na lista de produtos; 1.2 categorias espaçadas; 1.3 Manual do usuário; 1.4 prévia do YouTube; 1.6 explicação da impressão; 1.7 login por funcionário + histórico de entrada
+- [ ] prompt-11 parte 4: 4 modelos de capa (degradê, duas fotos, foto cheia com logo, carrossel) com posição e zoom
