@@ -30,16 +30,18 @@ export async function enviarArquivo(original: File, pasta: string): Promise<stri
 export async function carregarBundle(id: string): Promise<SiteBundle> {
   const { data: site, error } = await supabase.from("sites").select("*").eq("id", id).single();
   if (error || !site) throw new Error("Site não encontrado");
-  const [p, a, f, q, t] = await Promise.all([
+  const [p, a, f, q, t, pr] = await Promise.all([
     buscarTodos((de, ate) => supabase.from("produtos").select("*").eq("site_id", id).order("ordem").order("id").range(de, ate)).then((data) => ({ data })),
     supabase.from("avaliacoes").select("*").eq("site_id", id),
     supabase.from("fotos").select("*").eq("site_id", id).order("ordem"),
     supabase.from("perguntas").select("*").eq("site_id", id).order("ordem"),
     supabase.from("secoes_texto").select("*").eq("site_id", id),
+    supabase.from("promocoes").select("*").eq("site_id", id).order("criado_em", { ascending: false }),
   ]);
   return {
     site, produtos: p.data ?? [], avaliacoes: a.data ?? [], fotos: f.data ?? [], perguntas: q.data ?? [],
     textos: Object.fromEntries((t.data ?? []).map((r) => [r.chave, r.valor])),
+    promocoes: (pr.data ?? []).map((x) => ({ ...x, preco_promo: Number(x.preco_promo) })),
   };
 }
 

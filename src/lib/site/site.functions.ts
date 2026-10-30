@@ -21,17 +21,19 @@ function origemReq() {
 }
 
 async function montar(sb: ReturnType<typeof clientePublico>, site: Database["public"]["Tables"]["sites"]["Row"], origem: string): Promise<Publico> {
-  const [p, a, f, q, t] = await Promise.all([
+  const [p, a, f, q, t, pr] = await Promise.all([
     buscarTodos((de, ate) => sb.from("produtos").select("*").eq("site_id", site.id).eq("ativo", true).order("ordem").order("id").range(de, ate)).then((data) => ({ data })),
     sb.from("avaliacoes").select("*").eq("site_id", site.id),
     sb.from("fotos").select("*").eq("site_id", site.id).order("ordem"),
     sb.from("perguntas").select("*").eq("site_id", site.id).order("ordem"),
     sb.from("secoes_texto").select("*").eq("site_id", site.id),
+    sb.from("promocoes").select("*").eq("site_id", site.id).order("criado_em", { ascending: false }),
   ]);
   return {
     origem, site,
     produtos: p.data ?? [], avaliacoes: a.data ?? [], fotos: f.data ?? [], perguntas: q.data ?? [],
     textos: Object.fromEntries((t.data ?? []).map((r) => [r.chave, r.valor])),
+    promocoes: (pr.data ?? []).map((x) => ({ ...x, preco_promo: Number(x.preco_promo) })),
   };
 }
 

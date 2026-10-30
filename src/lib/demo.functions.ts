@@ -69,12 +69,13 @@ export const getSiteDemo = createServerFn({ method: "GET" })
     if (!d?.ativa || !item) return null;
     const { data: site } = await sb.from("sites").select("*").eq("id", item.site_id).maybeSingle();
     if (!site || site.tipo_card === "externo") return null;
-    const [p, a, f, q, t] = await Promise.all([
+    const [p, a, f, q, t, pr] = await Promise.all([
       buscarTodos((de, ate) => sb.from("produtos").select("*").eq("site_id", site.id).eq("ativo", true).order("ordem").order("id").range(de, ate)).then((data) => ({ data })),
       sb.from("avaliacoes").select("*").eq("site_id", site.id),
       sb.from("fotos").select("*").eq("site_id", site.id).order("ordem"),
       sb.from("perguntas").select("*").eq("site_id", site.id).order("ordem"),
       sb.from("secoes_texto").select("*").eq("site_id", site.id),
+    sb.from("promocoes").select("*").eq("site_id", site.id).order("criado_em", { ascending: false }),
     ]);
     const limpo = {
       ...site, slug: `demo-${data.id.slice(0, 8)}`, dominio_cliente: null, url_externa: null, url_publicada: null,
@@ -85,6 +86,7 @@ export const getSiteDemo = createServerFn({ method: "GET" })
       nome: site.nome, whatsappAgencia: d.whatsapp, site: limpo,
       produtos: p.data ?? [], avaliacoes: a.data ?? [], fotos: f.data ?? [], perguntas: q.data ?? [],
       textos: Object.fromEntries((t.data ?? []).map((r) => [r.chave, r.valor])),
+    promocoes: (pr.data ?? []).map((x) => ({ ...x, preco_promo: Number(x.preco_promo) })),
     };
   });
 

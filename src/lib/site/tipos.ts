@@ -14,6 +14,8 @@ export interface SiteBundle {
   fotos: Foto[];
   perguntas: Pergunta[];
   textos: Record<string, string>;
+  /** Daily promotions (applied in memory, never stored on products). */
+  promocoes?: import("./promocoes").Promocao[];
   /** True when served at the root of the client's own domain. */
   naRaiz?: boolean;
 }
