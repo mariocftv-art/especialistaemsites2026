@@ -8,7 +8,7 @@ import { imprimirPedido, type PedidoImpressao } from "@/lib/imprimir";
 type Linha = { id: string; codigo: string; criado_em: string; tipo: string; cliente_nome: string; cliente_telefone: string; itens: PedidoImpressao["itens"]; total: string; extra: string[]; mensagem: string; atendido: boolean };
 
 const quando = (d: string) => new Date(d).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
-const paraImpressao = (p: Linha): PedidoImpressao => ({ codigo: p.codigo, ag: p.tipo === "agendamento", itens: p.itens, total: p.total, extra: p.extra, cliente: p.cliente_nome, telefone: p.cliente_telefone, quando: quando(p.criado_em) });
+const paraImpressao = (p: Linha): PedidoImpressao => ({ codigo: p.codigo, mensagem: p.mensagem, ag: p.tipo === "agendamento", itens: p.itens, total: p.total, extra: p.extra, cliente: p.cliente_nome, telefone: p.cliente_telefone, quando: quando(p.criado_em) });
 
 /** Orders of one site only (RLS: agency or that site's owner). New orders arrive live; auto-print when enabled. */
 export function Pedidos({ siteId, nomeSite, termica, auto }: { siteId: string; nomeSite: string; termica: boolean; auto: boolean }) {

@@ -63,3 +63,11 @@
 - [x] 61 produtos já gravados ganharam foto própria; Alho/Queijo/Presunto por kg; categorias do CSV
 - [ ] 4 itens que faltam + descrições (Observacao) — aguardando o arquivo lista_mercado_completa.csv
 - [ ] Teste do Confirmar no admin na tela — aguardando saber com qual conta da agência entrar
+
+## prompt-9 (admin completo) — aberto
+- [x] Impressão térmica igual ao WhatsApp, margem segura 80/58mm
+- [ ] Produto um por um no admin (adicionar/editar/mudar valor/tirar com confirmação)
+- [ ] Aba "Promoções do Dia" com período, mensagem, liga/desliga
+- [ ] Carrossel de promoções no site
+- [ ] QR Code de Divulgação com campo de endereço
+- [ ] Jornalzinho do Site (upload PDF/imagem, seção no site)
