@@ -157,7 +157,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
     <Moldura dono={dono} nome={s.nome}>
       <div className="sticky top-16 z-20 border-b bg-card/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-2 px-4 py-2">
-          {!dono && <Button asChild size="sm" variant="ghost"><Link to="/painel" search={{ aba: "meus" }}><ChevronLeft />Voltar</Link></Button>}
+          {!dono && <Button asChild size="sm" variant="ghost"><Link to="/painel" search={{ aba: "meus" }}><ChevronLeft />Voltar para o Especialista</Link></Button>}
           <span className="hidden text-sm text-muted-foreground sm:inline">{sujo ? "Alterações não salvas" : "Tudo salvo"}</span>
           {ia && <p role="status" className="flex items-center gap-2 text-sm"><Loader2 className="animate-spin" size={16} />{ia}</p>}
           <div className="ml-auto flex gap-2">

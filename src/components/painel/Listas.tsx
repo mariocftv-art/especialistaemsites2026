@@ -66,8 +66,9 @@ export function MeusSites() {
           <StatusBadge status={s.status} />
           <div className="flex flex-wrap gap-1">
             {s.eh_modelo && <Button asChild size="sm"><Link to="/painel/modelo/$id" params={{ id: s.id }}><Wand2 />Usar este modelo para um cliente</Link></Button>}
-            <Button asChild size="sm" variant="outline"><Link to="/painel/site/$id" params={{ id: s.id }}><Pencil />Editar</Link></Button>
-            <Button asChild size="sm" variant="outline"><a href={`/s/${s.slug}`} target="_blank" rel="noreferrer"><Eye />Ver</a></Button>
+            {s.tipo_card === "externo" ? <Button asChild size="sm"><Link to="/painel/site/$id" params={{ id: s.id }}><Pencil />Editar site</Link></Button>
+              : <Button asChild size="sm"><a href={`/s/${s.slug}/admin`}><Pencil />Editar site</a></Button>}
+            <Button asChild size="sm" variant="outline"><a href={`/s/${s.slug}`} target="_blank" rel="noreferrer"><Eye />Ver site</a></Button>
             <Button size="sm" variant="outline" onClick={() => duplicar(s.id)}><CopyPlus />Duplicar</Button>
             {s.status !== "fechado" && <Button size="sm" variant="outline" onClick={() => pronto(s.id)}><CheckCircle2 />Marcar como pronto</Button>}
             <AlertDialog>

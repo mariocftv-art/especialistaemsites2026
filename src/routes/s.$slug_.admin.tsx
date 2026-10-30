@@ -12,7 +12,9 @@ export const Route = createFileRoute("/s/$slug_/admin")({
     await exigirConfirmacao(location.href);
     const { data: site } = await supabase.from("sites").select("id").eq("slug", params.slug).maybeSingle();
     const { data: pode } = site ? await supabase.rpc("pode_editar_site", { _site_id: site.id }) : { data: false };
-    return { siteId: pode && site ? site.id : null };
+    const { data: u } = await supabase.auth.getUser();
+    const { data: agencia } = u.user ? await supabase.rpc("has_role", { _user_id: u.user.id, _role: "admin" }) : { data: false };
+    return { siteId: pode && site ? site.id : null, agencia: !!agencia };
   },
   head: () => ({
     meta: [
@@ -27,7 +29,7 @@ export const Route = createFileRoute("/s/$slug_/admin")({
 });
 
 function PainelDono() {
-  const { siteId } = Route.useRouteContext();
+  const { siteId, agencia } = Route.useRouteContext();
   if (!siteId) {
     return (
       <main className="grid min-h-screen place-items-center p-6 text-center">
@@ -39,5 +41,5 @@ function PainelDono() {
       </main>
     );
   }
-  return <EditorSite id={siteId} dono />;
+  return <EditorSite id={siteId} dono={!agencia} />;
 }
