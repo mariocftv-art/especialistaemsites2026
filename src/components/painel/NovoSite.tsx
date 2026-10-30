@@ -38,6 +38,9 @@ const schema = z.object({
   telegram: z.string().trim().max(80).optional(),
   facebook: z.string().trim().max(200).optional(),
   endereco: z.string().trim().max(300).optional(),
+  telefone_fixo: z.string().trim().max(30).optional(),
+  slogan: z.string().trim().max(160).optional(),
+  descricao: z.string().trim().max(2000).optional(),
   entrega: z.boolean(), retirada: z.boolean(),
 });
 type F = z.infer<typeof schema>;
@@ -59,6 +62,7 @@ export function NovoSite() {
   const enviar = (f: File) => enviarArquivo(f, pasta).catch((e) => { toast.error(e.message); throw e; });
   const [prints, setPrints] = useState<Arquivo[]>([]);
   const [logo, setLogo] = useState<Arquivo[]>([]);
+  const [capa, setCapa] = useState<Arquivo[]>([]);
   const [cartao, setCartao] = useState<Arquivo[]>([]);
   const [seguirCartao, setSeguirCartao] = useState(false);
   const [categoria, setCategoria] = useState("Todos");
@@ -134,16 +138,19 @@ export function NovoSite() {
         id: pasta, slug, nome: d.nome, nicho: d.nicho, tipo: d.tipo, status: "previa", mostrar_personalizador: true,
         link_maps: d.link_maps, whatsapp: (d.whatsapp ?? "").replace(/\D/g, ""), instagram: d.instagram, telegram: d.telegram, facebook: d.facebook,
         endereco: d.endereco, horarios, entrega: d.entrega, retirada: d.retirada, formas_pagamento: pags,
-        slogan: extra.slogan ?? "", frase_marca: extra.frase_marca ?? "", descricao: extra.descricao ?? extra.sobre ?? "",
+        slogan: d.slogan || extra.slogan || "", frase_marca: extra.frase_marca ?? "", descricao: d.descricao || extra.descricao || extra.sobre || "",
+        telefone_fixo: d.telefone_fixo || null,
         nota_google: extra.nota_google ?? 5, total_avaliacoes: extra.total_avaliacoes ?? 0,
         modelo_visual: modelo, tema_padrao: m.tema, cor_principal: cores.c1, cor_destaque: cores.c3, cor_fundo_escuro: cores.c2,
         prefixo_pedido: iniciais(d.nome), logo_url: logo[0]?.ref ?? null,
       });
       if (error) throw new Error("Não foi possível criar o site.");
+      // Capa: a foto escolhida em "Capa" vem primeiro; sem ela, as fotos da empresa indicadas.
       const heroIdx = extra.fotos_hero?.length ? extra.fotos_hero : [0, 1];
+      const heroFotos = capa.length ? capa : heroIdx.filter((i) => fotos[i]).map((i) => fotos[i]);
       const sobreIdx = extra.foto_sobre ?? (fotos.length > 2 ? 2 : 0);
       const fotoRows = [
-        ...heroIdx.filter((i) => fotos[i]).map((i, k) => ({ site_id: pasta, tipo: "hero", url: fotos[i].ref, url_original: fotos[i].original ?? null, ordem: k })),
+        ...heroFotos.map((f, k) => ({ site_id: pasta, tipo: "hero", url: f.ref, url_original: f.original ?? null, ordem: k })),
         ...(fotos[sobreIdx] ? [{ site_id: pasta, tipo: "sobre", url: fotos[sobreIdx].ref, url_original: fotos[sobreIdx].original ?? null, ordem: 0 }] : []),
         ...fotos.slice(0, 6).map((f, k) => ({ site_id: pasta, tipo: "galeria", url: f.ref, url_original: f.original ?? null, ordem: k })),
         ...prints.map((p, k) => ({ site_id: pasta, tipo: "print_maps", url: p.ref, ordem: k })),
@@ -151,7 +158,7 @@ export function NovoSite() {
       const prods = (extra.produtos ?? []).map((p, i) => ({ site_id: pasta, categoria: p.categoria || "Cardápio", nome: p.nome, descricao: p.descricao ?? "", preco: p.preco ?? 0, a_partir_de: !!p.a_partir_de, foto_url: fotosProd[i]?.ref ?? null, ordem: i }));
       const extrasProdFotos = fotosProd.slice(prods.length).map((f, i) => ({ site_id: pasta, categoria: tipo === "agendamento" ? "Serviços" : "Cardápio", nome: `Item ${prods.length + i + 1}`, preco: 0, foto_url: f.ref, ordem: prods.length + i, ativo: false }));
       const textos: Record<string, string> = {
-        sobre: extra.sobre ?? "",
+        sobre: extra.sobre || d.descricao || "",
         diferenciais: (extra.diferenciais ?? []).map((x) => `${x.titulo}|${x.texto}`).join("\n"),
         ...(extra.titulos?.catalogo ? { titulo_catalogo: extra.titulos.catalogo } : {}),
         ...(extra.titulos?.sub_catalogo ? { sub_catalogo: extra.titulos.sub_catalogo } : {}),
@@ -160,13 +167,15 @@ export function NovoSite() {
         ...(extra.titulos?.final ? { titulo_final: extra.titulos.final } : {}),
         ...(extra.titulos?.texto_final ? { texto_final: extra.titulos.texto_final } : {}),
       };
-      await Promise.all([
+      const linhasTexto = Object.entries(textos).filter(([, v]) => v).map(([chave, valor]) => ({ site_id: pasta, chave, valor }));
+      const res = await Promise.all([
         fotoRows.length ? supabase.from("fotos").insert(fotoRows) : null,
         prods.length + extrasProdFotos.length ? supabase.from("produtos").insert([...prods, ...extrasProdFotos]) : null,
         extra.avaliacoes?.length ? supabase.from("avaliacoes").insert(extra.avaliacoes.slice(0, 3).map((a) => ({ site_id: pasta, texto: a.texto, autor: a.autor, quando: a.quando || "há 2 semanas", estrelas: a.estrelas ?? 5 }))) : null,
         extra.perguntas?.length ? supabase.from("perguntas").insert(extra.perguntas.map((q, i) => ({ site_id: pasta, pergunta: q.pergunta, resposta: q.resposta, ordem: i }))) : null,
-        supabase.from("secoes_texto").insert(Object.entries(textos).filter(([, v]) => v).map(([chave, valor]) => ({ site_id: pasta, chave, valor }))),
+        linhasTexto.length ? supabase.from("secoes_texto").insert(linhasTexto) : null,
       ]);
+      if (res.some((r) => r?.error)) toast.error("Site criado, mas parte das fotos ou textos não foi salva. Confira no editor.");
       const em = loginEmail.trim().toLowerCase();
       if (em) {
         try {
@@ -193,6 +202,8 @@ export function NovoSite() {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div><Label htmlFor="nome">Nome da empresa*</Label><Input id="nome" className="mt-1 h-11" {...register("nome")} />{errors.nome && <p role="alert" className="mt-1 text-sm text-destructive">{errors.nome.message}</p>}</div>
             <div><Label htmlFor="nicho">Nicho</Label><Input id="nicho" list="nichos" className="mt-1 h-11" {...register("nicho")} /><datalist id="nichos">{NICHOS.map((n) => <option key={n} value={n} />)}</datalist></div>
+            <div className="sm:col-span-2">{campo("slogan", "Frase de destaque (aparece na capa)")}</div>
+            <div className="sm:col-span-2"><Label htmlFor="descricao">Descrição do negócio</Label><textarea id="descricao" rows={4} className="mt-1 w-full rounded-md border bg-background p-3 text-sm" {...register("descricao")} /></div>
           </div>
           <fieldset className="mt-4">
             <legend className="text-sm font-medium">2. Tipo de site</legend>
@@ -208,13 +219,14 @@ export function NovoSite() {
 
         <section className="space-y-5 rounded-2xl border bg-card p-6">
           <h2 className="font-display text-xl font-bold">3. Imagens</h2>
-          <Uploader label="Prints do Google Maps" itens={prints} onChange={setPrints} enviar={enviar} dica="Página da empresa, avaliações, cardápio e fotos." />
+          <Uploader label="Logo" itens={logo} onChange={setLogo} multiplo={false} enviar={enviar} />
+          <Uploader label="Capa do site" itens={capa} onChange={setCapa} enviar={enviar} dica="Foto grande do topo do site. Pode enviar mais de uma para passar em sequência." />
+          <Uploader label="Fotos da empresa" itens={fotos} onChange={setFotos} enviar={enviar} dica="Aparecem na galeria do site. Sem capa, a primeira vai para o topo." />
+          <Uploader label="Prints do Google Maps (só para a IA ler)" itens={prints} onChange={setPrints} enviar={enviar} dica="Não aparecem no site. Use para a IA ler dados, avaliações e cardápio." />
           <div className="rounded-xl border-2 border-dashed border-accent/50 p-4">
             <Uploader label="Cartão de visita do cliente" itens={cartao} onChange={setCartao} enviar={enviar} dica="Frente e verso. A IA lê os dados do cartão." />
             <label className="mt-3 flex items-center gap-3 text-sm font-medium"><Switch checked={seguirCartao} onCheckedChange={setSeguirCartao} /><CreditCard size={16} />Fazer o site conforme o cartão (mesmas cores e estilo)</label>
           </div>
-          <Uploader label="Logo" itens={logo} onChange={setLogo} multiplo={false} enviar={enviar} />
-          <Uploader label="Fotos da empresa" itens={fotos} onChange={setFotos} enviar={enviar} dica="A primeira vai para o topo." />
           <Uploader label="Fotos dos produtos" itens={fotosProd} onChange={setFotosProd} enviar={enviar} dica="Na mesma ordem dos produtos." />
         </section>
 
@@ -222,6 +234,7 @@ export function NovoSite() {
           <h2 className="font-display text-xl font-bold">4. Contatos e funcionamento</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {campo("whatsapp", "WhatsApp (com DDD)", "5511999999999")}
+            {campo("telefone_fixo", "Telefone fixo (opcional)", "(11) 2000-0000")}
             {campo("instagram", "Instagram", "@empresa")}
             {campo("telegram", "Telegram (opcional)")}
             {campo("facebook", "Facebook (opcional)")}
