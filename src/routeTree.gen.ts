@@ -20,7 +20,6 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as DemonstracaoIdRouteImport } from './routes/demonstracao_.$id'
 import { Route as PainelIndexRouteImport } from './routes/painel.index'
 import { Route as SSlugRouteImport } from './routes/s.$slug'
-import { Route as TestePreviaSlugRouteImport } from './routes/teste-previa.$slug'
 import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
 import { Route as SSlugEncomendaRouteImport } from './routes/s.$slug.encomenda'
 import { Route as SSlugAdminRouteImport } from './routes/s.$slug_.admin'
@@ -85,11 +84,6 @@ const SSlugRoute = SSlugRouteImport.update({
   path: '/s/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TestePreviaSlugRoute = TestePreviaSlugRouteImport.update({
-  id: '/teste-previa/$slug',
-  path: '/teste-previa/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SSlugIndexRoute = SSlugIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -148,7 +142,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
   '/s/$slug': typeof SSlugRouteWithChildren
-  '/teste-previa/$slug': typeof TestePreviaSlugRoute
   '/painel/': typeof PainelIndexRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/s/$slug/admin': typeof SSlugAdminRoute
@@ -169,7 +162,6 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
-  '/teste-previa/$slug': typeof TestePreviaSlugRoute
   '/painel': typeof PainelIndexRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/s/$slug/admin': typeof SSlugAdminRoute
@@ -193,7 +185,6 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/demonstracao_/$id': typeof DemonstracaoIdRoute
   '/s/$slug': typeof SSlugRouteWithChildren
-  '/teste-previa/$slug': typeof TestePreviaSlugRoute
   '/painel/': typeof PainelIndexRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/s/$slug_/admin': typeof SSlugAdminRoute
@@ -217,7 +208,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/demonstracao/$id'
     | '/s/$slug'
-    | '/teste-previa/$slug'
     | '/painel/'
     | '/s/$slug/encomenda'
     | '/s/$slug/admin'
@@ -238,7 +228,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin'
     | '/demonstracao/$id'
-    | '/teste-previa/$slug'
     | '/painel'
     | '/s/$slug/encomenda'
     | '/s/$slug/admin'
@@ -261,7 +250,6 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/demonstracao_/$id'
     | '/s/$slug'
-    | '/teste-previa/$slug'
     | '/painel/'
     | '/s/$slug/encomenda'
     | '/s/$slug_/admin'
@@ -284,7 +272,6 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   DemonstracaoIdRoute: typeof DemonstracaoIdRoute
   SSlugRoute: typeof SSlugRouteWithChildren
-  TestePreviaSlugRoute: typeof TestePreviaSlugRoute
   PainelIndexRoute: typeof PainelIndexRoute
   SSlugAdminRoute: typeof SSlugAdminRoute
   SSlugPainelRoute: typeof SSlugPainelRoute
@@ -370,13 +357,6 @@ declare module '@tanstack/react-router' {
       path: '/s/$slug'
       fullPath: '/s/$slug'
       preLoaderRoute: typeof SSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/teste-previa/$slug': {
-      id: '/teste-previa/$slug'
-      path: '/teste-previa/$slug'
-      fullPath: '/teste-previa/$slug'
-      preLoaderRoute: typeof TestePreviaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/s/$slug/': {
@@ -482,7 +462,6 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   DemonstracaoIdRoute: DemonstracaoIdRoute,
   SSlugRoute: SSlugRouteWithChildren,
-  TestePreviaSlugRoute: TestePreviaSlugRoute,
   PainelIndexRoute: PainelIndexRoute,
   SSlugAdminRoute: SSlugAdminRoute,
   SSlugPainelRoute: SSlugPainelRoute,
