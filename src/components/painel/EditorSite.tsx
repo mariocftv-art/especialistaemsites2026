@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone, ChevronLeft } from "lucide-react";
+import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone, ChevronLeft, Maximize2, X } from "lucide-react";
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
 import { Pedidos } from "@/components/painel/Pedidos";
@@ -58,6 +58,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const [salvando, setSalvando] = useState(false);
   const [sujo, setSujo] = useState(false);
   const [disp, setDisp] = useState<"desk" | "mob">("desk");
+  const [cheia, setCheia] = useState(false);
   const [ia, setIa] = useState<string | null>(null);
   const [arrastando, setArrastando] = useState<number | null>(null);
   const [buscaProd, setBuscaProd] = useState("");
