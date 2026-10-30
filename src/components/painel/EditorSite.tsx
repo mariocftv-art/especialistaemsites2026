@@ -1,3 +1,4 @@
+import { PreviaFrame } from "./PreviaFrame";
 import { limparTextosProfissao, pacote, profissaoDe } from "@/lib/site/profissao";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
@@ -174,7 +175,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
           </div>
         </div>
       </div>
-      <div className="mx-auto grid max-w-[1600px] gap-6 px-4 py-6 xl:grid-cols-[minmax(0,820px)_1fr]">
+      <div className="mx-auto grid max-w-[1600px] gap-6 px-4 py-6 xl:grid-cols-[minmax(720px,1fr)_minmax(0,480px)] 2xl:grid-cols-[minmax(760px,1fr)_minmax(0,620px)]">
         <div className="pb-10 md:grid md:grid-cols-[210px_minmax(0,1fr)] md:gap-4">
           <nav aria-label="Administrador do site" className="mb-4 md:mb-0">
             <p className="mb-2 px-2 text-xs font-bold text-muted-foreground">Administrador</p>
