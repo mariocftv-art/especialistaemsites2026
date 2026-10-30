@@ -100,7 +100,7 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride, 
     bundle, carrinho, setQtd: demo ? () => {} : setQtd, limpar, calc,
     trio: trioOverride ?? trioVisitante ?? trioOriginal, setTrio, trioOriginal,
     checkoutAberto: demo ? false : checkoutAberto, abrirCheckout: demo ? () => {} : abrir, verProdutos: demo ? () => {} : verProdutos, avisoProdutos, preview, demo, alvo,
-    rotuloPedido: site.tipo === "agendamento" && site.status === "fechado" ? "Agendar" : alvo.encomenda && !(site.tipo === "agendamento") ? pacote(site).botaoFechado : pacote(site).botao,
+    rotuloPedido: bundle.textos?.botao_pedido?.trim() ? bundle.textos.botao_pedido.trim() : site.tipo === "agendamento" && site.status === "fechado" ? "Agendar" : alvo.encomenda && !(site.tipo === "agendamento") ? pacote(site).botaoFechado : pacote(site).botao,
   };
   return <SiteCtx.Provider value={value}>{children}</SiteCtx.Provider>;
 }

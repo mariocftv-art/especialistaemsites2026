@@ -542,7 +542,9 @@ export function Sobre() {
 
 export function Galeria() {
   const { bundle } = useSite();
-  const todas = bundle.fotos.filter((f) => f.tipo === "galeria");
+  // Galeria + prints do Google Maps enviados no admin, sem repetir a mesma foto.
+  const vistos = new Set<string>();
+  const todas = bundle.fotos.filter((f) => f.tipo === "galeria").concat(bundle.fotos.filter((f) => f.tipo === "print_maps")).filter((f) => !vistos.has(f.url) && !!vistos.add(f.url));
   const fotos = todas.length >= 6 ? todas.slice(0, 6) : todas.length >= 4 ? todas.slice(0, 4) : todas;
   const n = fotos.length;
   const grade = n === 1 ? "grid-cols-1 auto-rows-[260px] md:auto-rows-[440px]" : n === 2 ? "grid-cols-1 sm:grid-cols-2 auto-rows-[240px] md:auto-rows-[360px]" : n === 3 ? "grid-cols-2 md:grid-cols-3 auto-rows-[160px] md:auto-rows-[220px]" : "grid-cols-2 md:grid-cols-4 auto-rows-[160px] md:auto-rows-[220px]";

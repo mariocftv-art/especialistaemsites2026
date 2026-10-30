@@ -45,7 +45,7 @@ const SECOES: [string, string, boolean][] = [
   ["titulo_como", "Título Como funciona", false], ["titulo_sobre", "Título Sobre", false], ["sobre", "Texto Sobre", true],
   
   ["titulo_galeria", "Título Galeria", false], ["titulo_local", "Título Localização", false],
-  ["titulo_faq", "Título Perguntas", false], ["titulo_final", "Título da chamada final", false], ["texto_final", "Texto da chamada final", true],
+  ["titulo_faq", "Título Perguntas", false], ["botao_pedido", "Texto do botão principal (vazio = padrão da profissão)", false], ["titulo_final", "Título da chamada final", false], ["texto_final", "Texto da chamada final", true],
 ];
 
 function Bloco({ titulo, children }: { titulo: string; children: ReactNode }) {
