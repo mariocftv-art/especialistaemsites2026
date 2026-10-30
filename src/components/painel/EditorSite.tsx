@@ -75,7 +75,15 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const listaEditor = { total: filtradosProd.length, itens: filtradosProd.slice(0, limiteProd) };
 
   const s = b.site;
+  // Mantém a tela no mesmo lugar depois de cada troca (modelo, capa, cor, salvar): o dono não volta ao topo.
+  const segurarRolagem = () => {
+    if (typeof window === "undefined") return;
+    const y = window.scrollY; const fim = performance.now() + 900;
+    const volta = () => { if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior }); if (performance.now() < fim) requestAnimationFrame(volta); };
+    requestAnimationFrame(volta);
+  };
   const set = (patch: Partial<Site>) => {
+    segurarRolagem();
     // Trocar a profissão troca tudo: textos da profissão anterior saem e o tipo segue o pacote novo.
     if (patch.nicho !== undefined && s.status !== "fechado" && profissaoDe(patch.nicho, s.nome) !== profissaoDe(s.nicho, s.nome)) {
       const pk = pacote({ ...s, ...patch });
@@ -90,10 +98,11 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const enviar = (f: File) => enviarArquivo(f, s.id);
 
   const salvar = async () => {
+    segurarRolagem();
     setSalvando(true);
     try { await salvarBundle({ ...b, site: { ...s, slug: slugify(s.slug) || s.slug } }); setSujo(false); setPrecoSalvo(new Map(b.produtos.map((p) => [p.id, Number(p.preco)]))); toast.success("Alterações salvas"); }
     catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao salvar"); }
-    finally { setSalvando(false); }
+    finally { setSalvando(false); segurarRolagem(); }
   };
 
   const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length, unidade: null, preco_promocional: null, data_produto: null, mostrar_data: false, subcategoria: null, forma_venda: null, peso_unidade_g: null });
@@ -211,27 +220,33 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             )}
 
             {aba === "aparencia" && (<>
-              <Bloco titulo="Cores">
-                <div className="site rounded-xl p-4" style={{ minHeight: 0 }}>
-                  <FerramentasCores trio={trio} original={{ c1: m.c1, c2: m.c2, c3: m.c3 }} onChange={(t) => set({ cor_principal: t.c1, cor_destaque: t.c3, cor_fundo_escuro: t.c2 })} />
-                </div>
-                <CoresAvancadas valor={(s.cores_extra ?? {}) as CoresExtra} onChange={(v) => set({ cores_extra: v })} />
-              </Bloco>
-              <Bloco titulo="Modelo visual">
+              <Bloco titulo="1. Modelo visual">
+                <p className="text-sm text-muted-foreground">Clique para trocar e comparar na prévia. A cor do modelo já vem junto.</p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {MODELOS.map((x) => (
-                    <button key={x.id} type="button" aria-pressed={s.modelo_visual === x.id} onClick={() => set({ modelo_visual: x.id, fonte_titulo: null, fonte_texto: null })} className={`overflow-hidden rounded-lg border-2 text-xs font-semibold ${s.modelo_visual === x.id ? "border-accent" : ""}`}>
+                    <button key={x.id} type="button" aria-pressed={s.modelo_visual === x.id} onMouseDown={(e) => e.preventDefault()} onClick={() => set({ modelo_visual: x.id, fonte_titulo: null, fonte_texto: null, cor_principal: x.c1, cor_destaque: x.c3, cor_fundo_escuro: x.c2 })} className={`overflow-hidden rounded-lg border-2 text-xs font-semibold ${s.modelo_visual === x.id ? "border-accent" : ""}`}>
                       <div className="flex h-6"><span className="flex-1" style={{ background: x.c1 }} /><span className="flex-1" style={{ background: x.c3 }} /><span className="flex-1" style={{ background: x.c2 }} /></div>
                       <p className="p-1.5">{x.nome}</p>
                     </button>
                   ))}
                 </div>
+              </Bloco>
+              <Bloco titulo="2. Capa">
+                <div><Label>Estilo da imagem da capa</Label><p className="text-xs text-muted-foreground">A foto sempre aparece inteira, sem corte, em qualquer estilo.</p><div className="mt-1 flex flex-wrap gap-2">{([[null, "Do modelo"], ["degrade", "Degradê"], ["cartao", "Cartão foto"], ["cheia", "Foto cheia"], ["arredondado", "Arredondado com sombra"], ["dourada", "Moldura dourada"], ["imersiva", "Foto grande em degradê"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.estilo_capa ?? null) === v ? "default" : "outline"} onClick={() => set({ estilo_capa: v })}>{l}</Button>)}</div></div>
+                <div><Label>Imagem da capa</Label><Uploader label="" enviar={enviar} itens={fotosDo("hero")} onChange={(a) => setFotosDo("hero", a)} /></div>
+              </Bloco>
+              <Bloco titulo="3. Cores do site">
+                <div className="site rounded-xl p-4" style={{ minHeight: 0 }}>
+                  <FerramentasCores trio={trio} original={{ c1: m.c1, c2: m.c2, c3: m.c3 }} onChange={(t) => set({ cor_principal: t.c1, cor_destaque: t.c3, cor_fundo_escuro: t.c2 })} />
+                </div>
+              </Bloco>
+              <Bloco titulo="4. Cores do botão e das outras coisas">
+                <CoresAvancadas valor={(s.cores_extra ?? {}) as CoresExtra} onChange={(v) => set({ cores_extra: v })} />
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div><Label htmlFor="ft">Fonte dos títulos</Label><Input id="ft" className="mt-1" placeholder={m.titulo} value={s.fonte_titulo ?? ""} onChange={(e) => set({ fonte_titulo: e.target.value || null })} /></div>
                   <div><Label htmlFor="fx">Fonte do texto</Label><Input id="fx" className="mt-1" placeholder={m.texto} value={s.fonte_texto ?? ""} onChange={(e) => set({ fonte_texto: e.target.value || null })} /></div>
                 </div>
                 <div><Label>Tema padrão</Label><div className="mt-1 flex gap-2">{(["claro", "escuro"] as const).map((t) => <Button key={t} size="sm" type="button" variant={s.tema_padrao === t ? "default" : "outline"} onClick={() => set({ tema_padrao: t })}>{t === "claro" ? "Claro" : "Escuro"}</Button>)}</div></div>
-                <div><Label>Estilo da imagem da capa</Label><div className="mt-1 flex flex-wrap gap-2">{([[null, "Do modelo"], ["degrade", "Degradê"], ["cartao", "Cartão foto"], ["cheia", "Foto cheia"], ["arredondado", "Arredondado com sombra"], ["dourada", "Moldura dourada"], ["imersiva", "Foto grande em degradê"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.estilo_capa ?? null) === v ? "default" : "outline"} onClick={() => set({ estilo_capa: v })}>{l}</Button>)}</div></div>
               </Bloco>
             </>)}
 
