@@ -39,12 +39,13 @@ const P: Record<ProfissaoId, Pacote> = {
     botao: "Fazer encomenda", botaoFechado: "Encomendar para o próximo dia de abertura", destaque: "Feito à mão", comida: false,
     historia: "Doces feitos à mão, com ingredientes escolhidos com carinho.",
   },
+  // Mercado mantém exatamente os textos atuais (Rosa de Saron não pode mudar sem o dono pedir).
   mercado: {
-    id: "mercado", nome: "Mercado e mercearia", tipo: "pedido", menu: "Produtos", catalogo: "Nossos produtos",
+    id: "mercado", nome: "Mercado e mercearia", tipo: "pedido", menu: "Cardápio", catalogo: "Nossos produtos",
     subCatalogo: "Escolha os produtos e monte sua lista.",
-    passos: [["Escolha os produtos", "Toque no + dos produtos que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "A lista chega pronta para a gente separar."]],
-    tituloFinal: "Faça sua compra", textoFinal: "Monte sua lista e mande pelo WhatsApp.",
-    botao: "Fazer pedido", botaoFechado: "Pedido para o próximo dia de abertura", destaque: "Produtos selecionados", comida: false,
+    passos: [["Escolha seus itens", "Toque no + dos produtos que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "O pedido chega pronto para a gente confirmar."]],
+    tituloFinal: "Bateu a fome?", textoFinal: "Monte seu pedido e mande pelo WhatsApp. Sai quentinho.",
+    botao: "Pedido para hoje", botaoFechado: "Pedido para o próximo dia de abertura", destaque: "Feito com cuidado", comida: false,
     historia: "Um mercado do bairro, com atendimento de perto.",
   },
   pet: {
@@ -83,7 +84,7 @@ const P: Record<ProfissaoId, Pacote> = {
     id: "servico", nome: "Serviços", tipo: "agendamento", menu: "Serviços", catalogo: "Nossos serviços",
     subCatalogo: "Escolha o que você precisa e agende pelo WhatsApp.",
     passos: [["Escolha o serviço", "Veja os serviços e selecione o que quer fazer."], ["Escolha dia e horário", "Diga quando fica melhor para você."], ["Envie pelo WhatsApp", "A gente confirma o seu horário."]],
-    tituloFinal: "Bora agendar?", textoFinal: "Escolha o serviço e mande pelo WhatsApp.",
+    tituloFinal: "Bora agendar?", textoFinal: "Escolha o serviço e mande pelo WhatsApp. A gente confirma rapidinho.",
     botao: "Agendar", botaoFechado: "Agendar", destaque: "Atendimento com hora marcada", comida: false,
     historia: "Atendimento de perto, feito com cuidado.",
   },
@@ -118,7 +119,9 @@ export function profissaoDe(nicho: string | null | undefined, nome = "", tipo?: 
   return tipo === "agendamento" ? "servico" : "loja";
 }
 
-export function pacote(s: { nicho?: string | null; nome?: string | null; tipo?: string | null }): Pacote {
+export function pacote(s: { nicho?: string | null; nome?: string | null; tipo?: string | null; status?: string | null }): Pacote {
+  // Cliente fechado fica exatamente como foi entregue.
+  if (s.status === "fechado") return s.tipo === "agendamento" ? P.servico : P.comida;
   return P[profissaoDe(s.nicho, s.nome ?? "", s.tipo)];
 }
 

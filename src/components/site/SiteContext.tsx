@@ -1,3 +1,4 @@
+import { pacote } from "@/lib/site/profissao";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { SiteBundle } from "@/lib/site/tipos";
 import { calcular, disponivelHoje, type Carrinho } from "@/lib/site/pedido";
@@ -99,7 +100,7 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride, 
     bundle, carrinho, setQtd: demo ? () => {} : setQtd, limpar, calc,
     trio: trioOverride ?? trioVisitante ?? trioOriginal, setTrio, trioOriginal,
     checkoutAberto: demo ? false : checkoutAberto, abrirCheckout: demo ? () => {} : abrir, verProdutos: demo ? () => {} : verProdutos, avisoProdutos, preview, demo, alvo,
-    rotuloPedido: site.tipo === "agendamento" ? "Agendar" : alvo.encomenda ? "Pedido para o próximo dia de abertura" : "Pedido para hoje",
+    rotuloPedido: site.tipo === "agendamento" && site.status === "fechado" ? "Agendar" : alvo.encomenda && !(site.tipo === "agendamento") ? pacote(site).botaoFechado : pacote(site).botao,
   };
   return <SiteCtx.Provider value={value}>{children}</SiteCtx.Provider>;
 }
