@@ -1,3 +1,4 @@
+import { limparTextosProfissao, pacote, profissaoDe } from "@/lib/site/profissao";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useConfig } from "./Configuracoes";
 import { PasswordInput } from "@/components/auth/PasswordInput";

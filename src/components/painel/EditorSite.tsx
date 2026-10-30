@@ -72,7 +72,14 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const listaEditor = { total: filtradosProd.length, itens: filtradosProd.slice(0, limiteProd) };
 
   const s = b.site;
-  const set = (patch: Partial<Site>) => { setB({ ...b, site: { ...s, ...patch } }); setSujo(true); };
+  const set = (patch: Partial<Site>) => {
+    // Trocar a profissão troca tudo: textos da profissão anterior saem e o tipo segue o pacote novo.
+    if (patch.nicho !== undefined && s.status !== "fechado" && profissaoDe(patch.nicho, s.nome) !== profissaoDe(s.nicho, s.nome)) {
+      const pk = pacote({ ...s, ...patch });
+      setB({ ...b, site: { ...s, ...patch, tipo: pk.tipo }, textos: limparTextosProfissao(b.textos) }); setSujo(true); return;
+    }
+    setB({ ...b, site: { ...s, ...patch } }); setSujo(true);
+  };
   const setProdutos = (produtos: Produto[]) => { setB({ ...b, produtos }); setSujo(true); };
   const setTexto = (k: string, v: string) => { setB({ ...b, textos: { ...b.textos, [k]: v } }); setSujo(true); };
   const trio: Trio = { c1: s.cor_principal ?? "#C0261E", c2: s.cor_fundo_escuro ?? "#2B1110", c3: s.cor_destaque ?? "#F0B429" };
