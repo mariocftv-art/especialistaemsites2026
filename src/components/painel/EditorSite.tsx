@@ -6,6 +6,7 @@ import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartph
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
 import { Pedidos } from "@/components/painel/Pedidos";
+import { Promocoes } from "@/components/painel/Promocoes";
 import { gerarDemos } from "@/lib/site/demoProdutos";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
 import { conferirNoBanco } from "@/lib/importacao";
@@ -59,10 +60,11 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const [buscaProd, setBuscaProd] = useState("");
   const [limiteProd, setLimiteProd] = useState(30);
   const [aba, setAba] = useState("visao");
+  const [precoSalvo, setPrecoSalvo] = useState<Map<string, number>>(new Map());
   const reescrever = useServerFn(reescreverTexto);
   const melhorar = useServerFn(melhorarFoto);
 
-  useEffect(() => { carregarBundle(id).then(setB).catch(() => toast.error("Não foi possível carregar o site")); }, [id]);
+  useEffect(() => { carregarBundle(id).then((x) => { setB(x); setPrecoSalvo(new Map(x.produtos.map((p) => [p.id, Number(p.preco)]))); }).catch(() => toast.error("Não foi possível carregar o site")); }, [id]);
   if (!b) return <Moldura dono={dono}><p className="p-8 text-muted-foreground">Carregando…</p></Moldura>;
   const termoProd = buscaProd.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const filtradosProd = b.produtos.map((p, i) => [p, i] as const).filter(([p]) => !termoProd || `${p.nome} ${p.categoria} ${p.subcategoria ?? ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(termoProd));
@@ -78,7 +80,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
   const salvar = async () => {
     setSalvando(true);
-    try { await salvarBundle({ ...b, site: { ...s, slug: slugify(s.slug) || s.slug } }); setSujo(false); toast.success("Alterações salvas"); }
+    try { await salvarBundle({ ...b, site: { ...s, slug: slugify(s.slug) || s.slug } }); setSujo(false); setPrecoSalvo(new Map(b.produtos.map((p) => [p.id, Number(p.preco)]))); toast.success("Alterações salvas"); }
     catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao salvar"); }
     finally { setSalvando(false); }
   };
@@ -137,7 +139,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const categorias = categoriasComEstrutura(b.produtos, estrutura).filter(Boolean);
   const GRUPOS: [string, [string, string][]][] = [
     ["Site", [["visao", "Visão geral"], ["aparencia", "Aparência"], ["capa", "Textos da capa"], ["imagens", "Imagens"]]],
-    ["Produtos", [["produtos", "Produtos e Importar CSV"], ["categorias", "Categorias e subcategorias"]]],
+    ["Produtos", [["produtos", "Produtos e Importar CSV"], ["categorias", "Categorias e subcategorias"], ["promocoes", "Promoções do Dia"]]],
     ["Conteúdo", [["colecoes", "Coleções e regras de pedido"], ["sabores", "Sabores e recheios"], ["diferenciais", "Diferenciais"], ["instagram", "Instagram"], ["depoimentos", "Depoimentos"]]],
     ["Pedidos", [["pedidos", "Pedidos"], ["impressao", "Impressão térmica"]]],
     ["Empresa", [["empresa", "Informações da empresa"], ["whatsapp", "WhatsApp"], ["agradecimento", "Mensagem de agradecimento"], ["assinatura", "Rodapé e copyright"]]],
@@ -246,6 +248,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
               <label className="flex items-center gap-3 rounded-xl border p-3 text-sm"><Switch checked={s.mostrar_datas} onCheckedChange={(v) => set({ mostrar_datas: v })} />Mostrar data do produto no site (só nos produtos que têm data e "Mostrar data" ligado)</label>
               <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e): ProdutoExistente[] => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} siteId={s.id} onDepois={async () => setB(await carregarBundle(s.id))} />
+              <Button type="button" variant="outline" onClick={() => { setBuscaProd(""); setProdutos([novoProduto(), ...b.produtos]); toast.info("Produto novo no topo da lista. Preencha e clique em Salvar alterações."); }}><Plus />Adicionar produto</Button>
               {b.produtos.length > 30 && (
                 <div className="flex flex-wrap items-center gap-2 rounded-xl border p-3">
                   <Input aria-label="Buscar produto no editor" placeholder="Buscar produto pelo nome, pasta ou subpasta" className="min-w-0 flex-1" value={buscaProd} onChange={(e) => { setBuscaProd(e.target.value); setLimiteProd(30); }} />
@@ -265,7 +268,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                       <Input aria-label="Subcategoria" placeholder="Subcategoria (opcional)" list={`subs-${i}`} value={p.subcategoria ?? ""} onChange={(e) => upd(i, { subcategoria: e.target.value || null })} />
                       <datalist id={`subs-${i}`}>{subcategoriasComEstrutura(b.produtos, estrutura, p.categoria).map((x) => <option key={x} value={x} />)}</datalist>
                       <Textarea aria-label="Descrição" rows={2} className="sm:col-span-2" value={p.descricao ?? ""} onChange={(e) => upd(i, { descricao: e.target.value })} />
-                      <Input aria-label="Preço" type="number" step="0.01" value={p.preco} onChange={(e) => upd(i, { preco: Number(e.target.value) })} />
+                      <div><Input aria-label="Preço" type="number" step="0.01" value={p.preco} onChange={(e) => upd(i, { preco: Number(e.target.value) })} />{precoSalvo.has(p.id) && precoSalvo.get(p.id) !== Number(p.preco) && <p className="mt-1 text-xs">Preço antigo: <s>{precoSalvo.get(p.id)!.toFixed(2).replace(".", ",")}</s> → novo: <b>{Number(p.preco).toFixed(2).replace(".", ",")}</b></p>}</div>
                       <Input aria-label="Preço promocional" type="number" step="0.01" placeholder="Preço promocional (opcional)" value={p.preco_promocional ?? ""} onChange={(e) => upd(i, { preco_promocional: e.target.value === "" ? null : Number(e.target.value) })} />
                       <select aria-label="Unidade" className="h-10 rounded-md border bg-background px-3 text-sm" value={p.unidade ?? ""} onChange={(e) => upd(i, { unidade: e.target.value || null })}>
                         <option value="">Unidade (não mostrar)</option>{UNIDADES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -283,15 +286,16 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                         <label className="flex items-center gap-2"><Switch checked={p.ativo} onCheckedChange={(v) => upd(i, { ativo: v })} />Ativo</label>
                       </div>
                     </div>
-                    <Button type="button" size="icon" variant="ghost" aria-label={`Excluir ${p.nome}`} onClick={() => setProdutos(b.produtos.filter((_, k) => k !== i))}><Trash2 /></Button>
+                    <Button type="button" size="icon" variant="ghost" aria-label={`Excluir ${p.nome}`} onClick={() => { if (confirm(`Tirar o produto "${p.nome}" da loja? Ele só sai de vez quando você clicar em Salvar alterações.`)) setProdutos(b.produtos.filter((_, k) => k !== i)); }}><Trash2 /></Button>
                   </div>
                 </div>
               ))}
               {listaEditor.total > listaEditor.itens.length && <Button type="button" variant="outline" className="w-full" onClick={() => setLimiteProd(limiteProd + 50)}>Mostrar mais produtos ({listaEditor.total - listaEditor.itens.length})</Button>}
               <datalist id="categorias-site">{categorias.map((c) => <option key={c} value={c} />)}</datalist>
-              <Button type="button" variant="outline" onClick={() => setProdutos([...b.produtos, novoProduto()])}><Plus />Adicionar produto</Button>
+              
             </div>)}
 
+            {aba === "promocoes" && <Promocoes siteId={s.id} produtos={b.produtos} />}
             {aba === "categorias" && (
               <Bloco titulo="Categorias e subcategorias">
                 <label className="block space-y-1 text-sm"><span className="font-semibold">Lista fixa de categorias da loja</span>

@@ -1,5 +1,6 @@
 import { imagemDemo } from "@/lib/site/demoImagens";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { hojeSP, promocoesAtivas } from "@/lib/site/promocoes";
 import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Search, Users, Gauge, BadgeCheck } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Estrelas, Quantidade, Secao, Titulo3D, WhatsIcon } from "./ui";
@@ -144,6 +145,50 @@ function EscolhaVenda({ p, valor, onChange, disabled }: { p: Produto; valor: num
 function DiasChip({ p }: { p: Produto }) {
   if (!p.dias?.length) return null;
   return <p className="mt-1 text-xs font-semibold text-c1">{p.dias.map((d) => DIAS_CURTOS[d]).join(" · ")}</p>;
+}
+
+/** Daily promotions carousel: after the hero, before the catalog. Hidden when nothing is live. */
+export function CarrosselPromocoes() {
+  const { bundle } = useSite();
+  const itens = useMemo(() => promocoesAtivas(bundle.produtos, bundle.promocoes ?? [], hojeSP()), [bundle]);
+  const [i, setI] = useState(0);
+  const [modal, setModal] = useState<Produto | null>(null);
+  const [pausa, setPausa] = useState(false);
+  const n = itens.length;
+  useEffect(() => { if (n < 2 || pausa) return; const t = setInterval(() => setI((x) => (x + 1) % n), 5000); return () => clearInterval(t); }, [n, pausa]);
+  if (!n) return null;
+  const atual = itens[Math.min(i, n - 1)];
+  const p = atual.produto;
+  const real = Number(p.preco);
+  const promo = Number(atual.promo.preco_promo);
+  return (
+    <section aria-label="Promoções do dia" className="mx-auto mt-8 w-full max-w-6xl px-4" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)}>
+      <h2 className="font-title mb-3 text-2xl font-bold">Promoções do dia</h2>
+      <div className="relative overflow-hidden rounded-[var(--r)] bg-c1 text-on-c1 shadow-xl">
+        <button type="button" onClick={() => setModal(p)} className="grid w-full items-center gap-4 p-4 text-left sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-8 sm:p-8" aria-label={`${p.nome}: de ${brl(real)} por ${brl(promo)}`}>
+          <div className="aspect-square w-full overflow-hidden rounded-2xl bg-white">
+            {p.foto_url ? <img src={img(p.foto_url)} alt={p.nome} className="h-full w-full object-contain p-2" /> : <div className="grid h-full place-items-center p-4 text-center text-sm font-semibold text-black/60">{p.nome}</div>}
+          </div>
+          <div className="min-w-0 space-y-2 pb-6 sm:pb-0">
+            {atual.promo.mensagem && <p className="inline-block rounded-full bg-c3 px-3 py-1 text-sm font-bold text-on-c3">{atual.promo.mensagem}</p>}
+            <p className="font-title break-words text-2xl font-bold sm:text-4xl">{p.nome}</p>
+            {p.categoria && <p className="text-sm opacity-80">{p.categoria}{p.subcategoria ? ` · ${p.subcategoria}` : ""}</p>}
+            <p className="text-base line-through opacity-75">De {brl(real)}{sufixoUnidade(p)}</p>
+            <p className="text-4xl font-extrabold sm:text-5xl">Por {brl(promo)}<span className="text-base font-semibold">{sufixoUnidade(p)}</span></p>
+            <span className="sbtn sbtn-c3 mt-2 inline-flex">Ver produto</span>
+          </div>
+        </button>
+        {n > 1 && (<>
+          <button type="button" aria-label="Promoção anterior" onClick={() => setI((i - 1 + n) % n)} className="icon-btn absolute left-2 top-1/3 sm:top-1/2">‹</button>
+          <button type="button" aria-label="Próxima promoção" onClick={() => setI((i + 1) % n)} className="icon-btn absolute right-2 top-1/3 sm:top-1/2">›</button>
+          <div className="absolute inset-x-0 bottom-2 flex justify-center gap-2">
+            {itens.map((o, k) => <button key={o.promo.id} type="button" aria-label={`Ver promoção ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} className={`h-2.5 rounded-full bg-c3 transition-all ${k === i ? "w-6" : "w-2.5 opacity-50"}`} />)}
+          </div>
+        </>)}
+      </div>
+      {modal && <ModalProduto p={modal} onClose={() => setModal(null)} />}
+    </section>
+  );
 }
 
 function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
