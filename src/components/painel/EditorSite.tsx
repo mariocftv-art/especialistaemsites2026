@@ -1,9 +1,10 @@
+import { PreviaFrame } from "./PreviaFrame";
 import { limparTextosProfissao, pacote, profissaoDe } from "@/lib/site/profissao";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone, ChevronLeft } from "lucide-react";
+import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartphone, ChevronLeft, Maximize2, X } from "lucide-react";
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
 import { Pedidos } from "@/components/painel/Pedidos";
@@ -45,7 +46,7 @@ const SECOES: [string, string, boolean][] = [
   ["titulo_como", "Título Como funciona", false], ["titulo_sobre", "Título Sobre", false], ["sobre", "Texto Sobre", true],
   
   ["titulo_galeria", "Título Galeria", false], ["titulo_local", "Título Localização", false],
-  ["titulo_faq", "Título Perguntas", false], ["titulo_final", "Título da chamada final", false], ["texto_final", "Texto da chamada final", true],
+  ["titulo_faq", "Título Perguntas", false], ["botao_pedido", "Texto do botão principal (vazio = padrão da profissão)", false], ["titulo_final", "Título da chamada final", false], ["texto_final", "Texto da chamada final", true],
 ];
 
 function Bloco({ titulo, children }: { titulo: string; children: ReactNode }) {
@@ -57,6 +58,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const [salvando, setSalvando] = useState(false);
   const [sujo, setSujo] = useState(false);
   const [disp, setDisp] = useState<"desk" | "mob">("desk");
+  const [cheia, setCheia] = useState(false);
   const [ia, setIa] = useState<string | null>(null);
   const [arrastando, setArrastando] = useState<number | null>(null);
   const [buscaProd, setBuscaProd] = useState("");
@@ -174,7 +176,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
           </div>
         </div>
       </div>
-      <div className="mx-auto grid max-w-[1600px] gap-6 px-4 py-6 xl:grid-cols-[minmax(0,820px)_1fr]">
+      <div className="mx-auto grid max-w-[1600px] gap-6 px-4 py-6 xl:grid-cols-[minmax(720px,1fr)_minmax(0,480px)] 2xl:grid-cols-[minmax(760px,1fr)_minmax(0,620px)]">
         <div className="pb-10 md:grid md:grid-cols-[210px_minmax(0,1fr)] md:gap-4">
           <nav aria-label="Administrador do site" className="mb-4 md:mb-0">
             <p className="mb-2 px-2 text-xs font-bold text-muted-foreground">Administrador</p>
@@ -527,21 +529,40 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
           </div>
         </div>
 
-        <div className="hidden xl:block">
+        <div className="hidden min-w-0 xl:block">
           <div className="sticky top-32">
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-2 flex items-center justify-between gap-2">
               <p className="text-sm font-semibold text-muted-foreground">Visualização ao vivo</p>
-              <div className="flex gap-1">
+              <div className="flex items-center gap-1">
                 <Button size="icon" variant={disp === "desk" ? "default" : "ghost"} aria-label="Computador" onClick={() => setDisp("desk")}><Monitor /></Button>
                 <Button size="icon" variant={disp === "mob" ? "default" : "ghost"} aria-label="Celular" onClick={() => setDisp("mob")}><Smartphone /></Button>
+                <Button size="sm" variant="outline" onClick={() => setCheia(true)}><Maximize2 />Abrir em tela cheia</Button>
               </div>
             </div>
-            <div className={`relative mx-auto h-[calc(100vh-8rem)] overflow-y-auto overflow-x-hidden rounded-2xl border shadow-xl [transform:translateZ(0)] ${disp === "mob" ? "max-w-[400px]" : ""}`}>
-              <SiteView bundle={{ ...b, produtos: b.produtos.filter((p) => p.ativo) }} preview trio={trio} />
+            <div className={`mx-auto h-[calc(100vh-11rem)] overflow-hidden rounded-2xl border bg-background shadow-xl ${disp === "mob" ? "max-w-[390px]" : ""}`}>
+              <PreviaFrame key={disp} largura={disp === "mob" ? 390 : 1280}>
+                <SiteView bundle={{ ...b, produtos: b.produtos.filter((p) => p.ativo) }} preview trio={trio} />
+              </PreviaFrame>
             </div>
           </div>
         </div>
       </div>
+      {cheia && (
+        <div role="dialog" aria-modal="true" aria-label="Site em tela cheia" className="fixed inset-0 z-[100] flex flex-col bg-background">
+          <div className="flex items-center justify-between gap-2 border-b p-2">
+            <div className="flex gap-1">
+              <Button size="sm" variant={disp === "desk" ? "default" : "ghost"} onClick={() => setDisp("desk")}><Monitor />Computador</Button>
+              <Button size="sm" variant={disp === "mob" ? "default" : "ghost"} onClick={() => setDisp("mob")}><Smartphone />Celular</Button>
+            </div>
+            <Button size="sm" variant="outline" onClick={() => setCheia(false)}><X />Fechar tela cheia</Button>
+          </div>
+          <div className={`mx-auto min-h-0 w-full flex-1 ${disp === "mob" ? "max-w-[390px] border-x" : ""}`}>
+            <PreviaFrame key={`cheia-${disp}`} largura={disp === "mob" ? 390 : 1280}>
+              <SiteView bundle={{ ...b, produtos: b.produtos.filter((p) => p.ativo) }} preview trio={trio} />
+            </PreviaFrame>
+          </div>
+        </div>
+      )}
 
     </Moldura>
   );

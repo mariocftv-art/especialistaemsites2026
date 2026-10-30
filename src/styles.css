@@ -402,3 +402,6 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
 .site.x-bt .sbtn:not(.sbtn-wa):not(.sbtn-outline) { --on: var(--x-bt); }
 .site.x-cab header.glass { background: var(--x-cab); --s-text: var(--x-cab-t); color: var(--x-cab-t); }
 .site.x-rod footer { background: var(--x-rod); --s-text: var(--x-rod-t); --s-soft: color-mix(in oklab, var(--x-rod-t) 75%, var(--x-rod)); color: var(--x-rod-t); }
+
+/* Títulos grandes nunca quebram no meio da palavra (nome em palavras inteiras). */
+.t3d, .t3d > span { overflow-wrap: normal; word-break: normal; hyphens: none; }
