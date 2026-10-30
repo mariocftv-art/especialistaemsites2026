@@ -216,7 +216,7 @@ function FotoTilt({ src, alt, className = "", prioridade }: { src: string; alt: 
   };
   return (
     <div className={`tilt overflow-hidden rounded-[var(--r)] shadow-2xl ring-1 ring-s-line ${className}`} onMouseMove={onMove} onMouseLeave={(e) => (e.currentTarget.style.transform = "")}>
-      <img src={src} alt={alt} className="h-full w-full object-cover" loading={prioridade ? "eager" : "lazy"} fetchPriority={prioridade ? "high" : "auto"} decoding="async" />
+      <img src={src} alt={alt} className="h-full w-full bg-s-surface object-contain" loading={prioridade ? "eager" : "lazy"} fetchPriority={prioridade ? "high" : "auto"} decoding="async" />
     </div>
   );
 }
@@ -269,36 +269,29 @@ export function Hero() {
   const alt = (i: number) => fotos[i]?.legenda || s.nome;
 
   const capa = s.estilo_capa;
+  // Regra da capa inteira (todos os sites): a foto nunca é cortada, mascarada nem coberta.
+  const fotoInteira = (extra = "") => (
+    <div className={`capa-moldura capa-${capa ?? "modelo"} overflow-hidden ${extra}`}>
+      <img src={f(0)} alt={alt(0)} className="mx-auto block h-auto max-h-[82vh] w-auto max-w-full object-contain" fetchPriority="high" loading="eager" decoding="async" />
+    </div>
+  );
   const desktop = (() => {
-  if (capa === "imersiva" && fotos[0]) {
+  if ((capa === "imersiva" || capa === "cheia" || (!capa && m.topo === "fundo")) && fotos[0]) {
     return (
-      <div className="relative min-h-[92vh] overflow-hidden">
-        <img src={f(0)} alt={alt(0)} className="capa-imersiva absolute inset-y-0 right-0 h-full w-[62%] object-cover object-center" fetchPriority="high" decoding="async" />
-        <div className="relative mx-auto flex min-h-[92vh] max-w-6xl items-center px-4 pb-16 pt-28">
-          <div className="w-[46%]">{bloco()}</div>
+      <div className="px-4 pb-16 pt-28">
+        <div className="mx-auto max-w-6xl">
+          {fotoInteira("flex justify-center")}
+          <div className="mt-10">{bloco(true)}</div>
         </div>
       </div>
     );
   }
-  if (capa && capa !== "cheia" && fotos[0]) {
+  if (capa && fotos[0]) {
     return (
       <div className="px-4 pb-16 pt-28 md:pt-36">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
           {bloco()}
-          <div className={`capa-${capa} relative aspect-[4/5] overflow-hidden`}>
-            <img src={f(0)} alt={alt(0)} className="h-full w-full object-cover" fetchPriority="high" decoding="async" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-  if ((m.topo === "fundo" || capa === "cheia") && fotos[0]) {
-    return (
-      <div className="relative flex min-h-[88vh] items-end overflow-hidden px-4 pb-16 pt-28">
-        <img src={f(0)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" decoding="async" />
-        <div className="hero-veu absolute inset-0" />
-        <div className="relative mx-auto w-full max-w-6xl">
-          <div className="hero-vidro max-w-2xl rounded-[var(--r)] p-6 md:p-10">{bloco(false, true)}</div>
+          {fotoInteira("flex justify-center")}
         </div>
       </div>
     );
@@ -320,9 +313,9 @@ export function Hero() {
   if (m.topo === "sobreposta") {
     return (
       <div className="relative px-4 pb-16 pt-28 md:pt-36">
-        <div className="mx-auto grid max-w-6xl items-center md:grid-cols-12">
-          <div className="relative z-10 md:col-span-7">{bloco()}</div>
-          {fotos[0] && <FotoTilt src={f(0)} alt={alt(0)} prioridade className="mt-10 aspect-[4/5] md:col-span-5 md:-ml-24 md:mt-0 md:rotate-2" />}
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12">
+          <div className="relative md:col-span-7">{bloco()}</div>
+          {fotos[0] && <FotoTilt src={f(0)} alt={alt(0)} prioridade className="mt-10 aspect-[4/5] md:col-span-5 md:mt-0 md:rotate-2" />}
         </div>
       </div>
     );
@@ -344,38 +337,19 @@ export function Hero() {
   const nota = Number(s.total_avaliacoes) > 0;
   return (
     <section id="topo" className="relative">
-      {capa === "imersiva" && fotos[0] ? (
-        <div className="relative px-4 pb-10 pt-16 md:hidden">
-          <img src={f(0)} alt={alt(0)} className="capa-imersiva-m -mx-4 block aspect-[1214/1295] w-[calc(100%+2rem)] max-w-none object-cover" fetchPriority="high" loading="eager" decoding="async" />
-          <div className="relative -mt-10 text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-s-surface px-3 py-1 text-xs font-semibold"><span className={`h-2 w-2 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}</span>
-            <div className="flex justify-center"><NomeHero claro={false} className="" /></div>
-            {texto && <p className="mt-2 text-base text-s-soft">{texto}</p>}
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag || pacote(s).tipo === "agendamento" ? "Agendar" : "Pedir"}</button>
-              {!demoSite && <a data-pedido className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>}
-            </div>
-          </div>
-        </div>
-      ) : (
-      <div className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-4 pb-[calc(150px+env(safe-area-inset-bottom))] pt-20 md:hidden">
-        {fotos[0] ? <img src={f(0)} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" loading="eager" decoding="async" sizes="100vw" />
-          : <div className="sem-foto absolute inset-0" />}
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--c2)_92%,#0a0a0e)_0%,color-mix(in_oklab,var(--c2)_70%,transparent)_45%,transparent_75%)]" />
-        <span className="absolute left-4 top-[calc(var(--admin-h,0px)+68px)] inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
-          <span className={`h-2 w-2 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}
-        </span>
-        <div className="relative">
-          <NomeHero claro className="text-[2.6rem] leading-[1.05] sm:text-6xl" />
-          {texto && <p className="mt-3 line-clamp-3 text-base text-white/90">{texto}</p>}
-          {nota && <p className="mt-2 text-sm font-semibold text-white/90"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
+      <div className="relative px-4 pb-10 pt-16 md:hidden">
+        {fotos[0] ? fotoInteira("-mx-4 flex justify-center") : <div className="sem-foto -mx-4 h-56" />}
+        <div className="relative mt-5 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-s-surface px-3 py-1 text-xs font-semibold"><span className={`h-2 w-2 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}</span>
+          <div className="flex justify-center"><NomeHero claro={false} className="mt-3 text-[2.4rem] leading-[1.05] sm:text-6xl" /></div>
+          {texto && <p className="mt-2 text-base text-s-soft">{texto}</p>}
+          {nota && <p className="mt-2 text-sm font-semibold"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag || pacote(s).tipo === "agendamento" ? "Agendar" : "Pedir"}</button>
             {!demoSite && <a data-pedido className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>}
           </div>
         </div>
       </div>
-      )}
       <div className="hidden md:block">{desktop}</div>
     </section>
   );
