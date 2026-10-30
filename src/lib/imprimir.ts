@@ -1,8 +1,28 @@
 import { brl } from "@/lib/site/tipos";
 
-export type PedidoImpressao = { codigo: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string; subcategoria?: string | null; qtdTxt?: string; subtotal?: number }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
+export type PedidoImpressao = { codigo: string; mensagem?: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string; subcategoria?: string | null; qtdTxt?: string; subtotal?: number }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+/** Same text as the WhatsApp message: *bold* becomes bold, everything else verbatim. */
+export function linhasMensagem(msg: string) {
+  return msg.split("\n").map((l) => esc(l).replace(/\*([^*\n]+)\*/g, "<b>$1</b>"));
+}
+
+/** Receipt identical to the WhatsApp message, with safe margins (80mm → 6mm each side, 58mm → 4mm). */
+export function cupomMensagemHtml(codigo: string, msg: string, mm: 58 | 80) {
+  const margem = mm === 58 ? 4 : 6;
+  const fonte = mm === 58 ? 10.5 : 12;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Pedido ${esc(codigo)}</title><style>
+@page{size:${mm}mm auto;margin:0}*{box-sizing:border-box}
+body{margin:0;padding:3mm ${margem}mm 4mm ${margem}mm;width:${mm}mm;font:${fonte}px/1.4 "Segoe UI","Noto Sans",Arial,"Noto Color Emoji","Segoe UI Emoji",sans-serif;color:#000;background:#fff}
+.l{margin:0;padding-left:1mm;min-height:1.4em;white-space:pre-wrap;overflow-wrap:normal;word-break:normal;overflow:hidden}
+.fim{margin-top:6px;text-align:center;font-size:${fonte - 1}px}
+</style></head><body>
+${linhasMensagem(msg).map((l) => `<p class="l">${l}</p>`).join("")}
+<p class="fim"><b>DOCUMENTO NÃO FISCAL</b></p>
+<script>window.onload=function(){setTimeout(function(){window.print()},150)}</script></body></html>`;
+}
 
 /** Non-fiscal receipt for 58mm / 80mm thermal printers. Only this order's data. */
 export function cupomHtml(nomeSite: string, p: PedidoImpressao, mm: 58 | 80) {
@@ -31,7 +51,7 @@ ${p.extra.map((x) => `<p>${esc(x)}</p>`).join("")}<div class="hr"></div>
 
 /** Opens the receipt in a new tab (must be called directly in a click). Falls back to a hidden frame. */
 export function imprimirPedido(nomeSite: string, p: PedidoImpressao, mm: 58 | 80, silencioso = false) {
-  const html = cupomHtml(nomeSite, p, mm);
+  const html = p.mensagem?.trim() ? cupomMensagemHtml(p.codigo, p.mensagem, mm) : cupomHtml(nomeSite, p, mm);
   const w = silencioso ? null : window.open("", "_blank");
   if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
   const f = document.createElement("iframe");
