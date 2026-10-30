@@ -202,6 +202,8 @@ export function NovoSite() {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div><Label htmlFor="nome">Nome da empresa*</Label><Input id="nome" className="mt-1 h-11" {...register("nome")} />{errors.nome && <p role="alert" className="mt-1 text-sm text-destructive">{errors.nome.message}</p>}</div>
             <div><Label htmlFor="nicho">Nicho</Label><Input id="nicho" list="nichos" className="mt-1 h-11" {...register("nicho")} /><datalist id="nichos">{NICHOS.map((n) => <option key={n} value={n} />)}</datalist></div>
+            <div className="sm:col-span-2">{campo("slogan", "Frase de destaque (aparece na capa)")}</div>
+            <div className="sm:col-span-2"><Label htmlFor="descricao">Descrição do negócio</Label><textarea id="descricao" rows={4} className="mt-1 w-full rounded-md border bg-background p-3 text-sm" {...register("descricao")} /></div>
           </div>
           <fieldset className="mt-4">
             <legend className="text-sm font-medium">2. Tipo de site</legend>
@@ -232,6 +234,7 @@ export function NovoSite() {
           <h2 className="font-display text-xl font-bold">4. Contatos e funcionamento</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {campo("whatsapp", "WhatsApp (com DDD)", "5511999999999")}
+            {campo("telefone_fixo", "Telefone fixo (opcional)", "(11) 2000-0000")}
             {campo("instagram", "Instagram", "@empresa")}
             {campo("telegram", "Telegram (opcional)")}
             {campo("facebook", "Facebook (opcional)")}
