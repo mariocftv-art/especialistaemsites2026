@@ -275,8 +275,19 @@ export function Hero() {
       <img src={f(0)} alt={alt(0)} className="mx-auto block h-auto max-h-[82vh] w-auto max-w-full object-contain" fetchPriority="high" loading="eager" decoding="async" />
     </div>
   );
+  // Degradê (igual à Rosa): foto inteira à direita, degradê escuro só do lado do texto.
+  const degrade = (capa === "degrade" || capa === "imersiva") && !!fotos[0];
   const desktop = (() => {
-  if ((capa === "imersiva" || capa === "cheia" || (!capa && m.topo === "fundo")) && fotos[0]) {
+  if (degrade) {
+    return (
+      <div className="capa-dg relative flex min-h-[640px] items-center overflow-hidden px-4 pb-16 pt-28 md:min-h-[86vh]">
+        <img src={f(0)} alt={alt(0)} className="absolute inset-y-0 right-0 h-full w-auto max-w-full object-contain object-right" fetchPriority="high" loading="eager" decoding="async" />
+        <div className="capa-dg-sombra absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-6xl">{bloco(false, true)}</div>
+      </div>
+    );
+  }
+  if ((capa === "cheia" || (!capa && m.topo === "fundo")) && fotos[0]) {
     return (
       <div className="px-4 pb-16 pt-28">
         <div className="mx-auto max-w-6xl">
@@ -338,10 +349,12 @@ export function Hero() {
   return (
     <section id="topo" className="relative">
       <div className="relative px-4 pb-10 pt-16 md:hidden">
-        {fotos[0] ? fotoInteira("-mx-4 flex justify-center") : <div className="sem-foto -mx-4 h-56" />}
-        <div className="relative mt-5 text-center">
+        {degrade ? (
+          <div className="capa-dg relative -mx-4 flex justify-center"><img src={f(0)} alt={alt(0)} className="block h-auto w-full object-contain" fetchPriority="high" loading="eager" decoding="async" /><div className="capa-dg-baixo absolute inset-x-0 bottom-0 h-1/2" aria-hidden="true" /></div>
+        ) : fotos[0] ? fotoInteira("-mx-4 flex justify-center") : <div className="sem-foto -mx-4 h-56" />}
+        <div className={`relative text-center ${degrade ? "capa-dg -mx-4 -mt-px px-4 pb-6 pt-1 text-white [--s-soft:rgb(255_255_255/.85)]" : "mt-5"}`}>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-s-surface px-3 py-1 text-xs font-semibold"><span className={`h-2 w-2 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}</span>
-          <div className="flex justify-center"><NomeHero claro={false} className="mt-3 text-[2.4rem] leading-[1.05] sm:text-6xl" /></div>
+          <div className="flex justify-center"><NomeHero claro={degrade} className="mt-3 text-[2.4rem] leading-[1.05] sm:text-6xl" /></div>
           {texto && <p className="mt-2 text-base text-s-soft">{texto}</p>}
           {nota && <p className="mt-2 text-sm font-semibold"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">

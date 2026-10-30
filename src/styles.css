@@ -405,3 +405,8 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
 /* Capa inteira: degradê é só brilho em volta, nunca máscara que corta a foto */
 .site .capa-degrade img { border-radius: var(--r); box-shadow: 0 0 60px 10px color-mix(in oklab, var(--c1) 30%, transparent); }
 .site .capa-moldura { background: transparent; }
+
+/* Degradê (padrão Rosa de Saron): fundo escuro, foto inteira à direita, sombra escura à esquerda clareando até a foto limpa. */
+.site .capa-dg { background: #0d0b0b; }
+.site .capa-dg-sombra { background: linear-gradient(90deg, rgb(8 6 6 / .97) 0%, rgb(8 6 6 / .9) 30%, rgb(8 6 6 / .55) 50%, rgb(8 6 6 / 0) 72%); }
+.site .capa-dg-baixo { background: linear-gradient(0deg, #0d0b0b 0%, rgb(13 11 11 / 0) 100%); }
