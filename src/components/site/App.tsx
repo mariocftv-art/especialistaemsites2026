@@ -1,3 +1,4 @@
+import { pacote } from "@/lib/site/profissao";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CalendarCheck, Download, Home, MapPin, MessageCircle, Share, ShoppingBag, SquarePlus, UtensilsCrossed, Wrench, X } from "lucide-react";
 import { useSite } from "./SiteContext";
@@ -11,7 +12,7 @@ export function BarraApp() {
   const ag = s.tipo === "agendamento";
   const abas = [
     { id: "topo", rotulo: "Início", I: Home },
-    { id: "catalogo", rotulo: ag ? "Serviços" : "Cardápio", I: ag ? Wrench : UtensilsCrossed },
+    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : UtensilsCrossed },
     { id: "localizacao", rotulo: "Local", I: MapPin },
     { id: "contato", rotulo: "Contato", I: MessageCircle },
   ];

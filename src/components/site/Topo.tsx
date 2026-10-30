@@ -1,3 +1,4 @@
+import { pacote } from "@/lib/site/profissao";
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Download, Menu, Moon, ShoppingBag, Sun, X, CalendarCheck, Share, SquarePlus } from "lucide-react";
@@ -143,7 +144,7 @@ export function Cabecalho() {
   }, []);
   useEffect(() => { document.documentElement.style.setProperty("--cab-h", oculto ? "0px" : "56px"); }, [oculto]);
   const links = [
-    ["#catalogo", ag ? "Serviços" : "Cardápio"], ["#como-funciona", "Como funciona"], ["#sobre", "Sobre"],
+    ["#catalogo", pacote(s).menu], ["#como-funciona", "Como funciona"], ["#sobre", "Sobre"],
     ["#avaliacoes", "Avaliações"], ["#localizacao", "Como chegar"],
   ].filter(([h]) => (h !== "#avaliacoes" || bundle.avaliacoes.length > 0) && (h !== "#localizacao" || !demo));
   return (

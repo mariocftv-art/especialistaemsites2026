@@ -1,3 +1,4 @@
+import { pacote } from "@/lib/site/profissao";
 import { imagemDemo } from "@/lib/site/demoImagens";
 import { useEffect, useMemo, useState } from "react";
 import { hojeSP, promocoesAtivas } from "@/lib/site/promocoes";
@@ -29,11 +30,11 @@ export function Destaques() {
     { i: Wrench, t: "Orçamento sem compromisso" },
     pag,
   ] : s.tipo === "agendamento" ? [
-    hor, { i: CalendarCheck, t: "Atendimento com hora marcada" }, { i: Sparkles, t: dif || "Feito com cuidado" }, pag,
+    hor, { i: CalendarCheck, t: "Atendimento com hora marcada" }, { i: Sparkles, t: dif || pacote(s).destaque }, pag,
   ] : [
     hor,
     { i: s.entrega ? Bike : Store, t: s.entrega && s.retirada ? "Entrega e retirada" : s.entrega ? "Entregamos até você" : "Retire no local" },
-    { i: Sparkles, t: dif || "Feito com cuidado" },
+    { i: Sparkles, t: dif || pacote(s).destaque },
     { i: CreditCard, t: pags.length ? pags.map((p) => p.replace("Cartão de ", "")).join(", ") : "Pagamento na hora" },
   ];
   return (
@@ -335,11 +336,12 @@ export function Catalogo() {
   const grupos = [1, 2, 3, 4, 5, 6, 0].filter((d) => d !== dia).map((d) => ({ d, itens: outros.filter((p) => p.dias?.includes(d)) })).filter((g) => g.itens.length);
   const grade = ag ? "grid gap-3 md:grid-cols-2 md:gap-4" : estrutura.length ? "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4" : "grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4";
   const lote = (itens: Produto[], chave: string) => <Lote key={`${catAtual}|${subSel}|${termo}|${chave}`} itens={itens} grade={grade} onOpen={setModal} />;
-  const tituloDia = alvo.encomenda ? `Pratos do próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
+  const pk = pacote(bundle.site);
+  const tituloDia = !pk.comida ? (alvo.encomenda ? `Para o próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Disponíveis hoje (${DIAS[dia].toLowerCase()})`) : alvo.encomenda ? `Pratos do próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
   return (
-    <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || (ag ? "Nossos serviços" : "Cardápio")} sub={bundle.textos.sub_catalogo || (ag ? "Escolha o que você precisa e agende pelo WhatsApp." : "Escolha seus pratos e monte o pedido em segundos.")}>
+    <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || pk.catalogo} sub={bundle.textos.sub_catalogo || pk.subCatalogo}>
       {avisoProdutos && calc.itens === 0 && <p role="status" className="mb-4 rounded-xl border-2 border-c1 bg-s-surface p-4 font-semibold">Escolha um produto para começar seu pedido. Toque no + para adicionar, depois finalize no carrinho.</p>}
-      {alvo.encomenda && !ag && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica para o próximo dia de abertura{alvo.dataTxt ? `, ${alvo.dataTxt}` : ""}.</p>}
+      {alvo.encomenda && !ag && pk.tipo === "pedido" && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica para o próximo dia de abertura{alvo.dataTxt ? `, ${alvo.dataTxt}` : ""}.</p>}
       {bundle.produtos.length > 1 && (
         <label className="relative mb-3 block md:mb-4">
           <span className="sr-only">Buscar produto pelo nome</span>
@@ -456,9 +458,7 @@ export function CardapioSemana() {
 export function ComoFunciona() {
   const { bundle } = useSite();
   const ag = bundle.site.tipo === "agendamento";
-  const passos = ag
-    ? [["Escolha o serviço", "Veja os serviços e selecione o que quer fazer."], ["Escolha dia e horário", "Diga quando fica melhor para você."], ["Envie pelo WhatsApp", "Confirmamos seu horário rapidinho."]]
-    : [["Escolha seus itens", /restaur|marmit|lanch|comida|pizz|bar\b|hamb|sushi|cozinha|aliment/i.test(bundle.site.nicho ?? "") ? "Toque no + dos pratos e bebidas que quiser." : "Toque no + dos produtos que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "O pedido chega pronto para a gente confirmar."]];
+  const passos = pacote(bundle.site).passos;
   return (
     <Secao id="como-funciona" titulo={bundle.textos.titulo_como || "Como funciona"}>
       <ol className="relative grid gap-4 md:grid-cols-3 md:gap-5">
@@ -727,8 +727,8 @@ export function ChamadaFinal() {
   return (
     <section id="contato" className="scroll-mt-28 px-4 py-12 md:py-16">
       <div className="mx-auto max-w-6xl overflow-hidden rounded-[calc(var(--r)*1.5)] bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_oklab,var(--c1)_80%,#fff),var(--c1)_45%,color-mix(in_oklab,var(--c1)_55%,var(--c2)))] p-8 text-center text-on-c1 shadow-2xl md:p-16">
-        <Titulo3D texto={bundle.textos.titulo_final || (ag ? "Bora agendar?" : "Bateu a fome?")} className="text-4xl md:text-6xl [&_.fill-c1>span]:text-[var(--on-c1)]" />
-        <p className="mx-auto mt-4 max-w-xl text-lg opacity-90">{bundle.textos.texto_final || (ag ? "Escolha o serviço e mande pelo WhatsApp. A gente confirma rapidinho." : "Monte seu pedido e mande pelo WhatsApp. Sai quentinho.")}</p>
+        <Titulo3D texto={bundle.textos.titulo_final || pacote(s).tituloFinal} className="text-4xl md:text-6xl [&_.fill-c1>span]:text-[var(--on-c1)]" />
+        <p className="mx-auto mt-4 max-w-xl text-lg opacity-90">{bundle.textos.texto_final || pacote(s).textoFinal}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button data-pedido className="sbtn sbtn-c3" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{rotuloPedido}</button>
           {!demoSite && <a data-pedido className="sbtn sbtn-wa" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá, ${s.nome}!`)}><WhatsIcon />WhatsApp</a>}

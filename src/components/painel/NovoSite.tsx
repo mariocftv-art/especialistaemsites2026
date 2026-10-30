@@ -1,3 +1,4 @@
+import { limparTextosProfissao, pacote, profissaoDe } from "@/lib/site/profissao";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useConfig } from "./Configuracoes";
 import { PasswordInput } from "@/components/auth/PasswordInput";
@@ -91,6 +92,9 @@ export function NovoSite() {
     resolver: zodResolver(schema), defaultValues: { nome: "", nicho: "", tipo: "pedido", entrega: true, retirada: true },
   });
   const tipo = watch("tipo");
+  const nichoAtual = watch("nicho");
+  // A profissão escolhida define o tipo do site (pet, mecânica, pintura = agendamento).
+  useEffect(() => { if (nichoAtual?.trim()) setValue("tipo", pacote({ nicho: nichoAtual }).tipo); }, [nichoAtual, setValue]);
 
   const rodarIA = async () => {
     if (!prints.length && !fotos.length && !cartao.length) { toast.error("Envie um print do Google Maps, o cartão do cliente ou fotos."); return; }
