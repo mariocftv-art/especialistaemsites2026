@@ -527,20 +527,40 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
           </div>
         </div>
 
-        <div className="hidden xl:block">
+        <div className="hidden min-w-0 xl:block">
           <div className="sticky top-32">
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-2 flex items-center justify-between gap-2">
               <p className="text-sm font-semibold text-muted-foreground">Visualização ao vivo</p>
-              <div className="flex gap-1">
+              <div className="flex items-center gap-1">
                 <Button size="icon" variant={disp === "desk" ? "default" : "ghost"} aria-label="Computador" onClick={() => setDisp("desk")}><Monitor /></Button>
                 <Button size="icon" variant={disp === "mob" ? "default" : "ghost"} aria-label="Celular" onClick={() => setDisp("mob")}><Smartphone /></Button>
+                <Button size="sm" variant="outline" onClick={() => setCheia(true)}><Maximize2 />Abrir em tela cheia</Button>
               </div>
             </div>
-            <div className={`relative mx-auto h-[calc(100vh-8rem)] overflow-y-auto overflow-x-hidden rounded-2xl border shadow-xl [transform:translateZ(0)] ${disp === "mob" ? "max-w-[400px]" : ""}`}>
-              <SiteView bundle={{ ...b, produtos: b.produtos.filter((p) => p.ativo) }} preview trio={trio} />
+            <div className={`mx-auto h-[calc(100vh-11rem)] overflow-hidden rounded-2xl border bg-background shadow-xl ${disp === "mob" ? "max-w-[390px]" : ""}`}>
+              <PreviaFrame key={disp} largura={disp === "mob" ? 390 : 1280}>
+                <SiteView bundle={{ ...b, produtos: b.produtos.filter((p) => p.ativo) }} preview trio={trio} />
+              </PreviaFrame>
             </div>
           </div>
         </div>
+      </div>
+      {cheia && (
+        <div role="dialog" aria-modal="true" aria-label="Site em tela cheia" className="fixed inset-0 z-[100] flex flex-col bg-background">
+          <div className="flex items-center justify-between gap-2 border-b p-2">
+            <div className="flex gap-1">
+              <Button size="sm" variant={disp === "desk" ? "default" : "ghost"} onClick={() => setDisp("desk")}><Monitor />Computador</Button>
+              <Button size="sm" variant={disp === "mob" ? "default" : "ghost"} onClick={() => setDisp("mob")}><Smartphone />Celular</Button>
+            </div>
+            <Button size="sm" variant="outline" onClick={() => setCheia(false)}><X />Fechar tela cheia</Button>
+          </div>
+          <div className={`mx-auto min-h-0 w-full flex-1 ${disp === "mob" ? "max-w-[390px] border-x" : ""}`}>
+            <PreviaFrame key={`cheia-${disp}`} largura={disp === "mob" ? 390 : 1280}>
+              <SiteView bundle={{ ...b, produtos: b.produtos.filter((p) => p.ativo) }} preview trio={trio} />
+            </PreviaFrame>
+          </div>
+        </div>
+      )}
       </div>
 
     </Moldura>

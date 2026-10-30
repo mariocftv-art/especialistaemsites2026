@@ -1,0 +1,46 @@
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+
+/** Mostra o site dentro de um iframe com a largura real do aparelho (390 ou 1280),
+ * para o site usar o layout certo, e reduz com escala para caber no espaço da prévia.
+ * O admin ao lado nunca é empurrado nem espremido. */
+export function PreviaFrame({ largura, children, altura = "100%" }: { largura: number; children: ReactNode; altura?: string }) {
+  const caixa = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [corpo, setCorpo] = useState<HTMLElement | null>(null);
+  const [escala, setEscala] = useState(1);
+  const [alt, setAlt] = useState(0);
+
+  useLayoutEffect(() => {
+    const el = caixa.current; if (!el) return;
+    const medir = () => { setEscala(Math.min(1, el.clientWidth / largura)); setAlt(el.clientHeight); };
+    medir();
+    const ro = new ResizeObserver(medir); ro.observe(el);
+    return () => ro.disconnect();
+  }, [largura]);
+
+  useEffect(() => {
+    const f = frame.current; if (!f) return;
+    const montar = () => {
+      const doc = f.contentDocument; if (!doc) return;
+      doc.head.innerHTML = "";
+      document.querySelectorAll('link[rel="stylesheet"], style').forEach((n) => doc.head.appendChild(n.cloneNode(true)));
+      const meta = doc.createElement("meta"); meta.name = "viewport"; meta.content = "width=device-width, initial-scale=1"; doc.head.appendChild(meta);
+      doc.documentElement.className = document.documentElement.className;
+      doc.body.style.margin = "0";
+      setCorpo(doc.body);
+    };
+    if (f.contentDocument?.readyState === "complete") montar();
+    f.addEventListener("load", montar);
+    return () => f.removeEventListener("load", montar);
+  }, []);
+
+  return (
+    <div ref={caixa} className="relative h-full w-full overflow-hidden" style={{ height: altura }}>
+      <iframe ref={frame} title="Visualização do site" srcDoc="<!doctype html><html><head></head><body></body></html>"
+        className="absolute left-1/2 top-0 origin-top border-0 bg-background"
+        style={{ width: largura, height: escala ? alt / escala : alt, transform: `translateX(-50%) scale(${escala})` }} />
+      {corpo && createPortal(children, corpo)}
+    </div>
+  );
+}
