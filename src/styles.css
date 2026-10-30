@@ -387,3 +387,18 @@ html[data-tema="escuro"] .site.fundo-neutro { --s-bg: #0a0a0a; --s-surface: #121
 .site .logo-titulo { filter: drop-shadow(0 6px 18px rgb(0 0 0 / .18)); }
 html .site.fundo-neutro main > section:nth-of-type(odd):not(#topo), html[data-tema] .site.fundo-neutro main > section:nth-of-type(odd):not(#topo) { background: var(--s-bg); }
 html .site.fundo-neutro main > section:nth-of-type(even), html[data-tema] .site.fundo-neutro main > section:nth-of-type(even) { background: var(--s-surface); }
+
+/* Per-site color overrides (sites.cores_extra). Text colors come from --x-*-t (auto contrast). */
+html:not([data-tema="escuro"]) .site.x-fc, html:not([data-tema="escuro"]) .site.fundo-neutro.x-fc {
+  --s-bg: var(--x-fc); --s-surface: color-mix(in oklab, var(--x-fc) 93%, var(--x-fc-t)); --s-card: color-mix(in oklab, var(--x-fc) 40%, #fff);
+  --s-text: var(--x-fc-t); --s-soft: color-mix(in oklab, var(--x-fc-t) 68%, var(--x-fc)); --s-line: color-mix(in oklab, var(--x-fc-t) 14%, var(--x-fc));
+}
+html[data-tema="escuro"] .site.x-fe, html[data-tema="escuro"] .site.fundo-neutro.x-fe {
+  --base-escura: var(--x-fe); --s-bg: var(--x-fe); --s-surface: color-mix(in oklab, var(--x-fe) 90%, #fff); --s-card: color-mix(in oklab, var(--x-fe) 84%, #fff);
+  --s-text: #ffffff; --s-soft: #c4c4c4; --s-line: rgb(255 255 255 / .12);
+}
+html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
+.site.x-btn .sbtn:not(.sbtn-wa):not(.sbtn-outline) { --b: var(--x-btn); --on: var(--x-btn-t); }
+.site.x-bt .sbtn:not(.sbtn-wa):not(.sbtn-outline) { --on: var(--x-bt); }
+.site.x-cab header.glass { background: var(--x-cab); --s-text: var(--x-cab-t); color: var(--x-cab-t); }
+.site.x-rod footer { background: var(--x-rod); --s-text: var(--x-rod-t); --s-soft: color-mix(in oklab, var(--x-rod-t) 75%, var(--x-rod)); color: var(--x-rod-t); }

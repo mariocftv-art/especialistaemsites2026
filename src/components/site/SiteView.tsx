@@ -8,7 +8,7 @@ import { Avaliacoes, Catalogo, CarrosselPromocoes, CardapioSemana, ChamadaFinal,
 import { Checkout } from "./Checkout";
 import { Personalizador } from "./Personalizador";
 import { WhatsIcon } from "./ui";
-import { cssVars, type Trio } from "@/lib/site/cores";
+import { cssVars, estiloExtra, type CoresExtra, type Trio } from "@/lib/site/cores";
 import { fontsHref, getModelo } from "@/lib/site/modelos";
 import { brl, waLink, type SiteBundle } from "@/lib/site/tipos";
 import { getSitePublico } from "@/lib/site/site.functions";
@@ -19,14 +19,16 @@ function Raiz({ children }: { children: ReactNode }) {
   const m = getModelo(s.modelo_visual);
   const ft = s.fonte_titulo || m.titulo;
   const fx = s.fonte_texto || m.texto;
+  const extra = estiloExtra(s.cores_extra as CoresExtra);
   const style = {
     ...cssVars(trio),
+    ...extra.vars,
     "--r": `${m.raio}px`,
     "--f-title": `"${ft}", serif`,
     "--f-text": `"${fx}", system-ui, sans-serif`,
   } as React.CSSProperties;
   return (
-    <div className={`site${demo ? " site-demo" : ""}${s.fundo_neutro ? " fundo-neutro" : ""}`} style={style}>
+    <div className={`site${demo ? " site-demo" : ""}${s.fundo_neutro ? " fundo-neutro" : ""}${extra.classes}`} style={style}>
       <link rel="stylesheet" href={fontsHref(ft, m.tituloPeso, fx)} precedence="default" />
       {children}
     </div>
