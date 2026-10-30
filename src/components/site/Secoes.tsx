@@ -91,10 +91,15 @@ function iconeNicho(nicho: string, categoria: string) {
 export function SemFoto({ p, size = 56 }: { p: Produto; size?: number }) {
   const { bundle } = useSite();
   const I = iconeNicho(bundle.site.nicho ?? "", p.categoria);
+  // Sites waiting for real packaging photos: neutral card with the notice only — no colored block, no icon.
+  if (bundle.site.aviso_sem_foto) return (
+    <span className="grid h-full w-full place-items-center border border-dashed border-s-line bg-s-surface p-2" role="img" aria-label={`${p.nome}: sem capa, aguardando foto real do produto`}>
+      {size >= 40 && <span className="text-center text-[11px] font-bold leading-tight text-s-soft">SEM CAPA<br />AGUARDANDO FOTO REAL DO PRODUTO</span>}
+    </span>
+  );
   return (
     <span className="sem-foto relative grid h-full w-full place-items-center" role="img" aria-label={p.nome}>
       <I size={size} strokeWidth={1.5} className="text-on-c1 opacity-35" aria-hidden="true" />
-      {bundle.site.aviso_sem_foto && size >= 40 && <span className="absolute inset-x-2 bottom-2 rounded-md bg-s-bg/90 px-2 py-1 text-center text-[10px] font-bold leading-tight text-s-text">SEM CAPA — AGUARDANDO FOTO REAL DO PRODUTO</span>}
     </span>
   );
 }
