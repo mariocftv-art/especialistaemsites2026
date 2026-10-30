@@ -563,7 +563,6 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
           </div>
         </div>
       )}
-      </div>
 
     </Moldura>
   );
