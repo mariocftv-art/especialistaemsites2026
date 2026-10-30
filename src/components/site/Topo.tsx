@@ -354,7 +354,7 @@ export function Hero() {
         ) : fotos[0] ? fotoInteira("-mx-4 flex justify-center") : <div className="sem-foto -mx-4 h-56" />}
         <div className={`relative text-center ${degrade ? "capa-dg -mx-4 -mt-px px-4 pb-6 pt-1 text-white [--s-soft:rgb(255_255_255/.85)]" : "mt-5"}`}>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-s-surface px-3 py-1 text-xs font-semibold"><span className={`h-2 w-2 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}</span>
-          <div className="flex justify-center"><NomeHero claro={false} className="mt-3 text-[2.4rem] leading-[1.05] sm:text-6xl" /></div>
+          <div className="flex justify-center"><NomeHero claro={degrade} className="mt-3 text-[2.4rem] leading-[1.05] sm:text-6xl" /></div>
           {texto && <p className="mt-2 text-base text-s-soft">{texto}</p>}
           {nota && <p className="mt-2 text-sm font-semibold"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">
