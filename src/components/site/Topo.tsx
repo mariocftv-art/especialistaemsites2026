@@ -352,7 +352,7 @@ export function Hero() {
             <div className="flex justify-center"><NomeHero claro={false} className="" /></div>
             {texto && <p className="mt-2 text-base text-s-soft">{texto}</p>}
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Pedir"}</button>
+              <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag || pacote(s).tipo === "agendamento" ? "Agendar" : "Pedir"}</button>
               {!demoSite && <a data-pedido className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>}
             </div>
           </div>
@@ -370,7 +370,7 @@ export function Hero() {
           {texto && <p className="mt-3 line-clamp-3 text-base text-white/90">{texto}</p>}
           {nota && <p className="mt-2 text-sm font-semibold text-white/90"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag ? "Agendar" : "Pedir"}</button>
+            <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag || pacote(s).tipo === "agendamento" ? "Agendar" : "Pedir"}</button>
             {!demoSite && <a data-pedido className="sbtn sbtn-sm sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />WhatsApp</a>}
           </div>
         </div>

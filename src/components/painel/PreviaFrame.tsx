@@ -28,6 +28,7 @@ export function PreviaFrame({ largura, children, altura = "100%" }: { largura: n
       const meta = doc.createElement("meta"); meta.name = "viewport"; meta.content = "width=device-width, initial-scale=1"; doc.head.appendChild(meta);
       doc.documentElement.className = document.documentElement.className;
       doc.body.style.margin = "0";
+      const st = doc.createElement("style"); st.textContent = "html{scrollbar-width:none}html::-webkit-scrollbar{display:none}"; doc.head.appendChild(st);
       setCorpo(doc.body);
     };
     if (f.contentDocument?.readyState === "complete") montar();
