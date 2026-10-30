@@ -310,7 +310,11 @@ function Lote({ itens, grade, onOpen }: { itens: Produto[]; grade: string; onOpe
 export function Catalogo() {
   const { bundle, alvo, avisoProdutos, calc } = useSite();
   const s = bundle.site;
-  const estrutura = useMemo(() => lerEstrutura(s.estrutura_categorias), [s.estrutura_categorias]);
+  const declarada = useMemo(() => lerEstrutura(s.estrutura_categorias), [s.estrutura_categorias]);
+  // Sem demonstração ligada, pasta/subpasta sem produto real fica escondida do cliente (continua salva no admin).
+  const estrutura = useMemo(() => s.mostrar_demo ? declarada : declarada
+    .map((e) => ({ ...e, subcategorias: e.subcategorias.filter((sb) => bundle.produtos.some((p) => p.categoria === e.categoria && p.subcategoria === sb)) }))
+    .filter((e) => bundle.produtos.some((p) => p.categoria === e.categoria)), [declarada, s.mostrar_demo, bundle.produtos]);
   const todos = useMemo(() => [...bundle.produtos, ...(gerarDemos(bundle.produtos, estrutura, s.mostrar_demo) as unknown as Produto[])], [bundle.produtos, estrutura, s.mostrar_demo]);
   const cats = useMemo(() => categoriasComEstrutura(bundle.produtos, estrutura), [bundle.produtos, estrutura]);
   const [aba, setAba] = useState(0);
