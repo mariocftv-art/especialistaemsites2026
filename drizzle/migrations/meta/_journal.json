@@ -162,6 +162,13 @@
       "when": 1793356947019,
       "tag": "0022_promocoes_do_dia",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1793357475614,
+      "tag": "0023_cores_extra_por_site",
+      "breakpoints": true
     }
   ]
 }

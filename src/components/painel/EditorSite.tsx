@@ -28,7 +28,8 @@ import { melhorarFoto, reescreverTexto } from "@/lib/ai.functions";
 import { MODELOS, getModelo } from "@/lib/site/modelos";
 import { DIAS_CURTOS, type Horarios } from "@/lib/site/horario";
 import { img, slugify, type Produto, type Site, type SiteBundle } from "@/lib/site/tipos";
-import type { Trio } from "@/lib/site/cores";
+import type { CoresExtra, Trio } from "@/lib/site/cores";
+import { CoresAvancadas } from "@/components/painel/CoresAvancadas";
 
 function Moldura({ children, nome, dono }: { children: ReactNode; nome?: string; dono: boolean }) {
   if (dono) return <MolduraDono nome={nome}>{children}</MolduraDono>;
@@ -156,7 +157,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
     <Moldura dono={dono} nome={s.nome}>
       <div className="sticky top-16 z-20 border-b bg-card/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-2 px-4 py-2">
-          {!dono && <Button asChild size="sm" variant="ghost"><Link to="/painel" search={{ aba: "meus" }}><ChevronLeft />Voltar</Link></Button>}
+          {!dono && <Button asChild size="sm" variant="ghost"><Link to="/painel" search={{ aba: "meus" }}><ChevronLeft />Voltar para o Especialista</Link></Button>}
           <span className="hidden text-sm text-muted-foreground sm:inline">{sujo ? "Alterações não salvas" : "Tudo salvo"}</span>
           {ia && <p role="status" className="flex items-center gap-2 text-sm"><Loader2 className="animate-spin" size={16} />{ia}</p>}
           <div className="ml-auto flex gap-2">
@@ -204,6 +205,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <div className="site rounded-xl p-4" style={{ minHeight: 0 }}>
                   <FerramentasCores trio={trio} original={{ c1: m.c1, c2: m.c2, c3: m.c3 }} onChange={(t) => set({ cor_principal: t.c1, cor_destaque: t.c3, cor_fundo_escuro: t.c2 })} />
                 </div>
+                <CoresAvancadas valor={(s.cores_extra ?? {}) as CoresExtra} onChange={(v) => set({ cores_extra: v })} />
               </Bloco>
               <Bloco titulo="Modelo visual">
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

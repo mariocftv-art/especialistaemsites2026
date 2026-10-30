@@ -42,6 +42,26 @@ export const PALETAS: { nome: string; trio: Trio | null }[] = [
   { nome: "Laranja solar", trio: { c1: "#FF6A13", c3: "#FFD23F", c2: "#2A1406" } },
   { nome: "Rosa pink", trio: { c1: "#E0197D", c3: "#FFB547", c2: "#33081D" } },
   { nome: "Turquesa", trio: { c1: "#00A3A3", c3: "#FFB000", c2: "#0B2E33" } },
+  { nome: "Ouro clássico", trio: { c1: "#A67C00", c3: "#FFE08A", c2: "#1A1405" } },
+  { nome: "Preto e dourado", trio: { c1: "#1C1C1C", c3: "#D4AF37", c2: "#0A0A0A" } },
+  { nome: "Vinho escuro", trio: { c1: "#6D1A36", c3: "#E8B4A0", c2: "#1F070F" } },
+  { nome: "Verde floresta", trio: { c1: "#2D6A4F", c3: "#D8F3DC", c2: "#0B1F16" } },
+  { nome: "Azul marinho", trio: { c1: "#1B3A6B", c3: "#F4D35E", c2: "#08142A" } },
+  { nome: "Cinza grafite", trio: { c1: "#3E4349", c3: "#F2A541", c2: "#16181B" } },
+  { nome: "Terracota", trio: { c1: "#C0583A", c3: "#F3D9B1", c2: "#2A120A" } },
+  { nome: "Areia e marrom", trio: { c1: "#8B5E3C", c3: "#E9D3B0", c2: "#24170D" } },
+  { nome: "Lilás suave", trio: { c1: "#9B7EDE", c3: "#FFD6E8", c2: "#1E1530" } },
+  { nome: "Verde menta", trio: { c1: "#2BB39A", c3: "#FFE3A3", c2: "#0A2621" } },
+  { nome: "Coral", trio: { c1: "#F2545B", c3: "#FFD166", c2: "#2B0F11" } },
+  { nome: "Mostarda", trio: { c1: "#C99A06", c3: "#3D5A80", c2: "#1E1802" } },
+  { nome: "Bordô e rosé", trio: { c1: "#800020", c3: "#F4B6C2", c2: "#200008" } },
+  { nome: "Platina", trio: { c1: "#6C7A89", c3: "#E5E4E2", c2: "#15191E" } },
+  { nome: "Safira", trio: { c1: "#0F52BA", c3: "#9AD1FF", c2: "#06152E" } },
+  { nome: "Pêssego", trio: { c1: "#F28C6B", c3: "#FFE5B4", c2: "#2E1610" } },
+  { nome: "Oliva", trio: { c1: "#6B7A2A", c3: "#E9E3B4", c2: "#1A1E09" } },
+  { nome: "Cereja", trio: { c1: "#D2042D", c3: "#FFC1CC", c2: "#2A0109" } },
+  { nome: "Noite estrelada", trio: { c1: "#3D348B", c3: "#F7B801", c2: "#0D0B26" } },
+  { nome: "Café e creme", trio: { c1: "#6F4E37", c3: "#F5E6CC", c2: "#1E140E" } },
 ];
 
 function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
@@ -93,4 +113,30 @@ export async function extrairCoresDeImagem(src: string | File): Promise<Trio> {
   const c3 = second ? avg(second[1]) : misturar(c1, "#ffffff", 0.45);
   const c2 = dark.n > 40 ? rgbToHex(dark.r / dark.n, dark.g / dark.n, dark.b / dark.n) : misturar(c1, "#000000", 0.8);
   return { c1, c2, c3 };
+}
+
+/** Optional per-site color overrides (sites.cores_extra). Empty = today's look. */
+export type CoresExtra = Partial<Record<"fundo_claro" | "fundo_escuro" | "botao" | "texto" | "texto_botao" | "cabecalho" | "rodape", string>>;
+
+export const FUNDOS_CLAROS: [string, string][] = [["Branco", "#FFFFFF"], ["Branco gelo", "#F7F8FA"], ["Bege claro", "#F5EFE6"], ["Cinza claro", "#EEEEEE"], ["Rosa claro", "#FDEEF2"], ["Azul claro", "#EAF3FC"], ["Verde claro", "#EAF6EE"], ["Amarelo claro", "#FFF8DC"], ["Creme", "#FFFDD0"], ["Areia clara", "#F2E8D5"]];
+export const FUNDOS_ESCUROS: [string, string][] = [["Preto neutro", "#0A0A0A"], ["Cinza escuro", "#1F1F1F"], ["Grafite", "#2B2D31"], ["Azul escuro", "#0D1B2A"], ["Azul marinho", "#0A1931"], ["Vinho escuro", "#2A0A12"], ["Verde escuro", "#0B2015"], ["Marrom escuro", "#24170D"], ["Roxo escuro", "#1B0E2E"], ["Preto azulado", "#0B0F1A"]];
+
+const HEX = /^#[0-9a-fA-F]{6}$/;
+/** CSS classes + variables for the overrides; text on each background is picked automatically for contrast. */
+export function estiloExtra(x: CoresExtra | null | undefined): { classes: string; vars: Record<string, string> } {
+  const c: string[] = []; const v: Record<string, string> = {};
+  const usa = (k: keyof CoresExtra, cls: string, varName: string, comTexto: boolean) => {
+    const cor = x?.[k];
+    if (!cor || !HEX.test(cor)) return;
+    c.push(cls); v[varName] = cor;
+    if (comTexto) v[`${varName}-t`] = textoSobre(cor);
+  };
+  usa("fundo_claro", "x-fc", "--x-fc", true);
+  usa("fundo_escuro", "x-fe", "--x-fe", true);
+  usa("botao", "x-btn", "--x-btn", true);
+  usa("texto", "x-txt", "--x-txt", false);
+  usa("texto_botao", "x-bt", "--x-bt", false);
+  usa("cabecalho", "x-cab", "--x-cab", true);
+  usa("rodape", "x-rod", "--x-rod", true);
+  return { classes: c.map((k) => ` ${k}`).join(""), vars: v };
 }

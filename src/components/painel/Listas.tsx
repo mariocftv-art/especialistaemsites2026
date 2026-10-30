@@ -66,8 +66,9 @@ export function MeusSites() {
           <StatusBadge status={s.status} />
           <div className="flex flex-wrap gap-1">
             {s.eh_modelo && <Button asChild size="sm"><Link to="/painel/modelo/$id" params={{ id: s.id }}><Wand2 />Usar este modelo para um cliente</Link></Button>}
-            <Button asChild size="sm" variant="outline"><Link to="/painel/site/$id" params={{ id: s.id }}><Pencil />Editar</Link></Button>
-            <Button asChild size="sm" variant="outline"><a href={`/s/${s.slug}`} target="_blank" rel="noreferrer"><Eye />Ver</a></Button>
+            {s.tipo_card === "externo" ? <Button asChild size="sm"><Link to="/painel/site/$id" params={{ id: s.id }}><Pencil />Editar site</Link></Button>
+              : <Button asChild size="sm"><a href={`/s/${s.slug}/admin`}><Pencil />Editar site</a></Button>}
+            <Button asChild size="sm" variant="outline"><a href={`/s/${s.slug}`} target="_blank" rel="noreferrer"><Eye />Ver site</a></Button>
             <Button size="sm" variant="outline" onClick={() => duplicar(s.id)}><CopyPlus />Duplicar</Button>
             {s.status !== "fechado" && <Button size="sm" variant="outline" onClick={() => pronto(s.id)}><CheckCircle2 />Marcar como pronto</Button>}
             <AlertDialog>
@@ -180,7 +181,8 @@ function CardPronto({ s, modelo, agencia, base, admin = true }: { admin?: boolea
         <div className="mt-4 flex gap-4">
           <div ref={qr} className="rounded-lg border bg-white p-1.5">{semLink ? <div className="grid size-[84px] place-items-center text-center text-[10px] text-muted-foreground">Sem endereço público</div> : <QRCodeCanvas value={link} size={84} />}</div>
           <div className="grid flex-1 gap-1.5">
-            <Button asChild size="sm" disabled={semLink}><a href={semLink ? undefined : s.tipo_card === "externo" ? link : `${link}${link.includes("?") ? "&" : "?"}de=painel`} target="_blank" rel="noreferrer" aria-disabled={semLink}><ExternalLink />Abrir site</a></Button>
+            <Button asChild size="sm" disabled={semLink}><a href={semLink ? undefined : s.tipo_card === "externo" ? link : `${link}${link.includes("?") ? "&" : "?"}de=painel`} target="_blank" rel="noreferrer" aria-disabled={semLink}><ExternalLink />Ver site</a></Button>
+            {admin && s.tipo_card === "interno" && <Button asChild size="sm" variant="outline"><a href={`/s/${s.slug}/admin`}><Pencil />Editar site</a></Button>}
             <Button size="sm" variant="outline" disabled={semLink} onClick={() => { navigator.clipboard.writeText(link); toast.success("Link copiado"); }}><Copy />Copiar link</Button>
             <EnviarWhats s={s} link={link} modelo={modelo} agencia={agencia} desativado={semLink} foto={thumb && !thumb.includes("thum.io") ? thumb : ""} />
             {admin && s.tipo_card === "interno" && <Button size="sm" variant="ghost" onClick={async () => { try { await duplicarSite(s.id); toast.success("Cópia criada em Prévia"); qc.invalidateQueries({ queryKey: ["admin-sites"] }); } catch (e) { toast.error(e instanceof Error ? e.message : "Não foi possível duplicar"); } }}><CopyPlus />Duplicar</Button>}
