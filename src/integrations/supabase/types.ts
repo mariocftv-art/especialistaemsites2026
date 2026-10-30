@@ -472,6 +472,7 @@ export type Database = {
           cor_destaque: string | null
           cor_fundo_escuro: string | null
           cor_principal: string | null
+          cores_extra: Json
           criado_em: string
           descricao: string | null
           dominio_cliente: string | null
@@ -535,6 +536,7 @@ export type Database = {
           cor_destaque?: string | null
           cor_fundo_escuro?: string | null
           cor_principal?: string | null
+          cores_extra?: Json
           criado_em?: string
           descricao?: string | null
           dominio_cliente?: string | null
@@ -598,6 +600,7 @@ export type Database = {
           cor_destaque?: string | null
           cor_fundo_escuro?: string | null
           cor_principal?: string | null
+          cores_extra?: Json
           criado_em?: string
           descricao?: string | null
           dominio_cliente?: string | null
