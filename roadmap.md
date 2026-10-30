@@ -71,3 +71,11 @@
 - [ ] Carrossel de promoções no site
 - [ ] QR Code de Divulgação com campo de endereço
 - [ ] Jornalzinho do Site (upload PDF/imagem, seção no site)
+
+## prompt-10 (em sequência)
+- [x] Produto um por um: adicionar no topo, preço antigo → novo, confirmação ao tirar
+- [x] Promoções do Dia (aba no admin) + carrossel no site
+- [ ] QR Code de Divulgação
+- [ ] Jornalzinho do Site
+- [ ] Cores: 29 paletas, abas Sol/Lua, cor de fundo, cor dos botões e mais campos
+- [ ] Botão "Editar site" / "Ver site" no /painel + "Voltar para o Especialista"

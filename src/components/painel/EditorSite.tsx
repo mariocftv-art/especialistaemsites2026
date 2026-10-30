@@ -80,7 +80,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
   const salvar = async () => {
     setSalvando(true);
-    try { await salvarBundle({ ...b, site: { ...s, slug: slugify(s.slug) || s.slug } }); setSujo(false); toast.success("Alterações salvas"); }
+    try { await salvarBundle({ ...b, site: { ...s, slug: slugify(s.slug) || s.slug } }); setSujo(false); setPrecoSalvo(new Map(b.produtos.map((p) => [p.id, Number(p.preco)]))); toast.success("Alterações salvas"); }
     catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao salvar"); }
     finally { setSalvando(false); }
   };
