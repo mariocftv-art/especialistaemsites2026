@@ -28,7 +28,8 @@ import { melhorarFoto, reescreverTexto } from "@/lib/ai.functions";
 import { MODELOS, getModelo } from "@/lib/site/modelos";
 import { DIAS_CURTOS, type Horarios } from "@/lib/site/horario";
 import { img, slugify, type Produto, type Site, type SiteBundle } from "@/lib/site/tipos";
-import type { Trio } from "@/lib/site/cores";
+import type { CoresExtra, Trio } from "@/lib/site/cores";
+import { CoresAvancadas } from "@/components/painel/CoresAvancadas";
 
 function Moldura({ children, nome, dono }: { children: ReactNode; nome?: string; dono: boolean }) {
   if (dono) return <MolduraDono nome={nome}>{children}</MolduraDono>;
@@ -204,6 +205,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <div className="site rounded-xl p-4" style={{ minHeight: 0 }}>
                   <FerramentasCores trio={trio} original={{ c1: m.c1, c2: m.c2, c3: m.c3 }} onChange={(t) => set({ cor_principal: t.c1, cor_destaque: t.c3, cor_fundo_escuro: t.c2 })} />
                 </div>
+                <CoresAvancadas valor={(s.cores_extra ?? {}) as CoresExtra} onChange={(v) => set({ cores_extra: v })} />
               </Bloco>
               <Bloco titulo="Modelo visual">
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
