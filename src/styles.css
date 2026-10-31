@@ -436,4 +436,3 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
 /* Linha fluorescente (cores_extra.neon): realça botões, preços e chamadas; a marca do cliente continua mandando no resto. */
 .site.x-neon .sbtn-c3, .site.x-neon [data-pedido].sbtn:not(.sbtn-wa) { --b: var(--x-neon); --on: var(--x-neon-t); box-shadow: 0 0 0 1px color-mix(in oklab, var(--x-neon) 60%, transparent), 0 0 18px color-mix(in oklab, var(--x-neon) 55%, transparent), 0 0 42px -6px color-mix(in oklab, var(--x-neon) 45%, transparent); }
 .site.x-neon .s-preco { color: color-mix(in oklab, var(--x-neon) 82%, var(--s-text)); text-shadow: 0 0 14px color-mix(in oklab, var(--x-neon) 45%, transparent); }
-.site.x-neon .titulo-secao::after, .site.x-neon h2.font-display::after { background: var(--x-neon); box-shadow: 0 0 12px var(--x-neon); }
