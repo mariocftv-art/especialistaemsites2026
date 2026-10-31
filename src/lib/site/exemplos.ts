@@ -74,7 +74,7 @@ export function aplicarExemplo(base: SiteBundle, exemploId: string): SiteBundle 
   }));
   const site = {
     ...base.site, nome: e.nome, nicho: e.nicho, tipo: "agendamento", slogan: e.slogan, descricao: e.sobre, frase_marca: null,
-    logo_url: null, pacote_ia: null, estrutura_categorias: null, mostrar_demo: false, entrega: false,
+    logo_url: null, pacote_ia: null, estrutura_categorias: null, mostrar_demo: false, entrega: false, bloquear_por_dia: false,
   } as SiteBundle["site"];
   return { ...base, site, produtos, fotos, avaliacoes: [], perguntas: [], textos: {}, promocoes: [] };
 }
