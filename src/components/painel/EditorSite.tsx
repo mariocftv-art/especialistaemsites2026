@@ -69,6 +69,21 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const melhorar = useServerFn(melhorarFoto);
 
   useEffect(() => { carregarBundle(id).then((x) => { setB(x); setPrecoSalvo(new Map(x.produtos.map((p) => [p.id, Number(p.preco)]))); }).catch(() => toast.error("Não foi possível carregar o site")); }, [id]);
+  // Profissão fora da lista: a IA monta o pacote dela assim que o dono para de digitar.
+  const gerarPacote = useServerFn(gerarPacoteProfissao);
+  useEffect(() => {
+    const s0 = b?.site; if (!s0) return;
+    const n = (s0.nicho ?? "").trim();
+    if (s0.status === "fechado" || n.length < 3 || pacoteIaValido(s0) || profissaoDe(n) !== profissaoDe("", "", s0.tipo)) return;
+    const t = setTimeout(async () => {
+      try {
+        const pk = await gerarPacote({ data: { nicho: n } }) as Record<string, unknown>;
+        setB((atual) => !atual ? atual : (atual.site.nicho ?? "").trim() === n ? { ...atual, site: { ...atual.site, pacote_ia: pk as never, tipo: (pk.tipo as "pedido" | "agendamento") ?? atual.site.tipo } } : atual);
+        setSujo(true);
+      } catch (e) { toast.error((e as Error).message); }
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [b?.site.nicho]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!b) return <Moldura dono={dono}><p className="p-8 text-muted-foreground">Carregando…</p></Moldura>;
   const termoProd = buscaProd.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const filtradosProd = b.produtos.map((p, i) => [p, i] as const).filter(([p]) => !termoProd || `${p.nome} ${p.categoria} ${p.subcategoria ?? ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(termoProd));
@@ -91,20 +106,6 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
     }
     setB({ ...b, site: { ...s, ...patch } }); setSujo(true);
   };
-  // Profissão fora da lista: a IA monta o pacote dela assim que o dono para de digitar.
-  const gerarPacote = useServerFn(gerarPacoteProfissao);
-  useEffect(() => {
-    const n = (s.nicho ?? "").trim();
-    if (s.status === "fechado" || n.length < 3 || pacoteIaValido(s) || profissaoDe(n) !== profissaoDe("", "", s.tipo)) return;
-    const t = setTimeout(async () => {
-      try {
-        const pk = await gerarPacote({ data: { nicho: n } }) as Record<string, unknown>;
-        setB((atual) => (atual.site.nicho ?? "").trim() === n ? { ...atual, site: { ...atual.site, pacote_ia: pk as never, tipo: (pk.tipo as "pedido" | "agendamento") ?? atual.site.tipo } } : atual);
-        setSujo(true);
-      } catch (e) { toast.error((e as Error).message); }
-    }, 1200);
-    return () => clearTimeout(t);
-  }, [s.nicho]); // eslint-disable-line react-hooks/exhaustive-deps
   const setProdutos = (produtos: Produto[]) => { setB({ ...b, produtos }); setSujo(true); };
   const setTexto = (k: string, v: string) => { setB({ ...b, textos: { ...b.textos, [k]: v } }); setSujo(true); };
   const trio: Trio = { c1: s.cor_principal ?? "#C0261E", c2: s.cor_fundo_escuro ?? "#2B1110", c3: s.cor_destaque ?? "#F0B429" };
