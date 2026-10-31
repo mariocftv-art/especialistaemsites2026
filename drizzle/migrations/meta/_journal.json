@@ -169,6 +169,13 @@
       "when": 1793357475614,
       "tag": "0023_cores_extra_por_site",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1793438755874,
+      "tag": "0024_pacote_profissao_ia",
+      "breakpoints": true
     }
   ]
 }
