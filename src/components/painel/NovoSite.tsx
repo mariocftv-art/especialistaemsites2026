@@ -23,7 +23,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { HorariosEditor, Uploader, type Arquivo } from "./Comum";
 import { enviarArquivo } from "@/lib/admin";
-import { analisarEmpresa, melhorarFoto } from "@/lib/ai.functions";
+import { analisarEmpresa, gerarPacoteProfissao, melhorarFoto } from "@/lib/ai.functions";
 import { CATEGORIAS_MODELO, MODELOS, NICHOS, getModelo } from "@/lib/site/modelos";
 import { extrairCoresDeImagem, type Trio } from "@/lib/site/cores";
 import { img, iniciais, slugify } from "@/lib/site/tipos";
@@ -94,7 +94,8 @@ export function NovoSite() {
   const tipo = watch("tipo");
   const nichoAtual = watch("nicho");
   // A profissão escolhida define o tipo do site (pet, mecânica, pintura = agendamento).
-  useEffect(() => { if (nichoAtual?.trim()) setValue("tipo", pacote({ nicho: nichoAtual }).tipo); }, [nichoAtual, setValue]);
+  useEffect(() => { if (nichoAtual?.trim()) { const t = pacote({ nicho: nichoAtual }).tipo; setValue("tipo", t); setValue("entrega", t === "pedido"); } }, [nichoAtual, setValue]);
+  const gerarPacote = useServerFn(gerarPacoteProfissao);
 
   const rodarIA = async () => {
     if (!prints.length && !fotos.length && !cartao.length) { toast.error("Envie um print do Google Maps, o cartão do cliente ou fotos."); return; }
@@ -148,6 +149,13 @@ export function NovoSite() {
         modelo_visual: modelo, tema_padrao: m.tema, cor_principal: cores.c1, cor_destaque: cores.c3, cor_fundo_escuro: cores.c2,
         prefixo_pedido: iniciais(d.nome), logo_url: logo[0]?.ref ?? null,
       });
+      // Profissão fora da lista: a IA monta os textos dela na hora (sem dado do cliente).
+      if (!error && d.nicho.trim().length >= 3 && profissaoDe(d.nicho) === profissaoDe("", "", d.tipo)) {
+        try {
+          const pk = await gerarPacote({ data: { nicho: d.nicho.trim() } }) as Record<string, unknown>;
+          await supabase.from("sites").update({ pacote_ia: pk as never, tipo: (pk.tipo as "pedido" | "agendamento") ?? d.tipo }).eq("id", pasta);
+        } catch { toast.warning("Os textos da profissão não foram gerados agora. Abra o editor e salve de novo."); }
+      }
       if (error) throw new Error("Não foi possível criar o site.");
       // Capa: a foto escolhida em "Capa" vem primeiro; sem ela, as fotos da empresa indicadas.
       const heroIdx = extra.fotos_hero?.length ? extra.fotos_hero : [0, 1];

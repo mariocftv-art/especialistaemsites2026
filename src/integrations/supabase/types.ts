@@ -510,6 +510,7 @@ export type Database = {
           nome: string
           nota_google: number | null
           og_image_url: string | null
+          pacote_ia: Json | null
           prefixo_pedido: string | null
           razao_social: string | null
           retirada: boolean
@@ -574,6 +575,7 @@ export type Database = {
           nome: string
           nota_google?: number | null
           og_image_url?: string | null
+          pacote_ia?: Json | null
           prefixo_pedido?: string | null
           razao_social?: string | null
           retirada?: boolean
@@ -638,6 +640,7 @@ export type Database = {
           nome?: string
           nota_google?: number | null
           og_image_url?: string | null
+          pacote_ia?: Json | null
           prefixo_pedido?: string | null
           razao_social?: string | null
           retirada?: boolean

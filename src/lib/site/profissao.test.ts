@@ -33,3 +33,12 @@ describe("pacote por profissão", () => {
     expect(r).toEqual({ sobre: "Nossa história" });
   });
 });
+
+describe("qualquer profissão", () => {
+  it("eletricista agenda visita", () => expect(pacote({ nicho: "Eletricista" }).botao).toBe("Agendar visita"));
+  it("dentista agenda consulta", () => expect(pacote({ nicho: "Dentista" }).botao).toBe("Agendar consulta"));
+  it("criador de IA pede orçamento", () => expect(pacote({ nicho: "Criador de IA" }).botao).toBe("Pedir orçamento"));
+  it("nicho desconhecido usa o pacote da IA", () => expect(pacote({ nicho: "Tatuador", pacote_ia: { nicho: "Tatuador", botao: "Agendar sessão" } }).botao).toBe("Agendar sessão"));
+  it("pacote da IA de outro nicho é ignorado", () => expect(pacote({ nicho: "Tatuador", tipo: "agendamento", pacote_ia: { nicho: "Padeiro", botao: "X" } }).botao).toBe("Agendar"));
+  it("desconhecido nunca cai em comida", () => expect(pacote({ nicho: "Astrólogo" }).comida).toBe(false));
+});

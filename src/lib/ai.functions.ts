@@ -164,3 +164,41 @@ export const gerarFotoProduto = createServerFn({ method: "POST" })
     if (error) throw new Error("Falha ao salvar a foto do produto.");
     return { ref: `storage:${path}` };
   });
+
+/** Monta o pacote de textos de uma profissão que não está na lista fixa. Nunca inclui dado do cliente. */
+export const gerarPacoteProfissao = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ nicho: z.string().trim().min(2).max(100) }).parse(d))
+  .handler(async ({ data }) => {
+    const campos = { menu: "", catalogo: "", subCatalogo: "", tituloFinal: "", textoFinal: "", botao: "", destaque: "", historia: "" };
+    const tool = {
+      type: "function",
+      function: {
+        name: "pacote", description: "Textos genéricos do site para a profissão",
+        parameters: {
+          type: "object", additionalProperties: false,
+          required: ["tipo", "menu", "catalogo", "subCatalogo", "passos", "tituloFinal", "textoFinal", "botao", "destaque", "historia"],
+          properties: {
+            tipo: { type: "string", enum: ["pedido", "agendamento"], description: "pedido só se a profissão vende produtos para levar; serviços, visitas, consultas e orçamentos = agendamento" },
+            menu: { type: "string", description: "1-2 palavras, item do menu da lista (ex.: Serviços, Tratamentos)" },
+            catalogo: { type: "string", description: "título da lista de serviços/produtos" },
+            subCatalogo: { type: "string", description: "frase citando os serviços típicos" },
+            passos: { type: "array", minItems: 3, maxItems: 3, items: { type: "array", minItems: 2, maxItems: 2, items: { type: "string" } }, description: "3 passos [título, texto] de Como funciona; o último envia pelo WhatsApp" },
+            tituloFinal: { type: "string" }, textoFinal: { type: "string" },
+            botao: { type: "string", description: "botão principal, até 3 palavras (ex.: Agendar visita, Pedir orçamento, Agendar consulta)" },
+            destaque: { type: "string", description: "diferencial curto e genérico" },
+            historia: { type: "string", description: "uma frase genérica sobre o negócio" },
+          },
+        },
+      },
+    };
+    const r = await chamar({
+      model: "google/gemini-3-flash-preview",
+      messages: [{ role: "user", content: `Profissão/ramo digitado pelo dono: "${data.nicho}". Descubra o que é essa profissão, os serviços típicos, como o cliente procura e como é o atendimento, e escreva os textos padrão do site. ${REGRAS} Nunca invente preço, telefone, endereço, nome ou depoimento. Nunca use texto de comida, marmitaria, cardápio ou pedido de comida se não for dessa profissão.` }],
+      tools: [tool], tool_choice: { type: "function", function: { name: "pacote" } },
+    });
+    const args = JSON.parse(r.choices?.[0]?.message?.tool_calls?.[0]?.function?.arguments ?? "{}");
+    const out: Record<string, string | string[][]> = { ...campos, ...args, nicho: data.nicho };
+    out.botaoFechado = out.botao as string;
+    return out;
+  });
