@@ -31,7 +31,7 @@ import { gerarPacoteProfissao, melhorarFoto, reescreverTexto } from "@/lib/ai.fu
 import { MODELOS, getModelo } from "@/lib/site/modelos";
 import { DIAS_CURTOS, type Horarios } from "@/lib/site/horario";
 import { img, slugify, type Produto, type Site, type SiteBundle } from "@/lib/site/tipos";
-import type { CoresExtra, Trio } from "@/lib/site/cores";
+import { neonsPara, PALETAS_MODERNAS, type CoresExtra, type Trio } from "@/lib/site/cores";
 import { CoresAvancadas } from "@/components/painel/CoresAvancadas";
 
 function Moldura({ children, nome, dono }: { children: ReactNode; nome?: string; dono: boolean }) {
@@ -267,6 +267,18 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <div className="site rounded-xl p-4" style={{ minHeight: 0 }}>
                   <FerramentasCores trio={trio} original={{ c1: m.c1, c2: m.c2, c3: m.c3 }} onChange={(t) => set({ cor_principal: t.c1, cor_destaque: t.c3, cor_fundo_escuro: t.c2 })} />
                 </div>
+                <div><Label>Paletas modernas</Label><p className="text-xs text-muted-foreground">Só trocam as cores do cliente se você clicar.</p>
+                  <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">{PALETAS_MODERNAS.map((p) => (
+                    <button key={p.nome} type="button" onClick={() => set({ cor_principal: p.c1, cor_fundo_escuro: p.c2, cor_destaque: p.c3 })} className={`overflow-hidden rounded-lg border-2 text-xs font-semibold ${trio.c1 === p.c1 && trio.c3 === p.c3 ? "border-accent" : ""}`}>
+                      <div className="flex h-6"><span className="flex-1" style={{ background: p.c1 }} /><span className="flex-1" style={{ background: p.c3 }} /><span className="flex-1" style={{ background: p.c2 }} /></div><p className="p-1.5">{p.nome}</p>
+                    </button>))}</div>
+                </div>
+                {(() => { const x = (s.cores_extra ?? {}) as CoresExtra; const lista = neonsPara(trio.c3); const muda = (v?: string) => { const n = { ...x }; if (v) n.neon = v; else delete n.neon; set({ cores_extra: n }); }; return (
+                  <div className="space-y-2 rounded-xl border p-3">
+                    <label className="flex items-center gap-3 text-sm font-semibold"><Switch checked={!!x.neon} onCheckedChange={(v) => muda(v ? lista[0][1] : undefined)} />Linha fluorescente (destaque em botões, preços e chamadas)</label>
+                    <p className="text-xs text-muted-foreground">As cores do cliente continuam mandando. A primeira opção é a que mais combina com a cor de destaque dele.</p>
+                    {x.neon && <div className="flex flex-wrap gap-2">{lista.map(([n, c]) => <button key={c} type="button" aria-label={n} aria-pressed={x.neon === c} onClick={() => muda(c)} className={`flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs font-semibold ${x.neon === c ? "ring-2 ring-accent" : ""}`}><span className="h-4 w-4 rounded-full" style={{ background: c, boxShadow: `0 0 8px ${c}` }} />{n}</button>)}</div>}
+                  </div>); })()}
               </Bloco>
               <Bloco titulo="4. Cores do botão e das outras coisas">
                 <CoresAvancadas valor={(s.cores_extra ?? {}) as CoresExtra} onChange={(v) => set({ cores_extra: v })} />
