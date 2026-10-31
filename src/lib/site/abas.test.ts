@@ -23,3 +23,12 @@ describe("abas por profissão", () => {
     expect(chaves("mercado")).toEqual(expect.arrayContaining(["produtos", "categorias", "promocoes", "pedidos", "impressao"]));
   });
 });
+
+import { marcaDaProfissao } from "./profissao";
+describe("slogan e descrição por profissão", () => {
+  it("cada profissão traz o seu, sem texto de comida fora de comida", () => {
+    expect(marcaDaProfissao("dentista").slogan).toMatch(/sorriso/i);
+    expect(marcaDaProfissao("pet shop").descricao).toMatch(/pet/i);
+    expect(marcaDaProfissao("pintura automotiva").descricao).not.toMatch(/prato|comida/i);
+  });
+});

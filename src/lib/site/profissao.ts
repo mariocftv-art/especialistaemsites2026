@@ -194,3 +194,25 @@ export function limparTextosProfissao(textos: Record<string, string>): Record<st
   for (const k of TEXTOS_DA_PROFISSAO) delete out[k];
   return out;
 }
+
+/** Slogan e descrição-modelo por profissão: ponto de partida editável, nunca dado do cliente. */
+const MARCA: Record<ProfissaoId, { slogan: string; descricao: string }> = {
+  comida: { slogan: "Comida de verdade, feita todo dia", descricao: "Pratos preparados na hora, com tempero caseiro e ingredientes frescos. Peça pelo WhatsApp e receba quentinho." },
+  confeitaria: { slogan: "Doces feitos à mão para os seus melhores momentos", descricao: "Bolos, doces e encomendas personalizadas, preparados com ingredientes escolhidos e muito capricho." },
+  mercado: { slogan: "Tudo o que a sua casa precisa, perto de você", descricao: "Hortifruti, padaria, açougue e mercearia com atendimento de bairro. Monte sua lista e peça pelo WhatsApp." },
+  pet: { slogan: "Cuidado de verdade para quem é da família", descricao: "Banho, tosa, ração e acessórios com carinho e atenção. Agende o horário do seu pet pelo WhatsApp." },
+  mecanica: { slogan: "Seu carro em boas mãos", descricao: "Revisão, freios, suspensão e troca de óleo com diagnóstico honesto e serviço explicado. Agende uma avaliação." },
+  pintura: { slogan: "Acabamento que devolve o brilho do seu carro", descricao: "Pintura automotiva, funilaria, polimento e martelinho de ouro com acabamento caprichado. Agende uma avaliação." },
+  beleza: { slogan: "Seu momento de se cuidar", descricao: "Serviços de beleza e estética com hora marcada, produtos de qualidade e atendimento atencioso." },
+  servico: { slogan: "Serviço bem feito, do começo ao fim", descricao: "Atendimento com hora marcada, orçamento claro e compromisso com o resultado." },
+  loja: { slogan: "Qualidade e atendimento de perto", descricao: "Produtos selecionados e atendimento personalizado. Escolha e faça seu pedido pelo WhatsApp." },
+  eletricista: { slogan: "Energia com segurança na sua casa", descricao: "Instalações, manutenção, quadro de luz e iluminação feitos dentro das normas. Agende uma visita." },
+  encanador: { slogan: "Vazamento resolvido de vez", descricao: "Desentupimento, conserto de vazamentos e instalações hidráulicas com atendimento rápido. Agende uma visita." },
+  dentista: { slogan: "Seu sorriso cuidado com atenção", descricao: "Consultas, limpeza, clareamento e ortodontia com atendimento humanizado e tecnologia. Agende sua consulta." },
+  criador_ia: { slogan: "Inteligência artificial a favor do seu negócio", descricao: "Conteúdo, vídeos, imagens e automações criados com IA, sob medida para a sua marca." },
+  design: { slogan: "Sua marca com cara própria", descricao: "Identidade visual, logo e peças para redes sociais que fazem a sua marca ser lembrada." },
+};
+
+export function marcaDaProfissao(nicho: string | null | undefined, tipo?: string | null): { slogan: string; descricao: string } {
+  return MARCA[profissaoDe(nicho, "", tipo)];
+}
