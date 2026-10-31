@@ -80,7 +80,7 @@ export function montarMensagem(site: Site, codigo: string, calc: ReturnType<type
   out.push(abre, "├ 👤 *CLIENTE*", `├ ${d.nome.trim()}`, `├ 📱 ${d.telefone}`, fecha, "");
   if (d.encomendaPara) out.push(`📅 Encomenda para: ${d.encomendaPara}`, "");
 
-  const preco = (p: Produto) => (p.preco_texto ? p.preco_texto : `${p.a_partir_de ? "a partir de " : ""}${brl(precoEfetivo(p))}`);
+  const preco = (p: Produto) => (p.preco_texto ? p.preco_texto : !precoEfetivo(p) ? "Sob consulta" : `${p.a_partir_de ? "a partir de " : ""}${brl(precoEfetivo(p))}`);
 
   if (ag) {
     out.push(abre, `├ ${emojiCategoria(site.nicho ?? "", "serviços")} *SERVIÇOS*`, "├");
@@ -90,7 +90,7 @@ export function montarMensagem(site: Site, codigo: string, calc: ReturnType<type
     });
     if (!calc.itens && d.servico?.trim()) out.push(`├ ● ${d.servico.trim()}`, "├   💵 A combinar");
     out.push(fecha, "");
-    out.push(abre, "├ 💰 *TOTAL*", "├", `╰── 💵 *TOTAL: ${!calc.itens ? "A combinar" : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`}*`, "");
+    out.push(abre, "├ 💰 *TOTAL*", "├", `╰── 💵 *TOTAL: ${!calc.itens || !calc.total ? "A combinar" : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`}*`, "");
     out.push(abre, "├ 📅 *DIA E HORÁRIO*", `├ ${d.dia}`, `├ ${d.horario}`, fecha, "");
   } else {
     for (const g of calc.grupos) {
