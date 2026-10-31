@@ -280,7 +280,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
         {sel && <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-c1 px-2.5 py-1 text-xs font-bold text-on-c1"><Check size={12} />Selecionado</span>}
       </div>
       <div className="flex flex-1 flex-col p-3 md:p-4">
-        <h3 className={`font-bold leading-snug ${p.forma_venda ? "line-clamp-2 min-h-[2.6em]" : ""}`}>{p.nome}</h3>
+        <h3 className={`font-bold leading-snug ${p.forma_venda ? "line-clamp-3 min-h-[2.6em] [overflow-wrap:anywhere]" : ""}`}>{p.nome}</h3>
         <AbaVenda p={p} />
         <DiasChip p={p} /><DataProduto p={p} />
         {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>}
