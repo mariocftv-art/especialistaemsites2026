@@ -4,7 +4,7 @@ import { ShoppingBag, WifiOff } from "lucide-react";
 import { SiteProvider, useSite } from "./SiteContext";
 import { Cabecalho, Hero } from "./Topo";
 import { BannerInstalar, BarraApp } from "./App";
-import { Avaliacoes, Catalogo, CarrosselPromocoes, CardapioSemana, ChamadaFinal, ComoFunciona, Destaques, Galeria, Localizacao, Perguntas, Rodape, Sobre } from "./Secoes";
+import { Avaliacoes, Catalogo, CarrosselPromocoes, CardapioSemana, ChamadaFinal, ComoFunciona, Destaques, Galeria, ExtrasProfissao, Localizacao, Perguntas, Rodape, Sobre } from "./Secoes";
 import { Checkout } from "./Checkout";
 import { FaixaGrafite } from "./Grafite";
 import { Personalizador } from "./Personalizador";
@@ -129,6 +129,7 @@ export function Vitrine() {
         <Sobre />
         <FaixaGrafite modo="frase" frase={3} />
         <Galeria />
+        <ExtrasProfissao />
         <Avaliacoes />
         <Localizacao />
         <Perguntas />

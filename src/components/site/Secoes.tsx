@@ -59,9 +59,9 @@ function precoTxt(p: Produto) {
 }
 
 function Preco({ p }: { p: Produto }) {
-  if (p.preco_texto || !Number(p.preco) || !temPromo(p)) return <>{precoTxt(p)}{!p.preco_texto && Number(p.preco) ? sufixoUnidade(p) : ""}</>;
+  if (p.preco_texto || !Number(p.preco) || !temPromo(p)) return <span className="s-preco">{precoTxt(p)}{!p.preco_texto && Number(p.preco) ? sufixoUnidade(p) : ""}</span>;
   return (
-    <span className="inline-flex flex-wrap items-baseline gap-x-1.5">
+    <span className="s-preco inline-flex flex-wrap items-baseline gap-x-1.5">
       <s className="text-sm font-semibold text-s-soft" aria-label={`De ${brl(Number(p.preco))}`}>{brl(Number(p.preco))}</s>
       <span aria-label={`por ${brl(precoEfetivo(p))}`}>{p.a_partir_de ? "a partir de " : ""}{brl(precoEfetivo(p))}{sufixoUnidade(p)}</span>
     </span>
