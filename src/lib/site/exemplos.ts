@@ -116,7 +116,8 @@ export function aplicarExemplo(base: SiteBundle, exemploId: string): SiteBundle 
     const url = fotoExemplo(e.id, n);
     return url ? { id: `ex:${e.id}:${tipo}:${n}`, site_id: sid, tipo, url, url_original: null, legenda: null, ordem } : null;
   };
-  const fotos = [foto(1, "hero", 0), foto(2, "galeria", 1), foto(3, "galeria", 2), foto(1, "galeria", 3)].filter(Boolean) as Foto[];
+  // Each photo appears once in the page photos: two in the cover, the third in the gallery.
+  const fotos = [foto(1, "hero", 0), foto(2, "hero", 1), foto(3, "galeria", 2)].filter(Boolean) as Foto[];
   const produtos: Produto[] = e.itens.map(([nome, descricao, n], i) => ({
     id: `ex:${e.id}:${i}`, site_id: sid, nome, descricao, categoria: e.categoria, subcategoria: null, preco: 0, preco_promocional: null,
     preco_texto: null, a_partir_de: false, ativo: true, ordem: i, dias: [], data_produto: null, mostrar_data: false, foto_exemplo: true,
