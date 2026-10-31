@@ -550,13 +550,54 @@ export function Galeria() {
   const n = fotos.length;
   const grade = n === 1 ? "grid-cols-1 auto-rows-[260px] md:auto-rows-[440px]" : n === 2 ? "grid-cols-1 sm:grid-cols-2 auto-rows-[240px] md:auto-rows-[360px]" : n === 3 ? "grid-cols-2 md:grid-cols-3 auto-rows-[160px] md:auto-rows-[220px]" : "grid-cols-2 md:grid-cols-4 auto-rows-[160px] md:auto-rows-[220px]";
   const celula = (i: number) => n <= 2 ? "" : n === 3 ? (i === 0 ? "col-span-2 row-span-2" : "") : i === 0 ? "col-span-2 row-span-2" : i === 3 ? "col-span-2" : i >= 4 ? "md:col-span-2" : "";
-  const videos = ((bundle.site.videos as string[] | null) ?? []).filter(Boolean).slice(0, 2);
+  // Álbuns: com mais de 6 fotos de galeria e todas com legenda, mostra tudo agrupado pela legenda.
+  const soGaleria = bundle.fotos.filter((f) => f.tipo === "galeria");
+  const albuns = soGaleria.length > 6 && soGaleria.every((f) => (f.legenda ?? "").trim())
+    ? soGaleria.reduce<{ nome: string; fotos: typeof soGaleria }[]>((acc, f) => {
+        const nome = f.legenda!.trim();
+        const a = acc.find((x) => x.nome === nome);
+        if (a) a.fotos.push(f); else acc.push({ nome, fotos: [f] });
+        return acc;
+      }, [])
+    : null;
+  const todosVideos = ((bundle.site.videos as string[] | null) ?? []).filter(Boolean);
+  const arquivos = todosVideos.filter((v) => /^(storage:|https?:)/.test(v)).slice(0, 6);
+  const videos = todosVideos.filter((v) => !/^(storage:|https?:)/.test(v)).slice(0, 2);
   const [zoom, setZoom] = useState<string | null>(null);
   const [play, setPlay] = useState<Record<string, boolean>>({});
-  if (!fotos.length && !videos.length) return null;
+  if (!fotos.length && !videos.length && !arquivos.length) return null;
   return (
     <Secao id="galeria" titulo={bundle.textos.titulo_galeria || "Galeria"}>
-      {fotos.length > 0 && (
+      {albuns && albuns.map((a) => (
+        <div key={a.nome} className="mb-8">
+          <h3 className="mb-3 font-display text-xl font-bold">{a.nome}</h3>
+          <div className="md:hidden">
+            <Carrossel rotulo={a.nome} itens={a.fotos.map((f, i) => (
+              <button key={f.id} onClick={() => setZoom(img(f.url))} aria-label={`Ampliar foto: ${a.nome} ${i + 1}`} className="foto block aspect-[3/4] w-full overflow-hidden rounded-[var(--r)]">
+                <img src={img(f.url)} alt={`${a.nome} ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              </button>
+            ))} />
+          </div>
+          <div className="hidden grid-cols-3 gap-3 md:grid lg:grid-cols-5">
+            {a.fotos.map((f, i) => (
+              <button key={f.id} onClick={() => setZoom(img(f.url))} aria-label={`Ampliar foto: ${a.nome} ${i + 1}`} className="foto aspect-[3/4] overflow-hidden rounded-[var(--r)]">
+                <img src={img(f.url)} alt={`${a.nome} ${i + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 hover:scale-105" />
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      {arquivos.length > 0 && (
+        <div className="mb-8">
+          {albuns && <h3 className="mb-3 font-display text-xl font-bold">Vídeos de serviço</h3>}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {arquivos.map((v, i) => (
+              <video key={v} src={img(v)} poster={img(v).replace(/\.mp4$/, ".jpg")} controls playsInline preload="metadata" aria-label={`Vídeo de serviço ${i + 1}`} className="aspect-[9/16] max-h-[70vh] w-full rounded-[var(--r)] bg-black object-contain" />
+            ))}
+          </div>
+        </div>
+      )}
+      {!albuns && fotos.length > 0 && (
         <div className="md:hidden">
           <Carrossel rotulo="Fotos" itens={fotos.map((f, i) => (
             <button key={f.id} onClick={() => setZoom(img(f.url))} aria-label={`Ampliar foto: ${f.legenda || i + 1}`} className="foto block aspect-[4/3] w-full overflow-hidden rounded-[var(--r)]">
@@ -565,7 +606,7 @@ export function Galeria() {
           ))} />
         </div>
       )}
-      {fotos.length > 0 && (
+      {!albuns && fotos.length > 0 && (
         <div className={`hidden gap-3 md:grid ${grade}`}>
           {fotos.map((f, i) => (
             <button key={f.id} onClick={() => setZoom(img(f.url))} aria-label={`Ampliar foto: ${f.legenda || i + 1}`}
