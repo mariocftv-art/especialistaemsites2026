@@ -1,4 +1,5 @@
 import { brl } from "@/lib/site/tipos";
+import { blocoCodigos } from "@/lib/codigos";
 
 export type PedidoImpressao = { codigo: string; mensagem?: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string; subcategoria?: string | null; qtdTxt?: string; subtotal?: number }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
 
@@ -10,7 +11,7 @@ export function linhasMensagem(msg: string) {
 }
 
 /** Receipt identical to the WhatsApp message, with safe margins (80mm → 6mm each side, 58mm → 4mm). */
-export function cupomMensagemHtml(codigo: string, msg: string, mm: 58 | 80) {
+export function cupomMensagemHtml(codigo: string, msg: string, mm: 58 | 80, extra = "") {
   const margem = mm === 58 ? 4 : 6;
   const fonte = mm === 58 ? 10.5 : 12;
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Pedido ${esc(codigo)}</title><style>
@@ -20,12 +21,13 @@ body{margin:0;padding:3mm ${margem}mm 4mm ${margem}mm;width:${mm}mm;font:${fonte
 .fim{margin-top:6px;text-align:center;font-size:${fonte - 1}px}
 </style></head><body>
 ${linhasMensagem(msg).map((l) => `<p class="l">${l}</p>`).join("")}
+${extra}
 <p class="fim"><b>DOCUMENTO NÃO FISCAL</b></p>
 <script>window.onload=function(){setTimeout(function(){window.print()},150)}</script></body></html>`;
 }
 
 /** Non-fiscal receipt for 58mm / 80mm thermal printers. Only this order's data. */
-export function cupomHtml(nomeSite: string, p: PedidoImpressao, mm: 58 | 80) {
+export function cupomHtml(nomeSite: string, p: PedidoImpressao, mm: 58 | 80, extra = "") {
   const grupos = new Map<string, PedidoImpressao["itens"]>();
   for (const it of p.itens) { const k = it.categoria || "Itens"; grupos.set(k, [...(grupos.get(k) ?? []), it]); }
   const largura = mm === 58 ? 48 : 72;
@@ -44,14 +46,15 @@ body{margin:0;padding:3mm;width:${mm}mm;font:${fonte}px/1.35 ui-monospace,Menlo,
 <div class="hr"></div>${p.cliente ? `<p>Cliente: ${esc(p.cliente)}</p>` : ""}${p.telefone ? `<p>Telefone: ${esc(p.telefone)}</p>` : ""}
 <div class="hr"></div>${linhas}<div class="hr"></div>
 <div class="tot"><span>TOTAL</span><span>${esc(p.total)}</span></div><div class="hr"></div>
-${p.extra.map((x) => `<p>${esc(x)}</p>`).join("")}<div class="hr"></div>
+${p.extra.map((x) => `<p>${esc(x)}</p>`).join("")}${extra}<div class="hr"></div>
 <p class="c"><b>DOCUMENTO NÃO FISCAL</b></p><p class="c">Sem valor fiscal</p>
 </div><script>window.onload=function(){setTimeout(function(){window.print()},150)}</script></body></html>`;
 }
 
 /** Opens the receipt in a new tab (must be called directly in a click). Falls back to a hidden frame. */
-export function imprimirPedido(nomeSite: string, p: PedidoImpressao, mm: 58 | 80, silencioso = false) {
-  const html = p.mensagem?.trim() ? cupomMensagemHtml(p.codigo, p.mensagem, mm) : cupomHtml(nomeSite, p, mm);
+export function imprimirPedido(nomeSite: string, p: PedidoImpressao, mm: 58 | 80, silencioso = false, codigos = false) {
+  const extra = codigos ? blocoCodigos(nomeSite, p, mm) : "";
+  const html = p.mensagem?.trim() ? cupomMensagemHtml(p.codigo, p.mensagem, mm, extra) : cupomHtml(nomeSite, p, mm, extra);
   const w = silencioso ? null : window.open("", "_blank");
   if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
   const f = document.createElement("iframe");

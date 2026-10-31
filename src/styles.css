@@ -266,7 +266,7 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
 .site { overflow-x: clip; max-width: 100vw; }
 .site main > section, .site footer, .site header { overflow-x: clip; max-width: 100%; }
 .site img, .site iframe, .site video { max-width: 100%; }
-.site .t3d { max-width: 100%; overflow-wrap: anywhere; }
+.site .t3d { max-width: 100%; overflow-wrap: break-word; word-break: normal; hyphens: none; }
 .rolagem-x { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rolagem-x::-webkit-scrollbar { display: none; }
 .rolagem-x > * { scroll-snap-align: start; }
@@ -402,6 +402,10 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
 
 /* Títulos grandes nunca quebram no meio da palavra (nome em palavras inteiras). */
 .t3d, .t3d > span { overflow-wrap: normal; word-break: normal; hyphens: none; }
+/* Big titles shrink with the screen so names show in whole words (2-3 lines), never syllable by syllable. */
+@media (max-width: 640px) { .site h1.t3d { font-size: clamp(1.9rem, 10.5vw, 3rem); text-wrap: balance; } }
+.site h1.t3d { text-wrap: balance; }
+.nome-inteiro { overflow-wrap: normal; word-break: normal; hyphens: none; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* Capa inteira: degradê é só brilho em volta, nunca máscara que corta a foto */
 .site .capa-degrade img { border-radius: var(--r); box-shadow: 0 0 60px 10px color-mix(in oklab, var(--c1) 30%, transparent); }
 .site .capa-moldura { background: transparent; }

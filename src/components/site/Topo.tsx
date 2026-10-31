@@ -103,7 +103,7 @@ export function Marca({ grande = false }: { grande?: boolean }) {
       <Logo size={grande ? 64 : 40} />
       <span className="min-w-0 leading-none">
         <span className={`t3d t3d-title fill-c1 block font-title font-black ${grande ? "text-4xl" : "text-xl md:text-2xl"}`} data-t={forte}><span>{forte}</span></span>
-        {resto && <span className={`mt-1 block truncate font-bold uppercase tracking-[0.18em] ${grande ? "text-sm" : "text-[11px]"}`}>{resto}</span>}
+        {resto && <span className={`nome-inteiro mt-1 block font-title font-bold leading-tight ${grande ? "text-lg" : "text-[13px] md:text-sm"}`}>{resto}</span>}
       </span>
     </span>
   );

@@ -66,6 +66,8 @@ export interface DadosPedido {
   pagamento?: string; troco?: string;
   dia?: string; horario?: string;
   observacao?: string;
+  /** Free-text service when the site has no service list. */
+  servico?: string;
   encomendaPara?: string;
 }
 
@@ -86,8 +88,9 @@ export function montarMensagem(site: Site, codigo: string, calc: ReturnType<type
       out.push(`├ ● ${it.qtd}x ${it.produto.nome}`, `├   💵 ${preco(it.produto)}${it.qtd > 1 ? " cada" : ""}`);
       if (i < arr.length - 1) out.push("├");
     });
+    if (!calc.itens && d.servico?.trim()) out.push(`├ ● ${d.servico.trim()}`, "├   💵 A combinar");
     out.push(fecha, "");
-    out.push(abre, "├ 💰 *TOTAL*", "├", `╰── 💵 *TOTAL: ${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}*`, "");
+    out.push(abre, "├ 💰 *TOTAL*", "├", `╰── 💵 *TOTAL: ${!calc.itens ? "A combinar" : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`}*`, "");
     out.push(abre, "├ 📅 *DIA E HORÁRIO*", `├ ${d.dia}`, `├ ${d.horario}`, fecha, "");
   } else {
     for (const g of calc.grupos) {

@@ -494,6 +494,7 @@ export type Database = {
           horarios: Json
           id: string
           impressao_auto: boolean
+          impressao_codigos: boolean
           impressao_termica: boolean
           instagram: string | null
           link_maps: string | null
@@ -559,6 +560,7 @@ export type Database = {
           horarios?: Json
           id?: string
           impressao_auto?: boolean
+          impressao_codigos?: boolean
           impressao_termica?: boolean
           instagram?: string | null
           link_maps?: string | null
@@ -624,6 +626,7 @@ export type Database = {
           horarios?: Json
           id?: string
           impressao_auto?: boolean
+          impressao_codigos?: boolean
           impressao_termica?: boolean
           instagram?: string | null
           link_maps?: string | null

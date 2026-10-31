@@ -176,6 +176,13 @@
       "when": 1793438755874,
       "tag": "0024_pacote_profissao_ia",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1793446267601,
+      "tag": "0025_impressao_codigos",
+      "breakpoints": true
     }
   ]
 }

@@ -11,12 +11,12 @@ const quando = (d: string) => new Date(d).toLocaleString("pt-BR", { timeZone: "A
 const paraImpressao = (p: Linha): PedidoImpressao => ({ codigo: p.codigo, mensagem: p.mensagem, ag: p.tipo === "agendamento", itens: p.itens, total: p.total, extra: p.extra, cliente: p.cliente_nome, telefone: p.cliente_telefone, quando: quando(p.criado_em) });
 
 /** Orders of one site only (RLS: agency or that site's owner). New orders arrive live; auto-print when enabled. */
-export function Pedidos({ siteId, nomeSite, termica, auto }: { siteId: string; nomeSite: string; termica: boolean; auto: boolean }) {
+export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false }: { siteId: string; nomeSite: string; termica: boolean; auto: boolean; codigos?: boolean }) {
   const [lista, setLista] = useState<Linha[] | null>(null);
   const [aberto, setAberto] = useState<string | null>(null);
   const [mm, setMm] = useState<58 | 80>(() => (typeof localStorage !== "undefined" && localStorage.getItem("impressora:mm") === "58" ? 58 : 80));
-  const cfg = useRef({ termica, auto, mm, nomeSite });
-  cfg.current = { termica, auto, mm, nomeSite };
+  const cfg = useRef({ termica, auto, mm, nomeSite, codigos });
+  cfg.current = { termica, auto, mm, nomeSite, codigos };
 
   useEffect(() => {
     supabase.from("pedidos").select("*").eq("site_id", siteId).order("criado_em", { ascending: false }).limit(300)
@@ -27,7 +27,7 @@ export function Pedidos({ siteId, nomeSite, termica, auto }: { siteId: string; n
         setLista((l) => (l?.some((x) => x.id === p.id) ? l : [p, ...(l ?? [])]));
         toast.success(`Novo pedido #${p.codigo} — ${p.cliente_nome}`);
         const c = cfg.current;
-        if (c.termica && c.auto) imprimirPedido(c.nomeSite, paraImpressao(p), c.mm, true);
+        if (c.termica && c.auto) imprimirPedido(c.nomeSite, paraImpressao(p), c.mm, true, c.codigos);
       })
       .subscribe();
     return () => { void supabase.removeChannel(ch); };
@@ -65,7 +65,7 @@ export function Pedidos({ siteId, nomeSite, termica, auto }: { siteId: string; n
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button type="button" size="sm" variant="outline" aria-expanded={aberto === p.id} onClick={() => setAberto(aberto === p.id ? null : p.id)}><ChevronDown className={aberto === p.id ? "rotate-180" : ""} />Ver detalhes</Button>
-                {termica && ([58, 80] as const).map((x) => <Button key={x} type="button" size="sm" variant="outline" onClick={() => imprimirPedido(nomeSite, paraImpressao(p), x)}><Printer />Imprimir {x}mm</Button>)}
+                {termica && ([58, 80] as const).map((x) => <Button key={x} type="button" size="sm" variant="outline" onClick={() => imprimirPedido(nomeSite, paraImpressao(p), x, false, codigos)}><Printer />Imprimir {x}mm</Button>)}
                 <Button type="button" size="sm" variant={p.atendido ? "ghost" : "default"} onClick={() => atender(p)}><CheckCircle2 />{p.atendido ? "Desmarcar atendido" : "Marcar como atendido"}</Button>
               </div>
               {aberto === p.id && <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-3 font-sans text-xs">{p.mensagem}</pre>}

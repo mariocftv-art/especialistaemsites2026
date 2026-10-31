@@ -166,6 +166,9 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
   const [erroItens, setErroItens] = useState(false);
+  const [servico, setServico] = useState("");
+  const semLista = ag && !bundle.produtos.some((p) => p.ativo !== false);
+  const temItens = calc.itens > 0 || (semLista && servico.trim().length > 1);
   const opcoesModo = [s.entrega && "entrega", s.retirada && "retirada"].filter(Boolean) as string[];
   const pags = ((s.formas_pagamento as string[] | null) ?? PAGAMENTOS).filter(Boolean);
   const [etapa, setEtapa] = useState(1);
@@ -178,18 +181,18 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   const pagamento = watch("pagamento");
 
   const enviar = (d: Dados) => {
-    if (calc.itens === 0) { setErroItens(true); return; }
+    if (!temItens) { setErroItens(true); return; }
     if (typeof navigator !== "undefined" && !navigator.onLine) { setSemRede(true); return; }
     setSemRede(false);
     const codigo = gerarCodigo(s);
-    const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), encomendaPara: !ag && alvo.encomenda ? (alvo.dataTxt || "próximo dia de abertura") : undefined });
+    const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), servico: semLista ? servico : undefined, encomendaPara: !ag && alvo.encomenda ? (alvo.dataTxt || "próximo dia de abertura") : undefined });
     window.open(waLink(s.whatsapp ?? "", msg), "_blank", "noopener");
     const consulta = calc.grupos.some((g) => g.itens.some((it) => !Number(it.produto.preco)));
     const total = ag && consulta ? (calc.total > 0 ? `${brl(calc.total)} + a combinar` : "A combinar") : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`;
     const extra = ag
       ? [d.dia && `Dia: ${d.dia}`, d.horario && `Horário: ${d.horario}`].filter(Boolean) as string[]
       : [d.modo === "entrega" ? `Entrega: ${d.endereco}, ${d.numero}${d.complemento ? ` - ${d.complemento}` : ""} · ${d.bairro}` : "Retirada no local", d.pagamento && `Pagamento: ${d.pagamento}`].filter(Boolean) as string[];
-    const pedido: PedidoFeito = { codigo: String(codigo), mensagem: msg, ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria, subcategoria: it.produto.subcategoria, subtotal: it.subtotal, qtdTxt: it.produto.forma_venda && formaVenda(it.produto) !== "unidade" ? `${textoQtd(it.produto, it.qtd)} · ${textoPrecoBase(it.produto)}` : undefined }))) };
+    const pedido: PedidoFeito = { codigo: String(codigo), mensagem: msg, ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: !calc.itens && semLista ? [{ nome: servico.trim(), qtd: 1, preco: 0, categoria: "Serviços", subcategoria: null, subtotal: 0 }] : calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria, subcategoria: it.produto.subcategoria, subtotal: it.subtotal, qtdTxt: it.produto.forma_venda && formaVenda(it.produto) !== "unidade" ? `${textoQtd(it.produto, it.qtd)} · ${textoPrecoBase(it.produto)}` : undefined }))) };
     if (!demo && !preview) void supabase.from("pedidos").insert({ site_id: s.id, codigo: pedido.codigo, tipo: ag ? "agendamento" : "pedido", cliente_nome: pedido.cliente ?? "", cliente_telefone: pedido.telefone ?? "", itens: pedido.itens, total: pedido.total, extra: pedido.extra, mensagem: msg }).then(({ error }) => { if (error) console.warn("pedido não salvo no painel", error.message); });
     limpar();
     onEnviado(pedido);
@@ -198,7 +201,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   const campo = "mt-4 block text-sm font-semibold";
   const alertas = (
     <>
-      {erroItens && calc.itens === 0 && <p role="alert" className="rounded-xl bg-s-surface p-3 text-sm font-semibold text-c1">Por favor, selecione pelo menos um item para continuar.</p>}
+      {erroItens && !temItens && <p role="alert" className="rounded-xl bg-s-surface p-3 text-sm font-semibold text-c1">{semLista ? "Escreva qual serviço você quer para continuar." : ag ? "Escolha pelo menos um serviço para continuar." : "Por favor, selecione pelo menos um item para continuar."}</p>}
       {!ag && <p role="status" className="flex items-center gap-2 rounded-xl bg-s-surface p-3 text-sm font-semibold"><CalendarClock size={16} className="text-c1" aria-hidden="true" />{textoAlvo(alvo)}</p>}
       {semRede && <p role="alert" className="flex items-center gap-2 rounded-xl bg-s-surface p-3 text-sm font-semibold text-c1"><WifiOff size={16} />Você está sem internet. Conecte-se para enviar pelo WhatsApp.</p>}
     </>
@@ -263,7 +266,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   const rotuloEnviar = ag ? "Enviar agendamento pelo WhatsApp" : "Enviar pedido pelo WhatsApp";
   if (!passos) {
     return (
-      <form noValidate onSubmit={handleSubmit(enviar, () => setErroItens(calc.itens === 0))} className="space-y-1">
+      <form noValidate onSubmit={handleSubmit(enviar, () => setErroItens(!temItens))} className="space-y-1">
         {alertas}{dados}{opcoes}
         <button type="submit" className="sbtn sbtn-wa mt-6 w-full"><WhatsIcon />{rotuloEnviar}</button>
       </form>
@@ -271,7 +274,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   }
   const nomes = ag ? ["Serviços", "Dia e horário", "Seus dados"] : ["Itens", "Entrega e pagamento", "Seus dados"];
   const avancar = async () => {
-    if (etapa === 1) { if (calc.itens === 0) { setErroItens(true); return; } setErroItens(false); setEtapa(2); return; }
+    if (etapa === 1) { if (!temItens) { setErroItens(true); return; } setErroItens(false); setEtapa(2); return; }
     if (etapa === 2) {
       const ok = await trigger(ag ? ["dia", "horario"] : ["modo", "endereco", "numero", "bairro", "pagamento"]);
       if (ok) setEtapa(3);
@@ -285,7 +288,9 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
       </div>
       <div className="flex-1 space-y-1 px-5 pb-6 pt-2">
         {alertas}
-        {etapa === 1 && calc.itens === 0 && <div className="rounded-2xl border border-s-line p-5 text-center"><p className="font-semibold">Seu pedido está vazio — escolha um produto no cardápio.</p><button type="button" className="sbtn mt-4" onClick={verProdutos}>Ver produtos</button></div>}
+        {etapa === 1 && semLista && calc.itens === 0 && <div className="scard p-5"><label className="block font-title text-xl font-bold" htmlFor="servico-livre">Qual serviço você quer?</label><p className="mt-1 text-sm text-s-soft">Escreva em poucas palavras. O valor é combinado pelo WhatsApp.</p><input id="servico-livre" className="sinput mt-3" value={servico} onChange={(e) => setServico(e.target.value)} placeholder="Ex.: avaliação, orçamento" /></div>}
+        {etapa === 1 && ag && !semLista && calc.itens === 0 && <Resumo recolhivel={false} />}
+        {etapa === 1 && !ag && calc.itens === 0 && <div className="rounded-2xl border border-s-line p-5 text-center"><p className="font-semibold">Seu pedido está vazio — escolha um produto no cardápio.</p><button type="button" className="sbtn mt-4" onClick={verProdutos}>Ver produtos</button></div>}
         {etapa === 1 && calc.itens > 0 && <Resumo recolhivel={false} />}
         {etapa === 2 && opcoes}
         {etapa === 3 && dados}
@@ -293,7 +298,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
       <div className="safe-b sticky bottom-0 z-10 flex gap-2 border-t border-s-line bg-s-bg px-5 py-3">
         {etapa > 1 && <button type="button" className="icon-btn h-[52px] w-[52px] shrink-0" aria-label="Voltar etapa" onClick={() => setEtapa(etapa - 1)}><ArrowLeft size={18} /></button>}
         {etapa < 3
-          ? (calc.itens === 0 && etapa === 1 ? null : <button type="submit" className="sbtn flex-1">Continuar</button>)
+          ? (!ag && calc.itens === 0 && etapa === 1 ? null : <button type="submit" className="sbtn flex-1">Continuar</button>)
           : <button type="submit" className="sbtn sbtn-wa min-w-0 flex-1 px-3"><WhatsIcon /><span className="truncate">Enviar pelo WhatsApp</span></button>}
       </div>
     </form>
@@ -327,7 +332,7 @@ export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito |
       <div className="mt-6 flex flex-col gap-2">
         {pedido && bundle.site.impressao_termica && (
           <div className="grid grid-cols-2 gap-2">
-            {([58, 80] as const).map((mm) => <button key={mm} type="button" className="sbtn sbtn-outline sbtn-sm w-full" onClick={() => imprimirPedido(bundle.site.nome, pedido, mm)}><Printer size={16} />Imprimir {mm}mm</button>)}
+            {([58, 80] as const).map((mm) => <button key={mm} type="button" className="sbtn sbtn-outline sbtn-sm w-full" onClick={() => imprimirPedido(bundle.site.nome, pedido, mm, false, bundle.site.impressao_codigos)}><Printer size={16} />Imprimir {mm}mm</button>)}
           </div>
         )}
         <button type="button" className="sbtn w-full" onClick={onNovo}>{pedido?.ag ? "Novo agendamento" : "Novo pedido"}</button>
