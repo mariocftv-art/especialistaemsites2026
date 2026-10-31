@@ -17,12 +17,12 @@ export function BarraApp() {
     { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : UtensilsCrossed },
     temGaleria ? { id: "galeria", rotulo: "Galeria", I: Images } : { id: "localizacao", rotulo: "Local", I: MapPin },
     { id: "whats", rotulo: "WhatsApp", I: MessageCircle, href: waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`) },
-  ] : [
+  ] : ([
     { id: "topo", rotulo: "Início", I: Home },
     { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : UtensilsCrossed },
     { id: "localizacao", rotulo: "Local", I: MapPin },
     { id: "contato", rotulo: "Contato", I: MessageCircle },
-  ];
+  ] as { id: string; rotulo: string; I: typeof Home; href?: string }[]);
   const [ativa, setAtiva] = useState("topo");
   useEffect(() => {
     const alvos = abas.filter((a) => !a.href).map((a) => document.getElementById(a.id)).filter(Boolean) as HTMLElement[];

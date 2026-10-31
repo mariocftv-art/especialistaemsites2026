@@ -441,7 +441,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                     <Button type="button" variant="ghost" onClick={() => { setB({ ...b, avaliacoes: b.avaliacoes.filter((_, k) => k !== i) }); setSujo(true); }}><Trash2 />Remover</Button>
                   </div>
                 ))}
-                <Button type="button" variant="outline" onClick={() => { setB({ ...b, avaliacoes: [...b.avaliacoes, { id: crypto.randomUUID(), site_id: s.id, texto: "", autor: "", quando: "há 1 semana", estrelas: 5 }] }); setSujo(true); }}><Plus />Adicionar depoimento</Button>
+                <Button type="button" variant="outline" onClick={() => { setB({ ...b, avaliacoes: [...b.avaliacoes, { id: crypto.randomUUID(), site_id: s.id, texto: "", autor: "", quando: "há 1 semana", estrelas: 5, exemplo: false }] }); setSujo(true); }}><Plus />Adicionar depoimento</Button>
               </Bloco>
             )}
 
