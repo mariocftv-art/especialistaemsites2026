@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           autor: string
           estrelas: number
+          exemplo: boolean
           id: string
           quando: string | null
           site_id: string
@@ -26,6 +27,7 @@ export type Database = {
         Insert: {
           autor: string
           estrelas?: number
+          exemplo?: boolean
           id?: string
           quando?: string | null
           site_id: string
@@ -34,6 +36,7 @@ export type Database = {
         Update: {
           autor?: string
           estrelas?: number
+          exemplo?: boolean
           id?: string
           quando?: string | null
           site_id?: string
@@ -465,6 +468,7 @@ export type Database = {
       sites: {
         Row: {
           aceitar_encomendas: boolean
+          arte_grafite: Json | null
           arte_pintura: boolean
           atualizado_em: string
           aviso_sem_foto: boolean
@@ -532,6 +536,7 @@ export type Database = {
         }
         Insert: {
           aceitar_encomendas?: boolean
+          arte_grafite?: Json | null
           arte_pintura?: boolean
           atualizado_em?: string
           aviso_sem_foto?: boolean
@@ -599,6 +604,7 @@ export type Database = {
         }
         Update: {
           aceitar_encomendas?: boolean
+          arte_grafite?: Json | null
           arte_pintura?: boolean
           atualizado_em?: string
           aviso_sem_foto?: boolean

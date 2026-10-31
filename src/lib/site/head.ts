@@ -20,8 +20,9 @@ export function headDoSite(b: SiteBundle & { origem: string }, chaveTema: string
   const s = b.site;
   const m = getModelo(s.modelo_visual);
   const sub = s.frase_marca || (s.slogan && s.slogan.length <= 60 ? s.slogan : null) || s.nicho;
-  const titulo = `${s.nome} — ${sub}`.slice(0, 70);
-  const desc = (s.slogan || s.descricao || `${s.nicho} ${s.nome}`).slice(0, 160);
+  const titulo = s.nome.slice(0, 70);
+  void sub;
+  const desc = (s.descricao || s.slogan || `${s.nicho} ${s.nome}`).slice(0, 160);
   const hero = s.og_image_url || b.fotos.find((f) => f.tipo === "hero")?.url;
   const imagem = hero ? (img(hero).startsWith("http") ? img(hero) : `${b.origem}${img(hero)}`) : null;
   void chaveTema;
@@ -40,7 +41,7 @@ export function headDoSite(b: SiteBundle & { origem: string }, chaveTema: string
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: s.nome.slice(0, 24) },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      ...(imagem ? [{ property: "og:image", content: imagem }, { name: "twitter:image", content: imagem }] : []),
+      ...(imagem ? [{ property: "og:image", content: imagem }, { property: "og:image:secure_url", content: imagem }, ...(/\.jpe?g($|\?)/i.test(imagem) ? [{ property: "og:image:type", content: "image/jpeg" }, { property: "og:image:width", content: "1200" }, { property: "og:image:height", content: "630" }] : []), { property: "og:image:alt", content: s.nome }, { name: "twitter:image", content: imagem }] : []),
     ],
     links: [
       { rel: "manifest", href: `/api/public/manifest/${s.slug}` },
