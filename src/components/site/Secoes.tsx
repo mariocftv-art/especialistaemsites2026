@@ -1,6 +1,7 @@
 import { pacote } from "@/lib/site/profissao";
 import { imagemDemo } from "@/lib/site/demoImagens";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { hojeSP, promocoesAtivas } from "@/lib/site/promocoes";
 import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Search, Users, Gauge, BadgeCheck } from "lucide-react";
 import { useSite } from "./SiteContext";
@@ -373,8 +374,9 @@ function CategoriasRodape({ cats, aba, ir }: { cats: string[]; aba: number; ir: 
     const io = new IntersectionObserver(([e]) => setVer(e.isIntersecting), { rootMargin: "-30% 0px -30% 0px" });
     io.observe(el); return () => io.disconnect();
   }, []);
-  if (!ver) return null;
-  return (
+  const raiz = typeof document !== "undefined" ? document.getElementById("catalogo")?.closest(".site") : null;
+  if (!ver || !raiz) return null;
+  return createPortal(
     <nav aria-label="Trocar de categoria" className={`${preview ? "absolute" : "fixed"} inset-x-0 bottom-[calc(124px+env(safe-area-inset-bottom))] z-40 md:hidden`}>
       <div className="rolagem-x flex gap-2 border-t border-s-line bg-s-bg/95 px-3 py-2 backdrop-blur">
         {cats.map((c, i) => (
@@ -382,8 +384,7 @@ function CategoriasRodape({ cats, aba, ir }: { cats: string[]; aba: number; ir: 
             className={`h-9 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${aba === i ? "bg-c1 text-on-c1" : "border border-s-line bg-s-card"}`}>{c}</button>
         ))}
       </div>
-    </nav>
-  );
+    </nav>, raiz);
 }
 
 export function Catalogo() {
