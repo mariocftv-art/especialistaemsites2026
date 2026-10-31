@@ -1,0 +1,7 @@
+- Product price shown/charged is precoEfetivo (src/lib/site/produto.ts): promo price when filled, else preco. Why: one rule for card, cart, WhatsApp and receipt.
+- Weighed sales live in src/lib/site/venda.ts (produtos.forma_venda/peso_unidade_g); cart qty means units, kg or grams by forma_venda and every subtotal goes through venda.subtotal. NULL forma_venda keeps the old unit behaviour. Why: other sites stay unchanged and cart, WhatsApp and receipt agree.
+- Product lists are fetched with buscarTodos (src/lib/site/paginar.ts) and shown in chunks (Lote, editor search). Why: the API caps a request at 1000 rows and big catalogs must stay light.
+- Store order is the product list order: category → subcategory (optional) → product, by first appearance (src/lib/site/ordem.ts). Why: owner order, no extra tables.
+- Demo products are virtual (src/lib/site/demoProdutos.ts), generated only for empty declared slots when sites.mostrar_demo; never stored, ordered or printed. Why: real products can never be mixed up or deleted by demo cleanup.
+- Scheduling sites (tipo='agendamento') always open the booking form; with no service list it asks which service in text. Why: no dead Agendar button.
+- Model previews (?modelo=) show that model's own example from src/lib/site/exemplos.ts (photos assets/exemplos/<id>-n.jpg, texts via site.pacote_exemplo); tests forbid sharing. Why: no model shows another's content.

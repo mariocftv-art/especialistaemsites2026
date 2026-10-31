@@ -247,7 +247,14 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 </div>
               </Bloco>
               <Bloco titulo="2. Capa">
-                <label className="flex items-center gap-3 text-sm"><Switch checked={!!s.arte_pintura} onCheckedChange={(v) => set({ arte_pintura: v })} />Arte de pintura (respingos, pinceladas e escorridos de tinta nas cores do site)</label>
+                {(() => { const g = ((s as { arte_grafite?: { letreiro?: string; sub?: string; frases?: string[] } | null }).arte_grafite) ?? null; const setG = (x: Partial<{ letreiro: string; sub: string; frases: string[] }>) => set({ arte_grafite: { letreiro: "", sub: "", frases: [], ...(g ?? {}), ...x } } as never); return (
+                  <div className="grid gap-2 rounded-xl border p-3">
+                    <p className="text-sm font-semibold">Arte grafite (faixas com o nome e frases de impacto, preto, vermelho e prata)</p>
+                    <p className="text-xs text-muted-foreground">Deixe o letreiro vazio para desligar a arte.</p>
+                    <div className="grid gap-2 sm:grid-cols-2"><Input aria-label="Letreiro" placeholder="Letreiro (ex.: nome da oficina)" value={g?.letreiro ?? ""} onChange={(e) => setG({ letreiro: e.target.value })} /><Input aria-label="Frase menor do letreiro" placeholder="Frase menor do letreiro" value={g?.sub ?? ""} onChange={(e) => setG({ sub: e.target.value })} /></div>
+                    <Label>Frases de impacto (uma por linha)</Label>
+                    <Textarea rows={5} value={(g?.frases ?? []).join("\n")} onChange={(e) => setG({ frases: e.target.value.split("\n") })} />
+                  </div>); })()}
                 <div><Label>Estilo da imagem da capa</Label><p className="text-xs text-muted-foreground">A foto sempre aparece inteira, sem corte, em qualquer estilo.</p><div className="mt-1 flex flex-wrap gap-2">{([[null, "Do modelo"], ["degrade", "Degradê"], ["cartao", "Cartão foto"], ["cheia", "Foto cheia"], ["arredondado", "Arredondado com sombra"], ["dourada", "Moldura dourada"], ["imersiva", "Foto grande em degradê"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.estilo_capa ?? null) === v ? "default" : "outline"} onClick={() => set({ estilo_capa: v })}>{l}</Button>)}</div></div>
                 <div><Label>Imagem da capa</Label><Uploader label="" enviar={enviar} itens={fotosDo("hero")} onChange={(a) => setFotosDo("hero", a)} /></div>
               </Bloco>
@@ -422,8 +429,11 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               <Bloco titulo="Depoimentos">
                 {campoTexto("titulo_avaliacoes", "Título da seção")}
                 <div className="grid gap-3 sm:grid-cols-2">{campoSite("nota_google", "Nota no Google", { type: "number" })}{campoSite("total_avaliacoes", "Total de avaliações", { type: "number" })}</div>
+                {b.avaliacoes.some((a) => (a as { exemplo?: boolean }).exemplo) && <p role="alert" className="rounded-xl border-2 border-destructive p-3 text-sm font-semibold">Atenção: os depoimentos marcados como EXEMPLO são só para mostrar o desenho da seção. Troque todos por depoimentos reais de clientes antes de publicar o site.</p>}
                 {b.avaliacoes.map((a, i) => (
                   <div key={a.id} className="grid gap-2 rounded-xl border p-3 sm:grid-cols-3">
+                    {(a as { exemplo?: boolean }).exemplo && <label className="flex items-center gap-2 text-xs font-bold text-destructive sm:col-span-3"><Switch checked onCheckedChange={() => { setB({ ...b, avaliacoes: b.avaliacoes.map((x, k) => k === i ? { ...x, exemplo: false } as typeof x : x) }); setSujo(true); }} />EXEMPLO para trocar (desligue quando o texto for de um cliente real)</label>}
+                    <div className="flex items-center gap-2 text-sm sm:col-span-3">Estrelas:{[1, 2, 3, 4, 5].map((n) => <Button key={n} size="sm" type="button" variant={a.estrelas === n ? "default" : "outline"} onClick={() => { setB({ ...b, avaliacoes: b.avaliacoes.map((x, k) => k === i ? { ...x, estrelas: n } : x) }); setSujo(true); }}>{n}</Button>)}</div>
                     <Textarea aria-label="Texto" rows={2} className="sm:col-span-3" value={a.texto} onChange={(e) => { setB({ ...b, avaliacoes: b.avaliacoes.map((x, k) => k === i ? { ...x, texto: e.target.value } : x) }); setSujo(true); }} />
                     <Input aria-label="Autor" value={a.autor} onChange={(e) => { setB({ ...b, avaliacoes: b.avaliacoes.map((x, k) => k === i ? { ...x, autor: e.target.value } : x) }); setSujo(true); }} />
                     <Input aria-label="Quando" value={a.quando ?? ""} onChange={(e) => { setB({ ...b, avaliacoes: b.avaliacoes.map((x, k) => k === i ? { ...x, quando: e.target.value } : x) }); setSujo(true); }} />

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { hojeSP, promocoesAtivas } from "@/lib/site/promocoes";
 import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Search, Users, Gauge, BadgeCheck } from "lucide-react";
 import { useSite } from "./SiteContext";
+import { FraseImpacto } from "./Grafite";
 import { Estrelas, Quantidade, Secao, Titulo3D, WhatsIcon } from "./ui";
 import { Marca } from "./Topo";
 import { Carrossel } from "./App";
@@ -342,6 +343,7 @@ export function Catalogo() {
   const tituloDia = !pk.comida ? (alvo.encomenda ? `Para o próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Disponíveis hoje (${DIAS[dia].toLowerCase()})`) : alvo.encomenda ? `Pratos do próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || pk.catalogo} sub={bundle.textos.sub_catalogo || pk.subCatalogo}>
+      <FraseImpacto n={0} />
       {avisoProdutos && calc.itens === 0 && <p role="status" className="mb-4 rounded-xl border-2 border-c1 bg-s-surface p-4 font-semibold">Escolha um produto para começar seu pedido. Toque no + para adicionar, depois finalize no carrinho.</p>}
       {alvo.encomenda && !ag && pk.tipo === "pedido" && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica para o próximo dia de abertura{alvo.dataTxt ? `, ${alvo.dataTxt}` : ""}.</p>}
       {bundle.produtos.length > 1 && (
@@ -569,6 +571,7 @@ export function Galeria() {
   if (!fotos.length && !videos.length && !arquivos.length) return null;
   return (
     <Secao id="galeria" titulo={bundle.textos.titulo_galeria || "Galeria"}>
+      <FraseImpacto n={2} />
       {albuns && albuns.map((a) => (
         <div key={a.nome} className="mb-8">
           <h3 className="mb-3 font-display text-xl font-bold">{a.nome}</h3>
@@ -646,27 +649,27 @@ export function Avaliacoes() {
   if (!bundle.avaliacoes.length) return null;
   return (
     <Secao id="avaliacoes" titulo={bundle.textos.titulo_avaliacoes || "Quem prova, volta"}>
-      <div className="scard mb-6 inline-flex items-center gap-4 p-4 md:mb-8">
+      {s.nota_google != null && !!s.total_avaliacoes && <div className="scard mb-6 inline-flex items-center gap-4 p-4 md:mb-8">
         <span className="font-title text-4xl font-black">{String(s.nota_google).replace(".", ",")}</span>
         <div><Estrelas n={Number(s.nota_google)} size={18} /><p className="text-sm text-s-soft">{s.total_avaliacoes} avaliações no Google</p></div>
-      </div>
+      </div>}
       <div className="md:hidden">
         <Carrossel rotulo="Avaliações" itens={bundle.avaliacoes.slice(0, 6).map((a) => (
           <div key={a.id} className="scard flex h-full flex-col p-5">
             <Estrelas n={a.estrelas} />
             <p className="mt-3 line-clamp-5 flex-1">“{a.texto}”</p>
             <p className="mt-4 font-bold">{a.autor}</p>
-            <p className="text-sm text-s-soft">{a.quando}, no Google</p>
+            <p className="text-sm text-s-soft">{a.quando}{(a as { exemplo?: boolean }).exemplo ? "" : ", no Google"}</p>
           </div>
         ))} />
       </div>
-      <ul className="hidden gap-5 md:grid md:grid-cols-3">
-        {bundle.avaliacoes.slice(0, 3).map((a) => (
+      <ul className={`hidden gap-5 md:grid ${bundle.avaliacoes.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+        {bundle.avaliacoes.slice(0, 6).map((a) => (
           <li key={a.id} className="scard flex flex-col p-6">
             <Estrelas n={a.estrelas} />
             <p className="mt-4 flex-1 text-lg">“{a.texto}”</p>
             <p className="mt-5 font-bold">{a.autor}</p>
-            <p className="text-sm text-s-soft">{a.quando}, no Google</p>
+            <p className="text-sm text-s-soft">{a.quando}{(a as { exemplo?: boolean }).exemplo ? "" : ", no Google"}</p>
           </li>
         ))}
       </ul>

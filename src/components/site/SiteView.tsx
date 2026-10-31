@@ -6,6 +6,7 @@ import { Cabecalho, Hero } from "./Topo";
 import { BannerInstalar, BarraApp } from "./App";
 import { Avaliacoes, Catalogo, CarrosselPromocoes, CardapioSemana, ChamadaFinal, ComoFunciona, Destaques, Galeria, Localizacao, Perguntas, Rodape, Sobre } from "./Secoes";
 import { Checkout } from "./Checkout";
+import { FaixaGrafite } from "./Grafite";
 import { Personalizador } from "./Personalizador";
 import { WhatsIcon } from "./ui";
 import { cssVars, estiloExtra, type CoresExtra, type Trio } from "@/lib/site/cores";
@@ -28,7 +29,7 @@ function Raiz({ children }: { children: ReactNode }) {
     "--f-text": `"${fx}", system-ui, sans-serif`,
   } as React.CSSProperties;
   return (
-    <div className={`site${demo ? " site-demo" : ""}${s.fundo_neutro ? " fundo-neutro" : ""}${s.arte_pintura ? " arte-pintura" : ""}${extra.classes}`} style={style}>
+    <div className={`site${demo ? " site-demo" : ""}${s.fundo_neutro ? " fundo-neutro" : ""}${extra.classes}`} style={style}>
       <link rel="stylesheet" href={fontsHref(ft, m.tituloPeso, fx)} precedence="default" />
       {children}
     </div>
@@ -118,18 +119,21 @@ export function Vitrine() {
       <Cabecalho />
       <main id="conteudo">
         <Hero />
-        {bundle.site.arte_pintura && <div className="arte-respingos" aria-hidden="true" />}
+        <FaixaGrafite modo="nome" />
         <div className="mt-6"><Destaques /></div>
         <CarrosselPromocoes />
         <Catalogo />
+        <FaixaGrafite modo="frase" frase={1} />
         <CardapioSemana />
         <ComoFunciona />
         <Sobre />
+        <FaixaGrafite modo="frase" frase={3} />
         <Galeria />
         <Avaliacoes />
         <Localizacao />
         <Perguntas />
         <ChamadaFinal />
+        <FaixaGrafite modo="nome" />
       </main>
       <Rodape />
       {demo ? <BarraApp /> : <><Flutuantes /><Checkout /><NovaVersao /><BannerInstalar /></>}
