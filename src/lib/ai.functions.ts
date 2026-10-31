@@ -198,7 +198,7 @@ export const gerarPacoteProfissao = createServerFn({ method: "POST" })
       tools: [tool], tool_choice: { type: "function", function: { name: "pacote" } },
     });
     const args = JSON.parse(r.choices?.[0]?.message?.tool_calls?.[0]?.function?.arguments ?? "{}");
-    const out: Record<string, unknown> = { ...campos, ...args, nicho: data.nicho };
-    out.botaoFechado = out.botao;
+    const out: Record<string, string | string[][]> = { ...campos, ...args, nicho: data.nicho };
+    out.botaoFechado = out.botao as string;
     return out;
   });
