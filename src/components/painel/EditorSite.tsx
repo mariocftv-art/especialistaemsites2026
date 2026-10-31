@@ -1,5 +1,5 @@
 import { PreviaFrame } from "./PreviaFrame";
-import { limparTextosProfissao, pacote, profissaoDe } from "@/lib/site/profissao";
+import { limparTextosProfissao, pacote, pacoteIaValido, profissaoDe } from "@/lib/site/profissao";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -26,7 +26,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { SiteView } from "@/components/site/SiteView";
 import { FerramentasCores } from "@/components/site/Personalizador";
 import { carregarBundle, enviarArquivo, salvarBundle } from "@/lib/admin";
-import { melhorarFoto, reescreverTexto } from "@/lib/ai.functions";
+import { gerarPacoteProfissao, melhorarFoto, reescreverTexto } from "@/lib/ai.functions";
 import { MODELOS, getModelo } from "@/lib/site/modelos";
 import { DIAS_CURTOS, type Horarios } from "@/lib/site/horario";
 import { img, slugify, type Produto, type Site, type SiteBundle } from "@/lib/site/tipos";
@@ -85,12 +85,26 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   const set = (patch: Partial<Site>) => {
     segurarRolagem();
     // Trocar a profissão troca tudo: textos da profissão anterior saem e o tipo segue o pacote novo.
-    if (patch.nicho !== undefined && s.status !== "fechado" && profissaoDe(patch.nicho, s.nome) !== profissaoDe(s.nicho, s.nome)) {
+    if (patch.nicho !== undefined && s.status !== "fechado" && (patch.nicho ?? "").trim().toLowerCase() !== (s.nicho ?? "").trim().toLowerCase()) {
       const pk = pacote({ ...s, ...patch });
-      setB({ ...b, site: { ...s, ...patch, tipo: pk.tipo }, textos: limparTextosProfissao(b.textos) }); setSujo(true); return;
+      setB({ ...b, site: { ...s, ...patch, tipo: pk.tipo, pacote_ia: null }, textos: limparTextosProfissao(b.textos) }); setSujo(true); return;
     }
     setB({ ...b, site: { ...s, ...patch } }); setSujo(true);
   };
+  // Profissão fora da lista: a IA monta o pacote dela assim que o dono para de digitar.
+  const gerarPacote = useServerFn(gerarPacoteProfissao);
+  useEffect(() => {
+    const n = (s.nicho ?? "").trim();
+    if (s.status === "fechado" || n.length < 3 || pacoteIaValido(s) || profissaoDe(n) !== profissaoDe("", "", s.tipo)) return;
+    const t = setTimeout(async () => {
+      try {
+        const pk = await gerarPacote({ data: { nicho: n } }) as Record<string, unknown>;
+        setB((atual) => (atual.site.nicho ?? "").trim() === n ? { ...atual, site: { ...atual.site, pacote_ia: pk as never, tipo: (pk.tipo as "pedido" | "agendamento") ?? atual.site.tipo } } : atual);
+        setSujo(true);
+      } catch (e) { toast.error((e as Error).message); }
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [s.nicho]); // eslint-disable-line react-hooks/exhaustive-deps
   const setProdutos = (produtos: Produto[]) => { setB({ ...b, produtos }); setSujo(true); };
   const setTexto = (k: string, v: string) => { setB({ ...b, textos: { ...b.textos, [k]: v } }); setSujo(true); };
   const trio: Trio = { c1: s.cor_principal ?? "#C0261E", c2: s.cor_fundo_escuro ?? "#2B1110", c3: s.cor_destaque ?? "#F0B429" };
