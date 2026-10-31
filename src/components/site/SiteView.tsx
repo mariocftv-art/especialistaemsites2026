@@ -28,7 +28,7 @@ function Raiz({ children }: { children: ReactNode }) {
     "--f-text": `"${fx}", system-ui, sans-serif`,
   } as React.CSSProperties;
   return (
-    <div className={`site${demo ? " site-demo" : ""}${s.fundo_neutro ? " fundo-neutro" : ""}${extra.classes}`} style={style}>
+    <div className={`site${demo ? " site-demo" : ""}${s.fundo_neutro ? " fundo-neutro" : ""}${s.arte_pintura ? " arte-pintura" : ""}${extra.classes}`} style={style}>
       <link rel="stylesheet" href={fontsHref(ft, m.tituloPeso, fx)} precedence="default" />
       {children}
     </div>
@@ -110,7 +110,7 @@ function NovaVersao() {
 }
 
 export function Vitrine() {
-  const { demo } = useSite();
+  const { demo, bundle } = useSite();
   return (
     <>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-c1 focus:px-4 focus:py-2 focus:text-on-c1">Pular para o conteúdo</a>
@@ -118,6 +118,7 @@ export function Vitrine() {
       <Cabecalho />
       <main id="conteudo">
         <Hero />
+        {bundle.site.arte_pintura && <div className="arte-respingos" aria-hidden="true" />}
         <div className="mt-6"><Destaques /></div>
         <CarrosselPromocoes />
         <Catalogo />
