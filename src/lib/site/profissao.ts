@@ -161,7 +161,7 @@ export function profissaoDe(nicho: string | null | undefined, nome = "", tipo?: 
   for (const [id, re] of REGRAS) if (re.test(n)) return id;
   const t = sem(nome);
   for (const [id, re] of REGRAS) if (re.test(t)) return id;
-  return tipo === "agendamento" ? "servico" : "loja";
+  return tipo === "pedido" ? "loja" : "servico";
 }
 
 export type PacoteIA = Partial<Omit<Pacote, "id" | "comida">> & { nicho: string };
