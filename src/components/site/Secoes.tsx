@@ -173,7 +173,7 @@ export function CarrosselPromocoes() {
       <div className="relative overflow-hidden rounded-[var(--r)] bg-c1 text-on-c1 shadow-xl">
         <button type="button" onClick={() => setModal(p)} className="grid w-full items-center gap-4 p-4 text-left sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-8 sm:p-8" aria-label={`${p.nome}: de ${brl(real)} por ${brl(promo)}`}>
           <div className="aspect-square w-full overflow-hidden rounded-2xl bg-white">
-            {p.foto_url ? <img src={img(p.foto_url)} alt={p.nome} className="h-full w-full object-contain p-2" /> : <div className="grid h-full place-items-center p-4 text-center text-sm font-semibold text-black/60">{p.nome}</div>}
+            {p.foto_url ? <img src={img(p.foto_url)} alt={p.nome} className="h-full w-full object-contain p-2" /> : <SemFoto p={p} />}
           </div>
           <div className="min-w-0 space-y-2 pb-6 sm:pb-0">
             {atual.promo.mensagem && <p className="inline-block rounded-full bg-c3 px-3 py-1 text-sm font-bold text-on-c3">{atual.promo.mensagem}</p>}
@@ -204,6 +204,7 @@ function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/55 sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={p.nome} onKeyDown={(e) => e.key === "Escape" && onClose()}>
       <div className="scard w-full max-w-lg overflow-hidden rounded-b-none sm:rounded-[var(--r)]" onClick={(e) => e.stopPropagation()}>
         {p.foto_url && <img src={img(p.foto_url)} alt={p.nome} loading="lazy" decoding="async" className={`aspect-[4/3] w-full ${bundle.site.aviso_sem_foto ? "bg-white object-contain p-3" : "object-cover"}`} />}
+        {!p.foto_url && bundle.site.aviso_sem_foto && <div className="aspect-[4/3] w-full"><SemFoto p={p} /></div>}
         <div className="p-6">
           <div className="flex items-start justify-between gap-3">
             <h3 className="font-title text-2xl font-bold">{p.nome}</h3>
@@ -279,7 +280,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
         {sel && <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-c1 px-2.5 py-1 text-xs font-bold text-on-c1"><Check size={12} />Selecionado</span>}
       </div>
       <div className="flex flex-1 flex-col p-3 md:p-4">
-        <h3 className={`font-bold leading-snug ${p.forma_venda ? "line-clamp-2 min-h-[2.6em]" : ""}`}>{p.nome}</h3>
+        <h3 className={`font-bold leading-snug ${p.forma_venda ? "line-clamp-3 min-h-[2.6em] [overflow-wrap:anywhere]" : ""}`}>{p.nome}</h3>
         <AbaVenda p={p} />
         <DiasChip p={p} /><DataProduto p={p} />
         {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>}

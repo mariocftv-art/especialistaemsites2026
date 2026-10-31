@@ -247,6 +247,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 </div>
               </Bloco>
               <Bloco titulo="2. Capa">
+                <label className="flex items-center gap-3 text-sm"><Switch checked={!!s.arte_pintura} onCheckedChange={(v) => set({ arte_pintura: v })} />Arte de pintura (respingos, pinceladas e escorridos de tinta nas cores do site)</label>
                 <div><Label>Estilo da imagem da capa</Label><p className="text-xs text-muted-foreground">A foto sempre aparece inteira, sem corte, em qualquer estilo.</p><div className="mt-1 flex flex-wrap gap-2">{([[null, "Do modelo"], ["degrade", "Degradê"], ["cartao", "Cartão foto"], ["cheia", "Foto cheia"], ["arredondado", "Arredondado com sombra"], ["dourada", "Moldura dourada"], ["imersiva", "Foto grande em degradê"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.estilo_capa ?? null) === v ? "default" : "outline"} onClick={() => set({ estilo_capa: v })}>{l}</Button>)}</div></div>
                 <div><Label>Imagem da capa</Label><Uploader label="" enviar={enviar} itens={fotosDo("hero")} onChange={(a) => setFotosDo("hero", a)} /></div>
               </Bloco>

@@ -465,6 +465,7 @@ export type Database = {
       sites: {
         Row: {
           aceitar_encomendas: boolean
+          arte_pintura: boolean
           atualizado_em: string
           aviso_sem_foto: boolean
           bloquear_por_dia: boolean
@@ -531,6 +532,7 @@ export type Database = {
         }
         Insert: {
           aceitar_encomendas?: boolean
+          arte_pintura?: boolean
           atualizado_em?: string
           aviso_sem_foto?: boolean
           bloquear_por_dia?: boolean
@@ -597,6 +599,7 @@ export type Database = {
         }
         Update: {
           aceitar_encomendas?: boolean
+          arte_pintura?: boolean
           atualizado_em?: string
           aviso_sem_foto?: boolean
           bloquear_por_dia?: boolean
