@@ -1,22 +1,42 @@
 import { describe, expect, it } from "vitest";
-import { EXEMPLO_DO_MODELO, EXEMPLOS, siteExemploDoModelo } from "./exemplos";
+import { aplicarExemplo, EXEMPLO_DO_MODELO, EXEMPLOS, fotoExemplo, siteExemploDoModelo } from "./exemplos";
 import { MODELOS } from "./modelos";
+import { pacote, profissaoDe } from "./profissao";
+import type { SiteBundle } from "./tipos";
 
-describe("exemplo de cada modelo", () => {
-  it("Oficina, Odonto e Pet Shop mostram a própria profissão, nunca comida", () => {
-    expect(EXEMPLO_DO_MODELO.oficina).toBe("oficina");
-    expect(EXEMPLO_DO_MODELO.odonto).toBe("dentista");
-    expect(EXEMPLO_DO_MODELO.petshop).toBe("pet");
-  });
-  it("todo modelo fora de Comida/Doces tem exemplo de profissão", () => {
-    const semExemplo = MODELOS.filter((m) => m.categoria !== "Comida" && m.categoria !== "Doces e bebidas" && !EXEMPLO_DO_MODELO[m.id]);
+const fora = (c: string) => c !== "Doces e bebidas";
+
+describe("cada modelo é o seu quadrado", () => {
+  it("todo modelo fora de Doces tem o seu próprio exemplo (inclusive comida)", () => {
+    const semExemplo = MODELOS.filter((m) => fora(m.categoria) && EXEMPLO_DO_MODELO[m.id] !== m.id);
     expect(semExemplo.map((m) => m.id)).toEqual([]);
   });
-  it("todo exemplo apontado existe", () => {
-    for (const e of Object.values(EXEMPLO_DO_MODELO)) expect(EXEMPLOS[e]).toBeDefined();
+  it("nenhum exemplo repete nome, nicho ou foto de outro", () => {
+    const es = Object.values(EXEMPLOS);
+    expect(new Set(es.map((e) => e.nome)).size).toBe(es.length);
+    expect(new Set(es.map((e) => e.nicho)).size).toBe(es.length);
+    const fotos = es.flatMap((e) => [1, 2, 3].map((n) => fotoExemplo(e.id, n as 1 | 2 | 3)));
+    expect(fotos.filter((f) => !f)).toEqual([]);
+    expect(new Set(fotos).size).toBe(fotos.length);
   });
-  it("doces usam a confeitaria, comida usa a marmitaria", () => {
+  it("Kids e Festa nunca viram pet; Pet Shop e Patas são diferentes", () => {
+    expect(profissaoDe("Decoração de casamentos e eventos")).not.toBe("pet");
+    expect(profissaoDe("Festa infantil")).not.toBe("pet");
+    expect(profissaoDe("Loja de ração")).toBe("pet");
+    expect(EXEMPLOS.kids.nome).not.toBe(EXEMPLOS.festa.nome);
+    expect(EXEMPLOS.petshop.nome).not.toBe(EXEMPLOS.patas.nome);
+  });
+  it("Noite e Urbano não repetem a Moda", () => {
+    expect(EXEMPLOS.noite.nome).not.toBe(EXEMPLOS.moda.nome);
+    expect(EXEMPLOS.urbano.nome).not.toBe(EXEMPLOS.moda.nome);
+  });
+  it("textos do site vêm do próprio exemplo, não da marmita", () => {
+    const base = { site: { id: "x", nome: "Marmitaria" }, produtos: [], fotos: [], avaliacoes: [], perguntas: [], textos: {}, promocoes: [] } as unknown as SiteBundle;
+    const s = aplicarExemplo(base, "sushi").site;
+    expect(pacote(s).tituloFinal).toBe("Itadakimasu");
+    expect(pacote(aplicarExemplo(base, "kids").site).botao).toBe("Reservar data");
+  });
+  it("doces usam a confeitaria", () => {
     expect(siteExemploDoModelo("doce", "Doces e bebidas")).toBe("confeitaria-modelo");
-    expect(siteExemploDoModelo("brasa", "Comida")).toBe("marmitaria-modelo");
   });
 });
