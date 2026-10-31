@@ -1,3 +1,5 @@
+import { logoIniciais } from "@/lib/site/logo";
+import { marcaDaProfissao } from "@/lib/site/profissao";
 import { siteExemploDoModelo } from "@/lib/site/exemplos";
 import { limparTextosProfissao, pacote, profissaoDe } from "@/lib/site/profissao";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -96,6 +98,16 @@ export function NovoSite() {
   const nichoAtual = watch("nicho");
   // A profissão escolhida define o tipo do site (pet, mecânica, pintura = agendamento).
   useEffect(() => { if (nichoAtual?.trim()) { const t = pacote({ nicho: nichoAtual }).tipo; setValue("tipo", t); setValue("entrega", t === "pedido"); } }, [nichoAtual, setValue]);
+  // Slogan e descrição nascem da profissão; se o dono já escreveu algo próprio, nada é trocado.
+  const autoMarca = useRef<{ slogan: string; descricao: string }>({ slogan: "", descricao: "" });
+  useEffect(() => {
+    if (!nichoAtual?.trim()) return;
+    const mk = marcaDaProfissao(nichoAtual);
+    const sl = watch("slogan") ?? "", de = watch("descricao") ?? "";
+    if (!sl.trim() || sl === autoMarca.current.slogan) setValue("slogan", mk.slogan);
+    if (!de.trim() || de === autoMarca.current.descricao) setValue("descricao", mk.descricao);
+    autoMarca.current = mk;
+  }, [nichoAtual]); // eslint-disable-line react-hooks/exhaustive-deps
   const gerarPacote = useServerFn(gerarPacoteProfissao);
 
   const rodarIA = async () => {
@@ -140,6 +152,9 @@ export function NovoSite() {
       let slug = slugify(d.nome) || `site-${pasta.slice(0, 6)}`;
       const { data: existe } = await supabase.from("sites").select("id").eq("slug", slug).maybeSingle();
       if (existe) slug = `${slug}-${pasta.slice(0, 4)}`;
+      // Sem logo enviado: nasce um logo próprio com as iniciais do cliente nas cores do site (editável depois).
+      let logoRef = logo[0]?.ref ?? null;
+      if (!logoRef) { try { logoRef = await enviar(logoIniciais(d.nome, cores.c1, cores.c3)); } catch { /* segue sem logo */ } }
       const { error } = await supabase.from("sites").insert({
         id: pasta, slug, nome: d.nome, nicho: d.nicho, tipo: d.tipo, status: "previa", mostrar_personalizador: true,
         link_maps: d.link_maps, whatsapp: (d.whatsapp ?? "").replace(/\D/g, ""), instagram: d.instagram, telegram: d.telegram, facebook: d.facebook,
@@ -148,7 +163,7 @@ export function NovoSite() {
         telefone_fixo: d.telefone_fixo || null,
         nota_google: extra.nota_google ?? 5, total_avaliacoes: extra.total_avaliacoes ?? 0,
         modelo_visual: modelo, tema_padrao: m.tema, cor_principal: cores.c1, cor_destaque: cores.c3, cor_fundo_escuro: cores.c2,
-        prefixo_pedido: iniciais(d.nome), logo_url: logo[0]?.ref ?? null,
+        prefixo_pedido: iniciais(d.nome), logo_url: logoRef,
       });
       // Profissão fora da lista: a IA monta os textos dela na hora (sem dado do cliente).
       if (!error && d.nicho.trim().length >= 3 && profissaoDe(d.nicho) === profissaoDe("", "", d.tipo)) {
