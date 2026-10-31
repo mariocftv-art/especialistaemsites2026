@@ -146,7 +146,7 @@ const REGRAS: [ProfissaoId, RegExp][] = [
   ["design", /design|identidade visual|\blogo/],
   ["pintura", /pintura auto|funilar|martelinho|polimento|auto ?paint|repintura|lanternagem/],
   ["mecanica", /mec[aâ]n|oficina|auto ?center|borrachar|autope|el[eé]trica auto|retifica|cambio/],
-  ["pet", /\bpet|veterin|banho e tosa|tosa|ra[cç][aã]o|animal|cachorr|gato/],
+  ["pet", /\bpet|veterin|banho e tosa|tosa|\bra[cç][aã]o|animal|cachorr|gato/],
   ["confeitaria", /confeit|doce|bolo|brigade|cake|sobremesa|chocolat/],
   ["comida", /restaur|marmit|lanch|comida|pizz|\bbar\b|hamb|sushi|cozinha|aliment|churras|espetin|pastel|a[cç]a[ií]|food|delivery|self.?service/],
   ["mercado", /mercad|mercearia|padaria|a[cç]ougue|hortifr|emp[oó]rio|atacad|supermerc/],
@@ -172,7 +172,9 @@ export function pacoteIaValido(s: { nicho?: string | null; pacote_ia?: unknown }
   return p && typeof p === "object" && sem(p.nicho ?? "").trim() === sem(s.nicho ?? "").trim() && p.nicho ? p : null;
 }
 
-export function pacote(s: { nicho?: string | null; nome?: string | null; tipo?: string | null; status?: string | null; pacote_ia?: unknown }): Pacote {
+export function pacote(s: { nicho?: string | null; nome?: string | null; tipo?: string | null; status?: string | null; pacote_ia?: unknown; pacote_exemplo?: Partial<Pacote> | null }): Pacote {
+  // Visual-model preview: the model's own example texts (virtual, never stored).
+  if (s.pacote_exemplo) { const b = P[profissaoDe(s.nicho, s.nome ?? "", s.tipo)]; return { ...b, ...s.pacote_exemplo, tipo: (s.tipo as Pacote["tipo"]) ?? b.tipo }; }
   // Cliente fechado fica exatamente como foi entregue.
   if (s.status === "fechado") return s.tipo === "agendamento" ? P.servico : P.comida;
   const base = P[profissaoDe(s.nicho, s.nome ?? "", s.tipo)];
