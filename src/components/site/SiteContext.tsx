@@ -94,7 +94,9 @@ export function SiteProvider({ bundle, children, preview = false, trioOverride, 
     }, 50);
   }, []);
   // Empty cart never opens a bare checkout: it goes to the products instead.
-  const abrir = useCallback((v: boolean) => { if (v && calc.itens === 0) verProdutos(); else abrirCheckout(v); }, [calc.itens, verProdutos]);
+  // Scheduling sites always open the form: it lists the services (or asks which one) first.
+  const agenda = bundle.site.tipo === "agendamento";
+  const abrir = useCallback((v: boolean) => { if (v && calc.itens === 0 && !agenda) verProdutos(); else abrirCheckout(v); }, [calc.itens, verProdutos, agenda]);
 
   const value: Ctx = {
     bundle, carrinho, setQtd: demo ? () => {} : setQtd, limpar, calc,
