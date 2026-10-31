@@ -64,6 +64,38 @@ export async function salvarBundle(b: SiteBundle) {
   ]);
   const err = ins.find((r) => r?.error);
   if (err?.error) throw new Error(/row-level security|permission/i.test(err.error.message) ? "Sem permissão para gravar neste site. Entre com a conta da agência ou do dono liberado." : `Falha ao salvar parte do conteúdo: ${err.error.message}`);
+  // Link preview follows the cover; never blocks saving.
+  try { await gerarCapaLink(b); } catch { /* ignore */ }
+}
+
+/** Path prefix of the automatic link-preview image (1200x630 JPEG made from the cover). */
+export const PREFIXO_CAPA_LINK = "og-capa-";
+
+/** Builds the WhatsApp/social link preview from the site's own cover: whole photo (never cropped) over a blurred fill, 1200x630 JPEG. */
+export async function gerarCapaLink(b: SiteBundle): Promise<void> {
+  const s = b.site;
+  const atual = s.og_image_url || "";
+  if (atual && !atual.includes(PREFIXO_CAPA_LINK)) return; // a manually locked image wins
+  const hero = b.fotos.find((f) => f.tipo === "hero")?.url;
+  if (!hero) return;
+  const { img } = await import("@/lib/site/tipos");
+  const resp = await fetch(img(hero));
+  if (!resp.ok) return;
+  const bmp = await createImageBitmap(await resp.blob());
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 630;
+  const g = c.getContext("2d")!;
+  const cobre = Math.max(1200 / bmp.width, 630 / bmp.height);
+  g.filter = "blur(28px) brightness(.6)";
+  g.drawImage(bmp, (1200 - bmp.width * cobre) / 2, (630 - bmp.height * cobre) / 2, bmp.width * cobre, bmp.height * cobre);
+  g.filter = "none";
+  const cabe = Math.min(1200 / bmp.width, 630 / bmp.height);
+  g.drawImage(bmp, (1200 - bmp.width * cabe) / 2, (630 - bmp.height * cabe) / 2, bmp.width * cabe, bmp.height * cabe);
+  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/jpeg", 0.85));
+  if (!blob) return;
+  const path = `${s.id}/${PREFIXO_CAPA_LINK}${crypto.randomUUID()}.jpg`;
+  const up = await supabase.storage.from("sites").upload(path, blob, { contentType: "image/jpeg", upsert: false });
+  if (up.error) return;
+  await supabase.from("sites").update({ og_image_url: `storage:${path}` }).eq("id", s.id);
 }
 
 export function linkPublico(slug: string) {
