@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
-import { ExternalLink, FileUp, FolderDown, Loader2, LogOut, Pencil } from "lucide-react";
+import { ExternalLink, FileUp, FolderDown, Loader2, LogOut, Pencil, LayoutDashboard, Palette, LayoutTemplate, Globe, PlusCircle, Users, Presentation, Send, Settings, History, KeyRound, PanelLeftOpen, PanelLeftClose, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
 import { conferirNoBanco } from "@/lib/importacao";
@@ -17,6 +17,7 @@ import { MinhaSenha } from "@/components/painel/Donos";
 
 const abas = ["visao", "aparencia", "modelos", "sites", "novo", "donos", "demo", "enviar", "config", "historico", "senha"] as const;
 type Aba = (typeof abas)[number];
+const ICONES: Record<Aba, LucideIcon> = { visao: LayoutDashboard, aparencia: Palette, modelos: LayoutTemplate, sites: Globe, novo: PlusCircle, donos: Users, demo: Presentation, enviar: Send, config: Settings, historico: History, senha: KeyRound };
 const NOMES: Record<Aba, string> = { visao: "Visão geral", aparencia: "Aparência do Especialista", modelos: "Modelos", sites: "Sites", novo: "Novo site", donos: "Donos", demo: "Demonstração", enviar: "Enviar site", config: "Configurações", historico: "Histórico", senha: "Minha senha" };
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -127,22 +128,26 @@ function HistoricoGeral() {
 function Admin() {
   const { aba = "visao" } = Route.useSearch();
   const nav = useNavigate({ from: "/admin" });
-  const item = "w-full whitespace-nowrap rounded-lg px-3 py-2.5 text-left text-sm font-semibold";
+  // Sidebar do admin principal: sempre visível, recolhida em ícones; um clique abre com os nomes.
+  const [aberta, setAberta] = useState(false);
+  const item = `flex w-full items-center gap-3 whitespace-nowrap rounded-lg py-2.5 text-left text-sm font-semibold ${aberta ? "px-3" : "justify-center px-0"}`;
+  const Rot = ({ t }: { t: string }) => aberta ? <span>{t}</span> : <span className="sr-only">{t}</span>;
   return (
     <Shell trilha={[{ rotulo: `Admin · ${NOMES[aba]}` }]}>
-      <main className="mx-auto max-w-7xl px-4 py-6">
+      <main className="mx-auto max-w-7xl px-3 py-6 sm:px-4">
         <AvisoEndereco />
-        <div className="md:grid md:grid-cols-[230px_minmax(0,1fr)] md:gap-6">
-          <nav aria-label="Admin do Especialista" className="mb-6 md:mb-0">
-            <p className="mb-2 rounded-lg bg-sidebar px-3 py-2 font-display font-bold text-sidebar-foreground">Admin</p>
-            <ul className="flex gap-1 overflow-x-auto pb-2 md:sticky md:top-20 md:flex-col md:overflow-visible">
-              {abas.map((v) => (
-                <li key={v} className="shrink-0"><button type="button" aria-current={aba === v ? "page" : undefined} onClick={() => nav({ search: { aba: v } })} className={`${item} ${aba === v ? "bg-accent text-accent-foreground" : "hover:bg-muted"}`}>{NOMES[v]}</button></li>
-              ))}
-              <li className="shrink-0"><a href="/demonstracao" className={`${item} flex items-center gap-2 hover:bg-muted`}><ExternalLink size={14} />Ver o site</a></li>
-              <li className="shrink-0"><button type="button" className={`${item} flex items-center gap-2 hover:bg-muted`} onClick={async () => { await supabase.auth.signOut(); location.replace("/login"); }}><LogOut size={14} />Sair</button></li>
+        <div className={`grid gap-3 md:gap-6 ${aberta ? "grid-cols-[minmax(0,1fr)] md:grid-cols-[230px_minmax(0,1fr)]" : "grid-cols-[52px_minmax(0,1fr)]"}`}>
+          <nav aria-label="Admin do Especialista" data-aberta={aberta ? "sim" : "nao"} className={aberta ? "max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-40 max-md:w-64 max-md:overflow-y-auto max-md:bg-card max-md:p-3 max-md:shadow-2xl" : ""}>
+            <ul className="sticky top-20 flex flex-col gap-1">
+              <li><button type="button" aria-expanded={aberta} title={aberta ? "Recolher menu" : "Abrir menu"} onClick={() => setAberta(!aberta)} className={`${item} bg-sidebar text-sidebar-foreground`}>{aberta ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}<Rot t={aberta ? "Admin" : "Abrir menu"} /></button></li>
+              {abas.map((v) => { const I = ICONES[v]; return (
+                <li key={v}><button type="button" title={NOMES[v]} aria-current={aba === v ? "page" : undefined} onClick={() => { nav({ search: { aba: v } }); if (typeof window !== "undefined" && window.innerWidth < 768) setAberta(false); }} className={`${item} ${aba === v ? "bg-accent text-accent-foreground" : "hover:bg-muted"}`}><I size={18} className="shrink-0" /><Rot t={NOMES[v]} /></button></li>
+              ); })}
+              <li><a href="/demonstracao" title="Ver o site" className={`${item} hover:bg-muted`}><ExternalLink size={18} className="shrink-0" /><Rot t="Ver o site" /></a></li>
+              <li><button type="button" title="Sair" className={`${item} hover:bg-muted`} onClick={async () => { await supabase.auth.signOut(); location.replace("/login"); }}><LogOut size={18} className="shrink-0" /><Rot t="Sair" /></button></li>
             </ul>
           </nav>
+          {aberta && <button type="button" aria-label="Fechar menu" className="fixed inset-0 z-30 bg-foreground/30 md:hidden" onClick={() => setAberta(false)} />}
           <div className="min-w-0 space-y-4">
             {aba === "visao" && <VisaoGeral />}
             {aba === "aparencia" && <><p className="text-sm text-muted-foreground">Cor do painel e modelo inicial dos novos sites ficam no fim do formulário. Nenhum site já criado muda.</p><Configuracoes /></>}
