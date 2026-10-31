@@ -29,7 +29,7 @@ export function BarraApp() {
   const pos = preview ? "absolute" : "fixed";
   const cta = calc.itens > 0
     ? `Ver ${ag ? "agendamento" : "pedido"} · ${calc.itens} ${calc.itens === 1 ? "item" : "itens"}${calc.total > 0 ? ` · ${brl(calc.total)}` : ""}`
-    : ag ? "Agendar horário" : rotuloPedido;
+    : ag && bundle.site.status === "fechado" ? "Agendar horário" : rotuloPedido;
   return (
     <div className={`${pos} inset-x-0 bottom-0 z-50 md:hidden`}>
       <div className="px-3 pb-2">
