@@ -429,26 +429,26 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
 }
 /* Big splash in a corner, alternating sides */
 .site.arte-pintura main > section::before {
-  width: clamp(160px, 32vw, 420px); aspect-ratio: 1; top: -70px; right: -90px;
+  width: clamp(130px, 26vw, 360px); aspect-ratio: 1; top: -80px; right: -100px;
   background: radial-gradient(circle at 35% 35%, color-mix(in oklab, var(--c1) 70%, white), var(--c1));
   -webkit-mask-image: var(--splash); mask-image: var(--splash);
   opacity: .5; transform: rotate(18deg);
 }
 .site.arte-pintura main > section:nth-of-type(even)::before {
-  right: auto; left: -90px; top: auto; bottom: -70px; transform: rotate(-32deg);
-  background: radial-gradient(circle at 60% 40%, color-mix(in oklab, var(--c2) 75%, white), var(--c2));
+  right: auto; left: -110px; top: auto; bottom: -110px; width: clamp(140px, 22vw, 300px); transform: rotate(-32deg);
+  background: radial-gradient(circle at 60% 40%, color-mix(in oklab, var(--c3) 75%, white), var(--c3));
   opacity: .6;
 }
 /* Brush stroke with drips across the top edge */
 .site.arte-pintura main > section::after {
   left: 4%; width: min(62%, 720px); height: clamp(34px, 6vw, 70px); top: 4px;
-  background: linear-gradient(90deg, var(--c1), color-mix(in oklab, var(--c1) 55%, var(--c2)));
+  background: linear-gradient(90deg, var(--c1), color-mix(in oklab, var(--c1) 55%, var(--c3)));
   -webkit-mask-image: var(--pincel); mask-image: var(--pincel);
   opacity: .75;
 }
 .site.arte-pintura main > section:nth-of-type(even)::after {
   left: auto; right: 3%; transform: scaleX(-1);
-  background: linear-gradient(90deg, var(--c2), color-mix(in oklab, var(--c2) 50%, var(--c1)));
+  background: linear-gradient(90deg, var(--c3), color-mix(in oklab, var(--c3) 50%, var(--c1)));
 }
 /* Spray dots + drip edge under the cover */
 .site.arte-pintura main > section:nth-of-type(3n)::before {
@@ -459,7 +459,7 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
 }
 .site.arte-pintura .arte-respingos::before {
   content: ""; position: absolute; inset: 0 0 auto 0; height: clamp(16px, 2.4vw, 24px);
-  background: linear-gradient(90deg, var(--c1), color-mix(in oklab, var(--c1) 50%, var(--c2)) 55%, var(--c2));
+  background: linear-gradient(90deg, var(--c1), color-mix(in oklab, var(--c1) 50%, var(--c3)) 55%, var(--c3));
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v6c-10 0-12 4-13 14-1 8-3 12-6 12s-5-4-5-12c0-6-3-8-8-8-8 0-10 4-11 20-1 6-3 8-5 8s-4-2-4-8c0-14-4-18-12-18-14 0-18 2-20 8-1 4-3 6-5 6s-4-2-4-6c0-6-6-8-16-8-12 0-14 6-15 22-1 4-3 6-5 6s-4-2-4-6c0-18-6-22-20-22s-16 2-17 10c-1 4-3 6-5 6s-3-2-4-6c-1-8-6-10-16-10-14 0-16 6-17 16-1 6-3 8-5 8s-4-2-4-8c0-12-6-16-18-16-10 0-12 4-13 10-1 3-2 4-4 4s-3-1-4-4c-1-6-6-10-14-10-12 0-14 8-15 24-1 6-3 8-5 8s-4-2-4-8c0-18-6-24-16-24H0z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v6c-10 0-12 4-13 14-1 8-3 12-6 12s-5-4-5-12c0-6-3-8-8-8-8 0-10 4-11 20-1 6-3 8-5 8s-4-2-4-8c0-14-4-18-12-18-14 0-18 2-20 8-1 4-3 6-5 6s-4-2-4-6c0-6-6-8-16-8-12 0-14 6-15 22-1 4-3 6-5 6s-4-2-4-6c0-18-6-22-20-22s-16 2-17 10c-1 4-3 6-5 6s-3-2-4-6c-1-8-6-10-16-10-14 0-16 6-17 16-1 6-3 8-5 8s-4-2-4-8c0-12-6-16-18-16-10 0-12 4-13 10-1 3-2 4-4 4s-3-1-4-4c-1-6-6-10-14-10-12 0-14 8-15 24-1 6-3 8-5 8s-4-2-4-8c0-18-6-24-16-24H0z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   opacity: .9;
