@@ -28,4 +28,4 @@
 - Default site texts (menu, catalog titles, "Como funciona", final call, main button, highlight) come from the profession pack in src/lib/site/profissao.ts chosen by nicho; visual models never carry content. Professions outside the fixed list get an AI-written pack (server fn gerarPacoteProfissao) stored in sites.pacote_ia, valid only while its nicho matches. Changing nicho in the editor drops saved profession texts and pacote_ia and sets tipo from the pack; fechado sites keep legacy texts. Why: no site ever shows another profession's text.
 - Example testimonials carry avaliacoes.exemplo=true: never labelled 'no Google' on the site and flagged in the editor until replaced. Why: demo reviews must never pass as real.
 
-- Subdirectories may have their own AGENTS.md (src/lib/site); read it before changing files there.
+- Subdirectories may have their own AGENTS.md (src/lib/site); read it before changing files there.- Link preview image = sites.og_image_url; automatic ones (og-capa-* JPEG 1200x630 from the cover) are regenerated on every editor save, a manually set image is never replaced. Why: WhatsApp ignores WebP covers.
