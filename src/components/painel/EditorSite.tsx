@@ -255,6 +255,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                     <Label>Frases de impacto (uma por linha)</Label>
                     <Textarea rows={5} value={(g?.frases ?? []).join("\n")} onChange={(e) => setG({ frases: e.target.value.split("\n") })} />
                   </div>); })()}
+                <div><Label>Anúncios por fileira no PWA (celular)</Label><p className="text-xs text-muted-foreground">Só muda a lista no celular. O computador continua igual.</p><div className="mt-1 flex flex-wrap gap-2">{([[2, "2 anúncios"], [3, "3 anúncios"], [null, "Lista antiga"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.pwa_colunas ?? null) === v ? "default" : "outline"} onClick={() => set({ pwa_colunas: v })}>{l}</Button>)}</div></div>
                 <div><Label>Estilo da imagem da capa</Label><p className="text-xs text-muted-foreground">A foto sempre aparece inteira, sem corte, em qualquer estilo.</p><div className="mt-1 flex flex-wrap gap-2">{([[null, "Do modelo"], ["degrade", "Degradê"], ["cartao", "Cartão foto"], ["cheia", "Foto cheia"], ["arredondado", "Arredondado com sombra"], ["dourada", "Moldura dourada"], ["imersiva", "Foto grande em degradê"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.estilo_capa ?? null) === v ? "default" : "outline"} onClick={() => set({ estilo_capa: v })}>{l}</Button>)}</div></div>
                 <div><Label>Imagem da capa</Label><Uploader label="" enviar={enviar} itens={fotosDo("hero")} onChange={(a) => setFotosDo("hero", a)} /></div>
               </Bloco>
@@ -440,7 +441,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                     <Button type="button" variant="ghost" onClick={() => { setB({ ...b, avaliacoes: b.avaliacoes.filter((_, k) => k !== i) }); setSujo(true); }}><Trash2 />Remover</Button>
                   </div>
                 ))}
-                <Button type="button" variant="outline" onClick={() => { setB({ ...b, avaliacoes: [...b.avaliacoes, { id: crypto.randomUUID(), site_id: s.id, texto: "", autor: "", quando: "há 1 semana", estrelas: 5 }] }); setSujo(true); }}><Plus />Adicionar depoimento</Button>
+                <Button type="button" variant="outline" onClick={() => { setB({ ...b, avaliacoes: [...b.avaliacoes, { id: crypto.randomUUID(), site_id: s.id, texto: "", autor: "", quando: "há 1 semana", estrelas: 5, exemplo: false }] }); setSujo(true); }}><Plus />Adicionar depoimento</Button>
               </Bloco>
             )}
 

@@ -1,6 +1,7 @@
 import { pacote } from "@/lib/site/profissao";
 import { imagemDemo } from "@/lib/site/demoImagens";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { hojeSP, promocoesAtivas } from "@/lib/site/promocoes";
 import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Search, Users, Gauge, BadgeCheck } from "lucide-react";
 import { useSite } from "./SiteContext";
@@ -300,15 +301,90 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
 
 function semAcento(t: string) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 
+const ALTURAS = ["aspect-[4/5]", "aspect-square", "aspect-[3/4]", "aspect-[5/4]"];
+
+/** Small marketplace-style card for the mobile app grid (2 or 3 per row). */
+function CardMini({ p, i, col, onOpen }: { p: Produto; i: number; col: number; onOpen: () => void }) {
+  const { carrinho, setQtd, bundle, alvo } = useSite();
+  const s = bundle.site;
+  const ag = s.tipo === "agendamento";
+  const q = carrinho[p.id] ?? 0;
+  const ok = ehDemo(p) || disponivelHoje(s, p, alvo.dia);
+  const pequeno = col === 3;
+  const add = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (ehDemo(p)) return;
+    if (ag) setQtd(p.id, q ? 0 : 1);
+    else if (p.forma_venda && formaVenda(p) === "fracionado") onOpen();
+    else setQtd(p.id, q + 1);
+  };
+  return (
+    <div role="button" tabIndex={0} onClick={ehDemo(p) ? undefined : onOpen} onKeyDown={(e) => { if (e.key === "Enter" && !ehDemo(p)) onOpen(); }} aria-label={`Abrir ${p.nome}`}
+      className={`scard group mb-2 flex break-inside-avoid cursor-pointer flex-col overflow-hidden ${q ? "ring-2 ring-c1" : ""} ${!ok ? "[&_img]:opacity-60 [&_img]:grayscale" : ""}`}>
+      <div className={`relative ${ALTURAS[i % ALTURAS.length]} overflow-hidden bg-[linear-gradient(135deg,var(--c1),var(--c2))]`}>
+        {ehDemo(p) ? <span className="absolute inset-0 grid place-items-center p-1 text-center text-[10px] font-bold text-on-c1">Demonstração</span> : <FotoProduto p={p} />}
+        {q > 0 && <span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-c1 px-1 text-[10px] font-bold text-on-c1">{ag ? <Check size={11} /> : q}</span>}
+      </div>
+      <div className={`flex flex-1 flex-col ${pequeno ? "gap-0.5 p-1.5" : "gap-1 p-2.5"}`}>
+        <h3 className={`line-clamp-2 font-bold leading-tight [overflow-wrap:anywhere] ${pequeno ? "text-[11px]" : "text-sm"}`}>{p.nome}</h3>
+        {s.nota_google ? <Estrelas n={Math.round(Number(s.nota_google))} size={pequeno ? 9 : 12} /> : null}
+        <span className={`font-extrabold ${pequeno ? "text-[11px]" : "text-sm"}`}><Preco p={p} /></span>
+        <button data-pedido type="button" disabled={!ok} onClick={add}
+          className={`mt-auto w-full rounded-lg font-bold disabled:opacity-40 ${pequeno ? "h-7 text-[10px]" : "h-9 text-xs"} ${q && ag ? "border border-c1 text-c1" : "bg-c1 text-on-c1"}`}>
+          {ag ? (q ? "Escolhido" : "Agendar") : q ? `+ (${q})` : "Adicionar"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Mobile: 2/3-per-row masonry (when the site enables it); desktop keeps the original grid. */
+function Grade({ itens, grade, onOpen }: { itens: Produto[]; grade: string; onOpen: (p: Produto) => void }) {
+  const { bundle } = useSite();
+  const col = bundle.site.pwa_colunas;
+  const desk = <>{itens.map((p) => <CardProduto key={p.id} p={p} onOpen={() => onOpen(p)} />)}</>;
+  if (col !== 2 && col !== 3) return <div className={grade}>{desk}</div>;
+  return (
+    <>
+      <div data-pwa-grade={col} className={`md:hidden ${col === 3 ? "columns-3" : "columns-2"} gap-2`}>
+        {itens.map((p, i) => <CardMini key={p.id} p={p} i={i} col={col} onOpen={() => onOpen(p)} />)}
+      </div>
+      <div className={`hidden md:grid ${grade.replace(/^grid\s*/, "")}`}>{desk}</div>
+    </>
+  );
+}
+
 /** Big catalogs show 24 cards at a time with a "Ver mais" button. */
 function Lote({ itens, grade, onOpen }: { itens: Produto[]; grade: string; onOpen: (p: Produto) => void }) {
   const [n, setN] = useState(24);
   return (
     <>
-      <div className={grade}>{itens.slice(0, n).map((p) => <CardProduto key={p.id} p={p} onOpen={() => onOpen(p)} />)}</div>
+      <Grade itens={itens.slice(0, n)} grade={grade} onOpen={onOpen} />
       {itens.length > n && <div className="mt-4 text-center"><button type="button" className="sbtn sbtn-outline" onClick={() => setN(n + 48)}>Ver mais ({itens.length - n})</button></div>}
     </>
   );
+}
+
+/** Fixed category bar above the app bar, so the visitor jumps categories without scrolling back up. */
+function CategoriasRodape({ cats, aba, ir }: { cats: string[]; aba: number; ir: (i: number) => void }) {
+  const { preview } = useSite();
+  const [ver, setVer] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById("catalogo"); if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVer(e.isIntersecting), { rootMargin: "-30% 0px -30% 0px" });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  const raiz = typeof document !== "undefined" ? document.getElementById("catalogo")?.closest(".site") : null;
+  if (!ver || !raiz) return null;
+  return createPortal(
+    <nav aria-label="Trocar de categoria" className={`${preview ? "absolute" : "fixed"} inset-x-0 bottom-[calc(124px+env(safe-area-inset-bottom))] z-40 md:hidden`}>
+      <div className="rolagem-x flex gap-2 border-t border-s-line bg-s-bg/95 px-3 py-2 backdrop-blur">
+        {cats.map((c, i) => (
+          <button key={c} type="button" aria-pressed={aba === i} onClick={() => ir(i)}
+            className={`h-9 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${aba === i ? "bg-c1 text-on-c1" : "border border-s-line bg-s-card"}`}>{c}</button>
+        ))}
+      </div>
+    </nav>, raiz);
 }
 
 export function Catalogo() {
@@ -393,7 +469,7 @@ export function Catalogo() {
           return <div className="space-y-8">{gruposDaCategoria(doDia, catAtual).map((g) => (
             <div key={g.sub ?? "_"}>
               {g.sub && <h3 className="mb-3 font-title text-xl font-bold md:text-2xl">{g.sub}</h3>}
-              <div className={grade}>{g.itens.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>
+              <Grade itens={g.itens} grade={grade} onOpen={setModal} />
             </div>
           ))}</div>;
         })()}
@@ -408,7 +484,7 @@ export function Catalogo() {
                 {grupos.map((g) => (
                   <div key={g.d}>
                     <h4 className="mb-3 font-title text-xl font-bold">{DIAS[g.d]}</h4>
-                    <div className={grade}>{g.itens.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>
+                    <Grade itens={g.itens} grade={grade} onOpen={setModal} />
                   </div>
                 ))}
               </div>
@@ -416,6 +492,7 @@ export function Catalogo() {
           </div>
         )}
       </div>
+      {(s.pwa_colunas === 2 || s.pwa_colunas === 3) && cats.length > 1 && <CategoriasRodape cats={cats} aba={aba} ir={(i) => { setAba(i); setSubSel(null); setVerOutros(false); setBusca(""); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />}
       {modal && <ModalProduto p={modal} onClose={() => setModal(null)} />}
     </Secao>
   );

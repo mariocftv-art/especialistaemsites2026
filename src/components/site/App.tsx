@@ -1,24 +1,31 @@
 import { pacote } from "@/lib/site/profissao";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CalendarCheck, Download, Home, MapPin, MessageCircle, Share, ShoppingBag, SquarePlus, UtensilsCrossed, Wrench, X } from "lucide-react";
+import { CalendarCheck, Download, Home, MapPin, MessageCircle, Share, ShoppingBag, SquarePlus, UtensilsCrossed, Wrench, X, Images } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Logo, useInstalar } from "./Topo";
-import { brl } from "@/lib/site/tipos";
+import { brl, waLink } from "@/lib/site/tipos";
 
 /** Bottom navigation + main action, mobile only (app-like). */
 export function BarraApp() {
   const { bundle, calc, abrirCheckout, preview, rotuloPedido } = useSite();
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
-  const abas = [
+  const app = s.pwa_colunas === 2 || s.pwa_colunas === 3;
+  const temGaleria = bundle.fotos.some((f) => f.tipo === "galeria");
+  const abas: { id: string; rotulo: string; I: typeof Home; href?: string }[] = app ? [
+    { id: "topo", rotulo: "Início", I: Home },
+    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : UtensilsCrossed },
+    temGaleria ? { id: "galeria", rotulo: "Galeria", I: Images } : { id: "localizacao", rotulo: "Local", I: MapPin },
+    { id: "whats", rotulo: "WhatsApp", I: MessageCircle, href: waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`) },
+  ] : ([
     { id: "topo", rotulo: "Início", I: Home },
     { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : UtensilsCrossed },
     { id: "localizacao", rotulo: "Local", I: MapPin },
     { id: "contato", rotulo: "Contato", I: MessageCircle },
-  ];
+  ] as { id: string; rotulo: string; I: typeof Home; href?: string }[]);
   const [ativa, setAtiva] = useState("topo");
   useEffect(() => {
-    const alvos = ["topo", "catalogo", "localizacao", "contato"].map((i) => document.getElementById(i)).filter(Boolean) as HTMLElement[];
+    const alvos = abas.filter((a) => !a.href).map((a) => document.getElementById(a.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver((es) => {
       const vis = es.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (vis) setAtiva(vis.target.id);
@@ -38,8 +45,8 @@ export function BarraApp() {
         </button>
       </div>
       <nav aria-label="Navegação do app" className="barra-app grid grid-cols-4">
-        {abas.map(({ id, rotulo, I }) => (
-          <a key={id} href={`#${id}`} aria-current={ativa === id} className="aba-app flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-s-soft">
+        {abas.map(({ id, rotulo, I, href }) => (
+          <a key={id} href={href ?? `#${id}`} {...(href ? { target: "_blank", rel: "noopener" } : {})} aria-current={ativa === id} className="aba-app flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-s-soft">
             <span className="aba-ico grid h-7 w-12 place-items-center rounded-full"><I size={20} /></span>{rotulo}
           </a>
         ))}
