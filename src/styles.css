@@ -435,7 +435,7 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
   opacity: .5; transform: rotate(18deg);
 }
 .site.arte-pintura main > section:nth-of-type(even)::before {
-  right: auto; left: -110px; top: auto; bottom: -110px; width: clamp(140px, 22vw, 300px); transform: rotate(-32deg);
+  right: auto; left: -120px; top: auto; bottom: -120px; width: clamp(120px, 18vw, 240px); transform: rotate(-32deg);
   background: radial-gradient(circle at 60% 40%, color-mix(in oklab, var(--c3) 75%, white), var(--c3));
   opacity: .6;
 }
