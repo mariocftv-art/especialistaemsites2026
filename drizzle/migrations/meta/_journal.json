@@ -183,6 +183,13 @@
       "when": 1793446267601,
       "tag": "0025_impressao_codigos",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1793467505655,
+      "tag": "0026_arte_pintura",
+      "breakpoints": true
     }
   ]
 }
