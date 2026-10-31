@@ -518,6 +518,7 @@ export type Database = {
           og_image_url: string | null
           pacote_ia: Json | null
           prefixo_pedido: string | null
+          pwa_colunas: number | null
           razao_social: string | null
           retirada: boolean
           slogan: string | null
@@ -586,6 +587,7 @@ export type Database = {
           og_image_url?: string | null
           pacote_ia?: Json | null
           prefixo_pedido?: string | null
+          pwa_colunas?: number | null
           razao_social?: string | null
           retirada?: boolean
           slogan?: string | null
@@ -654,6 +656,7 @@ export type Database = {
           og_image_url?: string | null
           pacote_ia?: Json | null
           prefixo_pedido?: string | null
+          pwa_colunas?: number | null
           razao_social?: string | null
           retirada?: boolean
           slogan?: string | null
