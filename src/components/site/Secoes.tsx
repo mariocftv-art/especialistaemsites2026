@@ -468,7 +468,7 @@ export function Catalogo() {
           return <div className="space-y-8">{gruposDaCategoria(doDia, catAtual).map((g) => (
             <div key={g.sub ?? "_"}>
               {g.sub && <h3 className="mb-3 font-title text-xl font-bold md:text-2xl">{g.sub}</h3>}
-              <div className={grade}>{g.itens.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>
+              <Grade itens={g.itens} grade={grade} onOpen={setModal} />
             </div>
           ))}</div>;
         })()}
@@ -483,7 +483,7 @@ export function Catalogo() {
                 {grupos.map((g) => (
                   <div key={g.d}>
                     <h4 className="mb-3 font-title text-xl font-bold">{DIAS[g.d]}</h4>
-                    <div className={grade}>{g.itens.map((p) => <CardProduto key={p.id} p={p} onOpen={() => setModal(p)} />)}</div>
+                    <Grade itens={g.itens} grade={grade} onOpen={setModal} />
                   </div>
                 ))}
               </div>
@@ -491,6 +491,7 @@ export function Catalogo() {
           </div>
         )}
       </div>
+      {(s.pwa_colunas === 2 || s.pwa_colunas === 3) && cats.length > 1 && <CategoriasRodape cats={cats} aba={aba} ir={(i) => { setAba(i); setSubSel(null); setVerOutros(false); setBusca(""); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />}
       {modal && <ModalProduto p={modal} onClose={() => setModal(null)} />}
     </Secao>
   );
