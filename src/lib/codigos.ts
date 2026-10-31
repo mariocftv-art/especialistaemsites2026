@@ -10,7 +10,7 @@ export function textoQr(nomeLoja: string, p: PedidoImpressao, limite = 1800) {
   p.itens.forEach((it, i) => {
     const unit = it.preco ? brl(it.preco) : "Sob consulta";
     const sub = it.preco ? brl(it.subtotal ?? it.preco * it.qtd) : "Sob consulta";
-    const qtd = it.qtdTxt ? it.qtdTxt : `${it.qtd}x`;
+    const qtd = it.qtdTxt ? it.qtdTxt.replace(/\s*·\s*/g, " - ") : `${it.qtd}x`;
     linhas.push(`${i + 1}) ${it.nome} | ${qtd} | unit ${unit} | total ${sub}`);
   });
   const out = [...cab];
