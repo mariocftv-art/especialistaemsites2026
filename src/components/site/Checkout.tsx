@@ -332,7 +332,7 @@ export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito |
       <div className="mt-6 flex flex-col gap-2">
         {pedido && bundle.site.impressao_termica && (
           <div className="grid grid-cols-2 gap-2">
-            {([58, 80] as const).map((mm) => <button key={mm} type="button" className="sbtn sbtn-outline sbtn-sm w-full" onClick={() => imprimirPedido(bundle.site.nome, pedido, mm)}><Printer size={16} />Imprimir {mm}mm</button>)}
+            {([58, 80] as const).map((mm) => <button key={mm} type="button" className="sbtn sbtn-outline sbtn-sm w-full" onClick={() => imprimirPedido(bundle.site.nome, pedido, mm, false, bundle.site.impressao_codigos)}><Printer size={16} />Imprimir {mm}mm</button>)}
           </div>
         )}
         <button type="button" className="sbtn w-full" onClick={onNovo}>{pedido?.ag ? "Novo agendamento" : "Novo pedido"}</button>
