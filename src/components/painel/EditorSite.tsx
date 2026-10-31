@@ -1,5 +1,6 @@
 import { PreviaFrame } from "./PreviaFrame";
 import { limparTextosProfissao, pacote, pacoteIaValido, profissaoDe } from "@/lib/site/profissao";
+import { abasDaProfissao } from "@/lib/site/abas";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -30,7 +31,7 @@ import { gerarPacoteProfissao, melhorarFoto, reescreverTexto } from "@/lib/ai.fu
 import { MODELOS, getModelo } from "@/lib/site/modelos";
 import { DIAS_CURTOS, type Horarios } from "@/lib/site/horario";
 import { img, slugify, type Produto, type Site, type SiteBundle } from "@/lib/site/tipos";
-import type { CoresExtra, Trio } from "@/lib/site/cores";
+import { neonsPara, PALETAS_MODERNAS, type CoresExtra, type Trio } from "@/lib/site/cores";
 import { CoresAvancadas } from "@/components/painel/CoresAvancadas";
 
 function Moldura({ children, nome, dono }: { children: ReactNode; nome?: string; dono: boolean }) {
@@ -172,14 +173,17 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   );
   const estrutura = lerEstrutura(s.estrutura_categorias);
   const categorias = categoriasComEstrutura(b.produtos, estrutura).filter(Boolean);
+  // Sidebar própria da profissão: só as abas que este site usa (nunca aba de comida fora de comida).
+  const especificas = abasDaProfissao(pacote(s).id);
   const GRUPOS: [string, [string, string][]][] = [
     ["Site", [["visao", "Visão geral"], ["aparencia", "Aparência"], ["capa", "Textos da capa"], ["imagens", "Imagens"]]],
-    ["Produtos", [["produtos", "Produtos e Importar CSV"], ["categorias", "Categorias e subcategorias"], ["promocoes", "Promoções do Dia"]]],
-    ["Conteúdo", [["colecoes", "Coleções e regras de pedido"], ["sabores", "Sabores e recheios"], ["diferenciais", "Diferenciais"], ["instagram", "Instagram"], ["depoimentos", "Depoimentos"]]],
-    ["Pedidos", [["pedidos", "Pedidos"], ["impressao", "Impressão térmica"]]],
+    [especificas.grupo, especificas.itens],
     ["Empresa", [["empresa", "Informações da empresa"], ["whatsapp", "WhatsApp"], ["agradecimento", "Mensagem de agradecimento"], ["assinatura", "Rodapé e copyright"]]],
     ["Administração", [["admins", "Administradores"], ["historico", "Histórico"], ["senha", "Minha senha"], ...(dono ? [] : [["config", "Publicação e configurações"] as [string, string]])]],
   ];
+  const listaTexto = (k: string, titulo: string, dica: string) => (
+    <Bloco titulo={titulo}><p className="text-sm text-muted-foreground">{dica}</p><Textarea rows={8} value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} /></Bloco>
+  );
   const campoTexto = (k: string, label: string) => (
     <div><Label htmlFor={k}>{label}</Label><Input id={k} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} /></div>
   );
@@ -263,6 +267,18 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <div className="site rounded-xl p-4" style={{ minHeight: 0 }}>
                   <FerramentasCores trio={trio} original={{ c1: m.c1, c2: m.c2, c3: m.c3 }} onChange={(t) => set({ cor_principal: t.c1, cor_destaque: t.c3, cor_fundo_escuro: t.c2 })} />
                 </div>
+                <div><Label>Paletas modernas</Label><p className="text-xs text-muted-foreground">Só trocam as cores do cliente se você clicar.</p>
+                  <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">{PALETAS_MODERNAS.map((p) => (
+                    <button key={p.nome} type="button" onClick={() => set({ cor_principal: p.c1, cor_fundo_escuro: p.c2, cor_destaque: p.c3 })} className={`overflow-hidden rounded-lg border-2 text-xs font-semibold ${trio.c1 === p.c1 && trio.c3 === p.c3 ? "border-accent" : ""}`}>
+                      <div className="flex h-6"><span className="flex-1" style={{ background: p.c1 }} /><span className="flex-1" style={{ background: p.c3 }} /><span className="flex-1" style={{ background: p.c2 }} /></div><p className="p-1.5">{p.nome}</p>
+                    </button>))}</div>
+                </div>
+                {(() => { const x = (s.cores_extra ?? {}) as CoresExtra; const lista = neonsPara(trio.c3); const muda = (v?: string) => { const n = { ...x }; if (v) n.neon = v; else delete n.neon; set({ cores_extra: n }); }; return (
+                  <div className="space-y-2 rounded-xl border p-3">
+                    <label className="flex items-center gap-3 text-sm font-semibold"><Switch checked={!!x.neon} onCheckedChange={(v) => muda(v ? lista[0][1] : undefined)} />Linha fluorescente (destaque em botões, preços e chamadas)</label>
+                    <p className="text-xs text-muted-foreground">As cores do cliente continuam mandando. A primeira opção é a que mais combina com a cor de destaque dele.</p>
+                    {x.neon && <div className="flex flex-wrap gap-2">{lista.map(([n, c]) => <button key={c} type="button" aria-label={n} aria-pressed={x.neon === c} onClick={() => muda(c)} className={`flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs font-semibold ${x.neon === c ? "ring-2 ring-accent" : ""}`}><span className="h-4 w-4 rounded-full" style={{ background: c, boxShadow: `0 0 8px ${c}` }} />{n}</button>)}</div>}
+                  </div>); })()}
               </Bloco>
               <Bloco titulo="4. Cores do botão e das outras coisas">
                 <CoresAvancadas valor={(s.cores_extra ?? {}) as CoresExtra} onChange={(v) => set({ cores_extra: v })} />
@@ -295,7 +311,12 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               </Bloco>
             )}
 
-            {aba === "produtos" && (<div className="space-y-3">
+            {aba === "galeria" && <Bloco titulo="Galeria"><Uploader label="" enviar={enviar} itens={fotosDo("galeria")} onChange={(a) => setFotosDo("galeria", a)} /></Bloco>}
+            {aba === "antes_depois" && <Bloco titulo="Antes e depois"><p className="text-sm text-muted-foreground">Envie em pares: primeiro a foto do antes, depois a do depois.</p><Uploader label="" enviar={enviar} itens={fotosDo("antes_depois")} onChange={(a) => setFotosDo("antes_depois", a)} /></Bloco>}
+            {aba === "convenios" && listaTexto("convenios", "Convênios", "Um convênio por linha. Aparece no site em \"Convênios aceitos\".")}
+            {aba === "equipe" && listaTexto("equipe", "Equipe", "Uma pessoa por linha, no formato: Nome — função. Aparece no site em \"Nossa equipe\".")}
+            {aba === "agendamentos" && <Pedidos siteId={s.id} nomeSite={s.nome} termica={false} auto={false} codigos={false} />}
+            {(aba === "produtos" || aba === "servicos") && (<div className="space-y-3">
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
               <label className="flex items-center gap-3 rounded-xl border p-3 text-sm"><Switch checked={s.mostrar_datas} onCheckedChange={(v) => set({ mostrar_datas: v })} />Mostrar data do produto no site (só nos produtos que têm data e "Mostrar data" ligado)</label>
               <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e): ProdutoExistente[] => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} siteId={s.id} onDepois={async () => setB(await carregarBundle(s.id))} />

@@ -116,7 +116,7 @@ export async function extrairCoresDeImagem(src: string | File): Promise<Trio> {
 }
 
 /** Optional per-site color overrides (sites.cores_extra). Empty = today's look. */
-export type CoresExtra = Partial<Record<"fundo_claro" | "fundo_escuro" | "botao" | "texto" | "texto_botao" | "cabecalho" | "rodape", string>>;
+export type CoresExtra = Partial<Record<"fundo_claro" | "fundo_escuro" | "botao" | "texto" | "texto_botao" | "cabecalho" | "rodape" | "neon", string>>;
 
 export const FUNDOS_CLAROS: [string, string][] = [["Branco", "#FFFFFF"], ["Branco gelo", "#F7F8FA"], ["Bege claro", "#F5EFE6"], ["Cinza claro", "#EEEEEE"], ["Rosa claro", "#FDEEF2"], ["Azul claro", "#EAF3FC"], ["Verde claro", "#EAF6EE"], ["Amarelo claro", "#FFF8DC"], ["Creme", "#FFFDD0"], ["Areia clara", "#F2E8D5"]];
 export const FUNDOS_ESCUROS: [string, string][] = [["Preto neutro", "#0A0A0A"], ["Cinza escuro", "#1F1F1F"], ["Grafite", "#2B2D31"], ["Azul escuro", "#0D1B2A"], ["Azul marinho", "#0A1931"], ["Vinho escuro", "#2A0A12"], ["Verde escuro", "#0B2015"], ["Marrom escuro", "#24170D"], ["Roxo escuro", "#1B0E2E"], ["Preto azulado", "#0B0F1A"]];
@@ -138,5 +138,37 @@ export function estiloExtra(x: CoresExtra | null | undefined): { classes: string
   usa("texto_botao", "x-bt", "--x-bt", false);
   usa("cabecalho", "x-cab", "--x-cab", true);
   usa("rodape", "x-rod", "--x-rod", true);
+  usa("neon", "x-neon", "--x-neon", true);
   return { classes: c.map((k) => ` ${k}`).join(""), vars: v };
 }
+
+/** Linha fluorescente: destaques fortes para botões, preços e chamadas. */
+export const NEONS: [string, string][] = [["Verde neon", "#39FF14"], ["Lima ácido", "#C6FF00"], ["Amarelo elétrico", "#FFE600"], ["Laranja neon", "#FF6B00"], ["Rosa choque", "#FF2E88"], ["Magenta elétrico", "#FF00E5"], ["Violeta neon", "#9D4DFF"], ["Azul elétrico", "#00B3FF"], ["Ciano neon", "#00F0FF"], ["Turquesa neon", "#00FFC2"]];
+
+function matiz(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (!d) return 0;
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+}
+
+/** Neons em ordem de harmonia com a cor de destaque do cliente: o primeiro realça sem brigar com a marca. */
+export function neonsPara(destaque: string): [string, string][] {
+  if (!HEX.test(destaque)) return NEONS;
+  const h = matiz(destaque);
+  const dist = (x: string) => { const d = Math.abs(matiz(x) - h); return Math.min(d, 360 - d); };
+  return [...NEONS].sort((a, b) => dist(a[1]) - dist(b[1]));
+}
+
+/** Paletas modernas e profissionais (principal, fundo escuro, destaque). Só trocam a marca se o dono clicar. */
+export const PALETAS_MODERNAS: { nome: string; c1: string; c2: string; c3: string }[] = [
+  { nome: "Grafite e ciano", c1: "#1E293B", c2: "#0B1220", c3: "#22D3EE" },
+  { nome: "Azul profundo", c1: "#1D4ED8", c2: "#0A1128", c3: "#38BDF8" },
+  { nome: "Titânio e lima", c1: "#334155", c2: "#0F172A", c3: "#A3E635" },
+  { nome: "Petróleo e menta", c1: "#0F766E", c2: "#06201E", c3: "#5EEAD4" },
+  { nome: "Ônix e âmbar", c1: "#27272A", c2: "#0C0C0E", c3: "#F59E0B" },
+  { nome: "Vinho moderno", c1: "#9F1239", c2: "#1A0710", c3: "#FB7185" },
+  { nome: "Violeta tech", c1: "#6D28D9", c2: "#120A24", c3: "#C084FC" },
+  { nome: "Carbono e laranja", c1: "#1C1917", c2: "#0C0A09", c3: "#F97316" },
+];

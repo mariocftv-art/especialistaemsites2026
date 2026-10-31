@@ -5,3 +5,5 @@
 - Demo products are virtual (src/lib/site/demoProdutos.ts), generated only for empty declared slots when sites.mostrar_demo; never stored, ordered or printed. Why: real products can never be mixed up or deleted by demo cleanup.
 - Scheduling sites (tipo='agendamento') always open the booking form; with no service list it asks which service in text. Why: no dead Agendar button.
 - Model previews (?modelo=) show that model's own example from src/lib/site/exemplos.ts (photos assets/exemplos/<id>-n.jpg, texts via site.pacote_exemplo); tests forbid sharing. Why: no model shows another's content.
+- Editor sidebar tabs per profession come only from src/lib/site/abas.ts (tests forbid food tabs outside food); common tabs stay in EditorSite. Profession slogan/description defaults come from marcaDaProfissao in profissao.ts. Why: no wrong-profession tab or text.
+- Fluorescent highlight = cores_extra.neon (class x-neon): only buttons, prices (.s-preco) and calls; brand colors untouched. Why: highlight never replaces the client's brand.

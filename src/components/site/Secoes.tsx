@@ -59,9 +59,9 @@ function precoTxt(p: Produto) {
 }
 
 function Preco({ p }: { p: Produto }) {
-  if (p.preco_texto || !Number(p.preco) || !temPromo(p)) return <>{precoTxt(p)}{!p.preco_texto && Number(p.preco) ? sufixoUnidade(p) : ""}</>;
+  if (p.preco_texto || !Number(p.preco) || !temPromo(p)) return <span className="s-preco">{precoTxt(p)}{!p.preco_texto && Number(p.preco) ? sufixoUnidade(p) : ""}</span>;
   return (
-    <span className="inline-flex flex-wrap items-baseline gap-x-1.5">
+    <span className="s-preco inline-flex flex-wrap items-baseline gap-x-1.5">
       <s className="text-sm font-semibold text-s-soft" aria-label={`De ${brl(Number(p.preco))}`}>{brl(Number(p.preco))}</s>
       <span aria-label={`por ${brl(precoEfetivo(p))}`}>{p.a_partir_de ? "a partir de " : ""}{brl(precoEfetivo(p))}{sufixoUnidade(p)}</span>
     </span>
@@ -903,4 +903,45 @@ export function Rodape() {
       </div>
     </footer>
   );
+}
+
+/** Seções próprias da profissão (convênios, equipe, antes e depois). Somem quando vazias. */
+export function ExtrasProfissao() {
+  const { bundle } = useSite();
+  const linhas = (k: string) => (bundle.textos[k] ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+  const convenios = linhas("convenios");
+  const equipe = linhas("equipe").map((l) => { const [nome, ...r] = l.split(/\s+[—–-]\s+/); return { nome, funcao: r.join(" - ") }; });
+  const ad = bundle.fotos.filter((f) => f.tipo === "antes_depois");
+  const pares: (typeof ad)[] = [];
+  for (let i = 0; i < ad.length; i += 2) pares.push(ad.slice(i, i + 2));
+  return (<>
+    {pares.length > 0 && (
+      <Secao id="antes-depois" titulo="Antes e depois">
+        <div className="grid gap-4 md:grid-cols-2">
+          {pares.map((p, i) => (
+            <div key={i} className="grid grid-cols-2 gap-2">
+              {p.map((f, k) => (
+                <figure key={f.id} className="foto relative overflow-hidden rounded-[var(--r)]">
+                  <img src={img(f.url)} alt={`${k === 0 ? "Antes" : "Depois"} ${i + 1}`} loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover" />
+                  <figcaption className="absolute left-2 top-2 rounded-full bg-s-card px-2.5 py-0.5 text-xs font-bold">{k === 0 ? "Antes" : "Depois"}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Secao>
+    )}
+    {equipe.length > 0 && (
+      <Secao id="equipe" titulo="Nossa equipe">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {equipe.map((p) => <li key={p.nome} className="rounded-[var(--r)] border border-s-line bg-s-card p-4"><p className="font-display text-lg font-bold">{p.nome}</p>{p.funcao && <p className="text-sm text-s-soft">{p.funcao}</p>}</li>)}
+        </ul>
+      </Secao>
+    )}
+    {convenios.length > 0 && (
+      <Secao id="convenios" titulo="Convênios aceitos">
+        <ul className="flex flex-wrap gap-2">{convenios.map((c) => <li key={c} className="rounded-full border border-s-line bg-s-card px-4 py-2 font-semibold">{c}</li>)}</ul>
+      </Secao>
+    )}
+  </>);
 }
