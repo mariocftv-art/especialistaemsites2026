@@ -9,8 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Password recovery uses the public /reset-password route and requires a recovery session before updating the password; ordinary signed-in sessions cannot use this form.
-- Authentication password fields share PasswordInput so visibility toggles remain consistent without changing the entered value.
+- Password recovery uses public /reset-password and needs a recovery session; all password fields use PasswordInput. Why: safe reset and consistent show/hide.
 - Site ownership: agency = user_roles admin with site_id NULL; client owner = role 'dono' with site_id. All per-site write policies use pode_editar_site(site_id); protected site fields are locked by trigger travar_campos_site. Why: one engine, many client panels.
 - Change log comes from trigger registrar_historico on every content table into public.historico; never log from app code. Why: the Thaty project had the function but no triggers.
 - Owner management (add/remove/transfer) is agency-only via RPCs adicionar_dono/remover_dono/trocar_dono; new accounts are created by server fn garantirConta. Why: an owner must never remove the agency or change owners.
