@@ -154,7 +154,7 @@ export function NovoSite() {
       if (existe) slug = `${slug}-${pasta.slice(0, 4)}`;
       // Sem logo enviado: nasce um logo próprio com as iniciais do cliente nas cores do site (editável depois).
       let logoRef = logo[0]?.ref ?? null;
-      if (!logoRef) { try { logoRef = await enviar(logoIniciais(d.nome, cores.c1, cores.c3)); } catch { /* segue sem logo */ } }
+      if (!logoRef) { try { logoRef = await enviar(await logoIniciais(d.nome, cores.c1, cores.c3)); } catch { /* segue sem logo */ } }
       const { error } = await supabase.from("sites").insert({
         id: pasta, slug, nome: d.nome, nicho: d.nicho, tipo: d.tipo, status: "previa", mostrar_personalizador: true,
         link_maps: d.link_maps, whatsapp: (d.whatsapp ?? "").replace(/\D/g, ""), instagram: d.instagram, telegram: d.telegram, facebook: d.facebook,
