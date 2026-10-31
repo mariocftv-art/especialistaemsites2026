@@ -1,6 +1,6 @@
 /** Pacote de textos por profissão. O modelo visual é só a "roupa": todo texto padrão
  * do site vem daqui, escolhido pelo nicho. Nunca contém preço, telefone, endereço ou nome. */
-export type ProfissaoId = "comida" | "confeitaria" | "mercado" | "pet" | "mecanica" | "pintura" | "beleza" | "servico" | "loja";
+export type ProfissaoId = "comida" | "confeitaria" | "mercado" | "pet" | "mecanica" | "pintura" | "beleza" | "servico" | "loja" | "eletricista" | "encanador" | "dentista" | "criador_ia" | "design";
 
 export interface Pacote {
   id: ProfissaoId;
@@ -96,9 +96,54 @@ const P: Record<ProfissaoId, Pacote> = {
     botao: "Fazer pedido", botaoFechado: "Pedido para o próximo dia de abertura", destaque: "Atendimento de perto", comida: false,
     historia: "Uma loja com atendimento de perto.",
   },
+  eletricista: {
+    id: "eletricista", nome: "Eletricista", tipo: "agendamento", menu: "Serviços", catalogo: "Serviços elétricos",
+    subCatalogo: "Instalação, manutenção, quadro de luz, tomadas, iluminação e emergência.",
+    passos: [["Escolha o serviço", "Instalação, quadro de luz, tomadas, iluminação ou emergência."], ["Escolha dia e horário", "Diga quando pode receber a visita."], ["Envie pelo WhatsApp", "A gente confirma rapidinho."]],
+    tituloFinal: "Problema na parte elétrica?", textoFinal: "Agende uma visita pelo WhatsApp.",
+    botao: "Agendar visita", botaoFechado: "Agendar visita", destaque: "Serviço seguro e caprichado", comida: false,
+    historia: "Instalações elétricas feitas com segurança.",
+  },
+  encanador: {
+    id: "encanador", nome: "Encanador", tipo: "agendamento", menu: "Serviços", catalogo: "Serviços hidráulicos",
+    subCatalogo: "Vazamento, desentupimento, instalação hidráulica e troca de torneira.",
+    passos: [["Escolha o serviço", "Vazamento, desentupimento, instalação ou troca de torneira."], ["Escolha dia e horário", "Diga quando pode receber a visita."], ["Envie pelo WhatsApp", "A gente confirma rapidinho."]],
+    tituloFinal: "Vazamento ou entupimento?", textoFinal: "Agende uma visita pelo WhatsApp.",
+    botao: "Agendar visita", botaoFechado: "Agendar visita", destaque: "Atendimento rápido", comida: false,
+    historia: "Serviço hidráulico resolvido de vez.",
+  },
+  dentista: {
+    id: "dentista", nome: "Consultório odontológico", tipo: "agendamento", menu: "Tratamentos", catalogo: "Tratamentos",
+    subCatalogo: "Consulta, limpeza, clareamento e ortodontia.",
+    passos: [["Escolha o serviço", "Consulta, limpeza, clareamento ou ortodontia."], ["Escolha dia e horário", "Diga o melhor horário para a consulta."], ["Envie pelo WhatsApp", "A gente confirma rapidinho."]],
+    tituloFinal: "Cuide do seu sorriso", textoFinal: "Agende sua consulta pelo WhatsApp.",
+    botao: "Agendar consulta", botaoFechado: "Agendar consulta", destaque: "Atendimento humanizado", comida: false,
+    historia: "Cuidado com o seu sorriso, com calma e atenção.",
+  },
+  criador_ia: {
+    id: "criador_ia", nome: "Criação com IA", tipo: "agendamento", menu: "Serviços", catalogo: "O que eu crio com IA",
+    subCatalogo: "Conteúdo, vídeos, imagens e automações com inteligência artificial.",
+    passos: [["Escolha o serviço", "Conteúdo, vídeo, imagem ou automação."], ["Conte o seu projeto", "Explique a ideia e o prazo."], ["Envie pelo WhatsApp", "A gente confirma rapidinho."]],
+    tituloFinal: "Vamos criar com IA?", textoFinal: "Peça um orçamento pelo WhatsApp.",
+    botao: "Pedir orçamento", botaoFechado: "Pedir orçamento", destaque: "Portfólio sob medida", comida: false,
+    historia: "Criação com inteligência artificial para o seu negócio.",
+  },
+  design: {
+    id: "design", nome: "Design", tipo: "agendamento", menu: "Serviços", catalogo: "Serviços de design",
+    subCatalogo: "Identidade visual, logo, redes sociais e portfólio.",
+    passos: [["Escolha o serviço", "Identidade visual, logo ou redes sociais."], ["Conte o seu projeto", "Explique a ideia e o prazo."], ["Envie pelo WhatsApp", "A gente confirma rapidinho."]],
+    tituloFinal: "Sua marca com cara própria", textoFinal: "Peça um orçamento pelo WhatsApp.",
+    botao: "Pedir orçamento", botaoFechado: "Pedir orçamento", destaque: "Design com identidade", comida: false,
+    historia: "Design que dá cara própria à sua marca.",
+  },
 };
 
 const REGRAS: [ProfissaoId, RegExp][] = [
+  ["dentista", /dentist|odonto|ortodon|sorriso/],
+  ["criador_ia", /intelig[eê]ncia artificial|\bia\b|\bai\b|criador de ia/],
+  ["eletricista", /eletricist|el[eé]trica residen|instala[cç][aã]o el[eé]tr/],
+  ["encanador", /encanad|hidr[aá]ulic|desentup|bombeiro hidr/],
+  ["design", /design|identidade visual|\blogo/],
   ["pintura", /pintura auto|funilar|martelinho|polimento|auto ?paint|repintura|lanternagem/],
   ["mecanica", /mec[aâ]n|oficina|auto ?center|borrachar|autope|el[eé]trica auto|retifica|cambio/],
   ["pet", /\bpet|veterin|banho e tosa|tosa|ra[cç][aã]o|animal|cachorr|gato/],
@@ -119,10 +164,24 @@ export function profissaoDe(nicho: string | null | undefined, nome = "", tipo?: 
   return tipo === "agendamento" ? "servico" : "loja";
 }
 
-export function pacote(s: { nicho?: string | null; nome?: string | null; tipo?: string | null; status?: string | null }): Pacote {
+export type PacoteIA = Partial<Omit<Pacote, "id" | "comida">> & { nicho: string };
+
+/** O pacote gerado pela IA só vale enquanto o nicho for o mesmo para o qual foi criado. */
+export function pacoteIaValido(s: { nicho?: string | null; pacote_ia?: unknown }): PacoteIA | null {
+  const p = s.pacote_ia as PacoteIA | null | undefined;
+  return p && typeof p === "object" && sem(p.nicho ?? "").trim() === sem(s.nicho ?? "").trim() && p.nicho ? p : null;
+}
+
+export function pacote(s: { nicho?: string | null; nome?: string | null; tipo?: string | null; status?: string | null; pacote_ia?: unknown }): Pacote {
   // Cliente fechado fica exatamente como foi entregue.
   if (s.status === "fechado") return s.tipo === "agendamento" ? P.servico : P.comida;
-  return P[profissaoDe(s.nicho, s.nome ?? "", s.tipo)];
+  const base = P[profissaoDe(s.nicho, s.nome ?? "", s.tipo)];
+  const ia = pacoteIaValido(s);
+  if (!ia) return base;
+  const limpo = Object.fromEntries(Object.entries(ia).filter(([k, v]) => k !== "nicho" && v !== "" && v != null));
+  // Profissão conhecida: o pacote fixo manda; a IA só preenche nicho fora da lista.
+  if (REGRAS.some(([, re]) => re.test(sem(s.nicho ?? "")))) return base;
+  return { ...P.servico, ...limpo, id: "servico", comida: false } as Pacote;
 }
 
 /** Textos guardados que pertencem à profissão; ao trocar de profissão, são apagados para o pacote novo assumir. */
