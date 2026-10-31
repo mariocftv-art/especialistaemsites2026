@@ -421,7 +421,7 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
   background: radial-gradient(60% 90% at 12% 50%, color-mix(in oklab, var(--c1) 70%, transparent), transparent 70%),
     radial-gradient(40% 80% at 92% 30%, color-mix(in oklab, var(--c1) 45%, transparent), transparent 70%),
     repeating-linear-gradient(115deg, transparent 0 22px, rgb(255 255 255 / .03) 22px 24px); }
-.site .grafite-nome { font-family: var(--font-title, inherit); font-weight: 900; font-style: italic; line-height: .95; letter-spacing: -.02em;
+.site .grafite-nome { font-family: var(--f-title); font-weight: 900; font-style: italic; line-height: .95; letter-spacing: -.02em;
   font-size: clamp(2.4rem, 9vw, 6.5rem); transform: skew(-8deg) rotate(-3deg);
   background: linear-gradient(180deg, #ffffff 0%, #c9ced6 38%, #6b7280 52%, #e5e7eb 64%, #9ca3af 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   -webkit-text-stroke: 2px var(--c1); filter: drop-shadow(4px 5px 0 var(--c1)) drop-shadow(8px 10px 0 #000); overflow-wrap: normal; word-break: normal; hyphens: none; }
