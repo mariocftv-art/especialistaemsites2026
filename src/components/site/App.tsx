@@ -10,7 +10,14 @@ export function BarraApp() {
   const { bundle, calc, abrirCheckout, preview, rotuloPedido } = useSite();
   const s = bundle.site;
   const ag = s.tipo === "agendamento";
-  const abas = [
+  const app = s.pwa_colunas === 2 || s.pwa_colunas === 3;
+  const temGaleria = bundle.fotos.some((f) => f.tipo === "galeria");
+  const abas: { id: string; rotulo: string; I: typeof Home; href?: string }[] = app ? [
+    { id: "topo", rotulo: "Início", I: Home },
+    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : UtensilsCrossed },
+    temGaleria ? { id: "galeria", rotulo: "Galeria", I: Images } : { id: "localizacao", rotulo: "Local", I: MapPin },
+    { id: "whats", rotulo: "WhatsApp", I: MessageCircle, href: waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`) },
+  ] : [
     { id: "topo", rotulo: "Início", I: Home },
     { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : UtensilsCrossed },
     { id: "localizacao", rotulo: "Local", I: MapPin },
@@ -18,7 +25,7 @@ export function BarraApp() {
   ];
   const [ativa, setAtiva] = useState("topo");
   useEffect(() => {
-    const alvos = ["topo", "catalogo", "localizacao", "contato"].map((i) => document.getElementById(i)).filter(Boolean) as HTMLElement[];
+    const alvos = abas.filter((a) => !a.href).map((a) => document.getElementById(a.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver((es) => {
       const vis = es.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (vis) setAtiva(vis.target.id);
