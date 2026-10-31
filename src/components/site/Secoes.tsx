@@ -258,7 +258,8 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
   const ag = bundle.site.tipo === "agendamento";
   if (ag) {
     return (
-      <div className={`scard flex cursor-pointer flex-col p-4 transition md:p-5 ${sel ? "ring-2 ring-c1" : ""}`} onClick={onOpen}>
+      <div className={`scard flex cursor-pointer flex-col overflow-hidden p-4 transition md:p-5 ${sel ? "ring-2 ring-c1" : ""}`} onClick={onOpen}>
+        {p.foto_url && <div className="-mx-4 -mt-4 mb-3 overflow-hidden md:-mx-5 md:-mt-5"><img src={img(p.foto_url)} alt={p.nome} loading="lazy" className="aspect-[16/9] w-full object-cover" /></div>}
         <h3 className="truncate font-title text-lg font-bold">{p.nome}</h3>
         {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{p.descricao}</p>}
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
