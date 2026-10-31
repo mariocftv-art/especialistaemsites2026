@@ -1,5 +1,6 @@
 import { PreviaFrame } from "./PreviaFrame";
 import { limparTextosProfissao, pacote, pacoteIaValido, profissaoDe } from "@/lib/site/profissao";
+import { abasDaProfissao } from "@/lib/site/abas";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -172,14 +173,17 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   );
   const estrutura = lerEstrutura(s.estrutura_categorias);
   const categorias = categoriasComEstrutura(b.produtos, estrutura).filter(Boolean);
+  // Sidebar própria da profissão: só as abas que este site usa (nunca aba de comida fora de comida).
+  const especificas = abasDaProfissao(pacote(s).id);
   const GRUPOS: [string, [string, string][]][] = [
     ["Site", [["visao", "Visão geral"], ["aparencia", "Aparência"], ["capa", "Textos da capa"], ["imagens", "Imagens"]]],
-    ["Produtos", [["produtos", "Produtos e Importar CSV"], ["categorias", "Categorias e subcategorias"], ["promocoes", "Promoções do Dia"]]],
-    ["Conteúdo", [["colecoes", "Coleções e regras de pedido"], ["sabores", "Sabores e recheios"], ["diferenciais", "Diferenciais"], ["instagram", "Instagram"], ["depoimentos", "Depoimentos"]]],
-    ["Pedidos", [["pedidos", "Pedidos"], ["impressao", "Impressão térmica"]]],
+    [especificas.grupo, especificas.itens],
     ["Empresa", [["empresa", "Informações da empresa"], ["whatsapp", "WhatsApp"], ["agradecimento", "Mensagem de agradecimento"], ["assinatura", "Rodapé e copyright"]]],
     ["Administração", [["admins", "Administradores"], ["historico", "Histórico"], ["senha", "Minha senha"], ...(dono ? [] : [["config", "Publicação e configurações"] as [string, string]])]],
   ];
+  const listaTexto = (k: string, titulo: string, dica: string) => (
+    <Bloco titulo={titulo}><p className="text-sm text-muted-foreground">{dica}</p><Textarea rows={8} value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} /></Bloco>
+  );
   const campoTexto = (k: string, label: string) => (
     <div><Label htmlFor={k}>{label}</Label><Input id={k} className="mt-1" value={b.textos[k] ?? ""} onChange={(e) => setTexto(k, e.target.value)} /></div>
   );
@@ -295,7 +299,12 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               </Bloco>
             )}
 
-            {aba === "produtos" && (<div className="space-y-3">
+            {aba === "galeria" && <Bloco titulo="Galeria"><Uploader label="" enviar={enviar} itens={fotosDo("galeria")} onChange={(a) => setFotosDo("galeria", a)} /></Bloco>}
+            {aba === "antes_depois" && <Bloco titulo="Antes e depois"><p className="text-sm text-muted-foreground">Envie em pares: primeiro a foto do antes, depois a do depois.</p><Uploader label="" enviar={enviar} itens={fotosDo("antes_depois")} onChange={(a) => setFotosDo("antes_depois", a)} /></Bloco>}
+            {aba === "convenios" && listaTexto("convenios", "Convênios", "Um convênio por linha. Aparece no site em \"Convênios aceitos\".")}
+            {aba === "equipe" && listaTexto("equipe", "Equipe", "Uma pessoa por linha, no formato: Nome — função. Aparece no site em \"Nossa equipe\".")}
+            {aba === "agendamentos" && <Pedidos siteId={s.id} nomeSite={s.nome} termica={false} auto={false} codigos={false} />}
+            {(aba === "produtos" || aba === "servicos") && (<div className="space-y-3">
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
               <label className="flex items-center gap-3 rounded-xl border p-3 text-sm"><Switch checked={s.mostrar_datas} onCheckedChange={(v) => set({ mostrar_datas: v })} />Mostrar data do produto no site (só nos produtos que têm data e "Mostrar data" ligado)</label>
               <ImportarCsv existentes={[...b.produtos, ...estrutura.flatMap((e): ProdutoExistente[] => e.subcategorias.length ? e.subcategorias.map((sb) => ({ nome: "", categoria: e.categoria, subcategoria: sb })) : [{ nome: "", categoria: e.categoria, subcategoria: null }])]} onConfirmar={importar} siteId={s.id} onDepois={async () => setB(await carregarBundle(s.id))} />
