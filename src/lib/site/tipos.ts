@@ -46,7 +46,9 @@ export function slugify(s: string) {
 }
 
 export function waLink(numero: string, texto?: string) {
-  const n = (numero || "").replace(/\D/g, "");
+  let n = (numero || "").replace(/\D/g, "");
+  // Número brasileiro salvo sem o 55 (DDD + número) abriria a conversa errada.
+  if (n.length === 10 || n.length === 11) n = `55${n}`;
   const q = new URLSearchParams();
   if (n) q.set("phone", n);
   if (texto) q.set("text", texto);
