@@ -298,7 +298,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
       <div className="safe-b sticky bottom-0 z-10 flex gap-2 border-t border-s-line bg-s-bg px-5 py-3">
         {etapa > 1 && <button type="button" className="icon-btn h-[52px] w-[52px] shrink-0" aria-label="Voltar etapa" onClick={() => setEtapa(etapa - 1)}><ArrowLeft size={18} /></button>}
         {etapa < 3
-          ? (calc.itens === 0 && etapa === 1 ? null : <button type="submit" className="sbtn flex-1">Continuar</button>)
+          ? (!ag && calc.itens === 0 && etapa === 1 ? null : <button type="submit" className="sbtn flex-1">Continuar</button>)
           : <button type="submit" className="sbtn sbtn-wa min-w-0 flex-1 px-3"><WhatsIcon /><span className="truncate">Enviar pelo WhatsApp</span></button>}
       </div>
     </form>
