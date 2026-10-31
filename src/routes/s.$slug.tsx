@@ -7,6 +7,7 @@ import { headDoSite } from "@/lib/site/head";
 import { BarraAdmin } from "@/components/site/BarraAdmin";
 import { VoltarPainel } from "@/components/VoltarPainel";
 import { getModelo, MODELOS } from "@/lib/site/modelos";
+import { aplicarExemplo, EXEMPLO_DO_MODELO } from "@/lib/site/exemplos";
 
 export const Route = createFileRoute("/s/$slug")({
   validateSearch: (s: Record<string, unknown>): { modelo?: string; de?: "painel" } => ({ de: s.de === "painel" ? "painel" : undefined, modelo: typeof s.modelo === "string" && MODELOS.some((m) => m.id === s.modelo) ? s.modelo : undefined }),
@@ -31,7 +32,9 @@ function SiteLayout() {
   const { modelo, de } = Route.useSearch();
   const { data: base } = useSuspenseQuery(siteQuery(slug));
   const m = modelo ? getModelo(modelo) : null;
-  const data = m ? { ...base, site: { ...base.site, modelo_visual: m.id, cor_principal: m.c1, cor_destaque: m.c3, cor_fundo_escuro: m.c2, tema_padrao: m.tema, fonte_titulo: null, fonte_texto: null } } : base;
+  const pintado = m ? { ...base, site: { ...base.site, modelo_visual: m.id, cor_principal: m.c1, cor_destaque: m.c3, cor_fundo_escuro: m.c2, tema_padrao: m.tema, fonte_titulo: null, fonte_texto: null } } : base;
+  const exemplo = m ? EXEMPLO_DO_MODELO[m.id] : undefined;
+  const data = exemplo ? aplicarExemplo(pintado, exemplo) : pintado;
   return <><BarraAdmin site={data.site} />{de && <FaixaVoltar />}{m && <div role="status" className="sticky top-0 z-[96] bg-foreground py-2 text-center text-sm font-semibold text-background">Prévia do modelo {m.nome} usando o site de exemplo</div>}<SiteView key={m?.id ?? "base"} bundle={data}><Outlet /></SiteView></>;
 }
 

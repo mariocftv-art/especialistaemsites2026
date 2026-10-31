@@ -1,3 +1,4 @@
+import { siteExemploDoModelo } from "@/lib/site/exemplos";
 import { limparTextosProfissao, pacote, profissaoDe } from "@/lib/site/profissao";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useConfig } from "./Configuracoes";
@@ -356,7 +357,7 @@ export function NovoSite() {
               <Button type="button" className="bg-accent text-accent-foreground hover:bg-accent/90" onClick={() => { setModelo(pm.id); setPrevia(null); toast.success(`Modelo ${pm.nome} escolhido`); }}><Check />Escolher este modelo</Button>
             </div>
             <div className="flex min-h-0 flex-1 justify-center overflow-hidden rounded-xl border bg-muted">
-              <iframe key={pm.id} title={`Prévia do modelo ${pm.nome}`} src={`/s/marmitaria-modelo?modelo=${pm.id}&embed=1`} className={`h-full bg-background ${telaPrevia === "celular" ? "w-[390px]" : "w-full"}`} />
+              <iframe key={pm.id} title={`Prévia do modelo ${pm.nome}`} src={`/s/${siteExemploDoModelo(pm.id, pm.categoria)}?modelo=${pm.id}&embed=1`} className={`h-full bg-background ${telaPrevia === "celular" ? "w-[390px]" : "w-full"}`} />
             </div>
           </>); })()}
         </DialogContent>
