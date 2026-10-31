@@ -29,3 +29,4 @@
 - Example testimonials carry avaliacoes.exemplo=true: never labelled 'no Google' on the site and flagged in the editor until replaced. Why: demo reviews must never pass as real.
 
 - Subdirectories may have their own AGENTS.md (src/lib/site); read it before changing files there.- Link preview image = sites.og_image_url; automatic ones (og-capa-* JPEG 1200x630 from the cover) are regenerated on every editor save, a manually set image is never replaced. Why: WhatsApp ignores WebP covers.
+- Mobile app grid: sites.pwa_colunas (2|3) switches the mobile catalog to marketplace mini-cards (CardMini, masonry) plus a fixed bottom category bar portaled into .site; NULL keeps the legacy list (protected clients). Desktop grid never changes. Why: per-site choice without touching closed clients.
