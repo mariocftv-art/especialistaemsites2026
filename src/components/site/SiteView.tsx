@@ -88,8 +88,10 @@ function NovaVersao() {
     const aoMsg = (e: MessageEvent) => { if (e.data?.tipo === "conteudo-novo") setNova(true); };
     navigator.serviceWorker.addEventListener("message", aoMsg);
     const conferir = () => { if (navigator.serviceWorker.controller) getSitePublico({ data: { slug } }).catch(() => {}); };
-    const aoVoltar = () => { if (document.visibilityState === "visible") conferir(); };
+    let registro: ServiceWorkerRegistration | null = null;
+    const aoVoltar = () => { if (document.visibilityState === "visible") { conferir(); registro?.update().catch(() => {}); } };
     navigator.serviceWorker.register("/sw.js").then((reg) => {
+      registro = reg; reg.update().catch(() => {});
       reg.addEventListener("updatefound", () => {
         const w = reg.installing;
         w?.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) setNova(true); });
@@ -102,7 +104,7 @@ function NovaVersao() {
   if (!nova) return null;
   return (
     <div role="status" className="fixed inset-x-4 z-[60] mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-c2 p-3 text-sm text-white shadow-xl" style={{ top: "calc(env(safe-area-inset-top) + 4.5rem)" }}>
-      Este site foi atualizado.<button className="sbtn sbtn-sm sbtn-c3" onClick={async () => {
+      Nova versão disponível<button className="sbtn sbtn-sm sbtn-c3" onClick={async () => {
         try { const ks = await caches.keys(); await Promise.all(ks.filter((k) => k.startsWith("vitrine-v")).map((k) => caches.delete(k))); } catch { /* ignore */ }
         location.reload();
       }}>Atualizar</button>
