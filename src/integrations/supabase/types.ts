@@ -236,6 +236,7 @@ export type Database = {
           codigo: string
           criado_em: string
           extra: Json
+          foto_url: string | null
           id: string
           itens: Json
           mensagem: string
@@ -251,6 +252,7 @@ export type Database = {
           codigo: string
           criado_em?: string
           extra?: Json
+          foto_url?: string | null
           id?: string
           itens?: Json
           mensagem?: string
@@ -266,6 +268,7 @@ export type Database = {
           codigo?: string
           criado_em?: string
           extra?: Json
+          foto_url?: string | null
           id?: string
           itens?: Json
           mensagem?: string
