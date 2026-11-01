@@ -367,21 +367,33 @@ function Lote({ itens, grade, onOpen }: { itens: Produto[]; grade: string; onOpe
 }
 
 /** Fixed category bar above the app bar, so the visitor jumps categories without scrolling back up. */
+/** Menu de categorias que some ao descer e desce na hora ao subir um pouquinho a tela (todos os sites). */
 function CategoriasRodape({ cats, aba, ir }: { cats: string[]; aba: number; ir: (i: number) => void }) {
   const { preview } = useSite();
-  const [ver, setVer] = useState(false);
+  const [noCat, setNoCat] = useState(false);
+  const [subindo, setSubindo] = useState(false);
   useEffect(() => {
     const el = document.getElementById("catalogo"); if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVer(e.isIntersecting), { rootMargin: "-30% 0px -30% 0px" });
-    io.observe(el); return () => io.disconnect();
+    const io = new IntersectionObserver(([e]) => setNoCat(e.isIntersecting), { rootMargin: "-20% 0px -20% 0px" });
+    io.observe(el);
+    let ult = window.scrollY;
+    const rolar = () => {
+      const y = window.scrollY; const d = y - ult;
+      if (d < -3) setSubindo(true); else if (d > 3) setSubindo(false);
+      if (Math.abs(d) > 3) ult = y;
+    };
+    window.addEventListener("scroll", rolar, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", rolar); };
   }, []);
   const raiz = typeof document !== "undefined" ? document.getElementById("catalogo")?.closest(".site") : null;
-  if (!ver || !raiz) return null;
+  if (preview || !raiz) return null;
+  const ver = noCat && subindo;
   return createPortal(
-    <nav aria-label="Trocar de categoria" className={`${preview ? "absolute" : "fixed"} inset-x-0 bottom-[calc(124px+env(safe-area-inset-bottom))] z-40 md:hidden`}>
-      <div className="rolagem-x flex gap-2 border-t border-s-line bg-s-bg/95 px-3 py-2 backdrop-blur">
+    <nav aria-label="Trocar de categoria" aria-hidden={!ver} data-menu-categorias={ver ? "aberto" : "fechado"}
+      className={`fixed inset-x-0 top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-40 transition-transform duration-200 ${ver ? "translate-y-0" : "pointer-events-none -translate-y-[200%]"}`}>
+      <div className="rolagem-x mx-auto flex max-w-6xl gap-2 border-b border-s-line bg-s-bg/95 px-3 py-2 shadow-md backdrop-blur md:justify-center">
         {cats.map((c, i) => (
-          <button key={c} type="button" aria-pressed={aba === i} onClick={() => ir(i)}
+          <button key={c} type="button" tabIndex={ver ? 0 : -1} aria-pressed={aba === i} onClick={() => ir(i)}
             className={`h-9 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${aba === i ? "bg-c1 text-on-c1" : "border border-s-line bg-s-card"}`}>{c}</button>
         ))}
       </div>
@@ -433,7 +445,7 @@ export function Catalogo() {
       )}
       {termo && <p role="status" className="mb-4 text-sm text-s-soft">{lista.length ? `${lista.length} resultado${lista.length > 1 ? "s" : ""} para "${busca.trim()}"` : `Nenhum produto encontrado para "${busca.trim()}".`}</p>}
       {cats.length > 1 && !termo && (
-        <div role="tablist" aria-label="Categorias" className={estrutura.length ? "mb-4 flex flex-wrap gap-2 md:mb-6" : "rolagem-x sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 flex gap-2 bg-s-bg/95 px-4 py-2 backdrop-blur transition-[top] duration-200 md:static md:mx-0 md:mb-6 md:bg-transparent md:px-0 md:backdrop-blur-none"}>
+        <div role="tablist" aria-label="Categorias" className={estrutura.length ? "mb-4 flex flex-wrap gap-2 md:mb-6" : "rolagem-x -mx-4 mb-4 flex gap-2 px-4 py-2 md:mx-0 md:mb-6 md:px-0"}>
           {cats.map((c, i) => (
             <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => { setAba(i); setSubSel(null); setVerOutros(false); }}
               className={`${estrutura.length ? "h-10 px-4 text-sm md:h-11 md:px-5 md:text-base" : "h-11 px-5"} shrink-0 whitespace-nowrap rounded-full font-semibold transition ${aba === i ? "bg-c1 text-on-c1 shadow-md" : "border border-s-line bg-s-card"}`}>{c}</button>
@@ -494,7 +506,7 @@ export function Catalogo() {
           </div>
         )}
       </div>
-      {(s.pwa_colunas === 2 || s.pwa_colunas === 3) && cats.length > 1 && <CategoriasRodape cats={cats} aba={aba} ir={(i) => { setAba(i); setSubSel(null); setVerOutros(false); setBusca(""); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />}
+      {cats.length > 1 && <CategoriasRodape cats={cats} aba={aba} ir={(i) => { setAba(i); setSubSel(null); setVerOutros(false); setBusca(""); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />}
       {modal && <ModalProduto p={modal} onClose={() => setModal(null)} />}
     </Secao>
   );
