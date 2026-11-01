@@ -11,7 +11,7 @@ import { Personalizador } from "./Personalizador";
 import { WhatsIcon } from "./ui";
 import { cssVars, estiloExtra, type CoresExtra, type Trio } from "@/lib/site/cores";
 import { fontsHref, getModelo } from "@/lib/site/modelos";
-import { brl, waLink, type SiteBundle } from "@/lib/site/tipos";
+import { brl, img, waLink, type SiteBundle } from "@/lib/site/tipos";
 import { getSitePublico } from "@/lib/site/site.functions";
 
 function Raiz({ children }: { children: ReactNode }) {
@@ -128,7 +128,7 @@ export function Vitrine() {
   return (
     <>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-c1 focus:px-4 focus:py-2 focus:text-on-c1">Pular para o conteúdo</a>
-      {!demo && <SeloPrevia />}
+      {!demo && <><AberturaApp /><SeloPrevia /></>}
       <Cabecalho />
       <main id="conteudo">
         <Hero />
