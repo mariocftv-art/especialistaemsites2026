@@ -37,7 +37,8 @@ export function BarraApp() {
   const cta = calc.itens > 0
     ? `Ver ${ag ? "agendamento" : "pedido"} · ${calc.itens} ${calc.itens === 1 ? "item" : "itens"}${calc.total > 0 ? ` · ${brl(calc.total)}` : ""}`
     : ag && bundle.site.status === "fechado" ? "Agendar horário" : rotuloPedido;
-  return (
+  return (<>
+    <div aria-hidden className="h-[calc(150px+env(safe-area-inset-bottom))] md:hidden" />
     <div className={`${pos} inset-x-0 bottom-0 z-50 md:hidden`}>
       <div className="px-3 pb-2">
         <button data-pedido onClick={() => abrirCheckout(true)} className="sbtn w-full shadow-2xl">
@@ -52,7 +53,7 @@ export function BarraApp() {
         ))}
       </nav>
     </div>
-  );
+  </>);
 }
 
 const CHAVE_BANNER = "pwa:banner-fechado";

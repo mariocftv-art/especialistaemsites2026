@@ -9,7 +9,7 @@ export const Route = createFileRoute("/api/public/manifest/$slug")({
         const sb = createClient<Database>(process.env["SUPABASE_URL"]!, process.env["SUPABASE_PUBLISHABLE_KEY"]!, {
           auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
         });
-        const { data: s } = await sb.from("sites").select("nome,slug,nicho,cor_principal,cor_fundo_escuro,logo_url,tipo").eq("slug", params.slug).maybeSingle();
+        const { data: s } = await sb.from("sites").select("nome,slug,nicho,cor_principal,cor_fundo_escuro,cores_extra,logo_url,tipo").eq("slug", params.slug).maybeSingle();
         if (!s) return new Response("Not found", { status: 404 });
         const icone = `/api/public/icone/${s.slug}`;
         const base = `/s/${s.slug}`;
@@ -23,8 +23,8 @@ export const Route = createFileRoute("/api/public/manifest/$slug")({
           orientation: "portrait",
           lang: "pt-BR",
           display: "standalone",
-          background_color: s.cor_fundo_escuro ?? "#111",
-          theme_color: s.cor_fundo_escuro ?? "#111",
+          background_color: (s.cores_extra as { splash?: string } | null)?.splash ?? s.cor_fundo_escuro ?? "#111",
+          theme_color: (s.cores_extra as { splash?: string } | null)?.splash ?? s.cor_fundo_escuro ?? "#111",
           icons: [
             { src: icone, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
             { src: icone, sizes: "512x512", type: "image/svg+xml", purpose: "any" },
