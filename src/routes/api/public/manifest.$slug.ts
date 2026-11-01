@@ -9,7 +9,7 @@ export const Route = createFileRoute("/api/public/manifest/$slug")({
         const sb = createClient<Database>(process.env["SUPABASE_URL"]!, process.env["SUPABASE_PUBLISHABLE_KEY"]!, {
           auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
         });
-        const { data: s } = await sb.from("sites").select("nome,slug,nicho,cor_principal,cor_fundo_escuro,logo_url,tipo").eq("slug", params.slug).maybeSingle();
+        const { data: s } = await sb.from("sites").select("nome,slug,nicho,cor_principal,cor_fundo_escuro,cores_extra,logo_url,tipo").eq("slug", params.slug).maybeSingle();
         if (!s) return new Response("Not found", { status: 404 });
         const icone = `/api/public/icone/${s.slug}`;
         const base = `/s/${s.slug}`;
