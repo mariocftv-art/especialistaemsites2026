@@ -23,8 +23,8 @@ export const Route = createFileRoute("/api/public/manifest/$slug")({
           orientation: "portrait",
           lang: "pt-BR",
           display: "standalone",
-          background_color: s.cor_fundo_escuro ?? "#111",
-          theme_color: s.cor_fundo_escuro ?? "#111",
+          background_color: (s.cores_extra as { splash?: string } | null)?.splash ?? s.cor_fundo_escuro ?? "#111",
+          theme_color: (s.cores_extra as { splash?: string } | null)?.splash ?? s.cor_fundo_escuro ?? "#111",
           icons: [
             { src: icone, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
             { src: icone, sizes: "512x512", type: "image/svg+xml", purpose: "any" },
