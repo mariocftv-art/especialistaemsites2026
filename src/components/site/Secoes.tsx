@@ -391,7 +391,7 @@ function CategoriasRodape({ cats, aba, ir }: { cats: string[]; aba: number; ir: 
   return createPortal(
     <nav aria-label="Trocar de categoria" aria-hidden={!ver} data-menu-categorias={ver ? "aberto" : "fechado"}
       className={`fixed inset-x-0 top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-40 transition-transform duration-200 ${ver ? "translate-y-0" : "pointer-events-none -translate-y-[200%]"}`}>
-      <div className="rolagem-x mx-auto flex max-w-6xl gap-2 border-b border-s-line bg-s-bg/95 px-3 py-2 shadow-md backdrop-blur md:justify-center-safe">
+      <div className="rolagem-x mx-auto flex max-w-6xl gap-2 border-b border-s-line bg-s-bg/95 px-3 py-2 shadow-md backdrop-blur">
         {cats.map((c, i) => (
           <button key={c} type="button" tabIndex={ver ? 0 : -1} aria-pressed={aba === i} onClick={() => ir(i)}
             className={`h-9 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${aba === i ? "bg-c1 text-on-c1" : "border border-s-line bg-s-card"}`}>{c}</button>
