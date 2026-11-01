@@ -8,6 +8,7 @@ export function Titulo3D({ texto, nivel = "h2", hero = false, className = "" }: 
   const m = getModelo(bundle.site.modelo_visual);
   const fill = m.estilo3d === "gold" ? "fill-gold" : m.estilo3d === "c3" ? "fill-c3" : m.estilo3d === "neon" ? "fill-neon" : "fill-c1";
   const Tag = nivel;
+  texto = texto.replace(/\*\*/g, "");
   return (
     <Tag className={`font-title ${className}`}>
       <span className={`t3d ${hero ? "t3d-hero" : "t3d-title"} ${fill}`} data-t={texto} aria-hidden="false">

@@ -727,12 +727,6 @@ export function Galeria() {
         </div>
       )}
       {zoom && <ZoomFoto src={zoom} onClose={() => setZoom(null)} />}
-      {false && (
-        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/85 p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={() => setZoom(null)}>
-          <img src={zoom} alt="Foto ampliada" className="max-h-[90vh] max-w-full rounded-xl" />
-          <button autoFocus className="icon-btn absolute right-4 top-4" aria-label="Fechar foto"><X size={18} /></button>
-        </div>
-      )}
     </Secao>
   );
 }
