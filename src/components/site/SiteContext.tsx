@@ -5,6 +5,7 @@ import { calcular, disponivelHoje, type Carrinho } from "@/lib/site/pedido";
 import type { Trio } from "@/lib/site/cores";
 import { alvoPedido, type Horarios } from "@/lib/site/horario";
 import { maxQtd } from "@/lib/site/venda";
+import { servicosAPartir } from "@/lib/site/servico";
 
 interface Ctx {
   bundle: SiteBundle;
@@ -35,7 +36,8 @@ export function useSite() {
   return c;
 }
 
-export function SiteProvider({ bundle, children, preview = false, trioOverride, demo = false }: { bundle: SiteBundle; children: ReactNode; preview?: boolean; trioOverride?: Trio; demo?: boolean }) {
+export function SiteProvider({ bundle: bundleBruto, children, preview = false, trioOverride, demo = false }: { bundle: SiteBundle; children: ReactNode; preview?: boolean; trioOverride?: Trio; demo?: boolean }) {
+  const bundle = useMemo(() => ({ ...bundleBruto, produtos: servicosAPartir(bundleBruto.site.tipo, bundleBruto.produtos) }), [bundleBruto]);
   const { site, produtos } = bundle;
   const key = `${site.slug}:pedido-v1`;
   const [carrinho, setCarrinho] = useState<Carrinho>({});
