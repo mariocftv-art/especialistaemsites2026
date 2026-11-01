@@ -56,17 +56,17 @@ export function BarraApp() {
 }
 
 const CHAVE_BANNER = "pwa:banner-fechado";
-/** Discreet install banner: after 20 s or 2 scrolls; hidden for 7 days when closed. */
+/** Install invite: shows right after opening (2.5 s); hidden for 3 days when closed. */
 export function BannerInstalar() {
   const { bundle, preview } = useSite();
   const inst = useInstalar();
   const [ver, setVer] = useState(false);
   useEffect(() => {
     if (preview) return;
-    try { const t = Number(localStorage.getItem(CHAVE_BANNER) || 0); if (Date.now() - t < 7 * 864e5) return; } catch { /* ignore */ }
+    try { const t = Number(localStorage.getItem(CHAVE_BANNER) || 0); if (Date.now() - t < 3 * 864e5) return; } catch { /* ignore */ }
     let rolagens = 0, ultimo = 0;
     const mostrar = () => setVer(true);
-    const tm = setTimeout(mostrar, 20_000);
+    const tm = setTimeout(mostrar, 2500);
     const onScroll = () => { const n = Date.now(); if (n - ultimo > 600) { ultimo = n; rolagens++; if (rolagens >= 2) mostrar(); } };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { clearTimeout(tm); window.removeEventListener("scroll", onScroll); };
@@ -81,7 +81,7 @@ export function BannerInstalar() {
           <p className="text-sm font-bold">Instale o app da {bundle.site.nome}</p>
           {inst.ios ? (
             <p className="mt-0.5 text-xs text-s-soft">Toque em <Share size={13} className="inline align-[-2px]" /> Compartilhar e depois em <SquarePlus size={13} className="inline align-[-2px]" /> Adicionar à Tela de Início.</p>
-          ) : <p className="mt-0.5 text-xs text-s-soft">Abre na hora, até sem internet.</p>}
+          ) : <p className="mt-0.5 text-xs text-s-soft">Fica com o ícone na tela do celular e abre como aplicativo.</p>}
           {inst.pode && <button className="sbtn sbtn-sm mt-2" onClick={async () => { await inst.instalar(); fechar(); }}><Download />Instalar</button>}
         </div>
         <button className="icon-btn" aria-label="Fechar convite" onClick={fechar}><X size={16} /></button>

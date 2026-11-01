@@ -1,3 +1,4 @@
+import { AVISO_VALOR } from "@/lib/site/servico";
 import { pacote } from "@/lib/site/profissao";
 import { imagemDemo } from "@/lib/site/demoImagens";
 import { useEffect, useMemo, useState } from "react";
@@ -419,6 +420,7 @@ export function Catalogo() {
   const tituloDia = !pk.comida ? (alvo.encomenda ? `Para o próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Disponíveis hoje (${DIAS[dia].toLowerCase()})`) : alvo.encomenda ? `Pratos do próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || pk.catalogo} sub={bundle.textos.sub_catalogo || pk.subCatalogo}>
+      {bundle.site.tipo === "agendamento" && bundle.produtos.some((p) => Number(p.preco) > 0) && <p className="mb-4 rounded-xl bg-s-surface p-3 text-sm">Os valores são "a partir de". {AVISO_VALOR}</p>}
       <FraseImpacto n={0} />
       {avisoProdutos && calc.itens === 0 && <p role="status" className="mb-4 rounded-xl border-2 border-c1 bg-s-surface p-4 font-semibold">Escolha um produto para começar seu pedido. Toque no + para adicionar, depois finalize no carrinho.</p>}
       {alvo.encomenda && !ag && pk.tipo === "pedido" && <p role="status" className="mb-6 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><CalendarClock size={18} className="text-c1" />Estamos fechados agora. Seu pedido fica para o próximo dia de abertura{alvo.dataTxt ? `, ${alvo.dataTxt}` : ""}.</p>}

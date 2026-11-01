@@ -1,3 +1,4 @@
+import { FONTES_SITE } from "@/lib/site/modelos";
 import { PreviaFrame } from "./PreviaFrame";
 import { limparTextosProfissao, pacote, pacoteIaValido, profissaoDe } from "@/lib/site/profissao";
 import { abasDaProfissao } from "@/lib/site/abas";
@@ -283,8 +284,8 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               <Bloco titulo="4. Cores do botão e das outras coisas">
                 <CoresAvancadas valor={(s.cores_extra ?? {}) as CoresExtra} onChange={(v) => set({ cores_extra: v })} />
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div><Label htmlFor="ft">Fonte dos títulos</Label><Input id="ft" className="mt-1" placeholder={m.titulo} value={s.fonte_titulo ?? ""} onChange={(e) => set({ fonte_titulo: e.target.value || null })} /></div>
-                  <div><Label htmlFor="fx">Fonte do texto</Label><Input id="fx" className="mt-1" placeholder={m.texto} value={s.fonte_texto ?? ""} onChange={(e) => set({ fonte_texto: e.target.value || null })} /></div>
+                  <div className="sm:col-span-2"><Label htmlFor="fall">Letra do site inteiro (títulos, textos, botões, cartões, rodapé e letreiro da capa)</Label><select id="fall" className="mt-1 h-10 w-full rounded-md border bg-background px-3 text-sm" value={s.fonte_titulo && s.fonte_titulo === s.fonte_texto ? s.fonte_titulo : ""} onChange={(e) => set({ fonte_titulo: e.target.value || null, fonte_texto: e.target.value || null })}><option value="">Do modelo ({m.titulo})</option>{FONTES_SITE.map((f) => <option key={f} value={f}>{f}</option>)}</select></div><div><Label htmlFor="ft">Letra só dos títulos e do letreiro</Label><select id="ft" className="mt-1 h-10 w-full rounded-md border bg-background px-3 text-sm" value={s.fonte_titulo ?? ""} onChange={(e) => set({ fonte_titulo: e.target.value || null })}><option value="">Do modelo ({m.titulo})</option>{FONTES_SITE.map((f) => <option key={f} value={f}>{f}</option>)}</select></div>
+                  <div><Label htmlFor="fx">Letra só dos textos e botões</Label><select id="fx" className="mt-1 h-10 w-full rounded-md border bg-background px-3 text-sm" value={s.fonte_texto ?? ""} onChange={(e) => set({ fonte_texto: e.target.value || null })}><option value="">Do modelo ({m.texto})</option>{FONTES_SITE.map((f) => <option key={f} value={f}>{f}</option>)}</select></div>
                 </div>
                 <div><Label>Tema padrão</Label><div className="mt-1 flex gap-2">{(["claro", "escuro"] as const).map((t) => <Button key={t} size="sm" type="button" variant={s.tema_padrao === t ? "default" : "outline"} onClick={() => set({ tema_padrao: t })}>{t === "claro" ? "Claro" : "Escuro"}</Button>)}</div></div>
               </Bloco>
@@ -315,7 +316,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             {aba === "antes_depois" && <Bloco titulo="Antes e depois"><p className="text-sm text-muted-foreground">Envie em pares: primeiro a foto do antes, depois a do depois.</p><Uploader label="" enviar={enviar} itens={fotosDo("antes_depois")} onChange={(a) => setFotosDo("antes_depois", a)} /></Bloco>}
             {aba === "convenios" && listaTexto("convenios", "Convênios", "Um convênio por linha. Aparece no site em \"Convênios aceitos\".")}
             {aba === "equipe" && listaTexto("equipe", "Equipe", "Uma pessoa por linha, no formato: Nome — função. Aparece no site em \"Nossa equipe\".")}
-            {aba === "agendamentos" && <Pedidos siteId={s.id} nomeSite={s.nome} termica={false} auto={false} codigos={false} />}
+            {aba === "agendamentos" && <Pedidos titulo="Agendamentos" siteId={s.id} nomeSite={s.nome} termica={false} auto={false} codigos={false} />}
             {(aba === "produtos" || aba === "servicos") && (<div className="space-y-3">
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
               <label className="flex items-center gap-3 rounded-xl border p-3 text-sm"><Switch checked={s.mostrar_datas} onCheckedChange={(v) => set({ mostrar_datas: v })} />Mostrar data do produto no site (só nos produtos que têm data e "Mostrar data" ligado)</label>
@@ -355,7 +356,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                       <Input aria-label="Tag" placeholder='Tag (ex.: "Mais pedido")' value={p.tag ?? ""} onChange={(e) => upd(i, { tag: e.target.value || null })} />
                       <div className="flex items-center gap-4 text-sm">
                         <label className="flex items-center gap-2"><Checkbox checked={p.a_partir_de} onCheckedChange={(v) => upd(i, { a_partir_de: !!v })} />A partir de</label>
-                        <label className="flex items-center gap-2"><Switch checked={p.ativo} onCheckedChange={(v) => upd(i, { ativo: v })} />Ativo</label>
+                        <label className="flex items-center gap-2"><Switch checked={p.ativo} onCheckedChange={(v) => upd(i, { ativo: v })} />{p.ativo ? "Ativado (aparece no site)" : "Desativado (some do site)"}</label>
                       </div>
                     </div>
                     <Button type="button" size="icon" variant="ghost" aria-label={`Excluir ${p.nome}`} onClick={() => { if (confirm(`Tirar o produto "${p.nome}" da loja? Ele só sai de vez quando você clicar em Salvar alterações.`)) setProdutos(b.produtos.filter((_, k) => k !== i)); }}><Trash2 /></Button>

@@ -13,6 +13,8 @@ import { precoEfetivo } from "@/lib/site/produto";
 import { imprimirPedido } from "@/lib/imprimir";
 import { Printer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { AVISO_VALOR, linhasFoto } from "@/lib/site/servico";
+import { FotoAgendamento } from "./FotoAgendamento";
 import { gerarCodigo, mascaraTelefone, montarMensagem } from "@/lib/site/pedido";
 import { emojiCategoria } from "@/lib/site/modelos";
 import { type Horarios } from "@/lib/site/horario";
@@ -93,7 +95,7 @@ export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
           <ul className="mt-3 max-h-[50vh] space-y-2 overflow-auto pr-1">
             {servicos.map((p) => (
               <li key={p.id} className="flex items-center gap-3 rounded-xl border border-s-line p-3">
-                <span className="min-w-0 flex-1"><span className="block font-semibold">{p.nome}</span><span className="text-sm text-s-soft">{p.preco_texto || (Number(p.preco) ? brl(precoEfetivo(p)) : "Sob consulta")}</span></span>
+                <span className="min-w-0 flex-1"><span className="block font-semibold">{p.nome}</span><span className="text-sm text-s-soft">{p.preco_texto || (Number(p.preco) ? `${p.a_partir_de ? "a partir de " : ""}${brl(precoEfetivo(p))}` : "Sob consulta")}</span></span>
                 <button type="button" className="sbtn sbtn-sm" onClick={() => setQtd(p.id, 1)}>Escolher</button>
               </li>
             ))}
@@ -172,6 +174,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   const opcoesModo = [s.entrega && "entrega", s.retirada && "retirada"].filter(Boolean) as string[];
   const pags = ((s.formas_pagamento as string[] | null) ?? PAGAMENTOS).filter(Boolean);
   const [etapa, setEtapa] = useState(1);
+  const [foto, setFoto] = useState<string | null>(null);
   const [semRede, setSemRede] = useState(false);
   const { register, handleSubmit, watch, setValue, trigger, formState: { errors } } = useForm<Dados>({
     resolver: zodResolver(schema(ag)),
@@ -186,14 +189,15 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
     setSemRede(false);
     const codigo = gerarCodigo(s);
     const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), servico: semLista ? servico : undefined, encomendaPara: !ag && alvo.encomenda ? (alvo.dataTxt || "próximo dia de abertura") : undefined });
-    window.open(waLink(s.whatsapp ?? "", msg), "_blank", "noopener");
+    const msgFinal = foto ? msg.replace(/(\n✅ \*AGENDAMENTO ENVIADO)/, `\n${linhasFoto(foto).join("\n")}$1`) : msg;
+    window.open(waLink(s.whatsapp ?? "", msgFinal), "_blank", "noopener");
     const consulta = calc.grupos.some((g) => g.itens.some((it) => !Number(it.produto.preco)));
     const total = ag && consulta ? (calc.total > 0 ? `${brl(calc.total)} + a combinar` : "A combinar") : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`;
     const extra = ag
       ? [d.dia && `Dia: ${d.dia}`, d.horario && `Horário: ${d.horario}`].filter(Boolean) as string[]
       : [d.modo === "entrega" ? `Entrega: ${d.endereco}, ${d.numero}${d.complemento ? ` - ${d.complemento}` : ""} · ${d.bairro}` : "Retirada no local", d.pagamento && `Pagamento: ${d.pagamento}`].filter(Boolean) as string[];
     const pedido: PedidoFeito = { codigo: String(codigo), mensagem: msg, ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: !calc.itens && semLista ? [{ nome: servico.trim(), qtd: 1, preco: 0, categoria: "Serviços", subcategoria: null, subtotal: 0 }] : calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria, subcategoria: it.produto.subcategoria, subtotal: it.subtotal, qtdTxt: it.produto.forma_venda && formaVenda(it.produto) !== "unidade" ? `${textoQtd(it.produto, it.qtd)} · ${textoPrecoBase(it.produto)}` : undefined }))) };
-    if (!demo && !preview) void supabase.from("pedidos").insert({ site_id: s.id, codigo: pedido.codigo, tipo: ag ? "agendamento" : "pedido", cliente_nome: pedido.cliente ?? "", cliente_telefone: pedido.telefone ?? "", itens: pedido.itens, total: pedido.total, extra: pedido.extra, mensagem: msg }).then(({ error }) => { if (error) console.warn("pedido não salvo no painel", error.message); });
+    if (!demo && !preview) void supabase.from("pedidos").insert({ site_id: s.id, codigo: pedido.codigo, tipo: ag ? "agendamento" : "pedido", cliente_nome: pedido.cliente ?? "", cliente_telefone: pedido.telefone ?? "", itens: pedido.itens, total: pedido.total, extra: pedido.extra, mensagem: msgFinal, foto_url: foto }).then(({ error }) => { if (error) console.warn("pedido não salvo no painel", error.message); });
     limpar();
     onEnviado(pedido);
   };
@@ -224,6 +228,8 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
         <div>
           <SeletorHorario dia={watch("dia")} horario={watch("horario")} onDia={(v) => setValue("dia", v, { shouldValidate: !!errors.dia })} onHorario={(v) => setValue("horario", v, { shouldValidate: !!errors.horario })} />
           <Erro msg={errors.dia?.message} /><Erro msg={errors.horario?.message} />
+          {bundle.produtos.some((p) => Number(p.preco) > 0) && <p className="mt-4 rounded-xl bg-s-surface p-3 text-sm">{AVISO_VALOR}</p>}
+          <FotoAgendamento siteId={s.id} desligado={demo} foto={foto} onFoto={setFoto} />
         </div>
       ) : (
         <>
