@@ -98,7 +98,7 @@ export function Marca({ grande = false }: { grande?: boolean }) {
   const { bundle } = useSite();
   const s = bundle.site;
   const { forte, resto } = partesNome(s.nome, destaqueDe(s));
-  if (s.logo_titulo && s.logo_url) return <img src={img(s.logo_url)} alt={s.nome} className={`logo-titulo w-auto object-contain ${grande ? "h-24" : "h-11 md:h-14"}`} />;
+  if (s.logo_titulo && s.logo_url) return <img src={img(s.logo_url)} alt={s.nome} decoding="async" className={`logo-titulo w-auto max-w-[60vw] object-contain ${grande ? "h-24" : "h-11 md:h-14"}`} />;
   return (
     <span className="flex min-w-0 items-center gap-3">
       <Logo size={grande ? 64 : 40} />

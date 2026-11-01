@@ -292,7 +292,12 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             </>)}
 
             {aba === "imagens" && (<>
-              <Bloco titulo="Logo"><Uploader label="Logo" multiplo={false} enviar={enviar} itens={s.logo_url ? [{ ref: s.logo_url }] : []} onChange={(a) => set({ logo_url: a[0]?.ref ?? null })} /></Bloco>
+              <Bloco titulo="Logo"><Uploader label="Logo" multiplo={false} enviar={enviar} itens={s.logo_url ? [{ ref: s.logo_url }] : []} onChange={(a) => set({ logo_url: a[0]?.ref ?? null })} />
+                <div className={`mt-3 grid gap-2 ${!s.logo_url ? "opacity-50" : ""}`}>
+                  <label className="flex items-center gap-3 text-sm"><Switch disabled={!s.logo_url} checked={!!s.logo_url && s.logo_titulo} onCheckedChange={(v) => set({ logo_titulo: v })} />Usar o logo inteiro no lugar do nome (topo e capa)</label>
+                  <label className="flex items-center gap-3 text-sm"><Switch disabled={!s.logo_url} checked={!!s.logo_url && s.logo_sobre} onCheckedChange={(v) => set({ logo_sobre: v })} />Mostrar o logo em "Nossa história"</label>
+                </div>
+              </Bloco>
               {([["hero", "Capa"], ["sobre", "Sobre"], ["galeria", "Galeria (até 6)"], ["print_maps", "Prints do Google Maps"]] as const).filter(([t]) => !(dono && t === "print_maps")).map(([t, l]) => (
                 <Bloco key={t} titulo={l}>
                   <Uploader label="" enviar={enviar} itens={fotosDo(t)} onChange={(a) => setFotosDo(t, a)} />
