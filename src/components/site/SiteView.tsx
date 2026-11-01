@@ -11,7 +11,7 @@ import { Personalizador } from "./Personalizador";
 import { WhatsIcon } from "./ui";
 import { cssVars, estiloExtra, type CoresExtra, type Trio } from "@/lib/site/cores";
 import { fontsHref, getModelo } from "@/lib/site/modelos";
-import { brl, waLink, type SiteBundle } from "@/lib/site/tipos";
+import { brl, img, waLink, type SiteBundle } from "@/lib/site/tipos";
 import { getSitePublico } from "@/lib/site/site.functions";
 
 function Raiz({ children }: { children: ReactNode }) {
@@ -71,6 +71,17 @@ function SeloPrevia() {
   return <div className="faixa-previa">Prévia do site</div>;
 }
 
+/** Opening screen: only for sites with cores_extra.splash and a logo. Server-rendered so it shows before anything else. */
+function AberturaApp() {
+  const { bundle, preview } = useSite();
+  const s = bundle.site;
+  const cor = (s.cores_extra as { splash?: string } | null)?.splash;
+  const [ativa, setAtiva] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setAtiva(false), 2000); return () => clearTimeout(t); }, []);
+  if (!ativa || preview || !cor || !s.logo_url) return null;
+  return <div className="abertura-app" aria-hidden="true" style={{ background: cor }}><img src={img(s.logo_url)} alt="" fetchPriority="high" decoding="async" /></div>;
+}
+
 function NovaVersao() {
   const [nova, setNova] = useState(false);
   const { bundle } = useSite();
@@ -117,7 +128,7 @@ export function Vitrine() {
   return (
     <>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-c1 focus:px-4 focus:py-2 focus:text-on-c1">Pular para o conteúdo</a>
-      {!demo && <SeloPrevia />}
+      {!demo && <><AberturaApp /><SeloPrevia /></>}
       <Cabecalho />
       <main id="conteudo">
         <Hero />

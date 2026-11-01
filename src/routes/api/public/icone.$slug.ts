@@ -12,9 +12,9 @@ export const Route = createFileRoute("/api/public/icone/$slug")({
         const sb = createClient<Database>(process.env["SUPABASE_URL"]!, process.env["SUPABASE_PUBLISHABLE_KEY"]!, {
           auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
         });
-        const { data: s } = await sb.from("sites").select("nome,logo_url,cor_principal,cor_fundo_escuro").eq("slug", slug).maybeSingle();
+        const { data: s } = await sb.from("sites").select("nome,logo_url,cor_principal,cor_fundo_escuro,cores_extra").eq("slug", slug).maybeSingle();
         if (!s) return new Response("Not found", { status: 404 });
-        const fundo = s.cor_fundo_escuro || "#1a1a1a";
+        const fundo = (s.cores_extra as { splash?: string } | null)?.splash || s.cor_fundo_escuro || "#1a1a1a";
         const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
         let miolo = `<text x="256" y="300" font-family="Arial, sans-serif" font-weight="900" font-size="150" text-anchor="middle" fill="#fff">${esc(s.nome.split(/\s+/).map((p) => p[0]).join("").slice(0, 3).toUpperCase())}</text>`;
         if (s.logo_url) {

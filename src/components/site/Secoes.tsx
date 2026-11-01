@@ -607,6 +607,7 @@ export function Sobre() {
       <div className="grid items-center gap-10 md:grid-cols-2">
         {foto && <img src={img(foto.url)} alt={foto.legenda || `Sobre ${s.nome}`} loading="lazy" className="foto aspect-[4/3] w-full rounded-[var(--r)] object-cover" />}
         <div>
+          {s.logo_sobre && s.logo_url && <img src={img(s.logo_url)} alt={`Logo ${s.nome}`} loading="lazy" decoding="async" className="mb-6 h-28 w-auto max-w-full object-contain md:h-36" />}
           <p className="whitespace-pre-line text-lg leading-relaxed"><Negrito texto={bundle.textos.sobre || s.descricao} /></p>
           {s.frase_marca && <blockquote className="mt-6 border-l-4 border-c3 pl-4 font-title text-2xl italic">“{semAsteriscos(s.frase_marca).replace(/^[“"]|[”"]$/g, "")}”</blockquote>}
           {nums.length > 0 && <dl className="mt-8 grid grid-cols-3 gap-3">
