@@ -1,3 +1,4 @@
+import { Negrito } from "./Negrito";
 import { pacote } from "@/lib/site/profissao";
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
@@ -252,7 +253,7 @@ export function Hero() {
         <span className={`h-2.5 w-2.5 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}
       </span>
       <NomeHero claro={claro} className={`mt-5 ${m.topo === "gigante3" || m.topo === "sobreposta" ? "text-6xl md:text-8xl lg:text-9xl" : "text-5xl md:text-7xl"}`} />
-      {texto && <p className={`mt-6 text-lg md:text-xl ${claro ? "text-white/90" : "text-s-soft"}`}>{texto}</p>}
+      {texto && <p className={`mt-6 text-lg md:text-xl ${claro ? "text-white/90" : "text-s-soft"}`}><Negrito texto={texto} /></p>}
       <div className={`mt-8 flex flex-wrap gap-3 ${centro ? "justify-center" : ""}`}>
         <button data-pedido className="sbtn" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag && s.status === "fechado" ? "Agendar horário" : rotuloPedido}</button>
         {!demoSite && <a data-pedido className="sbtn sbtn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsIcon />Falar no WhatsApp</a>}
@@ -355,7 +356,7 @@ export function Hero() {
         <div className={`relative text-center ${degrade ? "capa-dg -mx-4 -mt-px px-4 pb-6 pt-1 text-white [--s-soft:rgb(255_255_255/.85)]" : "mt-5"}`}>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-s-surface px-3 py-1 text-xs font-semibold"><span className={`h-2 w-2 rounded-full ${st.aberto ? "bg-[var(--wa)]" : "bg-c1"}`} aria-hidden="true" />{st.texto}</span>
           <div className="flex justify-center"><NomeHero claro={degrade} className="mt-3 text-[2.4rem] leading-[1.05] sm:text-6xl" /></div>
-          {texto && <p className="mt-2 text-base text-s-soft">{texto}</p>}
+          {texto && <p className="mt-2 text-base text-s-soft"><Negrito texto={texto} /></p>}
           {nota && <p className="mt-2 text-sm font-semibold"><span className="text-c3">★</span> {String(s.nota_google).replace(".", ",")} · {s.total_avaliacoes} avaliações</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button data-pedido className="sbtn sbtn-sm" onClick={() => abrirCheckout(true)}>{ag ? <CalendarCheck /> : <ShoppingBag />}{ag || pacote(s).tipo === "agendamento" ? "Agendar" : "Pedir"}</button>
