@@ -5,13 +5,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { imprimirPedido, type PedidoImpressao } from "@/lib/imprimir";
 
-type Linha = { id: string; codigo: string; criado_em: string; tipo: string; cliente_nome: string; cliente_telefone: string; itens: PedidoImpressao["itens"]; total: string; extra: string[]; mensagem: string; atendido: boolean };
+type Linha = { id: string; codigo: string; criado_em: string; tipo: string; cliente_nome: string; cliente_telefone: string; itens: PedidoImpressao["itens"]; total: string; extra: string[]; mensagem: string; atendido: boolean; foto_url?: string | null };
 
 const quando = (d: string) => new Date(d).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
 const paraImpressao = (p: Linha): PedidoImpressao => ({ codigo: p.codigo, mensagem: p.mensagem, ag: p.tipo === "agendamento", itens: p.itens, total: p.total, extra: p.extra, cliente: p.cliente_nome, telefone: p.cliente_telefone, quando: quando(p.criado_em) });
 
 /** Orders of one site only (RLS: agency or that site's owner). New orders arrive live; auto-print when enabled. */
-export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false }: { siteId: string; nomeSite: string; termica: boolean; auto: boolean; codigos?: boolean }) {
+export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false, titulo = "Pedidos" }: { siteId: string; nomeSite: string; termica: boolean; auto: boolean; codigos?: boolean; titulo?: string }) {
   const [lista, setLista] = useState<Linha[] | null>(null);
   const [aberto, setAberto] = useState<string | null>(null);
   const [mm, setMm] = useState<58 | 80>(() => (typeof localStorage !== "undefined" && localStorage.getItem("impressora:mm") === "58" ? 58 : 80));
@@ -42,7 +42,7 @@ export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false }: { 
   return (
     <section className="space-y-4 rounded-2xl border bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-lg font-bold">Pedidos</h2>
+        <h2 className="font-display text-lg font-bold">{titulo}</h2>
         {termica && (
           <label className="flex items-center gap-2 text-sm">Impressora
             <select className="h-9 rounded-md border bg-background px-2" value={mm} onChange={(e) => { const v = Number(e.target.value) as 58 | 80; setMm(v); localStorage.setItem("impressora:mm", String(v)); }}>
@@ -63,6 +63,15 @@ export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false }: { 
                 <span className="font-bold">{p.total}</span>
                 {p.atendido && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-bold">Atendido</span>}
               </div>
+              {p.tipo === "agendamento" && (
+                <div className="mt-2 flex gap-3">
+                  {p.foto_url ? <a href={p.foto_url} target="_blank" rel="noreferrer"><img src={p.foto_url} alt={`Foto enviada por ${p.cliente_nome}`} className="h-20 w-20 shrink-0 rounded-lg object-cover" /></a> : <span className="grid h-20 w-20 shrink-0 place-items-center rounded-lg bg-muted text-center text-xs text-muted-foreground">Sem foto</span>}
+                  <div className="min-w-0 text-sm">
+                    <p className="font-semibold">{(p.itens ?? []).map((i) => i.nome).join(", ") || "Serviço a combinar"}</p>
+                    {(p.extra ?? []).map((x) => <p key={x} className="text-muted-foreground">{x}</p>)}
+                  </div>
+                </div>
+              )}
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button type="button" size="sm" variant="outline" aria-expanded={aberto === p.id} onClick={() => setAberto(aberto === p.id ? null : p.id)}><ChevronDown className={aberto === p.id ? "rotate-180" : ""} />Ver detalhes</Button>
                 {termica && ([58, 80] as const).map((x) => <Button key={x} type="button" size="sm" variant="outline" onClick={() => imprimirPedido(nomeSite, paraImpressao(p), x, false, codigos)}><Printer />Imprimir {x}mm</Button>)}

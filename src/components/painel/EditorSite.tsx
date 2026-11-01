@@ -315,7 +315,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             {aba === "antes_depois" && <Bloco titulo="Antes e depois"><p className="text-sm text-muted-foreground">Envie em pares: primeiro a foto do antes, depois a do depois.</p><Uploader label="" enviar={enviar} itens={fotosDo("antes_depois")} onChange={(a) => setFotosDo("antes_depois", a)} /></Bloco>}
             {aba === "convenios" && listaTexto("convenios", "Convênios", "Um convênio por linha. Aparece no site em \"Convênios aceitos\".")}
             {aba === "equipe" && listaTexto("equipe", "Equipe", "Uma pessoa por linha, no formato: Nome — função. Aparece no site em \"Nossa equipe\".")}
-            {aba === "agendamentos" && <Pedidos siteId={s.id} nomeSite={s.nome} termica={false} auto={false} codigos={false} />}
+            {aba === "agendamentos" && <Pedidos titulo="Agendamentos" siteId={s.id} nomeSite={s.nome} termica={false} auto={false} codigos={false} />}
             {(aba === "produtos" || aba === "servicos") && (<div className="space-y-3">
               {campoTexto("titulo_catalogo", "Título do catálogo")}{campoTexto("sub_catalogo", "Subtítulo do catálogo")}
               <label className="flex items-center gap-3 rounded-xl border p-3 text-sm"><Switch checked={s.mostrar_datas} onCheckedChange={(v) => set({ mostrar_datas: v })} />Mostrar data do produto no site (só nos produtos que têm data e "Mostrar data" ligado)</label>
@@ -355,7 +355,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                       <Input aria-label="Tag" placeholder='Tag (ex.: "Mais pedido")' value={p.tag ?? ""} onChange={(e) => upd(i, { tag: e.target.value || null })} />
                       <div className="flex items-center gap-4 text-sm">
                         <label className="flex items-center gap-2"><Checkbox checked={p.a_partir_de} onCheckedChange={(v) => upd(i, { a_partir_de: !!v })} />A partir de</label>
-                        <label className="flex items-center gap-2"><Switch checked={p.ativo} onCheckedChange={(v) => upd(i, { ativo: v })} />Ativo</label>
+                        <label className="flex items-center gap-2"><Switch checked={p.ativo} onCheckedChange={(v) => upd(i, { ativo: v })} />{p.ativo ? "Ativado (aparece no site)" : "Desativado (some do site)"}</label>
                       </div>
                     </div>
                     <Button type="button" size="icon" variant="ghost" aria-label={`Excluir ${p.nome}`} onClick={() => { if (confirm(`Tirar o produto "${p.nome}" da loja? Ele só sai de vez quando você clicar em Salvar alterações.`)) setProdutos(b.produtos.filter((_, k) => k !== i)); }}><Trash2 /></Button>
