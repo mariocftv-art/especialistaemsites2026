@@ -506,6 +506,7 @@ export type Database = {
           impressao_termica: boolean
           instagram: string | null
           link_maps: string | null
+          logo_sobre: boolean
           logo_titulo: boolean
           logo_url: string | null
           miniatura_url: string | null
@@ -575,6 +576,7 @@ export type Database = {
           impressao_termica?: boolean
           instagram?: string | null
           link_maps?: string | null
+          logo_sobre?: boolean
           logo_titulo?: boolean
           logo_url?: string | null
           miniatura_url?: string | null
@@ -644,6 +646,7 @@ export type Database = {
           impressao_termica?: boolean
           instagram?: string | null
           link_maps?: string | null
+          logo_sobre?: boolean
           logo_titulo?: boolean
           logo_url?: string | null
           miniatura_url?: string | null
