@@ -71,6 +71,17 @@ function SeloPrevia() {
   return <div className="faixa-previa">Prévia do site</div>;
 }
 
+/** Opening screen: only for sites with cores_extra.splash and a logo. Server-rendered so it shows before anything else. */
+function AberturaApp() {
+  const { bundle, preview } = useSite();
+  const s = bundle.site;
+  const cor = (s.cores_extra as { splash?: string } | null)?.splash;
+  const [ativa, setAtiva] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setAtiva(false), 2000); return () => clearTimeout(t); }, []);
+  if (!ativa || preview || !cor || !s.logo_url) return null;
+  return <div className="abertura-app" aria-hidden="true" style={{ background: cor }}><img src={img(s.logo_url)} alt="" fetchPriority="high" decoding="async" /></div>;
+}
+
 function NovaVersao() {
   const [nova, setNova] = useState(false);
   const { bundle } = useSite();
