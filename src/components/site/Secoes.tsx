@@ -206,7 +206,7 @@ function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
   const ok = disponivelHoje(bundle.site, p, alvo.dia);
   useTravarFundo(true, onClose);
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center overscroll-contain bg-black/55 sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={p.nome}>
+    <div className="fixed inset-0 z-[200] flex items-end justify-center overscroll-contain bg-black/55 sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={p.nome}>
       <div className="scard max-h-[92dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-b-none sm:rounded-[var(--r)]" onClick={(e) => e.stopPropagation()}>
         {p.foto_url && <img src={img(p.foto_url)} alt={p.nome} loading="lazy" decoding="async" className={`aspect-[4/3] w-full ${bundle.site.aviso_sem_foto ? "bg-white object-contain p-3" : "object-cover"}`} />}
         {!p.foto_url && bundle.site.aviso_sem_foto && <div className="aspect-[4/3] w-full"><SemFoto p={p} /></div>}
@@ -960,7 +960,7 @@ export function ExtrasProfissao() {
 function ZoomFoto({ src, onClose }: { src: string; onClose: () => void }) {
   useTravarFundo(true, onClose);
   return (
-    <div className="fixed inset-0 z-[70] grid place-items-center overscroll-contain bg-black/85 p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={onClose}>
+    <div className="fixed inset-0 z-[200] grid place-items-center overscroll-contain bg-black/85 p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={onClose}>
       <img src={src} alt="Foto ampliada" className="max-h-[90dvh] max-w-full rounded-xl object-contain" />
       <button autoFocus className="icon-btn absolute right-4 top-4" aria-label="Fechar foto" onClick={onClose}><X size={18} /></button>
     </div>
