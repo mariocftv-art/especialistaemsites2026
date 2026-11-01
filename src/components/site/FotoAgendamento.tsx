@@ -25,7 +25,7 @@ export function FotoAgendamento({ siteId, foto, onFoto, desligado }: { siteId: s
   const escolher = async (f?: File) => {
     if (!f) return;
     setErro(""); setPrevia(URL.createObjectURL(f));
-    if (desligado) { onFoto(`${location.origin}/foto-de-teste.jpg`); return; }
+    if (desligado) { onFoto(null); return; }
     setEnviando(true);
     const path = `agendamentos/${siteId}/${crypto.randomUUID()}.jpg`;
     const { error } = await supabase.storage.from("sites").upload(path, await reduzir(f), { contentType: "image/jpeg" });

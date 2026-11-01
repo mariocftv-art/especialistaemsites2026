@@ -229,7 +229,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
           <SeletorHorario dia={watch("dia")} horario={watch("horario")} onDia={(v) => setValue("dia", v, { shouldValidate: !!errors.dia })} onHorario={(v) => setValue("horario", v, { shouldValidate: !!errors.horario })} />
           <Erro msg={errors.dia?.message} /><Erro msg={errors.horario?.message} />
           {bundle.produtos.some((p) => Number(p.preco) > 0) && <p className="mt-4 rounded-xl bg-s-surface p-3 text-sm">{AVISO_VALOR}</p>}
-          <FotoAgendamento siteId={s.id} desligado={demo || preview} foto={foto} onFoto={setFoto} />
+          <FotoAgendamento siteId={s.id} desligado={demo} foto={foto} onFoto={setFoto} />
         </div>
       ) : (
         <>
