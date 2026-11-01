@@ -436,3 +436,11 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
 /* Linha fluorescente (cores_extra.neon): realça botões, preços e chamadas; a marca do cliente continua mandando no resto. */
 .site.x-neon .sbtn-c3, .site.x-neon [data-pedido].sbtn:not(.sbtn-wa) { --b: var(--x-neon); --on: var(--x-neon-t); box-shadow: 0 0 0 1px color-mix(in oklab, var(--x-neon) 60%, transparent), 0 0 18px color-mix(in oklab, var(--x-neon) 55%, transparent), 0 0 42px -6px color-mix(in oklab, var(--x-neon) 45%, transparent); }
 .site.x-neon .s-preco { color: color-mix(in oklab, var(--x-neon) 82%, var(--s-text)); text-shadow: 0 0 14px color-mix(in oklab, var(--x-neon) 45%, transparent); }
+
+/* More per-site color overrides: final call band, graffiti band, titles, cards, cover background. */
+.site.x-cha #contato > div { background: var(--x-cha); color: var(--x-cha-t); --on-c1: var(--x-cha-t); }
+.site.x-gra .grafite { --c1: var(--x-gra); }
+.site.x-tit h1, .site.x-tit h2, .site.x-tit h3 { --c1: var(--x-tit); }
+.site.x-tit h2 .fill-texto > span, .site.x-tit h3 { color: var(--x-tit); }
+.site.x-car .scard { --s-card: var(--x-car); background: var(--x-car); color: var(--x-car-t); --s-text: var(--x-car-t); --s-soft: color-mix(in oklab, var(--x-car-t) 70%, var(--x-car)); }
+.site.x-capa #topo { background: var(--x-capa); --s-text: var(--x-capa-t); }

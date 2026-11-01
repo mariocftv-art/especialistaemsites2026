@@ -78,6 +78,9 @@ export function getModelo(id?: string | null): Modelo {
   return MODELOS.find((m) => m.id === id) ?? MODELOS[0];
 }
 
+/** Modern fonts the owner can pick; every one supports weights 400–900 so any model weight loads. */
+export const FONTES_SITE = ["Montserrat", "Raleway", "Outfit", "Urbanist", "Archivo", "Rubik", "Nunito", "Kanit", "Barlow", "Exo 2", "Saira", "Lexend", "Inter Tight", "Red Hat Display", "Work Sans", "Figtree", "Big Shoulders Display", "Playfair Display", "Fraunces"];
+
 export function fontsHref(titulo: string, peso: number, texto: string) {
   const fam = (f: string, w: string) => `family=${f.replace(/ /g, "+")}:wght@${w}`;
   const parts = [fam(titulo, String(peso))];

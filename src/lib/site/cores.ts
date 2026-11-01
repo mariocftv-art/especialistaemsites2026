@@ -116,7 +116,7 @@ export async function extrairCoresDeImagem(src: string | File): Promise<Trio> {
 }
 
 /** Optional per-site color overrides (sites.cores_extra). Empty = today's look. */
-export type CoresExtra = Partial<Record<"fundo_claro" | "fundo_escuro" | "botao" | "texto" | "texto_botao" | "cabecalho" | "rodape" | "neon", string>>;
+export type CoresExtra = Partial<Record<"fundo_claro" | "fundo_escuro" | "botao" | "texto" | "texto_botao" | "cabecalho" | "rodape" | "neon" | "chamada" | "grafite" | "titulos" | "cartoes" | "capa", string>>;
 
 export const FUNDOS_CLAROS: [string, string][] = [["Branco", "#FFFFFF"], ["Branco gelo", "#F7F8FA"], ["Bege claro", "#F5EFE6"], ["Cinza claro", "#EEEEEE"], ["Rosa claro", "#FDEEF2"], ["Azul claro", "#EAF3FC"], ["Verde claro", "#EAF6EE"], ["Amarelo claro", "#FFF8DC"], ["Creme", "#FFFDD0"], ["Areia clara", "#F2E8D5"]];
 export const FUNDOS_ESCUROS: [string, string][] = [["Preto neutro", "#0A0A0A"], ["Cinza escuro", "#1F1F1F"], ["Grafite", "#2B2D31"], ["Azul escuro", "#0D1B2A"], ["Azul marinho", "#0A1931"], ["Vinho escuro", "#2A0A12"], ["Verde escuro", "#0B2015"], ["Marrom escuro", "#24170D"], ["Roxo escuro", "#1B0E2E"], ["Preto azulado", "#0B0F1A"]];
@@ -139,6 +139,11 @@ export function estiloExtra(x: CoresExtra | null | undefined): { classes: string
   usa("cabecalho", "x-cab", "--x-cab", true);
   usa("rodape", "x-rod", "--x-rod", true);
   usa("neon", "x-neon", "--x-neon", true);
+  usa("chamada", "x-cha", "--x-cha", true);
+  usa("grafite", "x-gra", "--x-gra", false);
+  usa("titulos", "x-tit", "--x-tit", false);
+  usa("cartoes", "x-car", "--x-car", true);
+  usa("capa", "x-capa", "--x-capa", true);
   return { classes: c.map((k) => ` ${k}`).join(""), vars: v };
 }
 

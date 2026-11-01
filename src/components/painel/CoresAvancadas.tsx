@@ -55,6 +55,11 @@ export function CoresAvancadas({ valor, onChange, onTema }: { valor: CoresExtra;
         <Campo rotulo="Cor do texto principal (modo claro)" valor={valor.texto} onChange={set("texto")} amostras={["#111111", "#1A1A1A", "#2B1110", "#0B1633", "#3E4349", "#24170D"]} />
         <Campo rotulo="Cor do cabeçalho" valor={valor.cabecalho} onChange={set("cabecalho")} />
         <Campo rotulo="Cor do rodapé" valor={valor.rodape} onChange={set("rodape")} />
+        <Campo rotulo="Cor da chamada final (faixa grande no fim)" valor={valor.chamada} onChange={set("chamada")} />
+        <Campo rotulo="Cor do letreiro grafite" valor={valor.grafite} onChange={set("grafite")} />
+        <Campo rotulo="Cor dos títulos" valor={valor.titulos} onChange={set("titulos")} />
+        <Campo rotulo="Cor dos cartões" valor={valor.cartoes} onChange={set("cartoes")} amostras={["#FFFFFF", "#F7F8FA", "#F5EFE6", "#1F1F1F", "#2B2D31", "#0D1B2A", ...AMOSTRAS.slice(2, 8)]} />
+        <Campo rotulo="Cor de fundo da capa" valor={valor.capa} onChange={set("capa")} />
       </div>
     </div>
   );
