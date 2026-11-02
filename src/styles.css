@@ -280,6 +280,15 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
 .site .chip { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--s-line); background: var(--s-card); font-weight: 700; transition: background .15s, color .15s, border-color .15s; }
 .site .chip[aria-pressed="true"] { background: var(--c1); color: var(--on-c1); border-color: var(--c1); }
 .site .chip:disabled { opacity: .4; }
+/* Menu de categorias em grade (sites.menu_categorias = 'grade'): nada cortado, nada sobreposto, sem rolagem lateral. */
+.site .grade-cat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 560px) { .site .grade-cat { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
+@media (min-width: 900px) { .site .grade-cat { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
+.site .tile-cat { display: flex; min-width: 0; min-height: 68px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border-radius: 12px; border: 1.5px solid var(--s-line); background: var(--s-card); color: var(--s-text); text-align: center; transition: border-color .15s, background .15s; }
+.site .tile-cat[data-ativo] { border: 2.5px solid var(--c1); background: color-mix(in oklab, var(--c1) 10%, var(--s-card)); color: var(--c1); }
+.site .tile-cat-ico { width: 24px; height: 24px; flex: none; color: var(--c1); }
+.site .tile-cat-nome { font-size: 12.5px; line-height: 1.2; font-weight: 700; overflow-wrap: normal; word-break: normal; hyphens: none; }
+@media (min-width: 900px) { .site .tile-cat { min-height: 96px; gap: 8px; padding: 12px 8px; } .site .tile-cat-ico { width: 34px; height: 34px; } .site .tile-cat-nome { font-size: 15.5px; } }
 .site .icon-btn { width: 44px; height: 44px; }
 @media (max-width: 767px) {
   .site .tilt { transform: none !important; rotate: none; translate: none; }
