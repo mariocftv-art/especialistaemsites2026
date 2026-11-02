@@ -33,6 +33,13 @@ export function BarraApp() {
     alvos.forEach((a) => io.observe(a));
     return () => io.disconnect();
   }, []);
+  // Na capa o botão fixo fica escondido: os botões da própria capa já aparecem e o texto não é coberto.
+  const [naCapa, setNaCapa] = useState(true);
+  useEffect(() => {
+    const f = () => setNaCapa(window.scrollY < window.innerHeight * 0.9);
+    f(); window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
   const pos = preview ? "absolute" : "fixed";
   const cta = calc.itens > 0
     ? `Ver ${ag ? "agendamento" : "pedido"} · ${calc.itens} ${calc.itens === 1 ? "item" : "itens"}${calc.total > 0 ? ` · ${brl(calc.total)}` : ""}`
@@ -40,7 +47,7 @@ export function BarraApp() {
   return (<>
     <div aria-hidden className="h-[calc(150px+env(safe-area-inset-bottom))] md:hidden" />
     <div className={`${pos} inset-x-0 bottom-0 z-50 md:hidden`}>
-      <div className={`px-3 pb-2 transition-all duration-200 ${ativa === "topo" && calc.itens === 0 ? "pointer-events-none h-0 translate-y-4 overflow-hidden pb-0 opacity-0" : ""}`} aria-hidden={ativa === "topo" && calc.itens === 0}>
+      <div className={`px-3 pb-2 transition-all duration-200 ${naCapa && calc.itens === 0 ? "pointer-events-none h-0 translate-y-4 overflow-hidden pb-0 opacity-0" : ""}`} aria-hidden={naCapa && calc.itens === 0}>
         <button data-pedido onClick={() => abrirCheckout(true)} className="sbtn w-full shadow-2xl">
           {ag ? <CalendarCheck /> : <ShoppingBag />}<span className="truncate">{cta}</span>
         </button>
