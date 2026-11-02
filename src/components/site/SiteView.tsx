@@ -7,7 +7,6 @@ import { BannerInstalar, BarraApp } from "./App";
 import { Avaliacoes, Catalogo, CarrosselPromocoes, CardapioSemana, ChamadaFinal, ComoFunciona, Destaques, Galeria, ExtrasProfissao, Localizacao, Perguntas, Rodape, Sobre } from "./Secoes";
 import { Checkout } from "./Checkout";
 import { FaixaGrafite } from "./Grafite";
-import { Personalizador } from "./Personalizador";
 import { WhatsIcon } from "./ui";
 import { cssVars, estiloExtra, type CoresExtra, type Trio } from "@/lib/site/cores";
 import { fontsHref, getModelo } from "@/lib/site/modelos";
@@ -60,7 +59,6 @@ function Flutuantes() {
         <WhatsIcon size={28} />
       </a>
       <BarraApp />
-      {(s.mostrar_personalizador || s.status === "previa") && !preview && <Personalizador trio={trio} original={trioOriginal} onChange={setTrio} />}
     </>
   );
 }

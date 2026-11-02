@@ -270,7 +270,9 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
 .rolagem-x { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rolagem-x::-webkit-scrollbar { display: none; }
 .rolagem-x > * { scroll-snap-align: start; }
-.site .barra-app { background: color-mix(in oklab, var(--s-bg) 94%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--s-line); padding-bottom: env(safe-area-inset-bottom); }
+.site .rodape-app { background: var(--s-bg); padding-top: 8px; transition: transform .2s ease; }
+.site .rodape-app[data-oculto="true"] { transform: translateY(110%); }
+.site .barra-app { background: var(--s-bg); border-top: 1px solid var(--s-line); padding-bottom: env(safe-area-inset-bottom); }
 .site .aba-app { min-height: 56px; min-width: 44px; transition: color .15s ease; }
 .site .aba-app[aria-current="true"] { color: var(--c1); }
 .site .aba-app[aria-current="true"] .aba-ico { background: color-mix(in oklab, var(--c1) 16%, transparent); }
