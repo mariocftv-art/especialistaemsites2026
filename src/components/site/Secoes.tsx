@@ -437,7 +437,7 @@ export function Catalogo() {
       <div ref={barra.ref} data-barra-produtos={barra.esconde ? "recolhida" : "aberta"}
         className={`sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 space-y-2 border-b border-s-line bg-s-bg px-4 py-2 transition-transform duration-200 md:mx-0 md:px-0 ${barra.esconde ? "pointer-events-none -translate-y-[calc(100%+var(--cab-h,56px)+var(--admin-h,0px))]" : "translate-y-0"}`}>
       {cats.length > 1 && !termo && (
-        <div role="tablist" aria-label="Categorias" className={`barra-linha flex gap-2 ${estrutura.length ? "md:flex-wrap" : ""}`}>
+        <div role="tablist" aria-label="Categorias" className="barra-linha flex gap-2">
           {cats.map((c, i) => (
             <button key={c} role="tab" id={`tab-${i}`} aria-selected={aba === i} aria-controls="painel-cat" onClick={() => { setAba(i); setSubSel(null); setVerOutros(false); }}
               className={`${estrutura.length ? "h-10 px-4 text-sm md:h-11 md:px-5 md:text-base" : "h-11 px-5"} shrink-0 whitespace-nowrap rounded-full font-semibold transition ${aba === i ? "bg-c1 text-on-c1 shadow-md" : "border border-s-line bg-s-card"}`}>{c}</button>
@@ -445,7 +445,7 @@ export function Catalogo() {
         </div>
       )}
       {subsCat.length > 0 && !termo && (
-        <div aria-label={`Subcategorias de ${catAtual}`} className={`barra-linha flex gap-2 ${estrutura.length ? "md:flex-wrap" : ""}`}>
+        <div aria-label={`Subcategorias de ${catAtual}`} className="barra-linha flex gap-2">
           {[null, ...subsCat].map((sb) => (
             <button key={sb ?? "_todos"} aria-pressed={subSel === sb} onClick={() => setSubSel(sb)}
               className={`h-10 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition ${subSel === sb ? "bg-c3 text-on-c3" : "border border-s-line bg-s-card"}`}>{sb ?? `Tudo em ${catAtual}`}</button>
