@@ -41,5 +41,5 @@ function SiteLayout() {
 function FaixaVoltar() {
   // The site's fixed header moves below this strip.
   useEffect(() => { const d = document.documentElement; d.style.setProperty("--admin-h", "56px"); return () => { d.style.removeProperty("--admin-h"); }; }, []);
-  return <div className="fixed inset-x-0 top-0 z-[120] flex h-14 items-center border-b border-demo-gold/30 bg-demo-bg/95 px-3 backdrop-blur"><VoltarPainel /></div>;
+  return <div className="fixed inset-x-0 top-0 z-[120] flex h-14 items-center border-b border-demo-gold/30 bg-demo-bg px-3"><VoltarPainel /></div>;
 }
