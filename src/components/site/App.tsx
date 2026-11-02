@@ -40,7 +40,7 @@ export function BarraApp() {
   return (<>
     <div aria-hidden className="h-[calc(150px+env(safe-area-inset-bottom))] md:hidden" />
     <div className={`${pos} inset-x-0 bottom-0 z-50 md:hidden`}>
-      <div className="px-3 pb-2">
+      <div className={`px-3 pb-2 transition-all duration-200 ${ativa === "topo" && calc.itens === 0 ? "pointer-events-none h-0 translate-y-4 overflow-hidden pb-0 opacity-0" : ""}`} aria-hidden={ativa === "topo" && calc.itens === 0}>
         <button data-pedido onClick={() => abrirCheckout(true)} className="sbtn w-full shadow-2xl">
           {ag ? <CalendarCheck /> : <ShoppingBag />}<span className="truncate">{cta}</span>
         </button>
