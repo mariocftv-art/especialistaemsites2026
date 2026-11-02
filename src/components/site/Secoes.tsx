@@ -285,7 +285,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
         {sel && <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-c1 px-2.5 py-1 text-xs font-bold text-on-c1"><Check size={12} />Selecionado</span>}
       </div>
       <div className="flex flex-1 flex-col p-3 md:p-4">
-        <h3 className={`font-bold leading-snug ${p.forma_venda ? "line-clamp-3 min-h-[2.6em] [overflow-wrap:anywhere]" : ""}`}>{p.nome}</h3>
+        <h3 className={`font-bold leading-snug [overflow-wrap:break-word] ${p.forma_venda ? "min-h-[2.6em] text-[0.9em]" : ""}`}>{p.nome}</h3>
         <AbaVenda p={p} />
         <DiasChip p={p} /><DataProduto p={p} />
         {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-s-soft">{semAsteriscos(p.descricao)}</p>}
@@ -329,7 +329,7 @@ function CardMini({ p, i, col, onOpen }: { p: Produto; i: number; col: number; o
         {q > 0 && <span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-c1 px-1 text-[10px] font-bold text-on-c1">{ag ? <Check size={11} /> : q}</span>}
       </div>
       <div className={`flex flex-1 flex-col ${pequeno ? "gap-0.5 p-1.5" : "gap-1 p-2.5"}`}>
-        <h3 className={`line-clamp-2 font-bold leading-tight [overflow-wrap:anywhere] ${pequeno ? "text-[11px]" : "text-sm"}`}>{p.nome}</h3>
+        <h3 className={`font-bold leading-tight [overflow-wrap:break-word] ${pequeno ? "text-[10px]" : "text-[13px]"}`}>{p.nome}</h3>
         {s.nota_google ? <Estrelas n={Math.round(Number(s.nota_google))} size={pequeno ? 9 : 12} /> : null}
         <span className={`font-extrabold ${pequeno ? "text-[11px]" : "text-sm"}`}><Preco p={p} /></span>
         <button data-pedido type="button" disabled={!ok} onClick={add}
