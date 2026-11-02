@@ -218,6 +218,13 @@
       "when": 1793572575588,
       "tag": "0030_logo_sobre",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1793630059830,
+      "tag": "0031_menu_categorias_grade",
+      "breakpoints": true
     }
   ]
 }
