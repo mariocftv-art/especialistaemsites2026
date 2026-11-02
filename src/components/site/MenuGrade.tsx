@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowLeft, ChevronDown, ChevronRight, LayoutGrid, Menu, X, type LucideIcon } from "lucide-react";
 import type { ModoMenu } from "@/lib/site/menuCategorias";
 
@@ -127,20 +128,22 @@ function ListaVertical({ cats, aba, subSel, icone, subsDe, onEscolher }: MenuPro
 /** Modelo 3: botão "Categorias" que abre um menu lateral. */
 export function MenuLateral(p: MenuProps) {
   const [aberto, setAberto] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
   const atual = p.cats[p.aba];
+  const destino = aberto && btn.current ? (btn.current.closest(".site") as HTMLElement | null) ?? btn.current.ownerDocument.body : null;
   return (<>
-    <button type="button" onClick={() => setAberto(true)} aria-expanded={aberto} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border-2 border-c1 bg-s-card px-4 font-bold text-c1">
+    <button ref={btn} type="button" onClick={() => setAberto(true)} aria-expanded={aberto} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border-2 border-c1 bg-s-card px-4 font-bold text-c1">
       <Menu size={20} aria-hidden="true" />Categorias<span className="min-w-0 truncate font-normal text-s-text">· {atual}{p.subSel ? ` · ${p.subSel}` : ""}</span>
     </button>
-    {aberto && (
-      <div className="fixed inset-0 z-[60] flex" role="dialog" aria-modal="true" aria-label="Categorias">
+    {destino && createPortal(
+      <div className="fixed inset-0 z-[80] flex" role="dialog" aria-modal="true" aria-label="Categorias">
         <button type="button" aria-label="Fechar" className="flex-1 bg-black/50 order-2" onClick={() => setAberto(false)} />
         <div className="order-1 flex h-full w-[min(20rem,85vw)] flex-col bg-s-bg text-s-text shadow-2xl">
           <div className="flex items-center justify-between border-b border-s-line p-3"><p className="font-title text-lg font-bold">Categorias</p>
             <button type="button" aria-label="Fechar categorias" onClick={() => setAberto(false)} className="grid size-11 place-items-center rounded-full border border-s-line"><X size={20} /></button></div>
           <div className="flex-1 overflow-y-auto p-2"><ListaVertical {...p} onEscolher={(i, sb) => { p.onEscolher(i, sb); setAberto(false); }} /></div>
         </div>
-      </div>
+      </div>, destino
     )}
   </>);
 }

@@ -526,6 +526,7 @@ export function Catalogo() {
           </div>
         )}
       </div>
+      </div>
       {modal && <ModalProduto p={modal} onClose={() => setModal(null)} />}
     </Secao>
   );
