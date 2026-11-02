@@ -374,7 +374,7 @@ export function NovoSite() {
             return (
               <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <EscolhaMenu valor={menu} incluirAntigo={false} onChange={(v) => { if (v) { setMenu(v); setPrevNivel("cats"); } }} />
-                <div className="site fundo-neutro overflow-hidden rounded-xl border p-3" style={{ ...cssVars(cores), minHeight: 0 } as React.CSSProperties} aria-label="Prévia do menu">
+                <div className="site fundo-neutro overflow-hidden rounded-xl border p-3" style={{ ...cssVars(cores), minHeight: 0 } as never} aria-label="Prévia do menu">
                   <p className="mb-2 text-xs font-semibold text-s-soft">Prévia na hora</p>
                   {cats.length ? <MenuCategorias modo={menu === "misto" ? "linha" : menu} cats={cats} aba={a} nivel={prevNivel} subs={subsDe(cats[a])} subSel={prevSub} subsDe={subsDe}
                     icone={(n) => iconeDoSite(siteFake, n)}
