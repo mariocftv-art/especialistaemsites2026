@@ -435,7 +435,7 @@ export function Catalogo() {
       {termo && <p role="status" className="mb-4 text-sm text-s-soft">{lista.length ? `${lista.length} resultado${lista.length > 1 ? "s" : ""} para "${busca.trim()}"` : `Nenhum produto encontrado para "${busca.trim()}".`}</p>}
       {((cats.length > 1 && !termo) || (subsCat.length > 0 && !termo)) && (
       <div ref={barra.ref} data-barra-produtos={barra.esconde ? "recolhida" : "aberta"}
-        className={`sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 space-y-2 border-b border-s-line bg-s-bg px-4 py-2 transition-transform duration-200 md:mx-0 md:px-0 ${barra.esconde ? "pointer-events-none -translate-y-[calc(100%+var(--cab-h,56px)+var(--admin-h,0px))]" : "translate-y-0"}`}>
+        className={`sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 space-y-2 border-b border-s-line bg-s-bg px-4 py-2 transition-transform duration-200 md:mx-0 md:px-0 ${barra.esconde ? "pointer-events-none invisible opacity-0 -translate-y-[calc(100%+var(--cab-h,56px)+var(--admin-h,0px))]" : "translate-y-0"}`}>
       {cats.length > 1 && !termo && (
         <div role="tablist" aria-label="Categorias" className="barra-linha flex gap-2">
           {cats.map((c, i) => (
