@@ -500,6 +500,7 @@ export type Database = {
           fundo_neutro: boolean
           gestao: string
           horarios: Json
+          icones_categorias: Json | null
           id: string
           impressao_auto: boolean
           impressao_codigos: boolean
@@ -571,6 +572,7 @@ export type Database = {
           fundo_neutro?: boolean
           gestao?: string
           horarios?: Json
+          icones_categorias?: Json | null
           id?: string
           impressao_auto?: boolean
           impressao_codigos?: boolean
@@ -642,6 +644,7 @@ export type Database = {
           fundo_neutro?: boolean
           gestao?: string
           horarios?: Json
+          icones_categorias?: Json | null
           id?: string
           impressao_auto?: boolean
           impressao_codigos?: boolean

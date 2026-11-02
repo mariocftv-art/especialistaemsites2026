@@ -225,6 +225,13 @@
       "when": 1793630059830,
       "tag": "0031_menu_categorias_grade",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1793633079480,
+      "tag": "0032_menu_categorias_seis_modelos",
+      "breakpoints": true
     }
   ]
 }
