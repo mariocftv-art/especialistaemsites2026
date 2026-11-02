@@ -40,13 +40,25 @@ export function BarraApp() {
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
+  // Desce comprando: a barra some; sobe um pouquinho: volta com fundo sólido.
+  const [oculta, setOculta] = useState(false);
+  useEffect(() => {
+    let ult = window.scrollY;
+    const f = () => {
+      const y = window.scrollY, d = y - ult;
+      if (y < 80 || d < -6) setOculta(false); else if (d > 8) setOculta(true);
+      if (Math.abs(d) > 6) ult = y;
+    };
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
   const pos = preview ? "absolute" : "fixed";
   const cta = calc.itens > 0
     ? `Ver ${ag ? "agendamento" : "pedido"} · ${calc.itens} ${calc.itens === 1 ? "item" : "itens"}${calc.total > 0 ? ` · ${brl(calc.total)}` : ""}`
     : ag && bundle.site.status === "fechado" ? "Agendar horário" : rotuloPedido;
   return (<>
     <div aria-hidden className="h-[calc(150px+env(safe-area-inset-bottom))] md:hidden" />
-    <div className={`${pos} inset-x-0 bottom-0 z-50 md:hidden`}>
+    <div data-oculto={oculta && calc.itens === 0} className={`rodape-app ${pos} inset-x-0 bottom-0 z-50 md:hidden`}>
       <div className={`px-3 pb-2 transition-all duration-200 ${naCapa && calc.itens === 0 ? "pointer-events-none h-0 translate-y-4 overflow-hidden pb-0 opacity-0" : ""}`} aria-hidden={naCapa && calc.itens === 0}>
         <button data-pedido onClick={() => abrirCheckout(true)} className="sbtn w-full shadow-2xl">
           {ag ? <CalendarCheck /> : <ShoppingBag />}<span className="truncate">{cta}</span>
