@@ -451,3 +451,8 @@ html:not([data-tema="escuro"]) .site.x-txt { --s-text: var(--x-txt); }
 @keyframes abertura-sai { to { opacity: 0; visibility: hidden; } }
 @keyframes abertura-entra { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .abertura-app img { animation: none; } }
+/* Barra de Nossos produtos: uma linha que rola para o lado no celular; no computador pode quebrar. */
+.barra-linha { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.barra-linha::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { .barra-linha.md\:flex-wrap { flex-wrap: wrap; overflow-x: visible; } }
+@media (max-width: 767px) { .site .barra-app { background: var(--s-bg); backdrop-filter: none; } .site #catalogo { padding-bottom: calc(170px + env(safe-area-inset-bottom)); } }
