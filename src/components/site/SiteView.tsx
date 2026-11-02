@@ -36,7 +36,7 @@ function Raiz({ children }: { children: ReactNode }) {
 }
 
 function Flutuantes() {
-  const { bundle, calc, abrirCheckout, trio, setTrio, trioOriginal, preview } = useSite();
+  const { bundle, calc, abrirCheckout, preview } = useSite();
   const s = bundle.site;
   const [offline, setOffline] = useState(false);
   useEffect(() => {
