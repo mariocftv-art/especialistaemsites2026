@@ -509,6 +509,7 @@ export type Database = {
           logo_sobre: boolean
           logo_titulo: boolean
           logo_url: string | null
+          menu_categorias: string | null
           miniatura_url: string | null
           modelo_visual: string
           mostrar_assinatura: boolean
@@ -579,6 +580,7 @@ export type Database = {
           logo_sobre?: boolean
           logo_titulo?: boolean
           logo_url?: string | null
+          menu_categorias?: string | null
           miniatura_url?: string | null
           modelo_visual?: string
           mostrar_assinatura?: boolean
@@ -649,6 +651,7 @@ export type Database = {
           logo_sobre?: boolean
           logo_titulo?: boolean
           logo_url?: string | null
+          menu_categorias?: string | null
           miniatura_url?: string | null
           modelo_visual?: string
           mostrar_assinatura?: boolean

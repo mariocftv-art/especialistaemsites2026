@@ -17,6 +17,7 @@ import { disponivelHoje } from "@/lib/site/pedido";
 import { linhaCopyright, AGENCIA } from "@/lib/site/rodape";
 import { gerarDemos, ehDemo, AVISO_DEMO } from "@/lib/site/demoProdutos";
 import { gruposDaCategoria, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura } from "@/lib/site/ordem";
+import { MenuGrade } from "./MenuGrade";
 import { dataVisivel, precoEfetivo, sufixoUnidade, temPromo } from "@/lib/site/produto";
 import { aproximado, AVISO_BALANCA, formaVenda, GRAMAS, maxQtd, passoInicial, rotuloForma, subtotal, textoPeso, textoQtd } from "@/lib/site/venda";
 
@@ -404,6 +405,16 @@ export function Catalogo() {
   const [verOutros, setVerOutros] = useState(false);
   const [busca, setBusca] = useState("");
   const barra = useBarraRecolhe();
+  const menuGrade = s.menu_categorias === "grade";
+  const [nivel, setNivel] = useState<"cats" | "subs">("cats");
+  const painelRef = useRef<HTMLDivElement>(null);
+  /** Depois de trocar a pasta, leva ao começo dos produtos só se a pessoa já passou dele (nunca volta ao topo da página). */
+  const irParaProdutos = () => requestAnimationFrame(() => {
+    const p = painelRef.current; const b = barra.ref.current; if (!p || !b) return;
+    const topoBarra = parseFloat(getComputedStyle(b).top) || 0;
+    const alvoY = p.getBoundingClientRect().top + window.scrollY - topoBarra - b.offsetHeight - 8;
+    if (window.scrollY > alvoY) window.scrollTo({ top: alvoY });
+  });
   const ag = s.tipo === "agendamento";
   const dia = alvo.dia;
   if (!cats.length) return null;
@@ -435,7 +446,13 @@ export function Catalogo() {
       {termo && <p role="status" className="mb-4 text-sm text-s-soft">{lista.length ? `${lista.length} resultado${lista.length > 1 ? "s" : ""} para "${busca.trim()}"` : `Nenhum produto encontrado para "${busca.trim()}".`}</p>}
       {((cats.length > 1 && !termo) || (subsCat.length > 0 && !termo)) && (
       <div ref={barra.ref} data-barra-produtos={barra.esconde ? "recolhida" : "aberta"}
-        className={`sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 space-y-2 border-b border-s-line bg-s-bg px-4 py-2 transition-transform duration-200 md:mx-0 md:px-0 ${barra.esconde ? "pointer-events-none invisible opacity-0 -translate-y-[calc(100%+var(--cab-h,56px)+var(--admin-h,0px))]" : "translate-y-0"}`}>
+        className={`sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 space-y-2 border-b border-s-line bg-s-bg px-4 py-2 transition-transform duration-200 md:mx-0 md:px-0 ${menuGrade ? "pt-4 md:pt-5" : ""} ${barra.esconde ? "pointer-events-none invisible opacity-0 -translate-y-[calc(100%+var(--cab-h,56px)+var(--admin-h,0px))]" : "translate-y-0"}`}>
+      {menuGrade ? (
+        <MenuGrade cats={cats} aba={aba} nivel={nivel} subs={subsCat} subSel={subSel}
+          onCategoria={(i) => { setAba(i); setSubSel(null); setVerOutros(false); if (subcategoriasComEstrutura(bundle.produtos, estrutura, cats[i]).length) setNivel("subs"); irParaProdutos(); }}
+          onSub={(sb) => { setSubSel(sb); irParaProdutos(); }}
+          onVoltar={() => setNivel("cats")} />
+      ) : (<>
       {cats.length > 1 && !termo && (
         <div role="tablist" aria-label="Categorias" className="barra-linha flex gap-2">
           {cats.map((c, i) => (
@@ -452,9 +469,10 @@ export function Catalogo() {
           ))}
         </div>
       )}
+      </>)}
       </div>
       )}
-      <div role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`}>
+      <div ref={painelRef} role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`} className="scroll-mt-0">
         {!termo && !lista.length && !estrutura.length && <p role="status" className="rounded-xl bg-s-surface p-4 text-s-soft">Ainda não há produtos {subSel ? `em ${subSel}` : `em ${catAtual}`}. Em breve.</p>}
         {porDia && <h3 className="mb-4 font-title text-2xl font-bold">{tituloDia}</h3>}
         {porDia && !doDia.length && <p role="status" className="mb-4 flex items-center gap-2 rounded-xl bg-s-surface p-4 font-semibold"><Info size={18} className="text-c1" />Nenhum prato para este dia. Veja os dos outros dias abaixo.</p>}

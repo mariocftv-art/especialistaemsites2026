@@ -1,0 +1,3 @@
+ALTER TABLE public.sites ADD COLUMN IF NOT EXISTS menu_categorias text DEFAULT NULL CHECK (menu_categorias IS NULL OR menu_categorias IN ('grade'));
+UPDATE public.sites SET menu_categorias = 'grade' WHERE slug = 'rosa-de-saron';
+COMMENT ON COLUMN public.sites.menu_categorias IS 'Catalog category menu style: NULL = pills row (default), grade = icon tile grid that opens subcategories in the same grid.';
