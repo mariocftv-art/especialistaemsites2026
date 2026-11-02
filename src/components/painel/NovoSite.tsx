@@ -28,7 +28,10 @@ import { HorariosEditor, Uploader, type Arquivo } from "./Comum";
 import { enviarArquivo } from "@/lib/admin";
 import { analisarEmpresa, gerarPacoteProfissao, melhorarFoto } from "@/lib/ai.functions";
 import { CATEGORIAS_MODELO, MODELOS, NICHOS, getModelo } from "@/lib/site/modelos";
-import { extrairCoresDeImagem, type Trio } from "@/lib/site/cores";
+import { cssVars, extrairCoresDeImagem, type Trio } from "@/lib/site/cores";
+import { categoriasDaProfissao, iconeDoSite, type ModoMenu } from "@/lib/site/menuCategorias";
+import { EscolhaMenu } from "./MenuEscolha";
+import { MenuCategorias } from "@/components/site/MenuGrade";
 import { img, iniciais, slugify } from "@/lib/site/tipos";
 import type { Horarios } from "@/lib/site/horario";
 
@@ -77,6 +80,10 @@ export function NovoSite() {
   const [horarios, setHorarios] = useState<Horarios>({ 0: null, 1: ["10:00", "18:00"], 2: ["10:00", "18:00"], 3: ["10:00", "18:00"], 4: ["10:00", "18:00"], 5: ["10:00", "18:00"], 6: ["10:00", "14:00"] });
   const [pags, setPags] = useState<string[]>(PAGS);
   const [modelo, setModelo] = useState("brasa");
+  const [menu, setMenu] = useState<ModoMenu>("linha");
+  const [prevAba, setPrevAba] = useState(0);
+  const [prevSub, setPrevSub] = useState<string | null>(null);
+  const [prevNivel, setPrevNivel] = useState<"cats" | "subs">("cats");
   const [loginEmail, setLoginEmail] = useState(LOGIN_INICIAL);
   const [loginSenha, setLoginSenha] = useState("");
   const definirLogin = useServerFn(definirLoginSite);
@@ -164,6 +171,7 @@ export function NovoSite() {
         nota_google: extra.nota_google ?? 5, total_avaliacoes: extra.total_avaliacoes ?? 0,
         modelo_visual: modelo, tema_padrao: m.tema, cor_principal: cores.c1, cor_destaque: cores.c3, cor_fundo_escuro: cores.c2,
         prefixo_pedido: iniciais(d.nome), logo_url: logoRef,
+        menu_categorias: menu, estrutura_categorias: (extra.produtos?.length ? [] : categoriasDaProfissao(d.nicho, d.tipo)) as never,
       });
       // Profissão fora da lista: a IA monta os textos dela na hora (sem dado do cliente).
       if (!error && d.nicho.trim().length >= 3 && profissaoDe(d.nicho) === profissaoDe("", "", d.tipo)) {
@@ -353,6 +361,32 @@ export function NovoSite() {
             {trio && <p className="flex items-center gap-2">Cores do logo: {[trio.c1, trio.c3, trio.c2].map((c) => <span key={c} className="h-5 w-5 rounded-full border" style={{ background: c }} />)}</p>}
           </div>
         )}
+        <section className="rounded-2xl border bg-card p-6">
+          <h2 className="font-display text-xl font-bold">7. Menu de categorias</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Clique num modelo e veja ao lado, com as categorias e os ícones da profissão {nichoAtual?.trim() ? `"${nichoAtual.trim()}"` : "escolhida"}. Pode trocar depois no editor, em Aparência.</p>
+          {(() => {
+            const est = categoriasDaProfissao(nichoAtual, tipo);
+            const m = getModelo(modelo); const cores = trio ?? { c1: m.c1, c2: m.c2, c3: m.c3 };
+            const siteFake = { nicho: nichoAtual, tipo };
+            const cats = est.map((e) => e.categoria);
+            const subsDe = (c: string) => est.find((e) => e.categoria === c)?.subcategorias ?? [];
+            const a = Math.min(prevAba, Math.max(0, cats.length - 1));
+            return (
+              <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                <EscolhaMenu valor={menu} incluirAntigo={false} onChange={(v) => { if (v) { setMenu(v); setPrevNivel("cats"); } }} />
+                <div className="site fundo-neutro overflow-hidden rounded-xl border p-3" style={{ ...cssVars(cores), minHeight: 0 } as never} aria-label="Prévia do menu">
+                  <p className="mb-2 text-xs font-semibold text-s-soft">Prévia na hora</p>
+                  {cats.length ? <MenuCategorias modo={menu === "misto" ? "linha" : menu} cats={cats} aba={a} nivel={prevNivel} subs={subsDe(cats[a])} subSel={prevSub} subsDe={subsDe}
+                    icone={(n) => iconeDoSite(siteFake, n)}
+                    onCategoria={(i) => { setPrevAba(i); setPrevSub(null); if (menu === "grade" && subsDe(cats[i]).length) setPrevNivel("subs"); }}
+                    onSub={setPrevSub} onVoltar={() => setPrevNivel("cats")} onEscolher={(i, sb) => { setPrevAba(i); setPrevSub(sb); }} />
+                    : <p className="text-sm text-s-soft">Digite a profissão no passo 1 para ver as categorias dela. Profissão fora da lista: as categorias vêm dos produtos que você cadastrar.</p>}
+                  {menu === "misto" && <p className="mt-2 text-xs text-s-soft">No computador este modelo vira um menu à esquerda dos produtos.</p>}
+                </div>
+              </div>);
+          })()}
+        </section>
+
         <section aria-labelledby="login-site" className="space-y-3 rounded-2xl border bg-card p-4">
           <h3 id="login-site" className="font-display font-bold">Login do site</h3>
           <p className="text-xs text-muted-foreground">Começa com o login da agência. Depois, em Administradores, você troca para o e-mail e a senha do cliente.</p>

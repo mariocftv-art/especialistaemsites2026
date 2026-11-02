@@ -1,5 +1,6 @@
 import { FONTES_SITE } from "@/lib/site/modelos";
 import { PreviaFrame } from "./PreviaFrame";
+import { EscolhaMenu, IconesCategorias } from "./MenuEscolha";
 import { limparTextosProfissao, pacote, pacoteIaValido, profissaoDe } from "@/lib/site/profissao";
 import { abasDaProfissao } from "@/lib/site/abas";
 import { useEffect, useState, type ReactNode } from "react";
@@ -261,11 +262,16 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                     <Textarea rows={5} value={(g?.frases ?? []).join("\n")} onChange={(e) => setG({ frases: e.target.value.split("\n") })} />
                   </div>); })()}
                 <div><Label>Anúncios por fileira no PWA (celular)</Label><p className="text-xs text-muted-foreground">Só muda a lista no celular. O computador continua igual.</p><div className="mt-1 flex flex-wrap gap-2">{([[2, "2 anúncios"], [3, "3 anúncios"], [null, "Lista antiga"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.pwa_colunas ?? null) === v ? "default" : "outline"} onClick={() => set({ pwa_colunas: v })}>{l}</Button>)}</div></div>
-                <div><Label>Menu de categorias</Label><p className="text-xs text-muted-foreground">Grade com ícones: tocou na categoria, a mesma grade mostra a subpasta.</p><div className="mt-1 flex flex-wrap gap-2">{([[null, "Faixa de botões"], ["grade", "Grade com ícones"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.menu_categorias ?? null) === v ? "default" : "outline"} onClick={() => set({ menu_categorias: v })}>{l}</Button>)}</div></div>
                 <div><Label>Estilo da imagem da capa</Label><p className="text-xs text-muted-foreground">A foto sempre aparece inteira, sem corte, em qualquer estilo.</p><div className="mt-1 flex flex-wrap gap-2">{([[null, "Do modelo"], ["degrade", "Degradê"], ["cartao", "Cartão foto"], ["cheia", "Foto cheia"], ["arredondado", "Arredondado com sombra"], ["dourada", "Moldura dourada"], ["imersiva", "Foto grande em degradê"]] as const).map(([v, l]) => <Button key={l} size="sm" type="button" variant={(s.estilo_capa ?? null) === v ? "default" : "outline"} onClick={() => set({ estilo_capa: v })}>{l}</Button>)}</div></div>
                 <div><Label>Imagem da capa</Label><Uploader label="" enviar={enviar} itens={fotosDo("hero")} onChange={(a) => setFotosDo("hero", a)} /></div>
               </Bloco>
-              <Bloco titulo="3. Cores do site">
+              <Bloco titulo="3. Menu de categorias">
+                <p className="text-sm text-muted-foreground">Clique num modelo e veja na prévia ao lado na hora. Só fica valendo quando apertar Salvar.</p>
+                <EscolhaMenu valor={s.menu_categorias ?? null} onChange={(v) => set({ menu_categorias: v })} />
+                <div><Label>Ícones das categorias</Label><p className="text-xs text-muted-foreground">Sugeridos pela profissão do site. Troque se quiser.</p>
+                  <div className="mt-1"><IconesCategorias site={s} nomes={(() => { const e = lerEstrutura(s.estrutura_categorias); const n: string[] = []; const add = (x?: string | null) => { if (x && !n.includes(x)) n.push(x); }; e.forEach((c) => { add(c.categoria); c.subcategorias.forEach(add); }); b.produtos.forEach((p) => { add(p.categoria); add(p.subcategoria); }); return n.slice(0, 80); })()} onChange={(v) => set({ icones_categorias: v } as never)} /></div></div>
+              </Bloco>
+              <Bloco titulo="4. Cores do site">
                 <div className="site rounded-xl p-4" style={{ minHeight: 0 }}>
                   <FerramentasCores trio={trio} original={{ c1: m.c1, c2: m.c2, c3: m.c3 }} onChange={(t) => set({ cor_principal: t.c1, cor_destaque: t.c3, cor_fundo_escuro: t.c2 })} />
                 </div>
@@ -282,7 +288,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                     {x.neon && <div className="flex flex-wrap gap-2">{lista.map(([n, c]) => <button key={c} type="button" aria-label={n} aria-pressed={x.neon === c} onClick={() => muda(c)} className={`flex items-center gap-1.5 rounded-full border px-2 py-1 text-xs font-semibold ${x.neon === c ? "ring-2 ring-accent" : ""}`}><span className="h-4 w-4 rounded-full" style={{ background: c, boxShadow: `0 0 8px ${c}` }} />{n}</button>)}</div>}
                   </div>); })()}
               </Bloco>
-              <Bloco titulo="4. Cores do botão e das outras coisas">
+              <Bloco titulo="5. Cores do botão e das outras coisas">
                 <CoresAvancadas valor={(s.cores_extra ?? {}) as CoresExtra} onChange={(v) => set({ cores_extra: v })} />
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="sm:col-span-2"><Label htmlFor="fall">Letra do site inteiro (títulos, textos, botões, cartões, rodapé e letreiro da capa)</Label><select id="fall" className="mt-1 h-10 w-full rounded-md border bg-background px-3 text-sm" value={s.fonte_titulo && s.fonte_titulo === s.fonte_texto ? s.fonte_titulo : ""} onChange={(e) => set({ fonte_titulo: e.target.value || null, fonte_texto: e.target.value || null })}><option value="">Do modelo ({m.titulo})</option>{FONTES_SITE.map((f) => <option key={f} value={f}>{f}</option>)}</select></div><div><Label htmlFor="ft">Letra só dos títulos e do letreiro</Label><select id="ft" className="mt-1 h-10 w-full rounded-md border bg-background px-3 text-sm" value={s.fonte_titulo ?? ""} onChange={(e) => set({ fonte_titulo: e.target.value || null })}><option value="">Do modelo ({m.titulo})</option>{FONTES_SITE.map((f) => <option key={f} value={f}>{f}</option>)}</select></div>

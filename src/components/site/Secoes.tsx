@@ -17,7 +17,8 @@ import { disponivelHoje } from "@/lib/site/pedido";
 import { linhaCopyright, AGENCIA } from "@/lib/site/rodape";
 import { gerarDemos, ehDemo, AVISO_DEMO } from "@/lib/site/demoProdutos";
 import { gruposDaCategoria, lerEstrutura, categoriasComEstrutura, subcategoriasComEstrutura } from "@/lib/site/ordem";
-import { MenuGrade } from "./MenuGrade";
+import { MenuCategorias, MenuMistoLateral, type MenuProps } from "./MenuGrade";
+import { ehModoMenu, iconeDoSite } from "@/lib/site/menuCategorias";
 import { dataVisivel, precoEfetivo, sufixoUnidade, temPromo } from "@/lib/site/produto";
 import { aproximado, AVISO_BALANCA, formaVenda, GRAMAS, maxQtd, passoInicial, rotuloForma, subtotal, textoPeso, textoQtd } from "@/lib/site/venda";
 
@@ -405,7 +406,9 @@ export function Catalogo() {
   const [verOutros, setVerOutros] = useState(false);
   const [busca, setBusca] = useState("");
   const barra = useBarraRecolhe();
-  const menuGrade = s.menu_categorias === "grade";
+  const modoMenu = ehModoMenu(s.menu_categorias) ? s.menu_categorias : null;
+  const menuGrade = modoMenu === "grade";
+  const misto = modoMenu === "misto";
   const [nivel, setNivel] = useState<"cats" | "subs">("cats");
   const painelRef = useRef<HTMLDivElement>(null);
   /** Depois de trocar a pasta, leva ao começo dos produtos só se a pessoa já passou dele (nunca volta ao topo da página). */
@@ -429,6 +432,14 @@ export function Catalogo() {
   const grade = ag ? "grid gap-3 md:grid-cols-2 md:gap-4" : estrutura.length ? "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4" : "grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3 xl:grid-cols-4";
   const lote = (itens: Produto[], chave: string) => <Lote key={`${catAtual}|${subSel}|${termo}|${chave}`} itens={itens} grade={grade} onOpen={setModal} />;
   const pk = pacote(bundle.site);
+  const subsDe = (c: string) => estrutura.length ? subcategoriasComEstrutura(bundle.produtos, estrutura, c) : [];
+  const menuProps: MenuProps = {
+    cats, aba: Math.min(aba, cats.length - 1), nivel, subs: subsCat, subSel, icone: (n) => iconeDoSite(s, n), subsDe,
+    onCategoria: (i) => { setAba(i); setSubSel(null); setVerOutros(false); if (menuGrade && subsDe(cats[i]).length) setNivel("subs"); irParaProdutos(); },
+    onSub: (sb) => { setSubSel(sb); irParaProdutos(); },
+    onVoltar: () => setNivel("cats"),
+    onEscolher: (i, sb) => { setAba(i); setSubSel(sb); setVerOutros(false); irParaProdutos(); },
+  };
   const tituloDia = !pk.comida ? (alvo.encomenda ? `Para o próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Disponíveis hoje (${DIAS[dia].toLowerCase()})`) : alvo.encomenda ? `Pratos do próximo dia de abertura${alvo.dataTxt ? ` (${alvo.dataTxt})` : ""}` : `Pratos de hoje (${DIAS[dia].toLowerCase()})`;
   return (
     <Secao id="catalogo" titulo={bundle.textos.titulo_catalogo || pk.catalogo} sub={bundle.textos.sub_catalogo || pk.subCatalogo}>
@@ -446,13 +457,8 @@ export function Catalogo() {
       {termo && <p role="status" className="mb-4 text-sm text-s-soft">{lista.length ? `${lista.length} resultado${lista.length > 1 ? "s" : ""} para "${busca.trim()}"` : `Nenhum produto encontrado para "${busca.trim()}".`}</p>}
       {((cats.length > 1 && !termo) || (subsCat.length > 0 && !termo)) && (
       <div ref={barra.ref} data-barra-produtos={barra.esconde ? "recolhida" : "aberta"}
-        className={`sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 space-y-2 border-b border-s-line bg-s-bg px-4 py-2 transition-transform duration-200 md:mx-0 md:px-0 ${menuGrade ? "pt-4 md:pt-5" : ""} ${barra.esconde ? "pointer-events-none invisible opacity-0 -translate-y-[calc(100%+var(--cab-h,56px)+var(--admin-h,0px))]" : "translate-y-0"}`}>
-      {menuGrade ? (
-        <MenuGrade cats={cats} aba={aba} nivel={nivel} subs={subsCat} subSel={subSel}
-          onCategoria={(i) => { setAba(i); setSubSel(null); setVerOutros(false); if (subcategoriasComEstrutura(bundle.produtos, estrutura, cats[i]).length) setNivel("subs"); irParaProdutos(); }}
-          onSub={(sb) => { setSubSel(sb); irParaProdutos(); }}
-          onVoltar={() => setNivel("cats")} />
-      ) : (<>
+        className={`sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px))] z-30 -mx-4 mb-4 space-y-2 border-b border-s-line bg-s-bg px-4 py-2 transition-transform duration-200 md:mx-0 md:px-0 ${menuGrade ? "pt-4 md:pt-5" : ""} ${misto ? "md:hidden" : ""} ${barra.esconde ? "pointer-events-none invisible opacity-0 -translate-y-[calc(100%+var(--cab-h,56px)+var(--admin-h,0px))]" : "translate-y-0"}`}>
+      {modoMenu ? <MenuCategorias modo={misto ? "linha" : modoMenu} {...menuProps} /> : (<>
       {cats.length > 1 && !termo && (
         <div role="tablist" aria-label="Categorias" className="barra-linha flex gap-2">
           {cats.map((c, i) => (
@@ -472,6 +478,8 @@ export function Catalogo() {
       </>)}
       </div>
       )}
+      <div className={misto && !termo ? "md:grid md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-6" : ""}>
+      {misto && !termo && <aside className="sticky top-[calc(var(--admin-h,0px)+var(--cab-h,56px)+12px)] hidden max-h-[calc(100vh-var(--cab-h,56px)-24px)] overflow-y-auto md:block"><MenuMistoLateral {...menuProps} /></aside>}
       <div ref={painelRef} role="tabpanel" id="painel-cat" aria-labelledby={`tab-${aba}`} className="scroll-mt-0">
         {!termo && !lista.length && !estrutura.length && <p role="status" className="rounded-xl bg-s-surface p-4 text-s-soft">Ainda não há produtos {subSel ? `em ${subSel}` : `em ${catAtual}`}. Em breve.</p>}
         {porDia && <h3 className="mb-4 font-title text-2xl font-bold">{tituloDia}</h3>}
@@ -517,6 +525,7 @@ export function Catalogo() {
             )}
           </div>
         )}
+      </div>
       </div>
       {modal && <ModalProduto p={modal} onClose={() => setModal(null)} />}
     </Secao>
