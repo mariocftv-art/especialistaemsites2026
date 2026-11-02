@@ -2,7 +2,7 @@ import { Negrito, semAsteriscos, useTravarFundo } from "./Negrito";
 import { AVISO_VALOR } from "@/lib/site/servico";
 import { pacote } from "@/lib/site/profissao";
 import { imagemDemo } from "@/lib/site/demoImagens";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { hojeSP, promocoesAtivas } from "@/lib/site/promocoes";
 import { Sandwich, Pizza, Scissors, PawPrint, Coffee, Cake, IceCreamBowl, CupSoda, Wrench, Dumbbell, CookingPot, Sparkle, CalendarClock, Bike, Clock, CreditCard, Sparkles, Check, X, Heart, Flame, Leaf, ShieldCheck, Store, Utensils, Play, MapPin, Navigation, Phone, Instagram, Send, Facebook, ChevronDown, ShoppingBag, CalendarCheck, Info, CarFront, Cog, SearchCheck, Search, Users, Gauge, BadgeCheck } from "lucide-react";
