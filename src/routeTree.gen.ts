@@ -22,6 +22,10 @@ import { Route as PainelIndexRouteImport } from './routes/painel.index'
 import { Route as SSlugRouteImport } from './routes/s.$slug'
 import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
 import { Route as SSlugEncomendaRouteImport } from './routes/s.$slug.encomenda'
+import { Route as SSlugPrivacidadeRouteImport } from './routes/s.$slug.privacidade'
+import { Route as SSlugRastrearRouteImport } from './routes/s.$slug.rastrear'
+import { Route as SSlugServicosRouteImport } from './routes/s.$slug.servicos'
+import { Route as SSlugTermosRouteImport } from './routes/s.$slug.termos'
 import { Route as SSlugAdminRouteImport } from './routes/s.$slug_.admin'
 import { Route as SSlugPainelRouteImport } from './routes/s.$slug_.painel'
 import { Route as AuthenticatedPainelModeloIdRouteImport } from './routes/_authenticated/painel.modelo.$id'
@@ -29,6 +33,8 @@ import { Route as AuthenticatedPainelSiteIdRouteImport } from './routes/_authent
 import { Route as ApiPublicIconeSlugRouteImport } from './routes/api/public/icone.$slug'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as ApiPublicManifestSlugRouteImport } from './routes/api/public/manifest.$slug'
+import { Route as SSlugOrcamentoIndexRouteImport } from './routes/s.$slug.orcamento.index'
+import { Route as SSlugOrcamentoIdRouteImport } from './routes/s.$slug.orcamento.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +100,26 @@ const SSlugEncomendaRoute = SSlugEncomendaRouteImport.update({
   path: '/encomenda',
   getParentRoute: () => SSlugRoute,
 } as any)
+const SSlugPrivacidadeRoute = SSlugPrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => SSlugRoute,
+} as any)
+const SSlugRastrearRoute = SSlugRastrearRouteImport.update({
+  id: '/rastrear',
+  path: '/rastrear',
+  getParentRoute: () => SSlugRoute,
+} as any)
+const SSlugServicosRoute = SSlugServicosRouteImport.update({
+  id: '/servicos',
+  path: '/servicos',
+  getParentRoute: () => SSlugRoute,
+} as any)
+const SSlugTermosRoute = SSlugTermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => SSlugRoute,
+} as any)
 const SSlugAdminRoute = SSlugAdminRouteImport.update({
   id: '/s/$slug_/admin',
   path: '/s/$slug/admin',
@@ -131,6 +157,16 @@ const ApiPublicManifestSlugRoute = ApiPublicManifestSlugRouteImport.update({
   path: '/api/public/manifest/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SSlugOrcamentoIndexRoute = SSlugOrcamentoIndexRouteImport.update({
+  id: '/orcamento/',
+  path: '/orcamento/',
+  getParentRoute: () => SSlugRoute,
+} as any)
+const SSlugOrcamentoIdRoute = SSlugOrcamentoIdRouteImport.update({
+  id: '/orcamento/$id',
+  path: '/orcamento/$id',
+  getParentRoute: () => SSlugRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -144,6 +180,10 @@ export interface FileRoutesByFullPath {
   '/s/$slug': typeof SSlugRouteWithChildren
   '/painel/': typeof PainelIndexRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug/privacidade': typeof SSlugPrivacidadeRoute
+  '/s/$slug/rastrear': typeof SSlugRastrearRoute
+  '/s/$slug/servicos': typeof SSlugServicosRoute
+  '/s/$slug/termos': typeof SSlugTermosRoute
   '/s/$slug/admin': typeof SSlugAdminRoute
   '/s/$slug/painel': typeof SSlugPainelRoute
   '/s/$slug/': typeof SSlugIndexRoute
@@ -152,6 +192,8 @@ export interface FileRoutesByFullPath {
   '/api/public/icone/$slug': typeof ApiPublicIconeSlugRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
+  '/s/$slug/orcamento/$id': typeof SSlugOrcamentoIdRoute
+  '/s/$slug/orcamento/': typeof SSlugOrcamentoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -164,6 +206,10 @@ export interface FileRoutesByTo {
   '/demonstracao/$id': typeof DemonstracaoIdRoute
   '/painel': typeof PainelIndexRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug/privacidade': typeof SSlugPrivacidadeRoute
+  '/s/$slug/rastrear': typeof SSlugRastrearRoute
+  '/s/$slug/servicos': typeof SSlugServicosRoute
+  '/s/$slug/termos': typeof SSlugTermosRoute
   '/s/$slug/admin': typeof SSlugAdminRoute
   '/s/$slug/painel': typeof SSlugPainelRoute
   '/s/$slug': typeof SSlugIndexRoute
@@ -172,6 +218,8 @@ export interface FileRoutesByTo {
   '/api/public/icone/$slug': typeof ApiPublicIconeSlugRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
+  '/s/$slug/orcamento/$id': typeof SSlugOrcamentoIdRoute
+  '/s/$slug/orcamento': typeof SSlugOrcamentoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -187,6 +235,10 @@ export interface FileRoutesById {
   '/s/$slug': typeof SSlugRouteWithChildren
   '/painel/': typeof PainelIndexRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
+  '/s/$slug/privacidade': typeof SSlugPrivacidadeRoute
+  '/s/$slug/rastrear': typeof SSlugRastrearRoute
+  '/s/$slug/servicos': typeof SSlugServicosRoute
+  '/s/$slug/termos': typeof SSlugTermosRoute
   '/s/$slug_/admin': typeof SSlugAdminRoute
   '/s/$slug_/painel': typeof SSlugPainelRoute
   '/s/$slug/': typeof SSlugIndexRoute
@@ -195,6 +247,8 @@ export interface FileRoutesById {
   '/api/public/icone/$slug': typeof ApiPublicIconeSlugRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
+  '/s/$slug/orcamento/$id': typeof SSlugOrcamentoIdRoute
+  '/s/$slug/orcamento/': typeof SSlugOrcamentoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -210,6 +264,10 @@ export interface FileRouteTypes {
     | '/s/$slug'
     | '/painel/'
     | '/s/$slug/encomenda'
+    | '/s/$slug/privacidade'
+    | '/s/$slug/rastrear'
+    | '/s/$slug/servicos'
+    | '/s/$slug/termos'
     | '/s/$slug/admin'
     | '/s/$slug/painel'
     | '/s/$slug/'
@@ -218,6 +276,8 @@ export interface FileRouteTypes {
     | '/api/public/icone/$slug'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
+    | '/s/$slug/orcamento/$id'
+    | '/s/$slug/orcamento/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -230,6 +290,10 @@ export interface FileRouteTypes {
     | '/demonstracao/$id'
     | '/painel'
     | '/s/$slug/encomenda'
+    | '/s/$slug/privacidade'
+    | '/s/$slug/rastrear'
+    | '/s/$slug/servicos'
+    | '/s/$slug/termos'
     | '/s/$slug/admin'
     | '/s/$slug/painel'
     | '/s/$slug'
@@ -238,6 +302,8 @@ export interface FileRouteTypes {
     | '/api/public/icone/$slug'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
+    | '/s/$slug/orcamento/$id'
+    | '/s/$slug/orcamento'
   id:
     | '__root__'
     | '/'
@@ -252,6 +318,10 @@ export interface FileRouteTypes {
     | '/s/$slug'
     | '/painel/'
     | '/s/$slug/encomenda'
+    | '/s/$slug/privacidade'
+    | '/s/$slug/rastrear'
+    | '/s/$slug/servicos'
+    | '/s/$slug/termos'
     | '/s/$slug_/admin'
     | '/s/$slug_/painel'
     | '/s/$slug/'
@@ -260,6 +330,8 @@ export interface FileRouteTypes {
     | '/api/public/icone/$slug'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
+    | '/s/$slug/orcamento/$id'
+    | '/s/$slug/orcamento/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -373,6 +445,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SSlugEncomendaRouteImport
       parentRoute: typeof SSlugRoute
     }
+    '/s/$slug/privacidade': {
+      id: '/s/$slug/privacidade'
+      path: '/privacidade'
+      fullPath: '/s/$slug/privacidade'
+      preLoaderRoute: typeof SSlugPrivacidadeRouteImport
+      parentRoute: typeof SSlugRoute
+    }
+    '/s/$slug/rastrear': {
+      id: '/s/$slug/rastrear'
+      path: '/rastrear'
+      fullPath: '/s/$slug/rastrear'
+      preLoaderRoute: typeof SSlugRastrearRouteImport
+      parentRoute: typeof SSlugRoute
+    }
+    '/s/$slug/servicos': {
+      id: '/s/$slug/servicos'
+      path: '/servicos'
+      fullPath: '/s/$slug/servicos'
+      preLoaderRoute: typeof SSlugServicosRouteImport
+      parentRoute: typeof SSlugRoute
+    }
+    '/s/$slug/termos': {
+      id: '/s/$slug/termos'
+      path: '/termos'
+      fullPath: '/s/$slug/termos'
+      preLoaderRoute: typeof SSlugTermosRouteImport
+      parentRoute: typeof SSlugRoute
+    }
     '/s/$slug_/admin': {
       id: '/s/$slug_/admin'
       path: '/s/$slug/admin'
@@ -422,6 +522,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicManifestSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/s/$slug/orcamento/': {
+      id: '/s/$slug/orcamento/'
+      path: '/orcamento'
+      fullPath: '/s/$slug/orcamento/'
+      preLoaderRoute: typeof SSlugOrcamentoIndexRouteImport
+      parentRoute: typeof SSlugRoute
+    }
+    '/s/$slug/orcamento/$id': {
+      id: '/s/$slug/orcamento/$id'
+      path: '/orcamento/$id'
+      fullPath: '/s/$slug/orcamento/$id'
+      preLoaderRoute: typeof SSlugOrcamentoIdRouteImport
+      parentRoute: typeof SSlugRoute
+    }
   }
 }
 
@@ -442,12 +556,24 @@ const AuthenticatedRouteRouteWithChildren =
 
 interface SSlugRouteChildren {
   SSlugEncomendaRoute: typeof SSlugEncomendaRoute
+  SSlugPrivacidadeRoute: typeof SSlugPrivacidadeRoute
+  SSlugRastrearRoute: typeof SSlugRastrearRoute
+  SSlugServicosRoute: typeof SSlugServicosRoute
+  SSlugTermosRoute: typeof SSlugTermosRoute
   SSlugIndexRoute: typeof SSlugIndexRoute
+  SSlugOrcamentoIdRoute: typeof SSlugOrcamentoIdRoute
+  SSlugOrcamentoIndexRoute: typeof SSlugOrcamentoIndexRoute
 }
 
 const SSlugRouteChildren: SSlugRouteChildren = {
   SSlugEncomendaRoute: SSlugEncomendaRoute,
+  SSlugPrivacidadeRoute: SSlugPrivacidadeRoute,
+  SSlugRastrearRoute: SSlugRastrearRoute,
+  SSlugServicosRoute: SSlugServicosRoute,
+  SSlugTermosRoute: SSlugTermosRoute,
   SSlugIndexRoute: SSlugIndexRoute,
+  SSlugOrcamentoIdRoute: SSlugOrcamentoIdRoute,
+  SSlugOrcamentoIndexRoute: SSlugOrcamentoIndexRoute,
 }
 
 const SSlugRouteWithChildren = SSlugRoute._addFileChildren(SSlugRouteChildren)
