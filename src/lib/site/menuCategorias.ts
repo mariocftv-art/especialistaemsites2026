@@ -39,6 +39,7 @@ type Regra = [RegExp, LucideIcon];
 
 /** Regras por profissão: só valem no site daquela profissão. */
 const POR_PROFISSAO: Partial<Record<ProfissaoId, Regra[]>> = {
+  seguranca: [[/oferta|kit/, Gem], [/camera|cftv/, Camera], [/dvr|nvr|gravador|hd\b/, Video], [/cerca/, Zap], [/alarme|sensor/, ShieldCheck], [/interfone|porteiro/, House], [/cabo|conector|acessor|fonte/, Cable], [/instala|servic|manutenc/, Wrench]],
   mecanica: [[/revis/, Settings], [/pneu|roda|alinhament|balancead/, CircleDot], [/oleo|lubrific|fluido/, Droplets], [/freio/, Gauge], [/suspens|amortec/, Cog], [/motor/, Cog], [/eletric|bateria/, BatteryFull], [/injec|diagnost|scanner/, Gauge], [/ar condicionado|ar-condicionado|climatiz/, Snowflake], [/escapament/, Wind], [/peca|acessor/, Package], [/servic|mecanic|manutenc|conserto|reparo/, Wrench], [/carro|veicul|automo/, Car]],
   pintura: [[/martelinho|funilaria|lanternag/, Hammer], [/polim|cristaliz|espelham/, Sparkles], [/vitrific|protec|ppf|pelicul/, ShieldCheck], [/envelop|adesiv/, Layers], [/retoque|reparo|risco/, Paintbrush], [/pintura|verniz|tinta/, SprayCan], [/lavag|higieniz|estetica/, Droplets], [/farol/, Lightbulb], [/carro|veicul|automo|servic/, Car]],
   pet: [[/banho e tosa|tosa/, Scissors], [/banho|higien/, Bath], [/racao|alimenta|petisco|comida/, Bone], [/brinquedo/, ToyBrick], [/gato|felin/, Cat], [/cachorro|cao|caes|canin/, Dog], [/vacina/, Syringe], [/veterin|consulta|saude/, Stethoscope], [/remedio|farmac|antipulga|vermif/, Pill], [/acessor|coleira|cama|roupa/, Heart], [/hotel|creche|passeio|adestr/, PawPrint], [/pet|servic/, PawPrint]],
@@ -91,6 +92,7 @@ export function iconeDoSite(site: SiteMenu, nome: string): LucideIcon | null {
 
 /** Categorias de partida por profissão (site novo). */
 export const CATEGORIAS_PROFISSAO: Partial<Record<ProfissaoId, Estrutura>> = {
+  seguranca: [{ categoria: "Câmeras de Segurança", subcategorias: [] }, { categoria: "DVR / NVR", subcategorias: [] }, { categoria: "Cercas Elétricas", subcategorias: [] }, { categoria: "Alarmes", subcategorias: [] }, { categoria: "Cabos e Acessórios", subcategorias: [] }, { categoria: "Instalações", subcategorias: [] }],
   mecanica: [{ categoria: "Serviços", subcategorias: ["Revisão", "Freios", "Suspensão", "Troca de óleo"] }, { categoria: "Peças", subcategorias: ["Pneus", "Baterias"] }, { categoria: "Injeção eletrônica", subcategorias: [] }, { categoria: "Ar-condicionado", subcategorias: [] }],
   pintura: [{ categoria: "Pintura", subcategorias: ["Retoque", "Pintura completa"] }, { categoria: "Polimento", subcategorias: ["Espelhamento", "Vitrificação"] }, { categoria: "Funilaria", subcategorias: [] }, { categoria: "Martelinho de ouro", subcategorias: [] }],
   pet: [{ categoria: "Banho e tosa", subcategorias: ["Banho", "Tosa"] }, { categoria: "Ração", subcategorias: ["Cachorro", "Gato"] }, { categoria: "Brinquedos", subcategorias: [] }, { categoria: "Acessórios", subcategorias: [] }, { categoria: "Veterinário", subcategorias: ["Consulta", "Vacinas"] }],

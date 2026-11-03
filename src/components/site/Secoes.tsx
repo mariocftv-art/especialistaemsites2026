@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Negrito, semAsteriscos, useTravarFundo } from "./Negrito";
 import { AVISO_VALOR } from "@/lib/site/servico";
 import { pacote } from "@/lib/site/profissao";
@@ -88,6 +89,7 @@ function iconeNicho(nicho: string, categoria: string) {
   if (/caf[eé]|padaria/.test(n)) return Coffee;
   if (/doce|bolo|confeit/.test(n)) return Cake;
   if (/a[cç]a[ií]|sorvete/.test(n)) return IceCreamBowl;
+  if (/seguran[cç]a|cftv|alarme|cerca el/.test(n)) return /instala|servi|manuten|visita/.test(categoria.toLowerCase()) ? Wrench : ShieldCheck;
   if (/oficina|mec[aâ]n|auto/.test(n)) return Wrench;
   if (/academia|fitness|personal/.test(n)) return Dumbbell;
   if (/est[eé]tica|spa/.test(n)) return Sparkle;
@@ -912,6 +914,7 @@ export function Rodape() {
           <div className="mt-3 space-y-0.5 text-sm text-s-soft">
             {s.razao_social && <p className="font-semibold text-s-text">{s.razao_social}</p>}
             {s.cnpj && <p>CNPJ {s.cnpj}</p>}
+            {s.email && <p><a className="underline" href={`mailto:${s.email}`}>{s.email}</a></p>}
             {s.endereco && <p>{s.endereco}</p>}
             {(s.cnpj || s.telefone_fixo) && s.whatsapp && !demoSite && <p>WhatsApp {foneBR(s.whatsapp)}</p>}
             {s.telefone_fixo && <p>Telefone {s.telefone_fixo}</p>}
@@ -927,7 +930,15 @@ export function Rodape() {
       <p className="mx-auto mt-8 max-w-6xl text-sm text-s-soft">{Array.isArray(s.formas_pagamento) && s.formas_pagamento.length > 0 && s.formas_pagamento.every((f) => /na loja/i.test(String(f))) ? "Pedidos pelo WhatsApp. Pagamento na loja." : "Pedidos e pagamentos combinados pelo WhatsApp."}</p>
       {bundle.textos.assinatura && <p className="mx-auto mt-2 max-w-6xl text-xs text-s-soft">{bundle.textos.assinatura}</p>}
       <div className="mx-auto mt-6 max-w-6xl space-y-1 border-t border-s-line pt-4 text-xs text-s-soft">
-        {linhaCopyright(s.nome) && <p>{linhaCopyright(s.nome)}</p>}
+        {pacote(s).id === "seguranca" && !demoSite && <nav aria-label="Links do rodapé" className="flex flex-wrap gap-x-4 gap-y-1 pb-2 text-sm">
+          <Link to="/s/$slug/servicos" params={{ slug: s.slug }} className="underline">Serviços</Link>
+          <Link to="/s/$slug/orcamento" params={{ slug: s.slug }} className="underline">Solicitar orçamento</Link>
+          <Link to="/s/$slug/rastrear" params={{ slug: s.slug }} className="underline">Rastrear pedido</Link>
+          <Link to="/s/$slug/admin" params={{ slug: s.slug }} className="underline">Área administrativa</Link>
+          <Link to="/s/$slug/privacidade" params={{ slug: s.slug }} className="underline">Política de Privacidade</Link>
+          <Link to="/s/$slug/termos" params={{ slug: s.slug }} className="underline">Termos de Uso</Link>
+        </nav>}
+        {linhaCopyright(s.nome, new Date(), s.ano_inicio) && <p>{linhaCopyright(s.nome, new Date(), s.ano_inicio)}</p>}
         {s.mostrar_assinatura !== false && <><p>Site criado por {AGENCIA.nome} · <a className="underline" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${AGENCIA.instagram}`}>@{AGENCIA.instagram}</a></p>
         <p><a className="font-semibold text-c1 underline" target="_blank" rel="noopener noreferrer" href={waLink(AGENCIA.whatsapp, `Olá! Vi o site ${s.nome} e quero um site assim para o meu negócio.`)}>Quer um site assim para o seu negócio? Fale com a gente</a></p></>}
       </div>

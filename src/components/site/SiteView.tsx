@@ -1,3 +1,5 @@
+import { pacote } from "@/lib/site/profissao";
+import { CarrosselBanners, ChamadasSeguranca } from "./Seguranca";
 import { aplicarPromocoes, hojeSP } from "@/lib/site/promocoes";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ShoppingBag, WifiOff } from "lucide-react";
@@ -123,6 +125,7 @@ function NovaVersao() {
 
 export function Vitrine() {
   const { demo, bundle } = useSite();
+  const seg = pacote(bundle.site).id === "seguranca";
   return (
     <>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-c1 focus:px-4 focus:py-2 focus:text-on-c1">Pular para o conteúdo</a>
@@ -132,8 +135,10 @@ export function Vitrine() {
         <Hero />
         <FaixaGrafite modo="nome" />
         <div className="mt-6"><Destaques /></div>
+        {seg && <CarrosselBanners />}
         <CarrosselPromocoes />
         <Catalogo />
+        {seg && <ChamadasSeguranca />}
         <FaixaGrafite modo="frase" frase={1} />
         <CardapioSemana />
         <ComoFunciona />

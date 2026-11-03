@@ -11,6 +11,9 @@ import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartph
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
 import { Pedidos } from "@/components/painel/Pedidos";
+import { Orcamentos } from "@/components/painel/Orcamentos";
+import { empresaDo } from "@/components/site/Seguranca";
+import { CONDICOES_PADRAO, GARANTIA_PADRAO } from "@/lib/site/orcamento";
 import { Promocoes } from "@/components/painel/Promocoes";
 import { gerarDemos } from "@/lib/site/demoProdutos";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
@@ -483,7 +486,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               <Bloco titulo="Dados">
                 <div className="grid gap-3 sm:grid-cols-2">
                   {campoSite("nome", "Nome")}{campoSite("nicho", "Nicho")}
-                  {campoSite("razao_social", "Razão social (rodapé)")}{campoSite("cnpj", "CNPJ (rodapé)", { placeholder: "00.000.000/0000-00" })}
+                  {campoSite("razao_social", "Razão social (rodapé)")}{campoSite("cnpj", "CNPJ (rodapé)", { placeholder: "00.000.000/0000-00" })}{campoSite("email", "E-mail (rodapé e orçamento)", { placeholder: "contato@empresa.com" })}<div><Label>Ano de início (rodapé ©)</Label><Input type="number" min={1900} max={2100} value={s.ano_inicio ?? ""} onChange={(e) => set({ ano_inicio: e.target.value ? Number(e.target.value) : null })} /></div>
                   {campoSite("telefone_fixo", "Telefone fixo (rodapé)", { placeholder: "(11) 0000-0000" })}
                   <div><Label>Tipo</Label><div className="mt-1 flex gap-2">{(["pedido", "agendamento"] as const).map((t) => <Button key={t} type="button" size="sm" variant={s.tipo === t ? "default" : "outline"} onClick={() => set({ tipo: t })}>{t === "pedido" ? "Pedido" : "Agendamento"}</Button>)}</div></div>
                 </div>
@@ -566,6 +569,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             </>))}
 
             {aba === "historico" && <Historico siteId={s.id} />}
+            {aba === "orcamentos" && <Orcamentos siteId={s.id} slug={s.slug} empresa={empresaDo(s)} validadePadrao={s.orcamento_validade || 7} condicoes={s.orcamento_condicoes ?? CONDICOES_PADRAO} garantia={s.orcamento_garantia ?? GARANTIA_PADRAO} onConfig={(c) => set(c)} />}
             {aba === "pedidos" && <Pedidos siteId={s.id} nomeSite={s.nome} termica={s.impressao_termica} auto={s.impressao_auto} codigos={s.impressao_codigos} />}
             {aba === "impressao" && (
               <Bloco titulo="Impressão térmica (não fiscal)">

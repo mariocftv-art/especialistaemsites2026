@@ -227,6 +227,90 @@ export type Database = {
         }
         Relationships: []
       }
+      orcamentos: {
+        Row: {
+          anterior_id: string | null
+          assinado_em: string | null
+          assinado_nome: string | null
+          assinatura: string | null
+          cliente_email: string
+          cliente_nome: string
+          cliente_telefone: string
+          codigo: string
+          condicoes: string
+          criado_em: string
+          garantia: string
+          id: string
+          itens: Json
+          mensagem: string
+          servico: string
+          site_id: string
+          status: string
+          total: number
+          validade_dias: number
+          versao: number
+        }
+        Insert: {
+          anterior_id?: string | null
+          assinado_em?: string | null
+          assinado_nome?: string | null
+          assinatura?: string | null
+          cliente_email?: string
+          cliente_nome: string
+          cliente_telefone?: string
+          codigo: string
+          condicoes?: string
+          criado_em?: string
+          garantia?: string
+          id?: string
+          itens?: Json
+          mensagem?: string
+          servico?: string
+          site_id: string
+          status?: string
+          total?: number
+          validade_dias?: number
+          versao?: number
+        }
+        Update: {
+          anterior_id?: string | null
+          assinado_em?: string | null
+          assinado_nome?: string | null
+          assinatura?: string | null
+          cliente_email?: string
+          cliente_nome?: string
+          cliente_telefone?: string
+          codigo?: string
+          condicoes?: string
+          criado_em?: string
+          garantia?: string
+          id?: string
+          itens?: Json
+          mensagem?: string
+          servico?: string
+          site_id?: string
+          status?: string
+          total?: number
+          validade_dias?: number
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orcamentos_anterior_id_fkey"
+            columns: ["anterior_id"]
+            isOneToOne: false
+            referencedRelation: "orcamentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orcamentos_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pedidos: {
         Row: {
           atendido: boolean
@@ -471,6 +555,7 @@ export type Database = {
       sites: {
         Row: {
           aceitar_encomendas: boolean
+          ano_inicio: number | null
           arte_grafite: Json | null
           arte_pintura: boolean
           atualizado_em: string
@@ -487,6 +572,7 @@ export type Database = {
           dono_nome: string | null
           dono_telefone: string | null
           eh_modelo: boolean
+          email: string | null
           endereco: string | null
           entrega: boolean
           estilo_capa: string | null
@@ -522,6 +608,9 @@ export type Database = {
           nome: string
           nota_google: number | null
           og_image_url: string | null
+          orcamento_condicoes: string | null
+          orcamento_garantia: string | null
+          orcamento_validade: number
           pacote_ia: Json | null
           prefixo_pedido: string | null
           pwa_colunas: number | null
@@ -543,6 +632,7 @@ export type Database = {
         }
         Insert: {
           aceitar_encomendas?: boolean
+          ano_inicio?: number | null
           arte_grafite?: Json | null
           arte_pintura?: boolean
           atualizado_em?: string
@@ -559,6 +649,7 @@ export type Database = {
           dono_nome?: string | null
           dono_telefone?: string | null
           eh_modelo?: boolean
+          email?: string | null
           endereco?: string | null
           entrega?: boolean
           estilo_capa?: string | null
@@ -594,6 +685,9 @@ export type Database = {
           nome: string
           nota_google?: number | null
           og_image_url?: string | null
+          orcamento_condicoes?: string | null
+          orcamento_garantia?: string | null
+          orcamento_validade?: number
           pacote_ia?: Json | null
           prefixo_pedido?: string | null
           pwa_colunas?: number | null
@@ -615,6 +709,7 @@ export type Database = {
         }
         Update: {
           aceitar_encomendas?: boolean
+          ano_inicio?: number | null
           arte_grafite?: Json | null
           arte_pintura?: boolean
           atualizado_em?: string
@@ -631,6 +726,7 @@ export type Database = {
           dono_nome?: string | null
           dono_telefone?: string | null
           eh_modelo?: boolean
+          email?: string | null
           endereco?: string | null
           entrega?: boolean
           estilo_capa?: string | null
@@ -666,6 +762,9 @@ export type Database = {
           nome?: string
           nota_google?: number | null
           og_image_url?: string | null
+          orcamento_condicoes?: string | null
+          orcamento_garantia?: string | null
+          orcamento_validade?: number
           pacote_ia?: Json | null
           prefixo_pedido?: string | null
           pwa_colunas?: number | null
@@ -725,6 +824,10 @@ export type Database = {
         Args: { _email: string; _site_id: string }
         Returns: string
       }
+      assinar_orcamento: {
+        Args: { _assinatura: string; _id: string; _nome: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -741,6 +844,16 @@ export type Database = {
       }
       meus_sites: { Args: never; Returns: string[] }
       pode_editar_site: { Args: { _site_id: string }; Returns: boolean }
+      rastrear_pedido: {
+        Args: { _codigo: string; _site_id: string }
+        Returns: {
+          atendido: boolean
+          atendido_em: string
+          codigo: string
+          criado_em: string
+          tipo: string
+        }[]
+      }
       remover_dono: {
         Args: { _site_id: string; _user_id: string }
         Returns: string
@@ -748,6 +861,37 @@ export type Database = {
       trocar_dono: {
         Args: { _email: string; _site_id: string }
         Returns: string
+      }
+      ver_orcamento: {
+        Args: { _id: string }
+        Returns: {
+          anterior_id: string | null
+          assinado_em: string | null
+          assinado_nome: string | null
+          assinatura: string | null
+          cliente_email: string
+          cliente_nome: string
+          cliente_telefone: string
+          codigo: string
+          condicoes: string
+          criado_em: string
+          garantia: string
+          id: string
+          itens: Json
+          mensagem: string
+          servico: string
+          site_id: string
+          status: string
+          total: number
+          validade_dias: number
+          versao: number
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "orcamentos"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
     }
     Enums: {

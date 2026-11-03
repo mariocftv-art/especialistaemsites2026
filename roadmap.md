@@ -89,3 +89,5 @@
 - [ ] Bloco 1b: profissão "segurança" (textos, aba Produtos sem talher), carrossel 5 banners, serviços R$130/câmera e cabos a partir de R$350, Rastrear MRE-XXXXXX, rodapé © 2011–2026
 - [ ] Bloco 2: orçamento com PDF e assinatura na tela, aba Orçamentos no admin
 - [ ] Bloco 3: modelo para vender + site de teste de outra empresa
+- [x] Bloco 1b/2 feitos (prompt-52): ícone de segurança, Instalações como serviços, carrossel, Rastrear MRE-, rodapé 2011–2026, orçamento PDF + assinatura, aba Orçamentos
+- [ ] Fotos "Trabalhos Realizados" (aguardando o dono enviar 6 fotos)

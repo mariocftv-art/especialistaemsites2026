@@ -4,7 +4,7 @@ import type { ProfissaoId } from "./profissao";
 export type AbaEspecifica =
   | "produtos" | "servicos" | "categorias" | "promocoes" | "colecoes" | "sabores"
   | "pedidos" | "agendamentos" | "impressao" | "galeria" | "antes_depois"
-  | "convenios" | "equipe" | "diferenciais" | "instagram" | "depoimentos";
+  | "convenios" | "equipe" | "diferenciais" | "instagram" | "depoimentos" | "orcamentos";
 
 /** Abas de loja de comida: nunca aparecem em site que não é de comida. */
 export const ABAS_COMIDA: AbaEspecifica[] = ["sabores", "colecoes", "promocoes", "impressao"];
@@ -33,6 +33,7 @@ const MAPA: Record<ProfissaoId, Item[]> = {
   encanador: [S(), AG("Visitas agendadas"), GAL("Serviços feitos"), DIF, DEP],
   servico: [S(), AG(), GAL(), DIF, DEP],
   criador_ia: [S(), AG("Pedidos de orçamento"), GAL("Portfólio"), INSTA, DEP],
+  seguranca: [["produtos", "Produtos e Importar CSV"], ["categorias", "Categorias"], S("Serviços de instalação"), ["orcamentos", "Orçamentos"], ["pedidos", "Pedidos e visitas"], GAL("Trabalhos realizados"), DIF, DEP],
   design: [S(), AG("Pedidos de orçamento"), GAL("Portfólio"), INSTA, DEP],
 };
 
