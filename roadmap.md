@@ -83,3 +83,9 @@
 - [x] "Editar site" / "Ver site" no painel; agência abre /s/slug/admin com editor completo; "Voltar para o Especialista"
 - [ ] prompt-11 1.1 foto grande na lista de produtos; 1.2 categorias espaçadas; 1.3 Manual do usuário; 1.4 prévia do YouTube; 1.6 explicação da impressão; 1.7 login por funcionário + histórico de entrada
 - [ ] prompt-11 parte 4: 4 modelos de capa (degradê, duas fotos, foto cheia com logo, carrossel) com posição e zoom
+
+## MR Segurança Máxima (prompt-50/51)
+- [x] Bloco 1: site em prévia /s/mr-seguranca-maxima, logo nova, 44 produtos da planilha, ícones de segurança
+- [ ] Bloco 1b: profissão "segurança" (textos, aba Produtos sem talher), carrossel 5 banners, serviços R$130/câmera e cabos a partir de R$350, Rastrear MRE-XXXXXX, rodapé © 2011–2026
+- [ ] Bloco 2: orçamento com PDF e assinatura na tela, aba Orçamentos no admin
+- [ ] Bloco 3: modelo para vender + site de teste de outra empresa
