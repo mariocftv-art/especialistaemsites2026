@@ -81,7 +81,7 @@ export function CarrosselBanners() {
   return (
     <section aria-roledescription="carrossel" aria-label="Destaques" className="mx-auto mt-6 max-w-6xl px-4">
       <div className="relative overflow-hidden rounded-3xl border border-s-line bg-s-card">
-        <div className="grid items-center gap-4 p-5 md:grid-cols-[1.2fr_1fr] md:p-10">
+        <div className="grid items-center gap-4 px-12 py-5 md:grid-cols-[1.2fr_1fr] md:px-16 md:py-10">
           <div>
             <p className="text-2xl font-black leading-tight  md:text-4xl">{b.titulo}</p>
             <p className="mt-3 text-s-soft md:text-lg">{b.texto}</p>
