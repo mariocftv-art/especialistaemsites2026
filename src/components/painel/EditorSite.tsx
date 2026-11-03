@@ -11,6 +11,9 @@ import { Eye, GripVertical, Loader2, Plus, Save, Trash2, Wand2, Monitor, Smartph
 import { Shell, HorariosEditor, Uploader, type Arquivo } from "@/components/painel/Comum";
 import { Donos, Historico, MinhaSenha, MolduraDono } from "@/components/painel/Donos";
 import { Pedidos } from "@/components/painel/Pedidos";
+import { Orcamentos } from "@/components/painel/Orcamentos";
+import { empresaDo } from "@/components/site/Seguranca";
+import { CONDICOES_PADRAO, GARANTIA_PADRAO } from "@/lib/site/orcamento";
 import { Promocoes } from "@/components/painel/Promocoes";
 import { gerarDemos } from "@/lib/site/demoProdutos";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
@@ -566,6 +569,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             </>))}
 
             {aba === "historico" && <Historico siteId={s.id} />}
+            {aba === "orcamentos" && <Orcamentos siteId={s.id} slug={s.slug} empresa={empresaDo(s)} validadePadrao={s.orcamento_validade || 7} condicoes={s.orcamento_condicoes ?? CONDICOES_PADRAO} garantia={s.orcamento_garantia ?? GARANTIA_PADRAO} onConfig={(c) => set(c)} />}
             {aba === "pedidos" && <Pedidos siteId={s.id} nomeSite={s.nome} termica={s.impressao_termica} auto={s.impressao_auto} codigos={s.impressao_codigos} />}
             {aba === "impressao" && (
               <Bloco titulo="Impressão térmica (não fiscal)">
