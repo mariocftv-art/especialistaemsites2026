@@ -14,12 +14,12 @@ export function BarraApp() {
   const temGaleria = bundle.fotos.some((f) => f.tipo === "galeria");
   const abas: { id: string; rotulo: string; I: typeof Home; href?: string }[] = app ? [
     { id: "topo", rotulo: "Início", I: Home },
-    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : pacote(s).comida || pacote(s).id === "mercado" ? UtensilsCrossed : ShoppingBag },
+    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : UtensilsCrossed },
     temGaleria ? { id: "galeria", rotulo: "Galeria", I: Images } : { id: "localizacao", rotulo: "Local", I: MapPin },
     { id: "whats", rotulo: "WhatsApp", I: MessageCircle, href: waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`) },
   ] : ([
     { id: "topo", rotulo: "Início", I: Home },
-    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : pacote(s).comida || pacote(s).id === "mercado" ? UtensilsCrossed : ShoppingBag },
+    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : UtensilsCrossed },
     { id: "localizacao", rotulo: "Local", I: MapPin },
     { id: "contato", rotulo: "Contato", I: MessageCircle },
   ] as { id: string; rotulo: string; I: typeof Home; href?: string }[]);
