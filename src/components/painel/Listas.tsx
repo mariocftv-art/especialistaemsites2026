@@ -92,7 +92,7 @@ function EnviarWhats({ s, link, agencia, desativado, foto }: { s: Site; link: st
   const blob = useRef<Blob | null>(null);
   const abrir = () => {
     setNumero(s.whatsapp || "");
-    setTexto(mensagemSite(s.nome, s.nicho ?? "", "", link, agencia));
+    setTexto(mensagemSite(s.nome, s.nicho ?? "", "", link, agencia, s.whatsapp ?? ""));
     setAberto(true);
     blob.current = null;
     if (foto) fetch(foto).then((r) => (r.ok ? r.blob() : null)).then((b) => { blob.current = b; }).catch(() => {});
