@@ -555,6 +555,7 @@ export type Database = {
       sites: {
         Row: {
           aceitar_encomendas: boolean
+          ano_inicio: number | null
           arte_grafite: Json | null
           arte_pintura: boolean
           atualizado_em: string
@@ -571,6 +572,7 @@ export type Database = {
           dono_nome: string | null
           dono_telefone: string | null
           eh_modelo: boolean
+          email: string | null
           endereco: string | null
           entrega: boolean
           estilo_capa: string | null
@@ -606,6 +608,9 @@ export type Database = {
           nome: string
           nota_google: number | null
           og_image_url: string | null
+          orcamento_condicoes: string | null
+          orcamento_garantia: string | null
+          orcamento_validade: number
           pacote_ia: Json | null
           prefixo_pedido: string | null
           pwa_colunas: number | null
@@ -627,6 +632,7 @@ export type Database = {
         }
         Insert: {
           aceitar_encomendas?: boolean
+          ano_inicio?: number | null
           arte_grafite?: Json | null
           arte_pintura?: boolean
           atualizado_em?: string
@@ -643,6 +649,7 @@ export type Database = {
           dono_nome?: string | null
           dono_telefone?: string | null
           eh_modelo?: boolean
+          email?: string | null
           endereco?: string | null
           entrega?: boolean
           estilo_capa?: string | null
@@ -678,6 +685,9 @@ export type Database = {
           nome: string
           nota_google?: number | null
           og_image_url?: string | null
+          orcamento_condicoes?: string | null
+          orcamento_garantia?: string | null
+          orcamento_validade?: number
           pacote_ia?: Json | null
           prefixo_pedido?: string | null
           pwa_colunas?: number | null
@@ -699,6 +709,7 @@ export type Database = {
         }
         Update: {
           aceitar_encomendas?: boolean
+          ano_inicio?: number | null
           arte_grafite?: Json | null
           arte_pintura?: boolean
           atualizado_em?: string
@@ -715,6 +726,7 @@ export type Database = {
           dono_nome?: string | null
           dono_telefone?: string | null
           eh_modelo?: boolean
+          email?: string | null
           endereco?: string | null
           entrega?: boolean
           estilo_capa?: string | null
@@ -750,6 +762,9 @@ export type Database = {
           nome?: string
           nota_google?: number | null
           og_image_url?: string | null
+          orcamento_condicoes?: string | null
+          orcamento_garantia?: string | null
+          orcamento_validade?: number
           pacote_ia?: Json | null
           prefixo_pedido?: string | null
           pwa_colunas?: number | null
