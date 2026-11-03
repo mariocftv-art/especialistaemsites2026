@@ -52,6 +52,8 @@ export function gerarCodigo(site: Pick<Site, "slug" | "nome" | "prefixo_pedido">
     localStorage.setItem(key, String(seq));
   } catch { /* ignore */ }
   const pref = site.prefixo_pedido || iniciais(site.nome);
+  // Prefixo terminado em "-" (ex.: "MRE-") = formato curto PREFIXO-XXXXXX, fácil de rastrear.
+  if (pref.endsWith("-")) return `${pref}${(Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 4)).toUpperCase()}`;
   return `${pref}${a.mes}${a.diaMes}${a.hora}${a.minuto}-${seq}`;
 }
 
