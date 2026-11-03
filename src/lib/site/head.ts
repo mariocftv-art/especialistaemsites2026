@@ -53,3 +53,10 @@ export function headDoSite(b: SiteBundle & { origem: string }, chaveTema: string
     scripts: [{ children: script }],
   };
 }
+
+/** Meta das páginas internas (serviços, orçamento, rastrear...). */
+export function metaInterna(slug: string, titulo: string, descricao: string) {
+  const nome = slug.replace(/-/g, " ");
+  const t = `${titulo} — ${nome}`;
+  return { meta: [{ title: t }, { name: "description", content: descricao }, { property: "og:title", content: t }, { property: "og:description", content: descricao }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] };
+}

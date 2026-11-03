@@ -29,7 +29,7 @@ function BotaoSuporte() {
   if (!s.whatsapp) return null;
   return (
     <a href={waLink(s.whatsapp, `Olá! Preciso de suporte da ${s.nome}.`)} target="_blank" rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-whats px-4 py-3 font-semibold text-on-whats shadow-lg">
+      className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full sbtn sbtn-wa shadow-lg">
       <WhatsIcon size={20} /> WhatsApp Suporte
     </a>
   );
@@ -83,9 +83,9 @@ export function CarrosselBanners() {
       <div className="relative overflow-hidden rounded-3xl border border-s-line bg-s-card">
         <div className="grid items-center gap-4 p-5 md:grid-cols-[1.2fr_1fr] md:p-10">
           <div>
-            <p className="text-2xl font-black leading-tight text-s-ink md:text-4xl">{b.titulo}</p>
+            <p className="text-2xl font-black leading-tight  md:text-4xl">{b.titulo}</p>
             <p className="mt-3 text-s-soft md:text-lg">{b.texto}</p>
-            <a href="#produtos" className="sbtn sbtn-primary mt-5 inline-flex">Ver produtos</a>
+            <a href="#produtos" className="sbtn sbtn-c mt-5 inline-flex">Ver produtos</a>
           </div>
           {b.foto && <img src={img(b.foto)} alt="" className="mx-auto h-48 w-full max-w-sm rounded-2xl bg-white object-contain md:h-64" />}
         </div>
@@ -116,7 +116,7 @@ export function ChamadasSeguranca() {
         <h2 className="mt-3 text-2xl font-bold">Não sabe quantas câmeras precisa?</h2>
         <p className="mt-2 text-s-soft">Agende uma visita técnica. Data e horário combinados com você pelo WhatsApp.</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <a className="sbtn sbtn-primary" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá! Quero agendar uma visita técnica da ${s.nome}.`)}>Agendar visita técnica</a>
+          <a className="sbtn sbtn-c" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", `Olá! Quero agendar uma visita técnica da ${s.nome}.`)}>Agendar visita técnica</a>
           <Link to="/s/$slug/orcamento" params={{ slug: s.slug }} className="sbtn sbtn-outline">Solicitar orçamento</Link>
         </div>
       </div>
@@ -217,7 +217,7 @@ export function FormOrcamento() {
         <p className="mt-1 text-s-soft">{salvo.dados.assinatura ? `Assinado por ${salvo.dados.assinado_nome} em ${dataHoraSP(salvo.dados.assinado_em!)}.` : "Orçamento sem assinatura."} O PDF foi baixado no seu aparelho.</p>
         <p className="s-preco mt-2 text-2xl font-black">{brl(totalGeral(salvo.dados.itens))}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <a className="sbtn sbtn-primary" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", mensagemOrcamento(empresaDo(s), salvo.dados, link))}><WhatsIcon size={18} /> Enviar para a {s.nome}</a>
+          <a className="sbtn sbtn-c" target="_blank" rel="noopener noreferrer" href={waLink(s.whatsapp ?? "", mensagemOrcamento(empresaDo(s), salvo.dados, link))}><WhatsIcon size={18} /> Enviar para a {s.nome}</a>
           {salvo.id !== "previa" && <Link to="/s/$slug/orcamento/$id" params={{ slug: s.slug, id: salvo.id }} className="sbtn sbtn-outline"><FileText size={18} /> Ver orçamento</Link>}
           <button type="button" className="sbtn sbtn-outline" onClick={() => { setSalvo(null); setQtd({}); setAssinatura(null); setNomeAss(""); }}>Novo orçamento</button>
         </div>
@@ -281,7 +281,7 @@ export function FormOrcamento() {
           <label className="mt-3 block text-sm font-semibold">Nome completo de quem assina<input className={campo} value={nomeAss} onChange={(e) => setNomeAss(e.target.value)} maxLength={120} /></label>
         </div>
         {erro && <p role="alert" className="text-sm font-semibold text-red-600">{erro}</p>}
-        <button type="submit" disabled={enviando} className="sbtn sbtn-primary w-full"><Download size={18} /> {enviando ? "Gerando…" : assinatura ? "Assinar e gerar PDF" : "Gerar PDF"}</button>
+        <button type="submit" disabled={enviando} className="sbtn sbtn-c w-full"><Download size={18} /> {enviando ? "Gerando…" : assinatura ? "Assinar e gerar PDF" : "Gerar PDF"}</button>
       </aside>
     </form>
   );
@@ -329,7 +329,7 @@ export function PaginaVerOrcamento({ id }: { id: string }) {
         <ul className="mt-3 divide-y divide-s-line text-sm">{o.itens.map((i, k) => <li key={k} className="flex justify-between gap-3 py-1.5"><span>{i.qtd}x {i.nome}{i.desconto ? ` (−${i.desconto}%)` : ""}</span><span className="font-semibold">{brl(totalItem(i))}</span></li>)}</ul>
         <p className="mt-3 flex justify-between border-t border-s-line pt-3 text-xl font-black"><span>Total</span><span className="s-preco">{brl(totalGeral(o.itens))}</span></p>
         <p className="mt-2 text-sm">{o.assinatura ? `✍️ Assinado por ${o.assinado_nome} em ${dataHoraSP(o.assinado_em!)}` : "Orçamento sem assinatura"}</p>
-        <button type="button" className="sbtn sbtn-primary mt-4" onClick={async () => (await gerarPdf(empresaDo(s), o)).save(nomeArquivoPdf(o))}><Download size={18} /> Baixar PDF</button>
+        <button type="button" className="sbtn sbtn-c mt-4" onClick={async () => (await gerarPdf(empresaDo(s), o)).save(nomeArquivoPdf(o))}><Download size={18} /> Baixar PDF</button>
       </div>
       {!o.assinatura && o.status === "pendente" && (
         <div className="scard mt-4 max-w-lg p-5">
@@ -337,7 +337,7 @@ export function PaginaVerOrcamento({ id }: { id: string }) {
           <div className="mt-2"><AssinaturaPad onChange={setAssinatura} /></div>
           <label className="mt-3 block text-sm font-semibold">Nome completo<input className="mt-1 w-full rounded-xl border border-s-line bg-s-card px-3 py-2.5" value={nome} onChange={(e) => setNome(e.target.value)} maxLength={120} /></label>
           {msg && <p role="alert" className="mt-2 text-sm font-semibold text-red-600">{msg}</p>}
-          <button type="button" className="sbtn sbtn-primary mt-3" onClick={() => void assinar()}>Assinar</button>
+          <button type="button" className="sbtn sbtn-c mt-3" onClick={() => void assinar()}>Assinar</button>
         </div>
       )}
     </PaginaInterna>
@@ -363,7 +363,7 @@ export function PaginaRastrear() {
           <input required className="mt-1 w-full rounded-xl border border-s-line bg-s-card px-3 py-2.5 uppercase" placeholder={pref ? `${pref}XXXXXX` : "Número do pedido"} value={cod} onChange={(e) => setCod(e.target.value.toUpperCase())} maxLength={40} />
         </label>
         <p className="mt-2 text-sm text-s-soft">O número é enviado por WhatsApp e aparece na confirmação do pedido.</p>
-        <button type="submit" className="sbtn sbtn-primary mt-4"><Search size={18} /> Rastrear</button>
+        <button type="submit" className="sbtn sbtn-c mt-4"><Search size={18} /> Rastrear</button>
         {r === null && <p role="status" className="mt-4 font-semibold">Pedido não encontrado. Confira o número.</p>}
         {r && <div role="status" className="mt-4 rounded-xl border border-s-line p-4"><p className="font-bold">Pedido {r.codigo}</p><p className="text-sm">Recebido em {dataHoraSP(r.criado_em)}</p><p className="mt-1 font-semibold">{r.atendido ? `Atendido${r.atendido_em ? ` em ${dataHoraSP(r.atendido_em)}` : ""}` : "Em andamento — combinamos a entrega e a instalação pelo WhatsApp."}</p></div>}
       </form>

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Negrito, semAsteriscos, useTravarFundo } from "./Negrito";
 import { AVISO_VALOR } from "@/lib/site/servico";
 import { pacote } from "@/lib/site/profissao";
