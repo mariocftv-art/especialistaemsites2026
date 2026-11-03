@@ -22,10 +22,24 @@ export const Route = createFileRoute("/s/$slug")({
       <div><h1 className="font-display text-4xl font-black">Site não encontrado</h1><p className="mt-2 text-muted-foreground">Confira o endereço e tente de novo.</p><Link to="/" className="mt-6 inline-block underline">Voltar</Link></div>
     </div>
   ),
-  errorComponent: ({ error }) => (
-    <div className="grid min-h-screen place-items-center p-6 text-center"><div><h1 className="text-2xl font-bold">Não foi possível abrir este site</h1><p className="mt-2 text-muted-foreground">{error instanceof Error ? error.message : "Erro inesperado."}</p></div></div>
-  ),
+  errorComponent: ErroSite,
 });
+
+/** A new publish renames the page files; an old open tab then fails to load them. Reload once to get the new ones. */
+function ErroSite({ error }: { error: unknown }) {
+  const versaoVelha = error instanceof Error && /dynamically imported module|Importing a module script failed|error loading dynamically/i.test(error.message);
+  useEffect(() => {
+    if (!versaoVelha) return;
+    const k = "recarregou-versao";
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, "1");
+    location.reload();
+  }, [versaoVelha]);
+  if (versaoVelha) return <div className="grid min-h-screen place-items-center p-6 text-center"><p className="text-muted-foreground">Carregando a versão nova do site…</p></div>;
+  return (
+    <div className="grid min-h-screen place-items-center p-6 text-center"><div><h1 className="text-2xl font-bold">Não foi possível abrir este site</h1><p className="mt-2 text-muted-foreground">{error instanceof Error ? error.message : "Erro inesperado."}</p></div></div>
+  );
+}
 
 function SiteLayout() {
   const { slug } = Route.useParams();
