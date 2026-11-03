@@ -88,6 +88,7 @@ function iconeNicho(nicho: string, categoria: string) {
   if (/caf[eé]|padaria/.test(n)) return Coffee;
   if (/doce|bolo|confeit/.test(n)) return Cake;
   if (/a[cç]a[ií]|sorvete/.test(n)) return IceCreamBowl;
+  if (/seguran[cç]a|cftv|alarme|cerca el/.test(n)) return /instala|servi|manuten|visita/.test(categoria.toLowerCase()) ? Wrench : ShieldCheck;
   if (/oficina|mec[aâ]n|auto/.test(n)) return Wrench;
   if (/academia|fitness|personal/.test(n)) return Dumbbell;
   if (/est[eé]tica|spa/.test(n)) return Sparkle;
