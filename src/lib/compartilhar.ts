@@ -24,8 +24,11 @@ export function mensagemDemoCompleta(titulo: string, subtitulo: string, link: st
 }
 
 /** Ready-site share: segment only (the hero welcome text never goes here); the photo travels via the Enviar button. */
-export function mensagemSite(nome: string, nicho: string, _descricao: string, link: string, _agencia = "") {
-  return [bloco(nome, nicho, "", link), FECHO].join("\n\n");
+export function mensagemSite(nome: string, nicho: string, _descricao: string, link: string, _agencia = "", whatsapp = "") {
+  const topo = [`🌐 *${nome}*`, nicho.trim() && `📝 ${nicho.trim()}`].filter(Boolean).join("\n");
+  const zap = whatsapp.replace(/\D/g, "");
+  const fecho = [zap.length >= 10 && `📱 WhatsApp: ${whatsapp.trim()}`, `🌎 Site: ${link}`].filter(Boolean).join("\n");
+  return [topo, `🔗 Ver o site da ${nome}:\n${link}`, fecho, FECHO].join("\n\n");
 }
 
 function nomeArquivo(nome: string, tipo: string) {
