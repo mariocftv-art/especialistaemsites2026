@@ -28,20 +28,20 @@ export function Orcamentos({ siteId, slug, empresa, validadePadrao, condicoes, g
   const link = (o: Row) => `${window.location.origin}/s/${slug}/orcamento/${o.id}`;
   const pdf = async (o: Row, acao: "baixar" | "ver" | "imprimir") => {
     const doc = await gerarPdf(empresa, o);
-    if (acao === "baixar") return doc.save(nomeArquivoPdf(o));
+    if (acao === "baixar") { doc.save(nomeArquivoPdf(o)); return; }
     const url = doc.output("bloburl") as unknown as string;
     const w = window.open(url, "_blank");
     if (acao === "imprimir" && w) w.addEventListener("load", () => w.print());
   };
   const status = async (o: Row, s: "aprovado" | "recusado") => {
     const { error } = await supabase.from("orcamentos").update({ status: s }).eq("id", o.id);
-    if (error) return toast.error("Não foi possível alterar");
+    if (error) { toast.error("Não foi possível alterar"); return; }
     toast.success(s === "aprovado" ? "Orçamento aprovado" : "Orçamento recusado"); void carregar();
   };
   const salvarVersao = async (o: Row) => {
     const novo = { site_id: siteId, codigo: o.codigo, cliente_nome: o.cliente_nome, cliente_telefone: o.cliente_telefone, cliente_email: o.cliente_email, servico: o.servico, mensagem: o.mensagem, itens: o.itens, total: totalGeral(o.itens), condicoes: o.condicoes, garantia: o.garantia, validade_dias: o.validade_dias, versao: o.versao + 1, anterior_id: o.id };
     const { error } = await supabase.from("orcamentos").insert(novo);
-    if (error) return toast.error("Não foi possível salvar a nova versão");
+    if (error) { toast.error("Não foi possível salvar a nova versão"); return; }
     await supabase.from("orcamentos").update({ status: "substituido" }).eq("id", o.id);
     toast.success(`Versão ${o.versao + 1} criada. A anterior continua no histórico.`); setEdit(null); void carregar();
   };

@@ -198,7 +198,7 @@ export function FormOrcamento() {
     if (assinatura && nomeAss.trim().length < 3) { setErro("Escreva seu nome completo embaixo da assinatura."); return; }
     setEnviando(true);
     const d = dados();
-    let id = crypto.randomUUID();
+    let id: string = crypto.randomUUID();
     if (!demo && !preview) {
       const { error } = await supabase.from("orcamentos").insert({ id, site_id: s.id, codigo: d.codigo, cliente_nome: d.cliente_nome, cliente_telefone: d.cliente_telefone, cliente_email: d.cliente_email, servico: d.servico, mensagem: d.mensagem, itens: d.itens, total: totalGeral(d.itens), condicoes: d.condicoes, garantia: d.garantia, validade_dias: d.validade_dias, assinatura: d.assinatura, assinado_nome: d.assinado_nome, assinado_em: d.assinado_em });
       if (error) { setEnviando(false); setErro("Não foi possível salvar o orçamento. Tente de novo."); return; }
