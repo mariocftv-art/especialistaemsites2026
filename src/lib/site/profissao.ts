@@ -1,6 +1,6 @@
 /** Pacote de textos por profissão. O modelo visual é só a "roupa": todo texto padrão
  * do site vem daqui, escolhido pelo nicho. Nunca contém preço, telefone, endereço ou nome. */
-export type ProfissaoId = "comida" | "confeitaria" | "mercado" | "pet" | "mecanica" | "pintura" | "beleza" | "servico" | "loja" | "eletricista" | "encanador" | "dentista" | "criador_ia" | "design";
+export type ProfissaoId = "comida" | "confeitaria" | "mercado" | "pet" | "mecanica" | "pintura" | "beleza" | "servico" | "loja" | "eletricista" | "encanador" | "dentista" | "criador_ia" | "design" | "seguranca";
 
 export interface Pacote {
   id: ProfissaoId;
@@ -63,6 +63,14 @@ const P: Record<ProfissaoId, Pacote> = {
     tituloFinal: "Seu carro em boas mãos", textoFinal: "Agende uma avaliação pelo WhatsApp.",
     botao: "Agendar avaliação", botaoFechado: "Agendar avaliação", destaque: "Orçamento sem compromisso", comida: false,
     historia: "Oficina de confiança, com serviço bem feito e explicado.",
+  },
+  seguranca: {
+    id: "seguranca", nome: "Segurança eletrônica", tipo: "pedido", menu: "Produtos", catalogo: "Produtos",
+    subCatalogo: "Câmeras, gravadores, cercas, alarmes e interfones. Escolha e peça pelo WhatsApp.",
+    passos: [["Escolha os equipamentos", "Toque no + das câmeras, kits e acessórios que quiser."], ["Confira o total", "Veja o resumo do pedido e da instalação."], ["Envie pelo WhatsApp", "Combinamos com você a data e o horário da entrega e da instalação."]],
+    tituloFinal: "Não sabe quantas câmeras precisa?", textoFinal: "Agende uma visita técnica pelo WhatsApp. Data e horário combinados com você.",
+    botao: "Fazer pedido", botaoFechado: "Fazer pedido", destaque: "Instalação profissional", comida: false,
+    historia: "Segurança eletrônica com instalação profissional, para sua casa e seu patrimônio.",
   },
   pintura: {
     id: "pintura", nome: "Pintura automotiva", tipo: "agendamento", menu: "Serviços", catalogo: "Serviços de pintura",
@@ -145,6 +153,7 @@ const REGRAS: [ProfissaoId, RegExp][] = [
   ["encanador", /encanad|hidr[aá]ulic|desentup|bombeiro hidr/],
   ["design", /design|identidade visual|\blogo/],
   ["pintura", /pintura auto|funilar|martelinho|polimento|auto ?paint|repintura|lanternagem/],
+  ["seguranca", /seguran[cç]a eletr|cftv|c[aâ]meras? de seguran|alarme|cerca el[eé]tr|monitoramento/],
   ["mecanica", /mec[aâ]n|oficina|auto ?center|borrachar|autope|el[eé]trica auto|retifica|cambio/],
   ["pet", /\bpet|veterin|banho e tosa|tosa|\bra[cç][aã]o|animal|cachorr|gato/],
   ["confeitaria", /confeit|doce|bolo|brigade|cake|sobremesa|chocolat/],
@@ -210,6 +219,7 @@ const MARCA: Record<ProfissaoId, { slogan: string; descricao: string }> = {
   encanador: { slogan: "Vazamento resolvido de vez", descricao: "Desentupimento, conserto de vazamentos e instalações hidráulicas com atendimento rápido. Agende uma visita." },
   dentista: { slogan: "Seu sorriso cuidado com atenção", descricao: "Consultas, limpeza, clareamento e ortodontia com atendimento humanizado e tecnologia. Agende sua consulta." },
   criador_ia: { slogan: "Inteligência artificial a favor do seu negócio", descricao: "Conteúdo, vídeos, imagens e automações criados com IA, sob medida para a sua marca." },
+  seguranca: { slogan: "Sua casa e seu patrimônio mais seguros", descricao: "Câmeras, gravadores, cercas elétricas, alarmes e interfones com instalação profissional. Entrega e instalação combinadas pelo WhatsApp." },
   design: { slogan: "Sua marca com cara própria", descricao: "Identidade visual, logo e peças para redes sociais que fazem a sua marca ser lembrada." },
 };
 

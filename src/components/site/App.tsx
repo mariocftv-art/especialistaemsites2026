@@ -1,6 +1,6 @@
 import { pacote } from "@/lib/site/profissao";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CalendarCheck, Download, Home, MapPin, MessageCircle, Share, ShoppingBag, SquarePlus, UtensilsCrossed, Wrench, X, Images } from "lucide-react";
+import { CalendarCheck, Download, Home, MapPin, MessageCircle, Share, ShoppingBag, SquarePlus, UtensilsCrossed, Wrench, ShieldCheck, X, Images } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Logo, useInstalar } from "./Topo";
 import { brl, waLink } from "@/lib/site/tipos";
@@ -14,12 +14,12 @@ export function BarraApp() {
   const temGaleria = bundle.fotos.some((f) => f.tipo === "galeria");
   const abas: { id: string; rotulo: string; I: typeof Home; href?: string }[] = app ? [
     { id: "topo", rotulo: "Início", I: Home },
-    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : UtensilsCrossed },
+    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : pacote(s).comida || pacote(s).id === "mercado" ? UtensilsCrossed : ShoppingBag },
     temGaleria ? { id: "galeria", rotulo: "Galeria", I: Images } : { id: "localizacao", rotulo: "Local", I: MapPin },
     { id: "whats", rotulo: "WhatsApp", I: MessageCircle, href: waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`) },
   ] : ([
     { id: "topo", rotulo: "Início", I: Home },
-    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : UtensilsCrossed },
+    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : pacote(s).comida || pacote(s).id === "mercado" ? UtensilsCrossed : ShoppingBag },
     { id: "localizacao", rotulo: "Local", I: MapPin },
     { id: "contato", rotulo: "Contato", I: MessageCircle },
   ] as { id: string; rotulo: string; I: typeof Home; href?: string }[]);

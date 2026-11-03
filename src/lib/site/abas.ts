@@ -33,6 +33,7 @@ const MAPA: Record<ProfissaoId, Item[]> = {
   encanador: [S(), AG("Visitas agendadas"), GAL("Serviços feitos"), DIF, DEP],
   servico: [S(), AG(), GAL(), DIF, DEP],
   criador_ia: [S(), AG("Pedidos de orçamento"), GAL("Portfólio"), INSTA, DEP],
+  seguranca: [["produtos", "Produtos e Importar CSV"], ["categorias", "Categorias"], S("Serviços de instalação"), ["pedidos", "Pedidos e visitas"], GAL("Trabalhos realizados"), DIF, DEP],
   design: [S(), AG("Pedidos de orçamento"), GAL("Portfólio"), INSTA, DEP],
 };
 
