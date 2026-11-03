@@ -486,7 +486,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
               <Bloco titulo="Dados">
                 <div className="grid gap-3 sm:grid-cols-2">
                   {campoSite("nome", "Nome")}{campoSite("nicho", "Nicho")}
-                  {campoSite("razao_social", "Razão social (rodapé)")}{campoSite("cnpj", "CNPJ (rodapé)", { placeholder: "00.000.000/0000-00" })}
+                  {campoSite("razao_social", "Razão social (rodapé)")}{campoSite("cnpj", "CNPJ (rodapé)", { placeholder: "00.000.000/0000-00" })}{campoSite("email", "E-mail (rodapé e orçamento)", { placeholder: "contato@empresa.com" })}<div><Label>Ano de início (rodapé ©)</Label><Input type="number" min={1900} max={2100} value={s.ano_inicio ?? ""} onChange={(e) => set({ ano_inicio: e.target.value ? Number(e.target.value) : null })} /></div>
                   {campoSite("telefone_fixo", "Telefone fixo (rodapé)", { placeholder: "(11) 0000-0000" })}
                   <div><Label>Tipo</Label><div className="mt-1 flex gap-2">{(["pedido", "agendamento"] as const).map((t) => <Button key={t} type="button" size="sm" variant={s.tipo === t ? "default" : "outline"} onClick={() => set({ tipo: t })}>{t === "pedido" ? "Pedido" : "Agendamento"}</Button>)}</div></div>
                 </div>
