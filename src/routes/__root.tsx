@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { SCRIPT_TEMA } from "@/lib/site/head";
+import { SCRIPT_VERSAO, ERRO_VERSAO, recuperarVersao } from "@/lib/versao";
 
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
@@ -40,9 +41,13 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const versaoVelha = error instanceof Error && ERRO_VERSAO.test(error.message);
+  useEffect(() => { if (versaoVelha) recuperarVersao(); }, [versaoVelha]);
   useEffect(() => {
+    if (versaoVelha) return;
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+  }, [error, versaoVelha]);
+  if (versaoVelha) return <div className="grid min-h-screen place-items-center p-6 text-center"><p className="text-muted-foreground">Abrindo a versão nova…</p></div>;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -94,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" },
     ],
-    scripts: [{ children: SCRIPT_TEMA }],
+    scripts: [{ children: SCRIPT_VERSAO }, { children: SCRIPT_TEMA }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

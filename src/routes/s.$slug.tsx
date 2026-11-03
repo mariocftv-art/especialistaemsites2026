@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ERRO_VERSAO, recuperarVersao } from "@/lib/versao";
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { siteQuery } from "@/lib/site/site.functions";
@@ -25,19 +26,14 @@ export const Route = createFileRoute("/s/$slug")({
   errorComponent: ErroSite,
 });
 
-/** A new publish renames the page files; an old open tab then fails to load them. Reload once to get the new ones. */
+/** A new publish renames the page files; an old copy then fails to load them. Clear the old copy and reload (limited retries). */
 function ErroSite({ error }: { error: unknown }) {
-  const versaoVelha = error instanceof Error && /dynamically imported module|Importing a module script failed|error loading dynamically/i.test(error.message);
-  useEffect(() => {
-    if (!versaoVelha) return;
-    const k = "recarregou-versao";
-    if (sessionStorage.getItem(k)) return;
-    sessionStorage.setItem(k, "1");
-    location.reload();
-  }, [versaoVelha]);
-  if (versaoVelha) return <div className="grid min-h-screen place-items-center p-6 text-center"><p className="text-muted-foreground">Carregando a versão nova do site…</p></div>;
+  const versaoVelha = error instanceof Error && ERRO_VERSAO.test(error.message);
+  const [esgotou, setEsgotou] = useState(false);
+  useEffect(() => { if (versaoVelha && !recuperarVersao()) setEsgotou(true); }, [versaoVelha]);
+  if (versaoVelha && !esgotou) return <div className="grid min-h-screen place-items-center p-6 text-center"><p className="text-muted-foreground">Abrindo a versão nova do site…</p></div>;
   return (
-    <div className="grid min-h-screen place-items-center p-6 text-center"><div><h1 className="text-2xl font-bold">Não foi possível abrir este site</h1><p className="mt-2 text-muted-foreground">{error instanceof Error ? error.message : "Erro inesperado."}</p></div></div>
+    <div className="grid min-h-screen place-items-center p-6 text-center"><div><h1 className="text-2xl font-bold">Não foi possível abrir este site</h1><p className="mt-2 text-muted-foreground">{versaoVelha ? "Confira sua internet e tente de novo." : error instanceof Error ? error.message : "Erro inesperado."}</p><button className="mt-6 rounded-lg border px-4 py-2 font-semibold" onClick={() => recuperarVersao(true)}>Tentar de novo</button></div></div>
   );
 }
 
