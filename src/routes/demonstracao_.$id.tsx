@@ -68,6 +68,7 @@ function Barra({ nome, wa, quero, children, refBarra }: { nome: string; wa: stri
           <div className="flex min-w-0 items-center gap-2">
             <Link to="/demonstracao" className="demo-btn-ouro inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-3 text-xs font-bold text-demo-on"><ArrowLeft size={14} />Voltar para Demonstração</Link>
             <VoltarPainel />
+            <ControlesMarca onTrocar={() => setJanela(true)} />
             <span className="flex min-w-0 items-center gap-2">
               {marca.ativa && marca.logo && <img src={marca.logo} alt="Sua logo" className="h-9 w-9 shrink-0 object-contain" />}
               <span className="hidden min-w-0 truncate text-sm font-semibold sm:inline">Testando: {marca.ativa && marca.nome ? marca.nome : nome}</span>
@@ -78,7 +79,6 @@ function Barra({ nome, wa, quero, children, refBarra }: { nome: string; wa: stri
             <a href={waLink(wa, quero)} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-2 rounded-full bg-demo-wa px-3 text-xs font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
           </div>
         </div>
-        <div className="mx-auto mt-1 max-w-6xl"><ControlesMarca onTrocar={() => setJanela(true)} /></div>
       </div>
       <JanelaMarca aberta={janela} onFechar={() => setJanela(false)} />
     </div>
