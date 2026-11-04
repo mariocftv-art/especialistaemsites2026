@@ -16,7 +16,6 @@ import { Route as DemonstracaoRouteImport } from './routes/demonstracao'
 import { Route as EncomendaRouteImport } from './routes/encomenda'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as TmpModelosRouteImport } from './routes/tmp-modelos'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as DemonstracaoIdRouteImport } from './routes/demonstracao_.$id'
 import { Route as PainelIndexRouteImport } from './routes/painel.index'
@@ -69,11 +68,6 @@ const LoginRoute = LoginRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TmpModelosRoute = TmpModelosRouteImport.update({
-  id: '/tmp-modelos',
-  path: '/tmp-modelos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -181,7 +175,6 @@ export interface FileRoutesByFullPath {
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/tmp-modelos': typeof TmpModelosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
   '/s/$slug': typeof SSlugRouteWithChildren
@@ -209,7 +202,6 @@ export interface FileRoutesByTo {
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/tmp-modelos': typeof TmpModelosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
   '/painel': typeof PainelIndexRoute
@@ -238,7 +230,6 @@ export interface FileRoutesById {
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/tmp-modelos': typeof TmpModelosRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/demonstracao_/$id': typeof DemonstracaoIdRoute
   '/s/$slug': typeof SSlugRouteWithChildren
@@ -268,7 +259,6 @@ export interface FileRouteTypes {
     | '/encomenda'
     | '/login'
     | '/reset-password'
-    | '/tmp-modelos'
     | '/admin'
     | '/demonstracao/$id'
     | '/s/$slug'
@@ -296,7 +286,6 @@ export interface FileRouteTypes {
     | '/encomenda'
     | '/login'
     | '/reset-password'
-    | '/tmp-modelos'
     | '/admin'
     | '/demonstracao/$id'
     | '/painel'
@@ -324,7 +313,6 @@ export interface FileRouteTypes {
     | '/encomenda'
     | '/login'
     | '/reset-password'
-    | '/tmp-modelos'
     | '/_authenticated/admin'
     | '/demonstracao_/$id'
     | '/s/$slug'
@@ -354,7 +342,6 @@ export interface RootRouteChildren {
   EncomendaRoute: typeof EncomendaRoute
   LoginRoute: typeof LoginRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  TmpModelosRoute: typeof TmpModelosRoute
   DemonstracaoIdRoute: typeof DemonstracaoIdRoute
   SSlugRoute: typeof SSlugRouteWithChildren
   PainelIndexRoute: typeof PainelIndexRoute
@@ -414,13 +401,6 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tmp-modelos': {
-      id: '/tmp-modelos'
-      path: '/tmp-modelos'
-      fullPath: '/tmp-modelos'
-      preLoaderRoute: typeof TmpModelosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -606,7 +586,6 @@ const rootRouteChildren: RootRouteChildren = {
   EncomendaRoute: EncomendaRoute,
   LoginRoute: LoginRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  TmpModelosRoute: TmpModelosRoute,
   DemonstracaoIdRoute: DemonstracaoIdRoute,
   SSlugRoute: SSlugRouteWithChildren,
   PainelIndexRoute: PainelIndexRoute,
