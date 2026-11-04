@@ -119,3 +119,12 @@ export function emojiTitulo(nicho: string, tipo: string) {
   if (/pizza/.test(n)) return "🍕";
   return "🍽️";
 }
+
+/** Estilo de capa que cada modelo aplica ao ser escolhido (estrutura própria, não só cor). */
+export const CAPAS_MODELO = ["degrade", "cheia", "cartao", "imersiva", "arredondado", "dourada", null] as const;
+export type CapaModelo = (typeof CAPAS_MODELO)[number];
+export function capaDoModelo(id: string): CapaModelo {
+  const i = MODELOS.findIndex((m) => m.id === id);
+  return CAPAS_MODELO[(i < 0 ? 0 : i) % CAPAS_MODELO.length];
+}
+export const NOME_CAPA: Record<string, string> = { degrade: "Degradê", cheia: "Foto cheia", cartao: "Cartão foto", imersiva: "Foto grande em degradê", arredondado: "Arredondado", dourada: "Moldura dourada", modelo: "Capa do modelo" };
