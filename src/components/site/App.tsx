@@ -9,6 +9,7 @@ import { brl, waLink } from "@/lib/site/tipos";
 export function BarraApp() {
   const { bundle, calc, abrirCheckout, preview, rotuloPedido } = useSite();
   const s = bundle.site;
+  const semBarra = pacote(s).id === "seguranca";
   const ag = s.tipo === "agendamento";
   const app = s.pwa_colunas === 2 || s.pwa_colunas === 3;
   const temGaleria = bundle.fotos.some((f) => f.tipo === "galeria");
@@ -56,6 +57,8 @@ export function BarraApp() {
   const cta = calc.itens > 0
     ? `Ver ${ag ? "agendamento" : "pedido"} · ${calc.itens} ${calc.itens === 1 ? "item" : "itens"}${calc.total > 0 ? ` · ${brl(calc.total)}` : ""}`
     : ag && bundle.site.status === "fechado" ? "Agendar horário" : rotuloPedido;
+  // Site de segurança: sem barra de baixo (pedido do dono); navegação fica no topo e nos botões.
+  if (semBarra) return null;
   return (<>
     <div aria-hidden className="h-[calc(150px+env(safe-area-inset-bottom))] md:hidden" />
     <div data-oculto={oculta && calc.itens === 0} className={`rodape-app ${pos} inset-x-0 bottom-0 z-50 md:hidden`}>

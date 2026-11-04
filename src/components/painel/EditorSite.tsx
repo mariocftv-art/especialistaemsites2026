@@ -249,7 +249,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {MODELOS.map((x) => (
                     <button key={x.id} type="button" aria-pressed={s.modelo_visual === x.id} onMouseDown={(e) => e.preventDefault()} onClick={() => set({ modelo_visual: x.id, fonte_titulo: null, fonte_texto: null, cor_principal: x.c1, cor_destaque: x.c3, cor_fundo_escuro: x.c2 })} className={`overflow-hidden rounded-lg border-2 text-xs font-semibold ${s.modelo_visual === x.id ? "border-accent" : ""}`}>
-                      <div className="flex h-6"><span className="flex-1" style={{ background: x.c1 }} /><span className="flex-1" style={{ background: x.c3 }} /><span className="flex-1" style={{ background: x.c2 }} /></div>
+                      <MiniSite c1={x.c1} c2={x.c2} c3={x.c3} />
                       <p className="p-1.5">{x.nome}</p>
                     </button>
                   ))}
@@ -646,5 +646,33 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
       )}
 
     </Moldura>
+  );
+}
+
+/** Miniatura de site (topo, capa, categorias, produtos e botão) para escolher o modelo visual. */
+function MiniSite({ c1, c2, c3 }: { c1: string; c2: string; c3: string }) {
+  const claro = `color-mix(in srgb, ${c2} 12%, white)`;
+  return (
+    <div aria-hidden className="pointer-events-none flex aspect-[4/5] flex-col gap-1 p-1.5" style={{ background: claro }}>
+      <div className="flex h-3 items-center justify-between rounded-sm px-1" style={{ background: c2 }}>
+        <span className="h-1.5 w-1.5 rounded-full" style={{ background: c3 }} /><span className="h-1 w-6 rounded-full opacity-70" style={{ background: claro }} />
+      </div>
+      <div className="flex h-10 flex-col justify-center gap-0.5 rounded-sm px-1.5" style={{ background: `linear-gradient(90deg, ${c2}, ${c1})` }}>
+        <span className="h-1.5 w-10 rounded-full" style={{ background: claro }} />
+        <span className="h-1 w-7 rounded-full opacity-60" style={{ background: claro }} />
+        <span className="mt-0.5 h-2 w-8 rounded-sm" style={{ background: c3 }} />
+      </div>
+      <div className="flex justify-between px-0.5">{[0, 1, 2, 3].map((i) => <span key={i} className="h-3 w-3 rounded-full" style={{ background: i % 2 ? c1 : c3 }} />)}</div>
+      <div className="grid flex-1 grid-cols-2 gap-1">
+        {[0, 1].map((i) => (
+          <div key={i} className="flex flex-col gap-0.5 rounded-sm bg-background p-0.5 shadow-sm">
+            <span className="flex-1 rounded-sm" style={{ background: `color-mix(in srgb, ${c1} 25%, white)` }} />
+            <span className="h-1 w-3/4 rounded-full bg-foreground/30" />
+            <span className="flex items-center justify-between"><span className="h-1 w-4 rounded-full" style={{ background: c3 }} /><span className="h-2 w-2 rounded-sm" style={{ background: c1 }} /></span>
+          </div>
+        ))}
+      </div>
+      <span className="h-2.5 rounded-sm" style={{ background: c3 }} />
+    </div>
   );
 }
