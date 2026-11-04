@@ -14,13 +14,18 @@ export function mensagemQuero(nome: string, nicho: string, link: string, descric
   return [`Olá! Vi a demonstração da Link MR Store e quero um site como o ${nome}. Pode me passar os valores e planos?`, bloco(nome, nicho, descricao, link), FOTO, FECHO].join("\n\n");
 }
 
-export function mensagemDemoCompleta(titulo: string, subtitulo: string, link: string, itens: ItemDemo[]) {
-  const lista = itens.map((i) => `🌐 *${i.nome}*${i.nicho ? `\n📝 ${i.nicho}` : ""}`).join("\n\n");
+/** Approved demo share text (owner's exact wording). Only the link varies; site data never goes here. */
+export function mensagemDemoCompleta(link: string) {
   return [
-    [`🌐 *${titulo.trim()}*`, subtitulo.trim() && `📝 ${subtitulo.trim()}`, `📄 Página da demonstração:\n${link}`].filter(Boolean).join("\n"),
-    lista,
-    FOTO, FECHO,
-  ].filter(Boolean).join("\n\n");
+    "🌐 Link MR Store — Especialista em Sites",
+    "✨ Quer ver o seu negócio com cara de aplicativo, pronto para vender pelo WhatsApp?",
+    "👀 Imagina o seu cliente escolhendo, pedindo e pagando, sem sair do celular — e você recebendo tudo no seu Zap, na hora.",
+    "🔥 Faça o teste agora, de graça, e veja com os seus próprios olhos:\nEscolha um site, faça uma compra de teste, ela vai mandar pelo seu Zap, você vê como funciona.\nE o melhor: você pode testar com a sua logo e o nome da sua empresa, para ver qual modelo combina mais com você.",
+    "📄 Demonstração completa, com sites prontos para o seu ramo, para você escolher, testar e se surpreender.",
+    `🔗 Ver a Demonstração da Link MR Store:\n${link}`,
+    "💬 Gostou? Chama no WhatsApp e a gente cria o seu, do seu jeito.",
+    "— Link MR Store · Especialista em Sites",
+  ].join("\n\n");
 }
 
 /** Ready-site share: segment only (the hero welcome text never goes here); the photo travels via the Enviar button. */
