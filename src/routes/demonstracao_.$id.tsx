@@ -62,11 +62,11 @@ function Barra({ nome, wa, quero, children, refBarra }: { nome: string; wa: stri
   const [janela, setJanela] = useState(false);
   return (
     <div ref={refBarra} data-barra-demo role="region" aria-label="Barra da demonstração" className="sticky top-0 z-[120] border-b border-demo-gold/30 bg-demo-bg text-demo-ink shadow-lg">
-      <p role="status" className="bg-demo-gold px-2 py-0.5 text-center text-[10px] font-bold leading-tight text-demo-on md:text-xs">{FAIXA_DEMO}</p>
+      <p role="status" className="bg-demo-gold px-2 py-0.5 text-center text-[10px] font-bold leading-tight text-demo-on md:text-[12px]">{FAIXA_DEMO}</p>
       <div className="px-2 py-1">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <Link to="/demonstracao" className="demo-btn-ouro inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-3 text-xs font-bold text-demo-on"><ArrowLeft size={14} />Voltar para Demonstração</Link>
+            <Link to="/demonstracao" className="demo-btn-ouro inline-flex h-[30px] shrink-0 items-center gap-1 rounded-full px-2.5 text-[11px] font-bold text-demo-on"><ArrowLeft size={14} />Voltar para Demonstração</Link>
             <VoltarPainel />
             <ControlesMarca compacto onTrocar={() => setJanela(true)} />
             <span className="flex min-w-0 items-center gap-2">
