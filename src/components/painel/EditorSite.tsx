@@ -245,11 +245,11 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
             {aba === "aparencia" && (<>
               <Bloco titulo="1. Modelo visual">
-                <p className="text-sm text-muted-foreground">Cada cartão mostra o seu site de verdade naquele modelo. Clique para ver na prévia ao lado; suas cores continuam as mesmas. Só vale ao apertar Salvar.</p>
+                <p className="text-sm text-muted-foreground">Cada cartão mostra o desenho do modelo. Clique para ver o seu site de verdade na prévia ao lado; suas cores continuam as mesmas. Só vale ao apertar Salvar.</p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {MODELOS.map((x) => { const capa = capaDoModelo(x.id); const ativo = s.modelo_visual === x.id; return (
                     <button key={x.id} type="button" aria-pressed={ativo} onMouseDown={(e) => e.preventDefault()} onClick={() => set({ modelo_visual: x.id, estilo_capa: capa, fonte_titulo: null, fonte_texto: null })} className={`overflow-hidden rounded-lg border-2 text-left text-xs font-semibold ${ativo ? "border-accent" : ""}`}>
-                      <MiniReal bundle={{ ...b, site: { ...s, modelo_visual: x.id, estilo_capa: capa, fonte_titulo: null, fonte_texto: null }, produtos: b.produtos.filter((p) => p.ativo).slice(0, 8) }} trio={trio} />
+                      <MiniEstrutura capa={capa ?? "modelo"} c1={x.c1} c2={x.c2} c3={x.c3} />
                       <p className="px-1.5 pt-1.5">{x.nome}</p>
                       <p className="px-1.5 pb-1.5 font-normal text-muted-foreground">{NOME_CAPA[capa ?? "modelo"]}</p>
                     </button>); })}
@@ -649,18 +649,30 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
   );
 }
 
-/** Miniatura real: o site de verdade num modelo, montado só quando o cartão aparece na tela. */
-function MiniReal({ bundle, trio }: { bundle: SiteBundle; trio?: Trio }) {
-  const [ref, setRef] = useState<HTMLDivElement | null>(null);
-  const [ver, setVer] = useState(false);
-  useEffect(() => {
-    if (!ref || ver) return;
-    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) setVer(true); }, { rootMargin: "200px" });
-    io.observe(ref); return () => io.disconnect();
-  }, [ref, ver]);
+/** Miniatura leve: desenho só com blocos de cor mostrando a estrutura de cada formato de capa. */
+function MiniEstrutura({ capa, c1, c2, c3 }: { capa: string; c1: string; c2: string; c3: string }) {
+  const claro = `color-mix(in srgb, ${c2} 10%, white)`;
+  const foto = `linear-gradient(135deg, color-mix(in srgb, ${c1} 55%, white), color-mix(in srgb, ${c3} 45%, white))`;
+  const texto = (cor: string) => (<div className="flex flex-col gap-0.5"><span className="h-1.5 w-2/3 rounded-full" style={{ background: cor }} /><span className="h-1 w-1/2 rounded-full opacity-60" style={{ background: cor }} /><span className="mt-0.5 h-2 w-1/3 rounded-sm" style={{ background: c3 }} /></div>);
+  const logo = <span className="h-3 w-3 shrink-0 rounded-full border border-white/70" style={{ background: c3 }} />;
+  let capaEl: React.ReactNode;
+  if (capa === "degrade" || capa === "imersiva") capaEl = (
+    <div className="relative h-16 overflow-hidden rounded-sm" style={{ background: c2 }}>
+      <div className={`absolute inset-y-0 right-0 ${capa === "imersiva" ? "w-3/4" : "w-1/2"}`} style={{ background: foto }} />
+      <div className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${c2} 35%, transparent ${capa === "imersiva" ? "75%" : "60%"})` }} />
+      <div className="relative flex h-full w-1/2 flex-col justify-center gap-1 px-1.5">{logo}{texto(claro)}</div>
+    </div>);
+  else if (capa === "cheia") capaEl = (<div className="flex flex-col gap-1"><div className="h-11 rounded-sm" style={{ background: foto }} /><div className="px-1">{texto(c2)}</div></div>);
+  else if (capa === "cartao") capaEl = (<div className="flex h-16 items-center justify-center rounded-sm" style={{ background: c2 }}><div className="flex w-3/4 flex-col gap-1 rounded-md bg-white p-1 shadow"><div className="h-6 rounded-sm" style={{ background: foto }} />{texto(c2)}</div></div>);
+  else if (capa === "arredondado") capaEl = (<div className="flex h-16 items-center gap-1.5 px-1"><div className="flex-1">{texto(c2)}</div><div className="h-12 w-1/2 rounded-xl shadow-md" style={{ background: foto }} /></div>);
+  else if (capa === "dourada") capaEl = (<div className="flex h-16 items-center gap-1.5 px-1"><div className="flex-1">{texto(c2)}</div><div className="h-12 w-1/2 rounded-sm p-0.5" style={{ background: "linear-gradient(135deg,#b8862b,#f3d27a,#b8862b)" }}><div className="h-full w-full rounded-sm" style={{ background: foto }} /></div></div>);
+  else capaEl = (<div className="flex h-16 items-center gap-1.5 rounded-sm px-1.5" style={{ background: `linear-gradient(90deg, ${c2}, ${c1})` }}><div className="flex-1">{texto(claro)}</div><div className="h-10 w-2/5 rounded-sm" style={{ background: foto }} /></div>);
   return (
-    <div ref={setRef} aria-hidden className="pointer-events-none aspect-[4/5] w-full bg-muted">
-      {ver && <PreviaFrame largura={1280}><SiteView bundle={bundle} preview trio={trio} /></PreviaFrame>}
+    <div aria-hidden className="pointer-events-none flex aspect-[4/5] flex-col gap-1 p-1.5" style={{ background: claro }}>
+      <div className="flex h-3 items-center justify-between rounded-sm px-1" style={{ background: c2 }}>{logo}<span className="h-1 w-8 rounded-full opacity-70" style={{ background: claro }} /></div>
+      {capaEl}
+      <div className="flex justify-between px-0.5">{[0, 1, 2, 3].map((i) => <span key={i} className="h-3 w-3 rounded-full" style={{ background: i % 2 ? c1 : c3 }} />)}</div>
+      <div className="grid flex-1 grid-cols-2 gap-1">{[0, 1].map((i) => (<div key={i} className="flex flex-col gap-0.5 rounded-sm bg-white p-0.5 shadow-sm"><span className="flex-1 rounded-sm" style={{ background: `color-mix(in srgb, ${c1} 25%, white)` }} /><span className="h-1 w-3/4 rounded-full" style={{ background: c2, opacity: .3 }} /><span className="h-2 w-2 self-end rounded-sm" style={{ background: c1 }} /></div>))}</div>
     </div>
   );
 }
