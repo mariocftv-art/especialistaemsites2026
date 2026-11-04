@@ -19,7 +19,7 @@ interface Ctx {
   checkoutAberto: boolean;
   abrirCheckout: (v: boolean) => void;
   preview: boolean;
-  /** Sales demo: browse only, ordering disabled. */
+  /** Sales demo: test purchase only — goes to the visitor's own WhatsApp, never saved. */
   demo: boolean;
   alvo: ReturnType<typeof alvoPedido>;
   rotuloPedido: string;
@@ -68,8 +68,8 @@ export function SiteProvider({ bundle: bundleBruto, children, preview = false, t
   }, [key, produtos, site, preview, demo, alvo.dia]);
 
   const persist = useCallback((c: Carrinho) => {
-    if (!preview) try { localStorage.setItem(key, JSON.stringify(c)); } catch { /* ignore */ }
-  }, [key, preview]);
+    if (!preview && !demo) try { localStorage.setItem(key, JSON.stringify(c)); } catch { /* ignore */ }
+  }, [key, preview, demo]);
 
   const limites = useMemo(() => new Map(produtos.map((p) => [p.id, maxQtd(p)])), [produtos]);
   const setQtd = useCallback((id: string, qtd: number) => {
@@ -101,9 +101,9 @@ export function SiteProvider({ bundle: bundleBruto, children, preview = false, t
   const abrir = useCallback((v: boolean) => { if (v && calc.itens === 0 && !agenda) verProdutos(); else abrirCheckout(v); }, [calc.itens, verProdutos, agenda]);
 
   const value: Ctx = {
-    bundle, carrinho, setQtd: demo ? () => {} : setQtd, limpar, calc,
+    bundle, carrinho, setQtd, limpar, calc,
     trio: trioOverride ?? trioVisitante ?? trioOriginal, setTrio, trioOriginal,
-    checkoutAberto: demo ? false : checkoutAberto, abrirCheckout: demo ? () => {} : abrir, verProdutos: demo ? () => {} : verProdutos, avisoProdutos, preview, demo, alvo,
+    checkoutAberto, abrirCheckout: abrir, verProdutos, avisoProdutos, preview, demo, alvo,
     rotuloPedido: bundle.textos?.botao_pedido?.trim() ? bundle.textos.botao_pedido.trim() : site.tipo === "agendamento" && site.status === "fechado" ? "Agendar" : alvo.encomenda && !(site.tipo === "agendamento") ? pacote(site).botaoFechado : pacote(site).botao,
   };
   return <SiteCtx.Provider value={value}>{children}</SiteCtx.Provider>;

@@ -152,7 +152,7 @@ export function Vitrine() {
         <FaixaGrafite modo="nome" />
       </main>
       <Rodape />
-      {demo ? <BarraApp /> : <><Flutuantes /><Checkout /><NovaVersao /><BannerInstalar /></>}
+      {demo ? <><BarraApp /><Checkout /></> : <><Flutuantes /><Checkout /><NovaVersao /><BannerInstalar /></>}
     </>
   );
 }

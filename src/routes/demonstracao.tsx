@@ -13,6 +13,17 @@ import { VoltarPainel } from "@/components/VoltarPainel";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { waLink } from "@/lib/site/tipos";
 import { WhatsIcon } from "@/components/site/ui";
+import { ControlesMarca, JanelaMarca } from "@/components/demo/MarcaDemo";
+import { lerMarca } from "@/lib/demoMarca";
+import { FAIXA_DEMO } from "@/lib/site/demoCompra";
+
+const PASSOS_TESTE = [
+  "Escolha um site, na lista de demonstração.",
+  "Escolha os produtos, e coloque no pedido, como se fosse comprar de verdade.",
+  "Finalize a compra, colocando o seu nome e o seu WhatsApp.",
+  "A compra de teste vai mandar pelo seu Zap, para você mesmo, com o resumo do pedido, para você ver como funciona, e como você vai receber no WhatsApp.",
+  "Se quiser, imprima o papel da compra, na hora, na demonstração.",
+];
 
 const TITULO = "Demonstração — sites prontos da Link MR Store";
 const DESC = "Veja sites prontos funcionando de verdade e peça o seu pelo WhatsApp.";
@@ -48,7 +59,8 @@ function Demonstracao() {
   const { data } = useSuspenseQuery(demoQuery());
   const [origem, setOrigem] = useState("");
   const [aberto, setAberto] = useState(false);
-  useEffect(() => setOrigem(location.origin), []);
+  const [janela, setJanela] = useState(false);
+  useEffect(() => { setOrigem(location.origin); if (!lerMarca().perguntado) setJanela(true); }, []);
   if (!data || !data.ativa) {
     return <main className="grid min-h-screen place-items-center bg-demo-bg p-6 text-center text-demo-ink"><div><h1 className="font-display text-3xl font-black">Demonstração indisponível</h1><p className="mt-2 text-demo-soft">Volte em breve.</p></div></main>;
   }
@@ -60,6 +72,8 @@ function Demonstracao() {
 
   return (
     <main className="min-h-screen overflow-x-clip bg-demo-bg text-demo-ink">
+      <p role="status" className="sticky top-0 z-[120] bg-demo-gold px-3 py-1.5 text-center text-xs font-extrabold text-demo-on md:text-sm">{FAIXA_DEMO}</p>
+      <JanelaMarca aberta={janela} onFechar={() => setJanela(false)} />
       <header className="relative px-5 pb-14 pt-10 md:pb-20 md:pt-16" style={{ backgroundImage: "var(--demo-glow)" }}>
         <div className="absolute left-4 top-4 md:left-6 md:top-6"><VoltarPainel /></div>
         <div className="absolute right-4 top-4 md:right-6 md:top-6"><BotaoTema destaque className="border border-demo-gold/50 bg-demo-surface text-demo-gold shadow-lg hover:border-demo-gold" /></div>
@@ -75,6 +89,16 @@ function Demonstracao() {
           </div>
         </div>
       </header>
+
+      <section className="mx-auto max-w-4xl px-5 pb-12">
+        <div className="demo-card rounded-3xl p-6 md:p-10">
+          <h2 className="text-center font-display text-3xl font-black leading-tight md:text-5xl">Escolha um site, faça uma compra de teste, ela vai mandar pelo seu Zap, você vê como funciona.</h2>
+          <ol className="mt-6 space-y-3">
+            {PASSOS_TESTE.map((t, i) => <li key={i} className="flex gap-3 text-lg"><span className="demo-btn-ouro grid h-9 w-9 shrink-0 place-items-center rounded-full font-black text-demo-on">{i + 1}</span><span className="pt-1">{t}</span></li>)}
+          </ol>
+          <div className="mt-6 flex justify-center"><ControlesMarca onTrocar={() => setJanela(true)} /></div>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-16">
         {lista.length === 0

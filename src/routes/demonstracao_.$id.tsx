@@ -1,4 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { trioDaLogo, useMarcaDemo } from "@/lib/demoMarca";
+import { FAIXA_DEMO } from "@/lib/site/demoCompra";
+import { ControlesMarca, JanelaMarca } from "@/components/demo/MarcaDemo";
+import type { SiteBundle } from "@/lib/site/tipos";
 import { BotaoTema } from "@/components/BotaoTema";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -37,16 +41,24 @@ function VerDemo() {
     const ro = new ResizeObserver(ajustar); ro.observe(el);
     return () => { ro.disconnect(); d.style.removeProperty("--admin-h"); };
   }, [quadro]);
-  if (quadro) return <SiteView bundle={data} demo />;
+  const [marca] = useMarcaDemo();
+  const [janela, setJanela] = useState(false);
+  // Visitor brand applies only to this session's demo view; the real site is never touched.
+  const bundle = useMemo<SiteBundle>(() => marca.ativa ? { ...data, site: { ...data.site, nome: marca.nome || data.site.nome, logo_url: marca.logo || data.site.logo_url } } : data, [data, marca]);
+  const trio = marca.ativa && marca.usarCores ? trioDaLogo(marca.cores ?? []) ?? undefined : undefined;
+  const faixaTxt = <p className="bg-demo-gold px-3 py-1.5 text-center text-xs font-extrabold text-demo-on md:text-sm">{FAIXA_DEMO}</p>;
+  if (quadro) return <><div className="sticky top-0 z-[120]">{faixaTxt}</div><SiteView key={trio?.c1 ?? "orig"} bundle={bundle} trio={trio} demo /></>;
   const btn = (m: typeof modo) => `inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${modo === m ? "bg-demo-gold text-demo-on" : "text-demo-soft"}`;
   return (
     <div className="min-h-screen overflow-x-clip bg-demo-bg">
-      <div ref={faixa} role="status" className="sticky top-0 z-[120] border-b border-demo-gold/30 bg-demo-bg/95 px-3 py-2 text-demo-ink backdrop-blur">
+      <div ref={faixa} role="status" className="sticky top-0 z-[120] border-b border-demo-gold/30 bg-demo-bg/95 text-demo-ink backdrop-blur">
+        {faixaTxt}
+        <div className="px-3 py-2">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Link to="/demonstracao" aria-label="Voltar aos modelos" className="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-demo-surface"><ChevronLeft size={20} /></Link>
             <VoltarPainel />
-            <p className="hidden text-sm font-semibold leading-tight md:block">Você está vendo uma demonstração — este site é só para escolher o modelo</p>
+            <p className="hidden text-sm font-semibold leading-tight md:block">Faça uma compra de teste: ela vai para o seu próprio WhatsApp</p>
           </div>
           <div className="flex items-center gap-2">
             <BotaoTema className="border border-demo-gold/50 bg-demo-surface text-demo-gold hover:border-demo-gold" />
@@ -57,8 +69,11 @@ function VerDemo() {
             <a href={waLink(data.whatsappAgencia, mensagemQuero(data.nome, data.site.nicho ?? "", typeof location !== "undefined" ? location.href.split("?")[0] : "", data.site.slogan || data.site.descricao || ""))} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-wa px-4 text-sm font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
           </div>
         </div>
+        <div className="mx-auto mt-2 max-w-6xl"><ControlesMarca onTrocar={() => setJanela(true)} /></div>
+        </div>
       </div>
-      {modo === "auto" ? <SiteView bundle={data} demo /> : <Quadro id={id} largura={modo === "celular" ? 390 : 1280} />}
+      <JanelaMarca aberta={janela} onFechar={() => setJanela(false)} />
+      {modo === "auto" ? <SiteView key={trio?.c1 ?? "orig"} bundle={bundle} trio={trio} demo /> : <Quadro id={id} largura={modo === "celular" ? 390 : 1280} />}
     </div>
   );
 }

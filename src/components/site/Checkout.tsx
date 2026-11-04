@@ -16,6 +16,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { AVISO_VALOR, linhasFoto } from "@/lib/site/servico";
 import { FotoAgendamento } from "./FotoAgendamento";
 import { gerarCodigo, mascaraTelefone, montarMensagem } from "@/lib/site/pedido";
+import { codigoDemo, destinoDemo, mensagemDemo } from "@/lib/site/demoCompra";
+import { Copy, FileDown } from "lucide-react";
+import { toast } from "sonner";
 import { emojiCategoria } from "@/lib/site/modelos";
 import { type Horarios } from "@/lib/site/horario";
 
@@ -187,16 +190,18 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
     if (!temItens) { setErroItens(true); return; }
     if (typeof navigator !== "undefined" && !navigator.onLine) { setSemRede(true); return; }
     setSemRede(false);
-    const codigo = gerarCodigo(s);
-    const msg = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), servico: semLista ? servico : undefined, encomendaPara: !ag && alvo.encomenda ? (alvo.dataTxt || "próximo dia de abertura") : undefined });
+    const codigo = demo ? codigoDemo() : gerarCodigo(s);
+    const msgBase = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), servico: semLista ? servico : undefined, encomendaPara: !ag && alvo.encomenda ? (alvo.dataTxt || "próximo dia de abertura") : undefined });
+    const msg = demo ? mensagemDemo(msgBase) : msgBase;
     const msgFinal = foto ? msg.replace(/(\n✅ \*AGENDAMENTO ENVIADO)/, `\n${linhasFoto(foto).join("\n")}$1`) : msg;
-    window.open(waLink(s.whatsapp ?? "", msgFinal), "_blank", "noopener");
+    // Demo: the test order goes only to the number the visitor typed, never to the site owner.
+    window.open(waLink(demo ? destinoDemo(d.telefone) : s.whatsapp ?? "", msgFinal), "_blank", "noopener");
     const consulta = calc.grupos.some((g) => g.itens.some((it) => !Number(it.produto.preco)));
     const total = ag && consulta ? (calc.total > 0 ? `${brl(calc.total)} + a combinar` : "A combinar") : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`;
     const extra = ag
       ? [d.dia && `Dia: ${d.dia}`, d.horario && `Horário: ${d.horario}`].filter(Boolean) as string[]
       : [d.modo === "entrega" ? `Entrega: ${d.endereco}, ${d.numero}${d.complemento ? ` - ${d.complemento}` : ""} · ${d.bairro}` : "Retirada no local", d.pagamento && `Pagamento: ${d.pagamento}`].filter(Boolean) as string[];
-    const pedido: PedidoFeito = { codigo: String(codigo), mensagem: msg, ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: !calc.itens && semLista ? [{ nome: servico.trim(), qtd: 1, preco: 0, categoria: "Serviços", subcategoria: null, subtotal: 0 }] : calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria, subcategoria: it.produto.subcategoria, subtotal: it.subtotal, qtdTxt: it.produto.forma_venda && formaVenda(it.produto) !== "unidade" ? `${textoQtd(it.produto, it.qtd)} · ${textoPrecoBase(it.produto)}` : undefined }))) };
+    const pedido: PedidoFeito = { codigo: String(codigo), mensagem: msg, demo, ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: !calc.itens && semLista ? [{ nome: servico.trim(), qtd: 1, preco: 0, categoria: "Serviços", subcategoria: null, subtotal: 0 }] : calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria, subcategoria: it.produto.subcategoria, subtotal: it.subtotal, qtdTxt: it.produto.forma_venda && formaVenda(it.produto) !== "unidade" ? `${textoQtd(it.produto, it.qtd)} · ${textoPrecoBase(it.produto)}` : undefined }))) };
     if (!demo && !preview) void supabase.from("pedidos").insert({ site_id: s.id, codigo: pedido.codigo, tipo: ag ? "agendamento" : "pedido", cliente_nome: pedido.cliente ?? "", cliente_telefone: pedido.telefone ?? "", itens: pedido.itens, total: pedido.total, extra: pedido.extra, mensagem: msgFinal, foto_url: foto }).then(({ error }) => { if (error) console.warn("pedido não salvo no painel", error.message); });
     limpar();
     onEnviado(pedido);
@@ -311,7 +316,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   );
 }
 
-export type PedidoFeito = { codigo: string; mensagem?: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string; subcategoria?: string | null; qtdTxt?: string; subtotal?: number }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
+export type PedidoFeito = { codigo: string; mensagem?: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string; subcategoria?: string | null; qtdTxt?: string; subtotal?: number }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string; demo?: boolean };
 
 export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito | null; onNovo: () => void; onClose?: () => void }) {
   const { bundle } = useSite();
@@ -320,7 +325,10 @@ export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito |
       <div className="text-center">
         <CheckCircle2 className="mx-auto h-14 w-14 text-[var(--wa)]" />
         <p className="mt-3 font-title text-3xl font-bold">{pedido?.ag ? "Agendamento feito" : "Pedido feito"}</p>
-        <p className="mt-2 text-s-soft">Sua mensagem foi aberta no WhatsApp. Agora é só confirmar o envio por lá.</p>
+        {pedido?.demo
+          ? <p className="mt-2 text-s-soft">A compra de teste foi aberta no seu WhatsApp, para o seu próprio número. Se o WhatsApp não deixar enviar, copie a mensagem abaixo e cole no seu WhatsApp.</p>
+          : <p className="mt-2 text-s-soft">Sua mensagem foi aberta no WhatsApp. Agora é só confirmar o envio por lá.</p>}
+        {pedido?.demo && <p className="mt-3 rounded-xl bg-c1 p-2 text-sm font-extrabold text-on-c1">DEMONSTRAÇÃO — NÃO É COMPRA REAL</p>}
         {bundle.textos.agradecimento && <p className="mt-2 font-semibold">{bundle.textos.agradecimento}</p>}
       </div>
       {pedido && (
@@ -336,9 +344,17 @@ export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito |
         </div>
       )}
       <div className="mt-6 flex flex-col gap-2">
-        {pedido && bundle.site.impressao_termica && (
+        {pedido?.demo && pedido.mensagem && (
+          <>
+            <pre aria-label="Mensagem da compra de teste" className="max-h-64 overflow-auto whitespace-pre-wrap rounded-xl bg-s-surface p-3 text-left font-sans text-xs">{pedido.mensagem}</pre>
+            <a className="sbtn sbtn-wa w-full" href={waLink(destinoDemo(pedido.telefone ?? ""), pedido.mensagem)} target="_blank" rel="noopener noreferrer"><WhatsIcon />Enviar para meu WhatsApp</a>
+            <button type="button" className="sbtn sbtn-outline w-full" onClick={async () => { try { await navigator.clipboard.writeText(pedido.mensagem ?? ""); toast.success("Mensagem copiada"); } catch { toast.error("Não foi possível copiar"); } }}><Copy size={16} />Copiar mensagem</button>
+            <button type="button" className="sbtn sbtn-outline w-full" onClick={() => void baixarPdfDemo(bundle.site.nome, pedido)}><FileDown size={16} />Baixar PDF</button>
+          </>
+        )}
+        {pedido && (bundle.site.impressao_termica || pedido.demo) && (
           <div className="grid grid-cols-2 gap-2">
-            {([58, 80] as const).map((mm) => <button key={mm} type="button" className="sbtn sbtn-outline sbtn-sm w-full" onClick={() => imprimirPedido(bundle.site.nome, pedido, mm, false, bundle.site.impressao_codigos)}><Printer size={16} />Imprimir {mm}mm</button>)}
+            {([58, 80] as const).map((mm) => <button key={mm} type="button" className="sbtn sbtn-outline sbtn-sm w-full" onClick={() => imprimirPedido(pedido.demo ? `DEMONSTRAÇÃO — ${bundle.site.nome}` : bundle.site.nome, pedido, mm, false, bundle.site.impressao_codigos)}><Printer size={16} />Imprimir {mm}mm</button>)}
           </div>
         )}
         <button type="button" className="sbtn w-full" onClick={onNovo}>{pedido?.ag ? "Novo agendamento" : "Novo pedido"}</button>
@@ -391,4 +407,19 @@ function Folha({ ag, pedido, fechar, onNovo, onEnviado }: { ag: boolean; pedido:
       </div>
     </div>
   );
+}
+
+/** PDF of the test purchase, with the DEMONSTRAÇÃO mark on top. */
+async function baixarPdfDemo(nomeSite: string, p: PedidoFeito) {
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ unit: "mm", format: [80, 297] });
+  const limpo = (t: string) => t.replace(/[^\p{L}\p{N}\p{P}\p{Zs}$+=<>|~^`\n]/gu, "").replace(/\*/g, "");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(11);
+  doc.text("DEMONSTRAÇÃO — NÃO É COMPRA REAL", 40, 8, { align: "center" });
+  doc.setFontSize(9); doc.text(limpo(nomeSite), 40, 13, { align: "center" });
+  doc.setFont("helvetica", "normal"); doc.setFontSize(8);
+  const linhas = doc.splitTextToSize(limpo(p.mensagem ?? ""), 72) as string[];
+  let y = 19;
+  for (const l of linhas) { if (y > 290) { doc.addPage([80, 297]); y = 8; } doc.text(l, 4, y); y += 3.6; }
+  doc.save(`${p.codigo}.pdf`);
 }
