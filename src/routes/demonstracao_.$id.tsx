@@ -66,7 +66,7 @@ function Barra({ nome, wa, quero, children, refBarra }: { nome: string; wa: stri
     <div ref={refBarra} data-barra-demo role="region" aria-label="Barra da demonstração" className="sticky top-0 z-[120] bg-demo-bg text-demo-ink">
       <div className="flex items-center gap-2 bg-demo-gold px-2 py-1 text-demo-on">
         <Link to="/demonstracao" className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-demo-bg px-2 text-[11px] font-bold text-demo-gold"><ArrowLeft size={12} />Demonstração</Link>
-        <p role="status" className="min-w-0 flex-1 truncate text-center text-[10px] font-bold md:text-[12px]">DEMONSTRAÇÃO — compra de teste, não cobra nada</p>
+        <p role="status" className="min-w-0 flex-1 text-center text-[11px] font-bold md:text-[12px]">DEMONSTRAÇÃO<span className="hidden md:inline"> — compra de teste, não cobra nada</span></p>
         <button type="button" aria-expanded={aberto} onClick={() => setAberto((v) => !v)} className="inline-flex h-6 shrink-0 items-center rounded-full bg-demo-bg px-2 text-[11px] font-bold text-demo-gold">{aberto ? "Fechar" : "Personalizar"}</button>
       </div>
       {aberto && (
