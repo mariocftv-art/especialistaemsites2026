@@ -249,7 +249,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {MODELOS.map((x) => (
                     <button key={x.id} type="button" aria-pressed={s.modelo_visual === x.id} onMouseDown={(e) => e.preventDefault()} onClick={() => set({ modelo_visual: x.id, fonte_titulo: null, fonte_texto: null, cor_principal: x.c1, cor_destaque: x.c3, cor_fundo_escuro: x.c2 })} className={`overflow-hidden rounded-lg border-2 text-xs font-semibold ${s.modelo_visual === x.id ? "border-accent" : ""}`}>
-                      <div className="flex h-6"><span className="flex-1" style={{ background: x.c1 }} /><span className="flex-1" style={{ background: x.c3 }} /><span className="flex-1" style={{ background: x.c2 }} /></div>
+                      <MiniSite c1={x.c1} c2={x.c2} c3={x.c3} />
                       <p className="p-1.5">{x.nome}</p>
                     </button>
                   ))}
