@@ -1,5 +1,5 @@
 // Sales-demo test purchase: never reaches the site owner, never saved.
-export const FAIXA_DEMO = "DEMONSTRAÇÃO — Compra de teste, não é compra real, não cobra nada, não vai para o dono do site, não mexe no site original.";
+export const FAIXA_DEMO = "DEMONSTRAÇÃO — Compra de teste, não é compra real, não cobra nada, não vai para o dono do site.";
 export const TOPO_DEMO = "🧪 *DEMONSTRAÇÃO — NÃO É COMPRA REAL*";
 
 /** DEMO-XXXXXX (6 letters/digits), never a real order number. */

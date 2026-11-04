@@ -114,7 +114,7 @@ export function ControlesMarca({ onTrocar }: { onTrocar: () => void }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={onTrocar} className="inline-flex h-10 items-center gap-2 rounded-full border border-demo-gold/50 bg-demo-surface px-4 text-sm font-semibold text-demo-gold"><Sparkles size={16} />{m.ativa ? "Trocar logo e nome" : "Testar com a minha logo"}</button>
-      {m.ativa && <button type="button" onClick={original} className="inline-flex h-10 items-center gap-2 rounded-full border border-demo-ink/25 px-4 text-sm font-semibold"><RotateCcw size={16} />Voltar para a logo original</button>}
+      {m.ativa && <button type="button" onClick={original} className="inline-flex h-10 items-center gap-2 rounded-full border border-demo-ink/25 px-4 text-sm font-semibold"><RotateCcw size={16} />Desabilitar logo</button>}
       {m.ativa && m.logo && (
         <label className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-surface px-4 text-sm font-semibold">
           <Switch checked={!!m.usarCores && !!m.cores?.length} disabled={!m.cores?.length} onCheckedChange={(v) => salvar({ ...m, usarCores: v })} aria-label="Trabalhar com as cores da sua logo" />

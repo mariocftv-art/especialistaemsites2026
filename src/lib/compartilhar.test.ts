@@ -8,14 +8,14 @@ describe("mensagens de compartilhar", () => {
     expect(m).toContain("https://x/demonstracao/1");
     expect(m).not.toContain("Confeitaria");
   });
-  it("demonstração lista todos os sites e assina Link MR Store", () => {
-    const m = mensagemDemoCompleta("T", "S", "https://x/demonstracao", [{ nome: "A", nicho: "a" }, { nome: "B", nicho: "b" }]);
-    expect(m).toContain("🌐 *A*\n📝 a");
-    expect(m).toContain("🌐 *B*\n📝 b");
-    expect(m).toContain("https://x/demonstracao");
+  it("demonstração usa a mensagem nova aprovada, com link rotulado", () => {
+    const m = mensagemDemoCompleta("https://x/demonstracao");
+    expect(m.startsWith("🌐 Link MR Store — Especialista em Sites")).toBe(true);
+    expect(m).toContain("🔗 Ver a Demonstração da Link MR Store:\nhttps://x/demonstracao");
+    expect(m).toContain("💬 Gostou? Chama no WhatsApp e a gente cria o seu, do seu jeito.");
     expect(m.trim().endsWith("— Link MR Store · Especialista em Sites")).toBe(true);
-    expect(m).toContain("Abra a página para ver todos os detalhes e garantir o seu.");
-    expect(m).not.toMatch(/[◆▸★➤]|R\$|pay\.cakto|Comprar agora|checkout/i);
+    expect(m).not.toContain("Veja os sites prontos da Link MR Store e escolha o modelo");
+    expect(m).not.toMatch(/R\$/);
   });
   it("envio de site leva o link daquele site", () => {
     expect(mensagemSite("Confeitaria Modelo", "Confeitaria", "", "https://x/s/confeitaria-modelo", "")).toContain("https://x/s/confeitaria-modelo");
