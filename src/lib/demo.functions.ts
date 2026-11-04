@@ -61,7 +61,7 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
 /** Full site for the demo viewer, with agency-only and contact fields removed. */
 export const getSiteDemo = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
-  .handler(async ({ data }): Promise<(SiteBundle & { nome: string; whatsappAgencia: string }) | null> => {
+  .handler(async ({ data }): Promise<(SiteBundle & { nome: string; whatsappAgencia: string; externo?: undefined }) | { externo: string; nome: string; whatsappAgencia: string } | null> => {
     const sb = cliente();
     const [{ data: d }, { data: item }] = await Promise.all([
       sb.from("demonstracao").select("ativa,whatsapp").eq("id", 1).maybeSingle(),
@@ -69,7 +69,9 @@ export const getSiteDemo = createServerFn({ method: "GET" })
     ]);
     if (!d?.ativa || !item) return null;
     const { data: site } = await sb.from("sites").select("*").eq("id", item.site_id).maybeSingle();
-    if (!site || site.tipo_card === "externo") return null;
+    if (!site) return null;
+    // External sites open framed inside the demo viewer, never in a new tab.
+    if (site.tipo_card === "externo") return site.url_externa ? { externo: site.url_externa, nome: site.nome, whatsappAgencia: d.whatsapp } : null;
     const [p, a, f, q, t, pr] = await Promise.all([
       buscarTodos((de, ate) => sb.from("produtos").select("*").eq("site_id", site.id).eq("ativo", true).order("ordem").order("id").range(de, ate)).then((data) => ({ data })),
       sb.from("avaliacoes").select("*").eq("site_id", site.id),
