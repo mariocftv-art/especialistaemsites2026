@@ -58,28 +58,25 @@ function VerDemo() {
 }
 
 function Barra({ nome, wa, quero, children, refBarra }: { nome: string; wa: string; quero: string; children?: ReactNode; refBarra?: React.Ref<HTMLDivElement> }) {
-  const [marca] = useMarcaDemo();
   const [janela, setJanela] = useState(false);
+  const [aberto, setAberto] = useState(false);
+  void nome;
+  // One thin line; brand controls stay hidden behind "Personalizar" and push the site down when open.
   return (
-    <div ref={refBarra} data-barra-demo role="region" aria-label="Barra da demonstração" className="sticky top-0 z-[120] border-b border-demo-gold/30 bg-demo-bg text-demo-ink shadow-lg">
-      <p role="status" className="bg-demo-gold px-2 py-0.5 text-center text-[10px] font-bold leading-tight text-demo-on md:text-[12px]">{FAIXA_DEMO}</p>
-      <div className="px-2 py-1">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <Link to="/demonstracao" className="demo-btn-ouro inline-flex h-[30px] shrink-0 items-center gap-1 rounded-full px-2.5 text-[11px] font-bold text-demo-on"><ArrowLeft size={14} />Voltar para Demonstração</Link>
-            <VoltarPainel />
-            <ControlesMarca compacto onTrocar={() => setJanela(true)} />
-            <span className="flex min-w-0 items-center gap-2">
-              {marca.ativa && marca.logo && <img src={marca.logo} alt="Sua logo" className="h-9 w-9 shrink-0 object-contain" />}
-              <span className="hidden min-w-0 truncate text-sm font-semibold sm:inline">Testando: {marca.ativa && marca.nome ? marca.nome : nome}</span>
-            </span>
-          </div>
-          <div className="hidden flex-wrap items-center gap-2 md:flex">
-            {children}
-            <a href={waLink(wa, quero)} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-2 rounded-full bg-demo-wa px-3 text-xs font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
-          </div>
-        </div>
+    <div ref={refBarra} data-barra-demo role="region" aria-label="Barra da demonstração" className="sticky top-0 z-[120] bg-demo-bg text-demo-ink">
+      <div className="flex items-center gap-2 bg-demo-gold px-2 py-1 text-demo-on">
+        <Link to="/demonstracao" className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-demo-bg px-2 text-[11px] font-bold text-demo-gold"><ArrowLeft size={12} />Demonstração</Link>
+        <p role="status" className="min-w-0 flex-1 text-center text-[11px] font-bold md:text-[12px]">DEMONSTRAÇÃO<span className="hidden md:inline"> — compra de teste, não cobra nada</span></p>
+        <button type="button" aria-expanded={aberto} onClick={() => setAberto((v) => !v)} className="inline-flex h-6 shrink-0 items-center rounded-full bg-demo-bg px-2 text-[11px] font-bold text-demo-gold">{aberto ? "Fechar" : "Personalizar"}</button>
       </div>
+      {aberto && (
+        <div className="flex flex-wrap items-center justify-center gap-2 border-b border-demo-gold/30 px-2 py-2">
+          <ControlesMarca compacto onTrocar={() => setJanela(true)} />
+          {children}
+          <a href={waLink(wa, quero)} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-2 rounded-full bg-demo-wa px-3 text-xs font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
+        </div>
+      )}
+      <VoltarPainel />
       <JanelaMarca aberta={janela} onFechar={() => setJanela(false)} />
     </div>
   );
