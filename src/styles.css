@@ -322,7 +322,6 @@ html[data-tema="escuro"] {
 }
 
 /* Sales demo: everything that orders, buys or contacts the business is hidden. */
-.site-demo [data-pedido] { display: none !important; }
 
 /* Sales demo page (/demonstracao) */
 :root {
