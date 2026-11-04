@@ -53,8 +53,8 @@ function VerDemo() {
   const { id } = Route.useParams();
   const { data } = useSuspenseQuery(siteDemoQuery(id));
   if (!data) return null;
-  if (data.externo) return <VerExterno nome={data.nome} url={data.externo} wa={data.whatsappAgencia} />;
-  return <VerInterno id={id} data={data} />;
+  if ("externo" in data && data.externo) return <VerExterno nome={data.nome} url={data.externo} wa={data.whatsappAgencia} />;
+  return <VerInterno id={id} data={data as SiteBundle & { nome: string; whatsappAgencia: string }} />;
 }
 
 function Barra({ nome, wa, quero, children, refBarra }: { nome: string; wa: string; quero: string; children?: ReactNode; refBarra?: React.Ref<HTMLDivElement> }) {
