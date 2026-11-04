@@ -33,7 +33,7 @@ import { SiteView } from "@/components/site/SiteView";
 import { FerramentasCores } from "@/components/site/Personalizador";
 import { carregarBundle, enviarArquivo, salvarBundle } from "@/lib/admin";
 import { gerarPacoteProfissao, melhorarFoto, reescreverTexto } from "@/lib/ai.functions";
-import { MODELOS, getModelo } from "@/lib/site/modelos";
+import { MODELOS, getModelo, capaDoModelo, NOME_CAPA } from "@/lib/site/modelos";
 import { DIAS_CURTOS, type Horarios } from "@/lib/site/horario";
 import { img, slugify, type Produto, type Site, type SiteBundle } from "@/lib/site/tipos";
 import { neonsPara, PALETAS_MODERNAS, type CoresExtra, type Trio } from "@/lib/site/cores";
@@ -245,14 +245,14 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
             {aba === "aparencia" && (<>
               <Bloco titulo="1. Modelo visual">
-                <p className="text-sm text-muted-foreground">Clique para trocar e comparar na prévia. A cor do modelo já vem junto.</p>
+                <p className="text-sm text-muted-foreground">Cada cartão mostra o seu site de verdade naquele modelo. Clique para ver na prévia ao lado; suas cores continuam as mesmas. Só vale ao apertar Salvar.</p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {MODELOS.map((x) => (
-                    <button key={x.id} type="button" aria-pressed={s.modelo_visual === x.id} onMouseDown={(e) => e.preventDefault()} onClick={() => set({ modelo_visual: x.id, fonte_titulo: null, fonte_texto: null, cor_principal: x.c1, cor_destaque: x.c3, cor_fundo_escuro: x.c2 })} className={`overflow-hidden rounded-lg border-2 text-xs font-semibold ${s.modelo_visual === x.id ? "border-accent" : ""}`}>
-                      <MiniSite c1={x.c1} c2={x.c2} c3={x.c3} />
-                      <p className="p-1.5">{x.nome}</p>
-                    </button>
-                  ))}
+                  {MODELOS.map((x) => { const capa = capaDoModelo(x.id); const ativo = s.modelo_visual === x.id; return (
+                    <button key={x.id} type="button" aria-pressed={ativo} onMouseDown={(e) => e.preventDefault()} onClick={() => set({ modelo_visual: x.id, estilo_capa: capa, fonte_titulo: null, fonte_texto: null })} className={`overflow-hidden rounded-lg border-2 text-left text-xs font-semibold ${ativo ? "border-accent" : ""}`}>
+                      <MiniReal bundle={{ ...b, site: { ...s, modelo_visual: x.id, estilo_capa: capa, fonte_titulo: null, fonte_texto: null }, produtos: b.produtos.filter((p) => p.ativo).slice(0, 8) }} trio={trio} />
+                      <p className="px-1.5 pt-1.5">{x.nome}</p>
+                      <p className="px-1.5 pb-1.5 font-normal text-muted-foreground">{NOME_CAPA[capa ?? "modelo"]}</p>
+                    </button>); })}
                 </div>
               </Bloco>
               <Bloco titulo="2. Capa">
@@ -646,6 +646,22 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
       )}
 
     </Moldura>
+  );
+}
+
+/** Miniatura real: o site de verdade num modelo, montado só quando o cartão aparece na tela. */
+function MiniReal({ bundle, trio }: { bundle: SiteBundle; trio?: Trio }) {
+  const [ref, setRef] = useState<HTMLDivElement | null>(null);
+  const [ver, setVer] = useState(false);
+  useEffect(() => {
+    if (!ref || ver) return;
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) setVer(true); }, { rootMargin: "200px" });
+    io.observe(ref); return () => io.disconnect();
+  }, [ref, ver]);
+  return (
+    <div ref={setRef} aria-hidden className="pointer-events-none aspect-[4/5] w-full bg-muted">
+      {ver && <PreviaFrame largura={1280}><SiteView bundle={bundle} preview trio={trio} /></PreviaFrame>}
+    </div>
   );
 }
 
