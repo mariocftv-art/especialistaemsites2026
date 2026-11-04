@@ -108,12 +108,12 @@ function CoresTxt({ cores }: { cores: string[] }) {
 }
 
 /** Small bar shown on the demo pages: change brand, go back to original, colour switch. */
-export function ControlesMarca({ onTrocar }: { onTrocar: () => void }) {
+export function ControlesMarca({ onTrocar, compacto = false }: { onTrocar: () => void; compacto?: boolean }) {
   const [m, salvar] = useMarcaDemo();
   const original = () => salvar({ perguntado: true } as MarcaDemo);
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={onTrocar} className="inline-flex h-10 items-center gap-2 rounded-full border border-demo-gold/50 bg-demo-surface px-4 text-sm font-semibold text-demo-gold"><Sparkles size={16} />{m.ativa ? "Trocar logo e nome" : "Testar com a minha logo"}</button>
+      <button type="button" onClick={onTrocar} className={`inline-flex items-center gap-2 rounded-full border border-demo-gold/50 bg-demo-surface font-semibold text-demo-gold ${compacto ? "h-8 px-3 text-xs" : "h-10 px-4 text-sm"}`}><Sparkles size={compacto ? 14 : 16} />{m.ativa ? "Trocar logo e nome" : "Testar com a minha logo"}</button>
       {m.ativa && <button type="button" onClick={original} className="inline-flex h-10 items-center gap-2 rounded-full border border-demo-ink/25 px-4 text-sm font-semibold"><RotateCcw size={16} />Desabilitar logo</button>}
       {m.ativa && m.logo && (
         <label className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-surface px-4 text-sm font-semibold">
