@@ -118,7 +118,7 @@ function FotoProduto({ p }: { p: Produto }) {
   const [falhou, setFalhou] = useState(false);
   const { bundle } = useSite();
   if (!p.foto_url || falhou) return <SemFoto p={p} />;
-  const embalagem = bundle.site.aviso_sem_foto;
+  const embalagem = bundle.site.aviso_sem_foto || pacote(bundle.site).id === "seguranca";
   return <img src={img(p.foto_url)} alt={p.nome} loading="lazy" onError={() => setFalhou(true)} className={`h-full w-full transition duration-500 ${embalagem ? "bg-white object-contain p-2" : "object-cover group-hover:scale-105"}`} />;
 }
 

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { brl, waLink } from "@/lib/site/tipos";
+import { brl, img, waLink } from "@/lib/site/tipos";
 import { dataHoraSP, gerarPdf, mensagemOrcamento, nomeArquivoPdf, totalGeral, totalItem, type DadosOrc, type Empresa, type ItemOrc } from "@/lib/site/orcamento";
 
 type Row = DadosOrc & { id: string; site_id: string; status: string; versao: number; anterior_id: string | null; total: number };
@@ -46,8 +46,36 @@ export function Orcamentos({ siteId, slug, empresa, validadePadrao, condicoes, g
     toast.success(`Versão ${o.versao + 1} criada. A anterior continua no histórico.`); setEdit(null); void carregar();
   };
 
+  const PASSOS: [string, string][] = [
+    ["Escolher o site / cliente", "Os dados abaixo vêm das Informações da empresa deste site. Trocou de site, troca tudo."],
+    ["Escolher produtos e serviços", "Quantidade, valor unitário, desconto e total, com os preços deste site."],
+    ["Gerar o PDF", "Sai com a logo, nome, CNPJ, WhatsApp e e-mail deste cliente, itens, total, condições, garantia e espaço para assinatura."],
+    ["Enviar pelo WhatsApp", "Mensagem com o nome do cliente, o total e o link do orçamento."],
+    ["Cliente assina na tela", "Com o dedo ou o mouse, com nome, data e hora. Sem assinatura, o PDF sai marcado \"Orçamento sem assinatura\"."],
+    ["Salvar, baixar e imprimir", "Na lista abaixo: Ver, Baixar, Imprimir, Enviar pelo WhatsApp, Aprovar, Recusar e Editar valores."],
+  ];
   return (
     <div className="space-y-4">
+      <div className="rounded-xl border p-4">
+        <p className="text-lg font-bold">Passo a passo do orçamento</p>
+        <ol className="mt-3 grid gap-2 md:grid-cols-2">
+          {PASSOS.map(([t, d], i) => (
+            <li key={t} className="flex gap-3 rounded-lg border p-3">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span>
+              <span><b>Passo {i + 1} — {t}</b><br /><span className="text-sm text-muted-foreground">{d}</span></span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg bg-muted/40 p-3">
+          {empresa.logo ? <img src={img(empresa.logo)} alt={`Logo ${empresa.nome}`} className="h-14 w-14 rounded-lg bg-background object-contain" /> : <span className="grid h-14 w-14 place-items-center rounded-lg border text-xs">Sem logo</span>}
+          <div className="text-sm">
+            <p className="font-bold">{empresa.nome}</p>
+            <p>CNPJ: {empresa.cnpj || "não informado"} · WhatsApp: {empresa.whatsapp || "não informado"} · E-mail: {empresa.email || "não informado"}</p>
+            {(!empresa.cnpj || !empresa.logo) && <p className="text-destructive">Complete logo e CNPJ em Informações da empresa para sair no PDF.</p>}
+          </div>
+          <Button className="ml-auto" size="lg" asChild><a href={`/s/${slug}/orcamento`} target="_blank" rel="noopener">Passo 2 — Montar novo orçamento</a></Button>
+        </div>
+      </div>
       <div className="rounded-xl border p-4">
         <p className="font-semibold">Padrões do orçamento</p>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
@@ -68,10 +96,10 @@ export function Orcamentos({ siteId, slug, empresa, validadePadrao, condicoes, g
           <p className="text-sm text-muted-foreground">{o.cliente_telefone}{o.cliente_email ? ` · ${o.cliente_email}` : ""}{o.servico ? ` · ${o.servico}` : ""}</p>
           <p className="mt-1 text-sm">{o.itens.length} itens · <strong>{brl(totalGeral(o.itens))}</strong> · {o.assinatura ? `assinado por ${o.assinado_nome} em ${dataHoraSP(o.assinado_em!)}` : "sem assinatura"}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Button size="sm" variant="outline" onClick={() => void pdf(o, "ver")}>Ver</Button>
-            <Button size="sm" variant="outline" onClick={() => void pdf(o, "baixar")}>Baixar</Button>
-            <Button size="sm" variant="outline" onClick={() => void pdf(o, "imprimir")}>Imprimir</Button>
-            <Button size="sm" variant="outline" asChild><a target="_blank" rel="noopener noreferrer" href={waLink(o.cliente_telefone, mensagemOrcamento(empresa, o, link(o)))}>Enviar pelo WhatsApp</a></Button>
+            <Button variant="outline" onClick={() => void pdf(o, "ver")}>Ver PDF</Button>
+            <Button variant="outline" onClick={() => void pdf(o, "baixar")}>Baixar PDF</Button>
+            <Button onClick={() => void pdf(o, "imprimir")}>Imprimir PDF</Button>
+            <Button variant="outline" asChild><a target="_blank" rel="noopener noreferrer" href={waLink(o.cliente_telefone, mensagemOrcamento(empresa, o, link(o)))}>Enviar pelo WhatsApp</a></Button>
             {o.status === "pendente" && <><Button size="sm" onClick={() => void status(o, "aprovado")}>Aprovar</Button><Button size="sm" variant="outline" onClick={() => void status(o, "recusado")}>Recusar</Button></>}
             {o.status !== "substituido" && <Button size="sm" variant="outline" onClick={() => setEdit(structuredClone(o))}>Editar valores</Button>}
           </div>
