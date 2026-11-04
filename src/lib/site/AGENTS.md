@@ -15,3 +15,4 @@
 - Each visual model (modelos.ts) brings its own cover style via capaDoModelo; editor model cards are light CSS drawings of each cover structure (MiniEstrutura); only the side live preview renders the real site and choosing a model keeps the site's colors. Why: models differ in structure, not just color, and rendering the site per card froze the panel.
 
 - Sales demo test purchase (demoCompra.ts): in SiteView `demo` the cart works, the code is DEMO-XXXXXX, the WhatsApp opens to the number the visitor typed and nothing is inserted into pedidos; visitor logo/name/logo colours (src/lib/demoMarca.ts) live only in sessionStorage. Why: the demo must never reach the owner or change a real site.
+- Demo viewer (/demonstracao/$id) keeps visitors inside: a capture-phase click guard blocks same-origin site links and confirms outside links (WhatsApp passes); external cards open framed in the same viewer. Why: visitors got lost on real sites.
