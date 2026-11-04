@@ -78,17 +78,18 @@ function Demonstracao() {
 
   return (
     <main className="min-h-screen overflow-x-clip bg-demo-bg text-demo-ink">
-      <p role="status" className="sticky top-0 z-[120] bg-demo-gold px-3 py-1.5 text-center text-xs font-extrabold text-demo-on md:text-sm">{FAIXA_DEMO}</p>
+      <p role="status" className="sticky top-0 z-[120] bg-demo-gold px-2 py-0.5 text-center text-[10px] font-bold leading-tight text-demo-on md:text-xs">{FAIXA_DEMO}</p>
       <JanelaMarca aberta={janela} onFechar={() => setJanela(false)} />
-      <header className="relative px-5 pb-14 pt-10 md:pb-20 md:pt-16" style={{ backgroundImage: "var(--demo-glow)" }}>
-        <div className="absolute left-4 top-4 md:left-6 md:top-6"><VoltarPainel /></div>
-        <div className="absolute right-4 top-4 md:right-6 md:top-6"><BotaoTema destaque className="border border-demo-gold/50 bg-demo-surface text-demo-gold shadow-lg hover:border-demo-gold" /></div>
-        <div className="mx-auto max-w-5xl pt-10 text-center md:pt-4">
-          <img src={logo.url} alt="Link MR Store" width={300} height={300} className="mx-auto h-40 w-40 object-contain drop-shadow-[0_10px_30px_color-mix(in_oklab,var(--demo-gold)_45%,transparent)] md:h-60 md:w-60" />
-          <div className="demo-linha mx-auto mt-6 w-40" />
-          <h1 className="mt-6 font-display text-4xl font-black leading-[1.05] md:text-7xl"><span className="demo-ouro">{data.titulo}</span></h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-demo-soft md:text-xl">{data.subtitulo}</p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <VoltarPainel />
+      <header className="relative px-4 pb-6 pt-4 md:pb-8 md:pt-6">
+        <div className="mx-auto flex max-w-5xl items-center gap-3">
+          <img src={logo.url} alt="Link MR Store" width={40} height={40} className="h-9 w-9 shrink-0 object-contain md:h-10 md:w-10" />
+          <h1 className="min-w-0 flex-1 font-display text-lg font-black leading-tight md:text-2xl"><span className="demo-ouro">{data.titulo}</span></h1>
+          <BotaoTema destaque className="shrink-0 border border-demo-gold/50 bg-demo-surface text-demo-gold hover:border-demo-gold" />
+        </div>
+        <div className="mx-auto max-w-5xl">
+          <p className="mt-2 text-sm text-demo-soft md:text-base">{data.subtitulo}</p>
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <button onClick={copiar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-gold/40 px-6 font-semibold hover:bg-demo-surface"><Copy size={18} />Copiar link e mensagem</button>
             <button onClick={() => setAberto(true)} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-6 font-bold text-demo-on"><WhatsIcon size={20} />Compartilhar no WhatsApp</button>
             <a href={quero} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 demo-btn-ouro rounded-full px-6 font-bold text-demo-on">Quero um site assim para o meu negócio</a>
@@ -96,13 +97,13 @@ function Demonstracao() {
         </div>
       </header>
 
-      <section className="mx-auto max-w-4xl px-5 pb-12">
-        <div className="demo-card rounded-3xl p-6 md:p-10">
-          <h2 className="text-center font-display text-3xl font-black leading-tight md:text-5xl">Escolha um site, faça uma compra de teste, ela vai mandar pelo seu Zap, você vê como funciona.</h2>
-          <ol className="mt-6 space-y-3">
-            {PASSOS_TESTE.map((t, i) => <li key={i} className="flex gap-3 text-lg"><span className="demo-btn-ouro grid h-9 w-9 shrink-0 place-items-center rounded-full font-black text-demo-on">{i + 1}</span><span className="pt-1">{t}</span></li>)}
+      <section className="mx-auto max-w-5xl px-4 pb-6">
+        <div className="demo-card rounded-2xl p-4 md:p-5">
+          <h2 className="font-display text-base font-black leading-snug md:text-lg">Escolha um site, faça uma compra de teste, ela vai mandar pelo seu Zap, você vê como funciona.</h2>
+          <ol className="mt-3 grid gap-1.5 md:grid-cols-2">
+            {PASSOS_TESTE.map((t, i) => <li key={i} className="flex gap-2 text-sm"><span className="demo-btn-ouro grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-black text-demo-on">{i + 1}</span><span className="pt-0.5">{t}</span></li>)}
           </ol>
-          <div className="mt-6 flex justify-center"><ControlesMarca onTrocar={() => setJanela(true)} /></div>
+          <div className="mt-3"><ControlesMarca onTrocar={() => setJanela(true)} /></div>
         </div>
       </section>
 
