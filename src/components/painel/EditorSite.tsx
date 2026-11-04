@@ -1,3 +1,4 @@
+import { EditorValor } from "./ValorSite";
 import { FONTES_SITE } from "@/lib/site/modelos";
 import { PreviaFrame } from "./PreviaFrame";
 import { EscolhaMenu, IconesCategorias } from "./MenuEscolha";
@@ -483,6 +484,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
             )}
 
             {aba === "empresa" && (<>
+              {!dono && <EditorValor siteId={s.id} />}
               <Bloco titulo="Dados">
                 <div className="grid gap-3 sm:grid-cols-2">
                   {campoSite("nome", "Nome")}{campoSite("nicho", "Nicho")}

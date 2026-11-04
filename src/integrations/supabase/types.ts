@@ -552,6 +552,33 @@ export type Database = {
           },
         ]
       }
+      site_valores: {
+        Row: {
+          a_partir_de: boolean
+          atualizado_em: string
+          mostrar_publico: boolean
+          site_id: string
+          valor_promocional: number | null
+          valor_real: number | null
+        }
+        Insert: {
+          a_partir_de?: boolean
+          atualizado_em?: string
+          mostrar_publico?: boolean
+          site_id: string
+          valor_promocional?: number | null
+          valor_real?: number | null
+        }
+        Update: {
+          a_partir_de?: boolean
+          atualizado_em?: string
+          mostrar_publico?: boolean
+          site_id?: string
+          valor_promocional?: number | null
+          valor_real?: number | null
+        }
+        Relationships: []
+      }
       sites: {
         Row: {
           aceitar_encomendas: boolean
@@ -861,6 +888,14 @@ export type Database = {
       trocar_dono: {
         Args: { _email: string; _site_id: string }
         Returns: string
+      }
+      valor_site_publico: {
+        Args: { _slug: string }
+        Returns: {
+          a_partir_de: boolean
+          valor_promocional: number
+          valor_real: number
+        }[]
       }
       ver_orcamento: {
         Args: { _id: string }

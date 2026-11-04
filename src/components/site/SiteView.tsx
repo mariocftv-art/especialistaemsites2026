@@ -65,10 +65,9 @@ function Flutuantes() {
   );
 }
 
+/** The public site never shows a preview/admin mark: the link goes straight to the client's customers. */
 function SeloPrevia() {
-  const { bundle } = useSite();
-  if (bundle.site.status !== "previa") return null;
-  return <div className="faixa-previa">Prévia do site</div>;
+  return null;
 }
 
 /** Opening screen: only for sites with cores_extra.splash and a logo. Server-rendered so it shows before anything else. */
