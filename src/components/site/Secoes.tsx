@@ -1,3 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { textoValor } from "@/lib/site/valorSite";
 import { Link } from "@tanstack/react-router";
 import { Negrito, semAsteriscos, useTravarFundo } from "./Negrito";
 import { AVISO_VALOR } from "@/lib/site/servico";
@@ -938,6 +941,7 @@ export function Rodape() {
           <Link to="/s/$slug/privacidade" params={{ slug: s.slug }} className="underline">Política de Privacidade</Link>
           <Link to="/s/$slug/termos" params={{ slug: s.slug }} className="underline">Termos de Uso</Link>
         </nav>}
+        <ValorPublico slug={s.slug} />
         {linhaCopyright(s.nome, new Date(), s.ano_inicio) && <p>{linhaCopyright(s.nome, new Date(), s.ano_inicio)}</p>}
         {s.mostrar_assinatura !== false && <><p>Site criado por {AGENCIA.nome} · <a className="underline" target="_blank" rel="noopener noreferrer" href={`https://instagram.com/${AGENCIA.instagram}`}>@{AGENCIA.instagram}</a></p>
         <p><a className="font-semibold text-c1 underline" target="_blank" rel="noopener noreferrer" href={waLink(AGENCIA.whatsapp, `Olá! Vi o site ${s.nome} e quero um site assim para o meu negócio.`)}>Quer um site assim para o seu negócio? Fale com a gente</a></p></>}
@@ -1001,4 +1005,12 @@ function ZoomFoto({ src, onClose }: { src: string; onClose: () => void }) {
 function paraSite(n: React.ReactNode) {
   if (typeof document === "undefined") return <>{n}</>;
   return createPortal(n, document.querySelector(".site") ?? document.body);
+}
+
+/** Site price on the public site, only when the agency turned on "Mostrar valor do site no site público". */
+function ValorPublico({ slug }: { slug: string }) {
+  const { data } = useQuery({ queryKey: ["valor-publico", slug], queryFn: async () => (await supabase.rpc("valor_site_publico", { _slug: slug })).data?.[0] ?? null });
+  const t = textoValor(data);
+  if (!t) return null;
+  return <p>{t.de ? <><s>De {t.de}</s> por <b>{t.por}</b> · PROMOCIONAL</> : <b>{t.por}</b>}</p>;
 }
