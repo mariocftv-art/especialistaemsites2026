@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { StatusBadge } from "./Comum";
+import { SeloValor, useValores } from "./ValorSite";
 import { useConfig } from "./Configuracoes";
 import { duplicarSite, enviarArquivo, linkCliente } from "@/lib/admin";
 
@@ -40,6 +41,7 @@ export function miniatura(s: { miniatura_url?: string | null; fotos?: { url: str
 }
 
 export function MeusSites() {
+  const { data: valores } = useValores();
   const { data, isLoading } = useSites();
   const qc = useQueryClient();
   const recarregar = () => qc.invalidateQueries({ queryKey: ["admin-sites"] });
@@ -62,6 +64,7 @@ export function MeusSites() {
           <div className="min-w-0 flex-1">
             <p className="flex flex-wrap items-center gap-2 font-bold"><span className="truncate">{s.nome}</span>{s.eh_modelo && <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">Modelo</span>}{s.id === ID_EXEMPLO && <span className="rounded-full border px-2 py-0.5 text-xs font-bold">Exemplo</span>}</p>
             <p className="text-sm text-muted-foreground">{s.nicho} · {new Date(s.atualizado_em).toLocaleDateString("pt-BR")}</p>
+            <SeloValor v={valores?.[s.id]} />
           </div>
           <StatusBadge status={s.status} />
           <div className="flex flex-wrap gap-1">

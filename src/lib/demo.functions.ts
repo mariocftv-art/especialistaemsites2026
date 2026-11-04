@@ -8,7 +8,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { img, type SiteBundle } from "@/lib/site/tipos";
 
 export type Estilo = "feminino" | "masculino" | "outro";
-export interface CardDemo { id: string; nome: string; nicho: string; capa: string; externo: string | null; descricao: string }
+export interface CardDemo { id: string; nome: string; nicho: string; capa: string; externo: string | null; descricao: string; valor: import("./site/valorSite").ValorSite | null }
 export interface Demo {
   ativa: boolean; titulo: string; subtitulo: string; assinatura: string;
   titulo_vantagens: string; titulo_como: string; titulo_inclui: string; titulo_final: string;
@@ -41,6 +41,7 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const [{ data: sites }, { data: fotos }] = await Promise.all([
     supabaseAdmin.from("sites").select("id,nome,nicho,descricao,slogan,logo_url,miniatura_url,tipo_card,url_externa").in("id", ids),
+    supabaseAdmin.from("site_valores").select("site_id,valor_real,valor_promocional,a_partir_de").in("site_id", ids),
     supabaseAdmin.from("fotos").select("site_id,url,tipo,ordem").in("site_id", ids).order("ordem"),
   ]);
   const cards: CardDemo[] = [];
