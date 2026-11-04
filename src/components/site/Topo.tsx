@@ -281,10 +281,11 @@ export function Hero() {
   const desktop = (() => {
   if (degrade) {
     return (
-      <div className="capa-dg relative flex min-h-[640px] items-center overflow-hidden px-4 pb-16 pt-28 md:min-h-[86vh]">
-        <img src={f(0)} alt={alt(0)} className="absolute inset-y-0 right-0 h-full w-auto max-w-full object-contain object-right" fetchPriority="high" loading="eager" decoding="async" />
-        <div className="capa-dg-sombra absolute inset-0" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-6xl">{bloco(false, true)}</div>
+      // A altura vem da própria foto (sem min-height em vh): sem faixa preta e sem pular ao rolar.
+      <div className="capa-dg relative grid overflow-hidden pt-[92px]">
+        <img src={f(0)} alt={alt(0)} className="col-start-1 row-start-1 block h-auto max-h-[86svh] w-auto max-w-full self-center justify-self-end" fetchPriority="high" loading="eager" decoding="async" />
+        <div className="capa-dg-sombra col-start-1 row-start-1" aria-hidden="true" />
+        <div className="relative col-start-1 row-start-1 mx-auto flex w-full max-w-6xl items-center px-4 py-24">{bloco(false, true)}</div>
       </div>
     );
   }
