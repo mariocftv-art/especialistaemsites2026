@@ -39,7 +39,7 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
   if (!ids.length) return { ...base, cards: [] };
   // Only sites the agency put in the demo; external cards are not readable by anon, so use the server client here.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const [{ data: sites }, { data: fotos }] = await Promise.all([
+  const [{ data: sites }, { data: valores }, { data: fotos }] = await Promise.all([
     supabaseAdmin.from("sites").select("id,nome,nicho,descricao,slogan,logo_url,miniatura_url,tipo_card,url_externa").in("id", ids),
     supabaseAdmin.from("site_valores").select("site_id,valor_real,valor_promocional,a_partir_de").in("site_id", ids),
     supabaseAdmin.from("fotos").select("site_id,url,tipo,ordem").in("site_id", ids).order("ordem"),
@@ -53,7 +53,7 @@ export const getDemonstracao = createServerFn({ method: "GET" }).handler(async (
     const externo = s.tipo_card === "externo" && s.url_externa ? s.url_externa : null;
     const capa = s.miniatura_url ? img(s.miniatura_url) : f ? img(f.url) : s.logo_url ? img(s.logo_url)
       : externo ? `https://image.thum.io/get/width/800/crop/1000/${externo}` : "";
-    cards.push({ id: i.id, nome: s.nome, nicho: s.nicho ?? "", capa, externo, descricao: s.slogan || s.descricao || "" });
+    cards.push({ id: i.id, nome: s.nome, nicho: s.nicho ?? "", capa, externo, descricao: s.slogan || s.descricao || "", valor: (valores ?? []).find((v) => v.site_id === s.id) ?? null });
   }
   return { ...base, cards };
 });

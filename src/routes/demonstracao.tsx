@@ -1,3 +1,4 @@
+import { SeloValor } from "@/components/painel/ValorSite";
 import { linhaCopyright } from "@/lib/site/rodape";
 import { BotaoTema } from "@/components/BotaoTema";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -142,6 +143,7 @@ function Cartao({ c, origem, wa, temValores, consultar, valores, planos }: { c: 
       <div className="flex flex-1 flex-col p-5">
         <h2 className="font-display text-2xl font-black leading-tight">{c.nome}</h2>
         <p className="mt-1 text-demo-soft">{c.nicho}</p>
+        <SeloValor v={c.valor} escuro />
         {temValores ? <p className="mt-3 text-sm text-demo-gold">{resumo}</p>
           : null}
         {c.descricao && <p className="mt-2 line-clamp-2 text-sm text-demo-soft">{c.descricao}</p>}

@@ -48,7 +48,7 @@ export function EditorValor({ siteId }: { siteId: string }) {
     const { error } = await supabase.from("site_valores").upsert({ site_id: siteId, valor_real: r, valor_promocional: p, a_partir_de: aPartir, mostrar_publico: publico, atualizado_em: new Date().toISOString() });
     if (error) { toast.error("Não foi possível salvar o valor"); return; }
     setReal(formatarValor(r)); setPromo(formatarValor(p)); setSalvo(true);
-    toast.success("Valor do site salvo"); qc.invalidateQueries({ queryKey: ["site_valores"] }); qc.invalidateQueries({ queryKey: ["demo"] });
+    toast.success("Valor do site salvo"); qc.invalidateQueries({ queryKey: ["site_valores"] }); qc.invalidateQueries({ queryKey: ["demonstracao"] });
   };
   return (
     <div className="space-y-3 rounded-2xl border p-4">
