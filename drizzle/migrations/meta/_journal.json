@@ -246,6 +246,13 @@
       "when": 1793748681083,
       "tag": "0034_sites_email_ano_inicio",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1793755663273,
+      "tag": "0035_migration",
+      "breakpoints": true
     }
   ]
 }
