@@ -5,7 +5,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { siteQuery } from "@/lib/site/site.functions";
 import { SiteView } from "@/components/site/SiteView";
 import { headDoSite } from "@/lib/site/head";
-import { BarraAdmin } from "@/components/site/BarraAdmin";
+import { supabase } from "@/integrations/supabase/client";
 import { VoltarPainel } from "@/components/VoltarPainel";
 import { getModelo, MODELOS } from "@/lib/site/modelos";
 import { aplicarExemplo, EXEMPLO_DO_MODELO } from "@/lib/site/exemplos";
@@ -45,10 +45,17 @@ function SiteLayout() {
   const pintado = m ? { ...base, site: { ...base.site, modelo_visual: m.id, cor_principal: m.c1, cor_destaque: m.c3, cor_fundo_escuro: m.c2, tema_padrao: m.tema, fonte_titulo: null, fonte_texto: null } } : base;
   const exemplo = m ? EXEMPLO_DO_MODELO[m.id] : undefined;
   const data = exemplo ? aplicarExemplo(pintado, exemplo) : pintado;
-  return <><BarraAdmin site={data.site} />{de && <FaixaVoltar />}{m && <div role="status" className="sticky top-0 z-[96] bg-foreground py-2 text-center text-sm font-semibold text-background">Prévia do modelo {m.nome} usando o site de exemplo</div>}<SiteView key={m?.id ?? "base"} bundle={data}><Outlet /></SiteView></>;
+  return <>{de && <FaixaVoltar />}{m && <div role="status" className="sticky top-0 z-[96] bg-foreground py-2 text-center text-sm font-semibold text-background">Prévia do modelo {m.nome} usando o site de exemplo</div>}<SiteView key={m?.id ?? "base"} bundle={data}><Outlet /></SiteView></>;
 }
 
 function FaixaVoltar() {
+  // Only a signed-in agency admin ever sees this strip; visitors with ?de=painel see the clean site.
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => { let vivo = true; supabase.auth.getSession().then(async ({ data }) => { const uid = data.session?.user.id; if (!uid) return; const { data: ok } = await supabase.rpc("has_role", { _user_id: uid, _role: "admin" }); if (vivo && ok) setAdmin(true); }); return () => { vivo = false; }; }, []);
+  return admin ? <FaixaVoltarAdmin /> : null;
+}
+
+function FaixaVoltarAdmin() {
   // The site's fixed header moves below this strip.
   useEffect(() => { const d = document.documentElement; d.style.setProperty("--admin-h", "56px"); return () => { d.style.removeProperty("--admin-h"); }; }, []);
   return <div className="fixed inset-x-0 top-0 z-[120] flex h-14 items-center border-b border-demo-gold/30 bg-demo-bg px-3"><VoltarPainel /></div>;
