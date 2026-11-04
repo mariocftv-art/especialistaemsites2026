@@ -97,13 +97,13 @@ function Demonstracao() {
         </div>
       </header>
 
-      <section className="mx-auto max-w-4xl px-5 pb-12">
-        <div className="demo-card rounded-3xl p-6 md:p-10">
-          <h2 className="text-center font-display text-3xl font-black leading-tight md:text-5xl">Escolha um site, faça uma compra de teste, ela vai mandar pelo seu Zap, você vê como funciona.</h2>
-          <ol className="mt-6 space-y-3">
-            {PASSOS_TESTE.map((t, i) => <li key={i} className="flex gap-3 text-lg"><span className="demo-btn-ouro grid h-9 w-9 shrink-0 place-items-center rounded-full font-black text-demo-on">{i + 1}</span><span className="pt-1">{t}</span></li>)}
+      <section className="mx-auto max-w-5xl px-4 pb-6">
+        <div className="demo-card rounded-2xl p-4 md:p-5">
+          <h2 className="font-display text-base font-black leading-snug md:text-lg">Escolha um site, faça uma compra de teste, ela vai mandar pelo seu Zap, você vê como funciona.</h2>
+          <ol className="mt-3 grid gap-1.5 md:grid-cols-2">
+            {PASSOS_TESTE.map((t, i) => <li key={i} className="flex gap-2 text-sm"><span className="demo-btn-ouro grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-black text-demo-on">{i + 1}</span><span className="pt-0.5">{t}</span></li>)}
           </ol>
-          <div className="mt-6 flex justify-center"><ControlesMarca onTrocar={() => setJanela(true)} /></div>
+          <div className="mt-3"><ControlesMarca onTrocar={() => setJanela(true)} /></div>
         </div>
       </section>
 
