@@ -7,7 +7,7 @@ import { brl, waLink } from "@/lib/site/tipos";
 
 /** Bottom navigation + main action, mobile only (app-like). */
 export function BarraApp() {
-  const { bundle, calc, abrirCheckout, preview, rotuloPedido } = useSite();
+  const { bundle, calc, abrirCheckout, preview, rotuloPedido, demo } = useSite();
   const s = bundle.site;
   const semBarra = pacote(s).id === "seguranca";
   const ag = s.tipo === "agendamento";
@@ -17,7 +17,8 @@ export function BarraApp() {
     { id: "topo", rotulo: "Início", I: Home },
     { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : UtensilsCrossed },
     temGaleria ? { id: "galeria", rotulo: "Galeria", I: Images } : { id: "localizacao", rotulo: "Local", I: MapPin },
-    { id: "whats", rotulo: "WhatsApp", I: MessageCircle, href: waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`) },
+    // Demo never links to the site owner's WhatsApp.
+    demo ? { id: "contato", rotulo: "Contato", I: MessageCircle } : { id: "whats", rotulo: "WhatsApp", I: MessageCircle, href: waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`) },
   ] : ([
     { id: "topo", rotulo: "Início", I: Home },
     { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : UtensilsCrossed },
