@@ -650,7 +650,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 }
 
 /** Miniatura real: o site de verdade num modelo, montado só quando o cartão aparece na tela. */
-export function MiniReal({ bundle, trio }: { bundle: SiteBundle; trio?: Trio }) {
+function MiniReal({ bundle, trio }: { bundle: SiteBundle; trio?: Trio }) {
   const [ref, setRef] = useState<HTMLDivElement | null>(null);
   const [ver, setVer] = useState(false);
   useEffect(() => {
