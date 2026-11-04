@@ -69,7 +69,12 @@ export const getSiteDemo = createServerFn({ method: "GET" })
     ]);
     if (!d?.ativa || !item) return null;
     const { data: site } = await sb.from("sites").select("*").eq("id", item.site_id).maybeSingle();
-    if (!site) return null;
+    if (!site) {
+      // External cards are not anon-readable; the item is already confirmed as part of the demo, so read only name + address.
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: ext } = await supabaseAdmin.from("sites").select("nome,tipo_card,url_externa").eq("id", item.site_id).maybeSingle();
+      return ext?.tipo_card === "externo" && ext.url_externa ? { externo: ext.url_externa, nome: ext.nome, whatsappAgencia: d.whatsapp } : null;
+    }
     // External sites open framed inside the demo viewer, never in a new tab.
     if (site.tipo_card === "externo") return site.url_externa ? { externo: site.url_externa, nome: site.nome, whatsappAgencia: d.whatsapp } : null;
     const [p, a, f, q, t, pr] = await Promise.all([
