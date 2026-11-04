@@ -4,7 +4,7 @@ import { BotaoTema } from "@/components/BotaoTema";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Check, Copy, Download, ExternalLink, Eye, Search, MessageCircle, Clock, BadgeCheck } from "lucide-react";
+import { Check, Copy, Download, Eye, Search, MessageCircle, Clock, BadgeCheck } from "lucide-react";
 import logo from "@/assets/logo-link-mr-store.png.asset.json";
 import { useEffect, useState } from "react";
 import { demoQuery, MSG_GERAL, type CardDemo } from "@/lib/demo.functions";
@@ -26,7 +26,9 @@ const PASSOS_TESTE = [
 ];
 
 const TITULO = "Demonstração — sites prontos da Link MR Store";
-const DESC = "Veja sites prontos funcionando de verdade e peça o seu pelo WhatsApp.";
+const DESC = "Sites prontos com cara de aplicativo, com pedido direto no WhatsApp. Escolha um, faça uma compra de teste grátis e veja como funciona, com a sua logo.";
+const LINK_DEMO = "https://especialistaemsites2026.lovable.app/demonstracao";
+const OG_DEMO = "https://especialistaemsites2026.lovable.app/og-demonstracao.jpg";
 
 export const Route = createFileRoute("/demonstracao")({
   loader: ({ context }) => context.queryClient.ensureQueryData(demoQuery()),
@@ -35,7 +37,11 @@ export const Route = createFileRoute("/demonstracao")({
       { title: TITULO }, { name: "description", content: DESC },
       { property: "og:title", content: TITULO }, { property: "og:description", content: DESC },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: LINK_DEMO },
+      { property: "og:image", content: OG_DEMO }, { property: "og:image:width", content: "1200" }, { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: OG_DEMO },
     ],
+    links: [{ rel: "canonical", href: LINK_DEMO }],
   }),
   component: Demonstracao,
 });
@@ -68,7 +74,7 @@ function Demonstracao() {
   const quero = waLink(data.whatsapp, MSG_GERAL);
   const temValores = !!(data.texto_valores.trim() || data.texto_planos.trim());
   const consultar = waLink(data.whatsapp, "Olá! Vi a demonstração da Link MR Store. Pode me passar os valores e planos?");
-  const copiar = async () => { try { await navigator.clipboard.writeText(location.href.split("?")[0]); toast.success("Link copiado"); } catch { toast.error("Não foi possível copiar"); } };
+  const copiar = async () => { try { await navigator.clipboard.writeText(mensagemDemoCompleta(LINK_DEMO)); toast.success("Mensagem e link copiados"); } catch { toast.error("Não foi possível copiar"); } };
 
   return (
     <main className="min-h-screen overflow-x-clip bg-demo-bg text-demo-ink">
@@ -83,7 +89,7 @@ function Demonstracao() {
           <h1 className="mt-6 font-display text-4xl font-black leading-[1.05] md:text-7xl"><span className="demo-ouro">{data.titulo}</span></h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-demo-soft md:text-xl">{data.subtitulo}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <button onClick={copiar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-gold/40 px-6 font-semibold hover:bg-demo-surface"><Copy size={18} />Copiar link da demonstração</button>
+            <button onClick={copiar} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-gold/40 px-6 font-semibold hover:bg-demo-surface"><Copy size={18} />Copiar link e mensagem</button>
             <button onClick={() => setAberto(true)} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa px-6 font-bold text-demo-on"><WhatsIcon size={20} />Compartilhar no WhatsApp</button>
             <a href={quero} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 demo-btn-ouro rounded-full px-6 font-bold text-demo-on">Quero um site assim para o meu negócio</a>
           </div>
@@ -146,7 +152,7 @@ function Demonstracao() {
         </div>
       </section>
 
-      <Compartilhar aberto={aberto} setAberto={setAberto} titulo={data.titulo} subtitulo={data.subtitulo} link={`${origem}/demonstracao`} cards={lista} />
+      <Compartilhar aberto={aberto} setAberto={setAberto} link={LINK_DEMO} />
       <footer className="border-t border-demo-gold/20 px-5 py-8 text-center text-sm text-demo-soft"><p>{data.assinatura}</p><p className="mt-2 text-xs">{linhaCopyright("Link MR Store")}</p></footer>
     </main>
   );
@@ -160,8 +166,7 @@ function Cartao({ c, origem, wa, temValores, consultar, valores, planos }: { c: 
         {c.capa
           ? <img src={c.capa} alt={`Capa do site ${c.nome}`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
           : <div className="grid h-full place-items-center font-display text-3xl font-black text-demo-gold">{c.nome}</div>}
-        {c.externo && <span className="absolute right-3 top-3 rounded-full bg-demo-bg/85 px-3 py-1 text-xs font-semibold">Site externo</span>}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-demo-surface to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-demo-surface to-transparent" />
       </div>
       <div className="demo-linha" />
       <div className="flex flex-1 flex-col p-5">
@@ -172,10 +177,8 @@ function Cartao({ c, origem, wa, temValores, consultar, valores, planos }: { c: 
           : null}
         {c.descricao && <p className="mt-2 line-clamp-2 text-sm text-demo-soft">{c.descricao}</p>}
         <div className="mt-5 grid gap-2">
-          {c.externo
-            ? <a href={c.externo} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-ink/25 font-semibold hover:bg-demo-bg"><ExternalLink size={18} />Ver site completo</a>
-            : <Link to="/demonstracao/$id" params={{ id: c.id }} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-ink/25 font-semibold hover:bg-demo-bg"><Eye size={18} />Ver site completo</Link>}
-          <a href={waLink(wa, mensagemQuero(c.nome, c.nicho, c.externo ?? `${origem}/demonstracao/${c.id}`, c.descricao))} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa font-bold text-demo-on"><WhatsIcon size={20} />Quero um site assim</a>
+          {<Link to="/demonstracao/$id" params={{ id: c.id }} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-demo-ink/25 font-semibold hover:bg-demo-bg"><Eye size={18} />Ver e testar o site</Link>}
+          <a href={waLink(wa, mensagemQuero(c.nome, c.nicho, `${origem}/demonstracao/${c.id}`, c.descricao))} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-demo-wa font-bold text-demo-on"><WhatsIcon size={20} />Quero um site assim</a>
           <a href={waLink(wa, `Olá! Vi a demonstração da Link MR Store. Pode me passar os valores e planos de um site como o ${c.nome}?`)} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center rounded-full border border-demo-gold/50 text-sm font-semibold text-demo-gold hover:bg-demo-bg">Consultar valores e planos</a>
         </div>
       </div>
@@ -183,15 +186,15 @@ function Cartao({ c, origem, wa, temValores, consultar, valores, planos }: { c: 
   );
 }
 
-function Compartilhar({ aberto, setAberto, titulo, subtitulo, link, cards }: { aberto: boolean; setAberto: (v: boolean) => void; titulo: string; subtitulo: string; link: string; cards: CardDemo[] }) {
-  const texto = mensagemDemoCompleta(titulo, subtitulo, link, cards);
-  const foto = cards.find((c) => c.capa && !c.capa.includes("thum.io"))?.capa;
+function Compartilhar({ aberto, setAberto, link }: { aberto: boolean; setAberto: (v: boolean) => void; link: string }) {
+  const texto = mensagemDemoCompleta(link);
+  const foto = "/og-demonstracao.jpg";
   const baixar = async () => { if (!foto) return; try { await baixarFoto(foto, "demonstracao-link-mr-store"); toast.success("Foto baixada. Anexe no WhatsApp."); } catch { toast.error("Não foi possível baixar a foto"); } };
   return (
     <Dialog open={aberto} onOpenChange={setAberto}>
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader><DialogTitle>Compartilhar a demonstração</DialogTitle></DialogHeader>
-        {foto && <img src={foto} alt="Foto da demonstração" className="aspect-video w-full rounded-xl object-cover object-top" />}
+        {foto && <img src={foto} alt="Foto da demonstração" className="aspect-[1200/630] w-full rounded-xl object-contain" />}
         <pre className="whitespace-pre-wrap rounded-xl bg-muted p-3 font-sans text-sm" aria-label="Mensagem">{texto}</pre>
         <div className="grid gap-2 sm:grid-cols-2">
           {foto && <button onClick={baixar} className="inline-flex h-11 items-center justify-center gap-2 rounded-full border font-semibold"><Download size={18} />Baixar foto</button>}
