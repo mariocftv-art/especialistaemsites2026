@@ -73,7 +73,7 @@ function Barra({ nome, wa, quero, children, refBarra }: { nome: string; wa: stri
               <span className="min-w-0 truncate text-sm font-semibold">Testando: {marca.ativa && marca.nome ? marca.nome : nome}</span>
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="hidden flex-wrap items-center gap-2 md:flex">
             {children}
             <a href={waLink(wa, quero)} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full bg-demo-wa px-4 text-sm font-bold text-demo-on"><WhatsIcon size={18} />Quero um site assim</a>
           </div>
