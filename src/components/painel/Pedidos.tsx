@@ -4,6 +4,7 @@ import { CheckCircle2, ChevronDown, Printer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { imprimirPedido, type PedidoImpressao } from "@/lib/imprimir";
+import { faixaFiltro, type Filtro } from "@/lib/filtroPedidos";
 
 type Linha = { id: string; codigo: string; criado_em: string; tipo: string; cliente_nome: string; cliente_telefone: string; itens: PedidoImpressao["itens"]; total: string; extra: string[]; mensagem: string; atendido: boolean; foto_url?: string | null };
 
@@ -18,13 +19,24 @@ export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false, titu
   const cfg = useRef({ termica, auto, mm, nomeSite, codigos });
   cfg.current = { termica, auto, mm, nomeSite, codigos };
 
+  const [filtro, setFiltro] = useState<Filtro>({ modo: "dias", dias: 10 });
+  const faixa = faixaFiltro(filtro);
+  const faixaRef = useRef(faixa);
+  faixaRef.current = faixa;
+
   useEffect(() => {
-    supabase.from("pedidos").select("*").eq("site_id", siteId).order("criado_em", { ascending: false }).limit(300)
+    setLista(null);
+    let q = supabase.from("pedidos").select("*").eq("site_id", siteId).gte("criado_em", faixa.de);
+    if (faixa.ate) q = q.lt("criado_em", faixa.ate);
+    q.order("criado_em", { ascending: false }).limit(1000)
       .then(({ data }) => setLista((data as unknown as Linha[]) ?? []));
+  }, [siteId, faixa.de, faixa.ate]);
+
+  useEffect(() => {
     const ch = supabase.channel(`pedidos-${siteId}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "pedidos", filter: `site_id=eq.${siteId}` }, (ev) => {
         const p = ev.new as unknown as Linha;
-        setLista((l) => (l?.some((x) => x.id === p.id) ? l : [p, ...(l ?? [])]));
+        if (!faixaRef.current.ate) setLista((l) => (l?.some((x) => x.id === p.id) ? l : [p, ...(l ?? [])]));
         toast.success(`Novo pedido #${p.codigo} — ${p.cliente_nome}`);
         const c = cfg.current;
         if (c.termica && c.auto) imprimirPedido(c.nomeSite, paraImpressao(p), c.mm, true);
@@ -50,6 +62,22 @@ export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false, titu
             </select>
           </label>
         )}
+      </div>
+      <div className="flex flex-wrap items-end gap-2 rounded-xl border p-3 text-sm">
+        <span className="w-full font-semibold">Ver pedidos de</span>
+        {([["Hoje", 1], ["Últimos 10 dias", 10], ["Últimos 30 dias", 30]] as const).map(([r, d]) => (
+          <Button key={d} type="button" size="sm" variant={filtro.modo === "dias" && filtro.dias === d ? "default" : "outline"} onClick={() => setFiltro({ modo: "dias", dias: d })}>{r}</Button>
+        ))}
+        <label className="flex flex-col gap-1">Um dia
+          <input type="date" className="h-9 rounded-md border bg-background px-2" value={filtro.modo === "dia" ? filtro.dia : ""} onChange={(e) => e.target.value && setFiltro({ modo: "dia", dia: e.target.value })} />
+        </label>
+        <label className="flex flex-col gap-1">De
+          <input type="date" className="h-9 rounded-md border bg-background px-2" value={filtro.modo === "periodo" ? filtro.de : ""} onChange={(e) => e.target.value && setFiltro({ modo: "periodo", de: e.target.value, ate: filtro.modo === "periodo" && filtro.ate >= e.target.value ? filtro.ate : e.target.value })} />
+        </label>
+        <label className="flex flex-col gap-1">Até
+          <input type="date" className="h-9 rounded-md border bg-background px-2" value={filtro.modo === "periodo" ? filtro.ate : ""} onChange={(e) => e.target.value && setFiltro({ modo: "periodo", de: filtro.modo === "periodo" && filtro.de <= e.target.value ? filtro.de : e.target.value, ate: e.target.value })} />
+        </label>
+        {lista && <span className="ml-auto text-muted-foreground">{lista.length} pedido(s)</span>}
       </div>
       {termica && auto && <p role="status" className="rounded-xl bg-accent/20 p-3 text-sm">Impressão automática ligada: deixe esta tela aberta no computador ou tablet do balcão, com a impressora térmica ligada. Cada pedido novo imprime sozinho. Para não aparecer a janela de impressão, configure a térmica como impressora padrão do navegador.</p>}
       {!lista ? <p className="text-sm text-muted-foreground">Carregando…</p> : !lista.length ? <p className="text-sm text-muted-foreground">Nenhum pedido ainda. Os pedidos feitos no site aparecem aqui na hora.</p> : (
