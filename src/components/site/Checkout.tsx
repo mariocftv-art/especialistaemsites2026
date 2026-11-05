@@ -15,7 +15,9 @@ import { AVISO_VALOR, linhasFoto } from "@/lib/site/servico";
 import { FotoAgendamento } from "./FotoAgendamento";
 import { gerarCodigo, mascaraTelefone, montarMensagem } from "@/lib/site/pedido";
 import { codigoDemo, destinoDemo, mensagemDemo } from "@/lib/site/demoCompra";
-import { Copy, FileDown } from "lucide-react";
+import { Copy, FileDown, Inbox } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { salvarPedidoDemo } from "@/lib/demoPedidos";
 import { toast } from "sonner";
 import { emojiCategoria } from "@/lib/site/modelos";
 import { type Horarios } from "@/lib/site/horario";
@@ -201,6 +203,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
       : [d.modo === "entrega" ? `Entrega: ${d.endereco}, ${d.numero}${d.complemento ? ` - ${d.complemento}` : ""} · ${d.bairro}` : "Retirada no local", d.pagamento && `Pagamento: ${d.pagamento}`].filter(Boolean) as string[];
     const pedido: PedidoFeito = { codigo: String(codigo), mensagem: msg, demo, ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: !calc.itens && semLista ? [{ nome: servico.trim(), qtd: 1, preco: 0, categoria: "Serviços", subcategoria: null, subtotal: 0 }] : calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria, subcategoria: it.produto.subcategoria, subtotal: it.subtotal, qtdTxt: it.produto.forma_venda && formaVenda(it.produto) !== "unidade" ? `${textoQtd(it.produto, it.qtd)} · ${textoPrecoBase(it.produto)}` : undefined }))) };
     if (!demo && !preview) void supabase.from("pedidos").insert({ site_id: s.id, codigo: pedido.codigo, tipo: ag ? "agendamento" : "pedido", cliente_nome: pedido.cliente ?? "", cliente_telefone: pedido.telefone ?? "", itens: pedido.itens, total: pedido.total, extra: pedido.extra, mensagem: msgFinal, foto_url: foto }).then(({ error }) => { if (error) console.warn("pedido não salvo no painel", error.message); });
+    if (demo) salvarPedidoDemo({ ...pedido, site: s.nome, criadoEm: pedido.quando ?? "" });
     limpar();
     onEnviado(pedido);
   };
@@ -348,6 +351,7 @@ export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito |
             <a className="sbtn sbtn-wa w-full" href={waLink(destinoDemo(pedido.telefone ?? ""), pedido.mensagem)} target="_blank" rel="noopener noreferrer"><WhatsIcon />Enviar para meu WhatsApp</a>
             <button type="button" className="sbtn sbtn-outline w-full" onClick={async () => { try { await navigator.clipboard.writeText(pedido.mensagem ?? ""); toast.success("Mensagem copiada"); } catch { toast.error("Não foi possível copiar"); } }}><Copy size={16} />Copiar mensagem</button>
             <button type="button" className="sbtn sbtn-outline w-full" onClick={() => void baixarPdfDemo(bundle.site.nome, pedido)}><FileDown size={16} />Baixar PDF</button>
+            <Link to="/demonstracao/pedidos" className="sbtn sbtn-outline w-full"><Inbox size={16} />Ver o pedido no Pedidos do dono</Link>
           </>
         )}
         <button type="button" className="sbtn w-full" onClick={onNovo}>{pedido?.ag ? "Novo agendamento" : "Novo pedido"}</button>

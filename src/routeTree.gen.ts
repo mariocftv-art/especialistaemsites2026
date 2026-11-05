@@ -18,6 +18,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as DemonstracaoIdRouteImport } from './routes/demonstracao_.$id'
+import { Route as DemonstracaoPedidosRouteImport } from './routes/demonstracao_.pedidos'
 import { Route as PainelIndexRouteImport } from './routes/painel.index'
 import { Route as SSlugRouteImport } from './routes/s.$slug'
 import { Route as SSlugIndexRouteImport } from './routes/s.$slug.index'
@@ -78,6 +79,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
 const DemonstracaoIdRoute = DemonstracaoIdRouteImport.update({
   id: '/demonstracao_/$id',
   path: '/demonstracao/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemonstracaoPedidosRoute = DemonstracaoPedidosRouteImport.update({
+  id: '/demonstracao_/pedidos',
+  path: '/demonstracao/pedidos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PainelIndexRoute = PainelIndexRouteImport.update({
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
+  '/demonstracao/pedidos': typeof DemonstracaoPedidosRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/painel/': typeof PainelIndexRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
@@ -204,6 +211,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
+  '/demonstracao/pedidos': typeof DemonstracaoPedidosRoute
   '/painel': typeof PainelIndexRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
   '/s/$slug/privacidade': typeof SSlugPrivacidadeRoute
@@ -232,6 +240,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/demonstracao_/$id': typeof DemonstracaoIdRoute
+  '/demonstracao_/pedidos': typeof DemonstracaoPedidosRoute
   '/s/$slug': typeof SSlugRouteWithChildren
   '/painel/': typeof PainelIndexRoute
   '/s/$slug/encomenda': typeof SSlugEncomendaRoute
@@ -261,6 +270,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin'
     | '/demonstracao/$id'
+    | '/demonstracao/pedidos'
     | '/s/$slug'
     | '/painel/'
     | '/s/$slug/encomenda'
@@ -288,6 +298,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin'
     | '/demonstracao/$id'
+    | '/demonstracao/pedidos'
     | '/painel'
     | '/s/$slug/encomenda'
     | '/s/$slug/privacidade'
@@ -315,6 +326,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/admin'
     | '/demonstracao_/$id'
+    | '/demonstracao_/pedidos'
     | '/s/$slug'
     | '/painel/'
     | '/s/$slug/encomenda'
@@ -343,6 +355,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   DemonstracaoIdRoute: typeof DemonstracaoIdRoute
+  DemonstracaoPedidosRoute: typeof DemonstracaoPedidosRoute
   SSlugRoute: typeof SSlugRouteWithChildren
   PainelIndexRoute: typeof PainelIndexRoute
   SSlugAdminRoute: typeof SSlugAdminRoute
@@ -415,6 +428,13 @@ declare module '@tanstack/react-router' {
       path: '/demonstracao/$id'
       fullPath: '/demonstracao/$id'
       preLoaderRoute: typeof DemonstracaoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demonstracao_/pedidos': {
+      id: '/demonstracao_/pedidos'
+      path: '/demonstracao/pedidos'
+      fullPath: '/demonstracao/pedidos'
+      preLoaderRoute: typeof DemonstracaoPedidosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/painel/': {
@@ -587,6 +607,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   DemonstracaoIdRoute: DemonstracaoIdRoute,
+  DemonstracaoPedidosRoute: DemonstracaoPedidosRoute,
   SSlugRoute: SSlugRouteWithChildren,
   PainelIndexRoute: PainelIndexRoute,
   SSlugAdminRoute: SSlugAdminRoute,
