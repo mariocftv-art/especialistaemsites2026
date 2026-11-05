@@ -10,8 +10,6 @@ import { useSite } from "./SiteContext";
 import { Quantidade, WhatsIcon } from "./ui";
 import { brl, waLink } from "@/lib/site/tipos";
 import { precoEfetivo } from "@/lib/site/produto";
-import { imprimirPedido } from "@/lib/imprimir";
-import { Printer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AVISO_VALOR, linhasFoto } from "@/lib/site/servico";
 import { FotoAgendamento } from "./FotoAgendamento";
@@ -351,11 +349,6 @@ export function Confirmacao({ pedido, onNovo, onClose }: { pedido: PedidoFeito |
             <button type="button" className="sbtn sbtn-outline w-full" onClick={async () => { try { await navigator.clipboard.writeText(pedido.mensagem ?? ""); toast.success("Mensagem copiada"); } catch { toast.error("Não foi possível copiar"); } }}><Copy size={16} />Copiar mensagem</button>
             <button type="button" className="sbtn sbtn-outline w-full" onClick={() => void baixarPdfDemo(bundle.site.nome, pedido)}><FileDown size={16} />Baixar PDF</button>
           </>
-        )}
-        {pedido && (bundle.site.impressao_termica || pedido.demo) && (
-          <div className="grid grid-cols-3 gap-2">
-            {([58, 80, "a4"] as const).map((mm) => <button key={mm} type="button" className="sbtn sbtn-outline sbtn-sm w-full" onClick={() => imprimirPedido(pedido.demo ? `DEMONSTRAÇÃO — ${bundle.site.nome}` : bundle.site.nome, pedido, mm)}><Printer size={16} />{mm === "a4" ? "A4" : `${mm}mm`}</button>)}
-          </div>
         )}
         <button type="button" className="sbtn w-full" onClick={onNovo}>{pedido?.ag ? "Novo agendamento" : "Novo pedido"}</button>
         {onClose && <button type="button" className="sbtn sbtn-sm w-full opacity-80" onClick={onClose}>Fechar</button>}
