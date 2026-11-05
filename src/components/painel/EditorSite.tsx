@@ -578,7 +578,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                 <p className="text-sm text-muted-foreground">Vale só para este site. O pedido sempre vai para o WhatsApp da loja e fica salvo em Pedidos. Depois de mudar, clique em Salvar alterações.</p>
                 <label className="flex items-center gap-3 text-sm"><Switch checked={s.impressao_termica} onCheckedChange={(v) => set({ impressao_termica: v, impressao_auto: v ? s.impressao_auto : false })} />Impressão térmica</label>
                 <label className={`flex items-center gap-3 text-sm ${!s.impressao_termica ? "opacity-50" : ""}`}><Switch disabled={!s.impressao_termica} checked={s.impressao_termica && s.impressao_auto} onCheckedChange={(v) => set({ impressao_auto: v })} />Imprimir automático ao receber pedido</label>
-                <label className={`flex items-center gap-3 text-sm ${!s.impressao_termica ? "opacity-50" : ""}`}><Switch disabled={!s.impressao_termica} checked={s.impressao_codigos} onCheckedChange={(v) => set({ impressao_codigos: v })} />QR Code e código de barras no papel (o caixa lê a compra toda)</label>
+                <p className="text-sm text-muted-foreground">Todo papel de pedido sai com QR Code (compra inteira) e código de barras (número do pedido).</p>
                 <p className="text-xs text-muted-foreground">A impressão automática só funciona com a aba Pedidos aberta no computador ou tablet do balcão, ligado à impressora 58mm ou 80mm. O celular do cliente nunca imprime na loja.</p>
               </Bloco>
             )}

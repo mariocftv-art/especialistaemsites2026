@@ -27,7 +27,7 @@ export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false, titu
         setLista((l) => (l?.some((x) => x.id === p.id) ? l : [p, ...(l ?? [])]));
         toast.success(`Novo pedido #${p.codigo} — ${p.cliente_nome}`);
         const c = cfg.current;
-        if (c.termica && c.auto) imprimirPedido(c.nomeSite, paraImpressao(p), c.mm, true, c.codigos);
+        if (c.termica && c.auto) imprimirPedido(c.nomeSite, paraImpressao(p), c.mm, true);
       })
       .subscribe();
     return () => { void supabase.removeChannel(ch); };
@@ -74,7 +74,7 @@ export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false, titu
               )}
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button type="button" size="sm" variant="outline" aria-expanded={aberto === p.id} onClick={() => setAberto(aberto === p.id ? null : p.id)}><ChevronDown className={aberto === p.id ? "rotate-180" : ""} />Ver detalhes</Button>
-                {termica && ([58, 80] as const).map((x) => <Button key={x} type="button" size="sm" variant="outline" onClick={() => imprimirPedido(nomeSite, paraImpressao(p), x, false, codigos)}><Printer />Imprimir {x}mm</Button>)}
+                {(termica ? ([58, 80, "a4"] as const) : (["a4"] as const)).map((x) => <Button key={x} type="button" size="sm" variant="outline" onClick={() => imprimirPedido(nomeSite, paraImpressao(p), x)}><Printer />Imprimir {x === "a4" ? "A4" : `${x}mm`}</Button>)}
                 <Button type="button" size="sm" variant={p.atendido ? "ghost" : "default"} onClick={() => atender(p)}><CheckCircle2 />{p.atendido ? "Desmarcar atendido" : "Marcar como atendido"}</Button>
               </div>
               {aberto === p.id && <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-3 font-sans text-xs">{p.mensagem}</pre>}

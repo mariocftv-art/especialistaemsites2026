@@ -18,7 +18,7 @@ export function textoQr(nomeLoja: string, p: PedidoImpressao, limite = 1800) {
   let usados = 0;
   for (const l of linhas) { if (tam + l.length + 1 > limite) break; out.push(l); tam += l.length + 1; usados++; }
   if (usados < linhas.length) out.push(`(+${linhas.length - usados} itens no papel)`);
-  out.push(total, "PAGAMENTO NO CAIXA");
+  out.push(total, ...p.extra.map((x) => x.replace(/\s*·\s*/g, " - ")));
   return out.join("\n");
 }
 
@@ -55,11 +55,12 @@ export function barrasSvg(texto: string, larguraMm: number) {
 }
 
 /** Block appended to the receipt: QR with the whole purchase + Code 128 with the order number. */
-export function blocoCodigos(nomeLoja: string, p: PedidoImpressao, mm: 58 | 80) {
-  const lado = mm === 58 ? 42 : 56;
+export function blocoCodigos(nomeLoja: string, p: PedidoImpressao, mm: 58 | 80 | "a4") {
+  const lado = mm === 58 ? 44 : mm === 80 ? 56 : 70;
   return `<div style="margin-top:8px;text-align:center;border-top:1px dashed #000;padding-top:6px">
 <p style="margin:0 0 4px;font-weight:700">LEIA NO CAIXA</p>
 ${qrSvg(textoQr(nomeLoja, p), lado)}
-<div style="margin-top:6px">${barrasSvg(p.codigo, mm === 58 ? 46 : 64)}</div>
-<p style="margin:2px 0 0;font-family:monospace">${esc(p.codigo)}</p></div>`;
+<div style="margin-top:6px">${barrasSvg(p.codigo, mm === 58 ? 46 : mm === 80 ? 64 : 90)}</div>
+<p style="margin:2px 0 0;font-family:monospace">${esc(p.codigo)}</p>
+<p style="margin:4px 0 0;font-size:0.85em">QR Code: lista completa da compra. Código de barras: só o número do pedido.</p></div>`;
 }
