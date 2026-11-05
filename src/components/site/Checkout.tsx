@@ -10,8 +10,6 @@ import { useSite } from "./SiteContext";
 import { Quantidade, WhatsIcon } from "./ui";
 import { brl, waLink } from "@/lib/site/tipos";
 import { precoEfetivo } from "@/lib/site/produto";
-import { imprimirPedido } from "@/lib/imprimir";
-import { Printer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AVISO_VALOR, linhasFoto } from "@/lib/site/servico";
 import { FotoAgendamento } from "./FotoAgendamento";
