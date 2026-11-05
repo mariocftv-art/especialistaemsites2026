@@ -22,7 +22,7 @@ const PASSOS_TESTE = [
   "Escolha os produtos, e coloque no pedido, como se fosse comprar de verdade.",
   "Finalize a compra, colocando o seu nome e o seu WhatsApp.",
   "A compra de teste vai mandar pelo seu Zap, para você mesmo, com o resumo do pedido, para você ver como funciona, e como você vai receber no WhatsApp.",
-  "Se quiser, imprima o papel da compra, na hora, na demonstração.",
+  "Quando o pedido chega, o dono do site imprime o papel no painel, na aba Pedidos, com QR Code e código de barras.",
 ];
 
 const TITULO = "Demonstração — sites prontos da Link MR Store";
