@@ -87,7 +87,7 @@ export const getSiteDemo = createServerFn({ method: "GET" })
     ]);
     const limpo = {
       ...site, slug: `demo-${data.id.slice(0, 8)}`, dominio_cliente: null, url_externa: null, url_publicada: null,
-      whatsapp: "", instagram: null, telegram: null, facebook: null, status: "fechado", fixado: false, eh_modelo: false, mostrar_personalizador: false,
+      whatsapp: "", instagram: null, telegram: null, facebook: null, status: site.status === "fechado" ? "fechado" : "publicado", fixado: false, eh_modelo: false, mostrar_personalizador: false,
     } as typeof site;
     if ("personalizacao" in limpo) (limpo as Record<string, unknown>).personalizacao = null;
     return {
