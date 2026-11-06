@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Printer } from "lucide-react";
-import { lerPedidosDemo, type PedidoDemo } from "@/lib/demoPedidos";
+import { dataDemo, lerPedidosDemo, type PedidoDemo } from "@/lib/demoPedidos";
 import { imprimirPedido } from "@/lib/imprimir";
 import { brl } from "@/lib/site/tipos";
 
@@ -40,7 +40,7 @@ function PedidosDemo() {
               <li key={p.codigo} className="rounded-2xl border border-demo-gold/30 p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-black">#{p.codigo}</p>
-                  <p className="text-xs text-demo-soft">{p.criadoEm} · {p.site}</p>
+                  <p className="text-xs text-demo-soft">{dataDemo(p.criadoEm)} · {p.site}</p>
                 </div>
                 <p className="mt-1 text-sm">Cliente: <strong>{p.cliente || "—"}</strong>{p.telefone ? ` · ${p.telefone}` : ""}</p>
                 <table className="mt-3 w-full text-sm">

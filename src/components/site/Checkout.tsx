@@ -17,7 +17,7 @@ import { gerarCodigo, mascaraTelefone, montarMensagem } from "@/lib/site/pedido"
 import { codigoDemo, destinoDemo, mensagemDemo } from "@/lib/site/demoCompra";
 import { Copy, FileDown, Inbox } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { salvarPedidoDemo } from "@/lib/demoPedidos";
+import { novoCodigoDemo, salvarPedidoDemo } from "@/lib/demoPedidos";
 import { toast } from "sonner";
 import { emojiCategoria } from "@/lib/site/modelos";
 import { type Horarios } from "@/lib/site/horario";
@@ -190,7 +190,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
     if (!temItens) { setErroItens(true); return; }
     if (typeof navigator !== "undefined" && !navigator.onLine) { setSemRede(true); return; }
     setSemRede(false);
-    const codigo = demo ? codigoDemo() : gerarCodigo(s);
+    const codigo = demo ? novoCodigoDemo() : gerarCodigo(s);
     const msgBase = montarMensagem(s, codigo, calc, { ...(d as Parameters<typeof montarMensagem>[3]), servico: semLista ? servico : undefined, encomendaPara: !ag && alvo.encomenda ? (alvo.dataTxt || "próximo dia de abertura") : undefined });
     const msg = demo ? mensagemDemo(msgBase) : msgBase;
     const msgFinal = foto ? msg.replace(/(\n✅ \*AGENDAMENTO ENVIADO)/, `\n${linhasFoto(foto).join("\n")}$1`) : msg;
