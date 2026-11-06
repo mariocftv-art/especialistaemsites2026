@@ -56,19 +56,20 @@ export function PreviaFrame({ largura, children, altura = "100%" }: { largura: n
   useEffect(() => {
     const win = frame.current?.contentWindow; const doc = corpo?.ownerDocument;
     if (!win || !doc || !corpo) return;
-    let alvo = win.scrollY; let ate = 0;
+    // Remembers where the visitor was; if the page shrinks for a moment, goes back there when it grows again.
+    let alvo = win.scrollY; let ate = 0; let raf = 0;
     const cabe = () => doc.documentElement.scrollHeight - win.innerHeight;
-    const onScroll = () => { if (performance.now() < ate) return; if (cabe() >= alvo || win.scrollY > alvo) alvo = win.scrollY; };
-    const ro = new ResizeObserver(() => {
-      if (cabe() < alvo) { ate = performance.now() + 1500; return; }
-      if (Math.abs(win.scrollY - alvo) > 2 && performance.now() < ate) win.scrollTo(0, alvo);
-    });
-    const onWheel = () => { ate = 0; };
-    win.addEventListener("scroll", onScroll, { passive: true });
-    win.addEventListener("wheel", onWheel, { passive: true });
-    win.addEventListener("touchstart", onWheel, { passive: true });
-    ro.observe(corpo);
-    return () => { ro.disconnect(); win.removeEventListener("scroll", onScroll); win.removeEventListener("wheel", onWheel); win.removeEventListener("touchstart", onWheel); };
+    const vigiar = () => {
+      if (cabe() < alvo - 2) ate = performance.now() + 2000;
+      else if (performance.now() < ate && Math.abs(win.scrollY - alvo) > 2) win.scrollTo(0, alvo);
+      else if (performance.now() >= ate) alvo = win.scrollY;
+      raf = win.requestAnimationFrame(vigiar);
+    };
+    raf = win.requestAnimationFrame(vigiar);
+    const soltar = () => { ate = 0; };
+    win.addEventListener("wheel", soltar, { passive: true });
+    win.addEventListener("touchstart", soltar, { passive: true });
+    return () => { win.cancelAnimationFrame(raf); win.removeEventListener("wheel", soltar); win.removeEventListener("touchstart", soltar); };
   }, [corpo]);
 
   return (
