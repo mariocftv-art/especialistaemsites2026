@@ -36,6 +36,41 @@ export function PreviaFrame({ largura, children, altura = "100%" }: { largura: n
     return () => f.removeEventListener("load", montar);
   }, []);
 
+  // Ao vivo: novas letras (fontes) e estilos que o site cria entram também na prévia.
+  useEffect(() => {
+    const doc = corpo?.ownerDocument; if (!doc) return;
+    const copiar = (n: Node) => {
+      if (!(n instanceof HTMLLinkElement && n.rel === "stylesheet") && !(n instanceof HTMLStyleElement)) return;
+      if (n instanceof HTMLLinkElement && doc.head.querySelector(`link[href="${CSS.escape(n.href)}"]`)) return;
+      doc.head.appendChild(n.cloneNode(true));
+    };
+    const mo = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(copiar)));
+    mo.observe(document.head, { childList: true });
+    const mc = new MutationObserver(() => { doc.documentElement.className = document.documentElement.className; });
+    mc.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => { mo.disconnect(); mc.disconnect(); };
+  }, [corpo]);
+
+  // A prévia nunca volta para o topo: se o site encolher por um instante (troca de modelo/letra),
+  // a posição de quem estava olhando volta assim que o conteúdo reaparece.
+  useEffect(() => {
+    const win = frame.current?.contentWindow; const doc = corpo?.ownerDocument;
+    if (!win || !doc || !corpo) return;
+    let alvo = win.scrollY; let ate = 0;
+    const cabe = () => doc.documentElement.scrollHeight - win.innerHeight;
+    const onScroll = () => { if (performance.now() < ate) return; if (cabe() >= alvo || win.scrollY > alvo) alvo = win.scrollY; };
+    const ro = new ResizeObserver(() => {
+      if (cabe() < alvo) { ate = performance.now() + 1500; return; }
+      if (Math.abs(win.scrollY - alvo) > 2 && performance.now() < ate) win.scrollTo(0, alvo);
+    });
+    const onWheel = () => { ate = 0; };
+    win.addEventListener("scroll", onScroll, { passive: true });
+    win.addEventListener("wheel", onWheel, { passive: true });
+    win.addEventListener("touchstart", onWheel, { passive: true });
+    ro.observe(corpo);
+    return () => { ro.disconnect(); win.removeEventListener("scroll", onScroll); win.removeEventListener("wheel", onWheel); win.removeEventListener("touchstart", onWheel); };
+  }, [corpo]);
+
   return (
     <div ref={caixa} className="relative h-full w-full overflow-hidden" style={{ height: altura }}>
       <iframe ref={frame} title="Visualização do site" srcDoc="<!doctype html><html><head></head><body></body></html>"

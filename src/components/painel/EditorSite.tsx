@@ -630,6 +630,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
           </div>
         </div>
       </div>
+      {!cheia && <Button type="button" onClick={() => { setDisp("mob"); setCheia(true); }} className="fixed bottom-4 right-4 z-40 shadow-xl xl:hidden"><Eye />Ver prévia</Button>}
       {cheia && (
         <div role="dialog" aria-modal="true" aria-label="Site em tela cheia" className="fixed inset-0 z-[100] flex flex-col bg-background">
           <div className="flex items-center justify-between gap-2 border-b p-2">
