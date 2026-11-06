@@ -16,7 +16,7 @@ import { brl, img, waLink, type SiteBundle } from "@/lib/site/tipos";
 import { getSitePublico } from "@/lib/site/site.functions";
 
 function Raiz({ children }: { children: ReactNode }) {
-  const { bundle, trio, demo } = useSite();
+  const { bundle, trio, demo, preview } = useSite();
   const s = bundle.site;
   const m = getModelo(s.modelo_visual);
   const ft = s.fonte_titulo || m.titulo;
@@ -31,10 +31,20 @@ function Raiz({ children }: { children: ReactNode }) {
   } as React.CSSProperties;
   return (
     <div className={`site${demo ? " site-demo" : ""}${s.fundo_neutro ? " fundo-neutro" : ""}${extra.classes}`} style={style}>
-      <link rel="stylesheet" href={fontsHref(ft, m.tituloPeso, fx)} precedence="default" />
+      {preview ? <FonteSemEspera href={fontsHref(ft, m.tituloPeso, fx)} /> : <link rel="stylesheet" href={fontsHref(ft, m.tituloPeso, fx)} precedence="default" />}
       {children}
     </div>
   );
+}
+
+// Editor preview: a font change must never suspend (blank/jump) the page; the link is added without waiting.
+function FonteSemEspera({ href }: { href: string }) {
+  useEffect(() => {
+    if (document.head.querySelector(`link[data-fonte-previa][href="${CSS.escape(href)}"]`)) return;
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.dataset.fontePrevia = "1";
+    document.head.appendChild(l);
+  }, [href]);
+  return null;
 }
 
 function Flutuantes() {
