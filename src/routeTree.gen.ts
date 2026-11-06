@@ -16,6 +16,7 @@ import { Route as DemonstracaoRouteImport } from './routes/demonstracao'
 import { Route as EncomendaRouteImport } from './routes/encomenda'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TmpPreviaRouteImport } from './routes/tmp-previa'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as DemonstracaoIdRouteImport } from './routes/demonstracao_.$id'
 import { Route as DemonstracaoPedidosRouteImport } from './routes/demonstracao_.pedidos'
@@ -69,6 +70,11 @@ const LoginRoute = LoginRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TmpPreviaRoute = TmpPreviaRouteImport.update({
+  id: '/tmp-previa',
+  path: '/tmp-previa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -181,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/tmp-previa': typeof TmpPreviaRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
   '/demonstracao/pedidos': typeof DemonstracaoPedidosRoute
@@ -209,6 +216,7 @@ export interface FileRoutesByTo {
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/tmp-previa': typeof TmpPreviaRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/demonstracao/$id': typeof DemonstracaoIdRoute
   '/demonstracao/pedidos': typeof DemonstracaoPedidosRoute
@@ -238,6 +246,7 @@ export interface FileRoutesById {
   '/encomenda': typeof EncomendaRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/tmp-previa': typeof TmpPreviaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/demonstracao_/$id': typeof DemonstracaoIdRoute
   '/demonstracao_/pedidos': typeof DemonstracaoPedidosRoute
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/encomenda'
     | '/login'
     | '/reset-password'
+    | '/tmp-previa'
     | '/admin'
     | '/demonstracao/$id'
     | '/demonstracao/pedidos'
@@ -296,6 +306,7 @@ export interface FileRouteTypes {
     | '/encomenda'
     | '/login'
     | '/reset-password'
+    | '/tmp-previa'
     | '/admin'
     | '/demonstracao/$id'
     | '/demonstracao/pedidos'
@@ -324,6 +335,7 @@ export interface FileRouteTypes {
     | '/encomenda'
     | '/login'
     | '/reset-password'
+    | '/tmp-previa'
     | '/_authenticated/admin'
     | '/demonstracao_/$id'
     | '/demonstracao_/pedidos'
@@ -354,6 +366,7 @@ export interface RootRouteChildren {
   EncomendaRoute: typeof EncomendaRoute
   LoginRoute: typeof LoginRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TmpPreviaRoute: typeof TmpPreviaRoute
   DemonstracaoIdRoute: typeof DemonstracaoIdRoute
   DemonstracaoPedidosRoute: typeof DemonstracaoPedidosRoute
   SSlugRoute: typeof SSlugRouteWithChildren
@@ -414,6 +427,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tmp-previa': {
+      id: '/tmp-previa'
+      path: '/tmp-previa'
+      fullPath: '/tmp-previa'
+      preLoaderRoute: typeof TmpPreviaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -606,6 +626,7 @@ const rootRouteChildren: RootRouteChildren = {
   EncomendaRoute: EncomendaRoute,
   LoginRoute: LoginRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TmpPreviaRoute: TmpPreviaRoute,
   DemonstracaoIdRoute: DemonstracaoIdRoute,
   DemonstracaoPedidosRoute: DemonstracaoPedidosRoute,
   SSlugRoute: SSlugRouteWithChildren,
