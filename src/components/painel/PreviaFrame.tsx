@@ -63,6 +63,7 @@ export function PreviaFrame({ largura, children, altura = "100%" }: { largura: n
       if (cabe() < alvo - 2) ate = performance.now() + 2000;
       else if (performance.now() < ate && Math.abs(win.scrollY - alvo) > 2) win.scrollTo(0, alvo);
       else if (performance.now() >= ate) alvo = win.scrollY;
+      (win as unknown as { __a: unknown }).__a = [alvo, ate];
       raf = win.requestAnimationFrame(vigiar);
     };
     raf = win.requestAnimationFrame(vigiar);
