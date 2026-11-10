@@ -128,13 +128,7 @@ function FotoProduto({ p }: { p: Produto }) {
 export const AVISO_ILUSTRATIVA = "Imagem meramente ilustrativa";
 /** Corner notice drawn over every photo of sites flagged aviso_sem_foto (parent must be relative). */
 function SeloIlustrativa() {
-  return <span className="pointer-events-none absolute bottom-1 right-1 rounded bg-black/65 px-1.5 py-0.5 text-[9px] font-semibold leading-none text-white">{AVISO_ILUSTRATIVA}</span>;
-}
-/** Caption under the photo, same sites. */
-function LegendaIlustrativa({ p }: { p: Produto }) {
-  const { bundle } = useSite();
-  if (!bundle.site.aviso_sem_foto || !p.foto_url) return null;
-  return <p className="px-3 pt-1 text-[10px] italic leading-tight text-s-soft">{AVISO_ILUSTRATIVA}</p>;
+  return <span className="pointer-events-none absolute bottom-0.5 right-0.5 rounded-sm bg-black/35 px-1 py-px text-[8px] font-normal leading-none text-white/90">{AVISO_ILUSTRATIVA}</span>;
 }
 
 /** Sale-mode tab: only for products whose form of sale was set by the store. */
@@ -228,7 +222,7 @@ function ModalProduto({ p, onClose }: { p: Produto; onClose: () => void }) {
     <div className="fixed inset-0 z-[200] flex items-end justify-center overscroll-contain bg-black/55 sm:items-center" onClick={onClose} role="dialog" aria-modal="true" aria-label={p.nome}>
       <div className="scard max-h-[92dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-b-none sm:rounded-[var(--r)]" onClick={(e) => e.stopPropagation()}>
         {p.foto_url && <div className="relative"><img src={img(p.foto_url)} alt={p.nome} loading="lazy" decoding="async" className={`aspect-[4/3] w-full ${bundle.site.aviso_sem_foto ? "bg-white object-contain p-3" : "object-cover"}`} />{bundle.site.aviso_sem_foto && <SeloIlustrativa />}</div>}
-        <LegendaIlustrativa p={p} />
+        
         {!p.foto_url && bundle.site.aviso_sem_foto && <div className="aspect-[4/3] w-full"><SemFoto p={p} /></div>}
         <div className="p-6">
           <div className="flex items-start justify-between gap-3">
@@ -304,7 +298,7 @@ function CardProduto({ p, onOpen }: { p: Produto; onOpen: () => void }) {
         {p.tag && <span className="absolute left-2 top-2 rounded-full bg-c3 px-2.5 py-1 text-xs font-bold text-on-c3">{p.tag}</span>}
         {sel && <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-c1 px-2.5 py-1 text-xs font-bold text-on-c1"><Check size={12} />Selecionado</span>}
       </div>
-      <LegendaIlustrativa p={p} />
+      
       <div className="flex flex-1 flex-col p-3 md:p-4">
         <h3 className={`font-bold leading-snug [overflow-wrap:break-word] ${p.forma_venda ? "min-h-[2.6em] text-[0.9em]" : ""}`}>{p.nome}</h3>
         <AbaVenda p={p} />
@@ -349,7 +343,7 @@ function CardMini({ p, i, col, onOpen }: { p: Produto; i: number; col: number; o
         {ehDemo(p) ? <span className="absolute inset-0 grid place-items-center p-1 text-center text-[10px] font-bold text-on-c1">Demonstração</span> : <FotoProduto p={p} />}
         {q > 0 && <span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-c1 px-1 text-[10px] font-bold text-on-c1">{ag ? <Check size={11} /> : q}</span>}
       </div>
-      {!ehDemo(p) && <LegendaIlustrativa p={p} />}
+      
       <div className={`flex flex-1 flex-col ${pequeno ? "gap-0.5 p-1.5" : "gap-1 p-2.5"}`}>
         <h3 className={`font-bold leading-tight [overflow-wrap:break-word] ${pequeno ? "text-[10px]" : "text-[13px]"}`}>{p.nome}</h3>
         {s.nota_google ? <Estrelas n={Math.round(Number(s.nota_google))} size={pequeno ? 9 : 12} /> : null}
