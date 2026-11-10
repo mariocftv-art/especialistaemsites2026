@@ -343,7 +343,7 @@ function CardMini({ p, i, col, onOpen }: { p: Produto; i: number; col: number; o
         {ehDemo(p) ? <span className="absolute inset-0 grid place-items-center p-1 text-center text-[10px] font-bold text-on-c1">Demonstração</span> : <FotoProduto p={p} />}
         {q > 0 && <span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-c1 px-1 text-[10px] font-bold text-on-c1">{ag ? <Check size={11} /> : q}</span>}
       </div>
-      {!ehDemo(p) && }
+      
       <div className={`flex flex-1 flex-col ${pequeno ? "gap-0.5 p-1.5" : "gap-1 p-2.5"}`}>
         <h3 className={`font-bold leading-tight [overflow-wrap:break-word] ${pequeno ? "text-[10px]" : "text-[13px]"}`}>{p.nome}</h3>
         {s.nota_google ? <Estrelas n={Math.round(Number(s.nota_google))} size={pequeno ? 9 : 12} /> : null}
