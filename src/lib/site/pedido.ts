@@ -4,6 +4,7 @@ import { agoraSP } from "./horario";
 import { precoEfetivo } from "./produto";
 import { aproximado, AVISO_BALANCA, formaVenda, subtotal as subtotalItem, textoPrecoBase, textoQtd } from "./venda";
 import { emojiCategoria, emojiTitulo } from "./modelos";
+import { mensagemSemPratoRosa } from "../rosaAuditoria";
 
 export type Carrinho = Record<string, number>;
 
@@ -127,5 +128,5 @@ export function montarMensagem(site: Site, codigo: string, calc: ReturnType<type
   }
   if (d.observacao?.trim()) out.push("📝 *OBSERVAÇÃO*", d.observacao.trim(), "");
   out.push(`✅ *${ag ? "AGENDAMENTO" : "PEDIDO"} ENVIADO PELO SITE*`, `${emojiTitulo(site.nicho ?? "", site.tipo)} *${site.nome.toUpperCase()}*`);
-  return out.join("\n");
+  return mensagemSemPratoRosa(site.nome, out.join("\n"));
 }

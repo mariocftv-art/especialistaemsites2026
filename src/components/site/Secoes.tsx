@@ -128,7 +128,8 @@ function FotoProduto({ p }: { p: Produto }) {
 export const AVISO_ILUSTRATIVA = "Imagem meramente ilustrativa";
 /** Corner notice drawn over every photo of sites flagged aviso_sem_foto (parent must be relative). */
 function SeloIlustrativa() {
-  return <span className="pointer-events-none absolute bottom-0.5 right-0.5 rounded-sm bg-black/35 px-1 py-px text-[8px] font-normal leading-none text-white/90">{AVISO_ILUSTRATIVA}</span>;
+  const { bundle } = useSite();
+  return <span className={`${bundle.site.slug === "rosa-de-saron" ? "rosa-selo-ilustrativa " : ""}pointer-events-none absolute bottom-0.5 right-0.5 rounded-sm bg-black/35 px-1 py-px text-[8px] font-normal leading-none text-white/90`}>{AVISO_ILUSTRATIVA}</span>;
 }
 
 /** Sale-mode tab: only for products whose form of sale was set by the store. */

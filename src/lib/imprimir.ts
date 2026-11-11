@@ -1,5 +1,6 @@
 import { brl } from "@/lib/site/tipos";
 import { blocoCodigos, type ModoBarras } from "@/lib/codigos";
+import { mensagemSemPratoRosa } from "./rosaAuditoria";
 
 export type PedidoImpressao = { codigo: string; mensagem?: string; ag: boolean; itens: { nome: string; qtd: number; preco: number; categoria?: string; subcategoria?: string | null; qtdTxt?: string; subtotal?: number; ean?: string | null }[]; total: string; extra: string[]; cliente?: string; telefone?: string; quando?: string };
 
@@ -59,12 +60,14 @@ ${p.extra.map((x) => `<p>${esc(x)}</p>`).join("")}${extra}<div class="hr"></div>
 export function imprimirPedido(nomeSite: string, p: PedidoImpressao, mm: 58 | 80 | "a4", silencioso = false, modo: ModoBarras = "pedido") {
   // Every order receipt, on every site and paper size, ends with QR (whole purchase) + Code 128 (order number).
   const extra = p.ag ? "" : blocoCodigos(nomeSite, p, mm, modo, nomeSite.trim().toLocaleLowerCase("pt-BR") === "rosa de saron");
-  const html = p.mensagem?.trim() ? cupomMensagemHtml(p.codigo, p.mensagem, mm, extra) : cupomHtml(nomeSite, p, mm, extra);
+  const html = p.mensagem?.trim() ? cupomMensagemHtml(p.codigo, mensagemSemPratoRosa(nomeSite, p.mensagem), mm, extra) : cupomHtml(nomeSite, p, mm, extra);
   const w = silencioso ? null : window.open("", "_blank");
   if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
   const f = document.createElement("iframe");
   f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0";
   document.body.appendChild(f);
-  f.contentDocument!.open(); f.contentDocument!.write(html.replace(/<script>.*<\/script>/, "")); f.contentDocument!.close();
+  const documento = f.contentDocument;
+  if (!documento) { f.remove(); return; }
+  documento.open(); documento.write(html.replace(/<script>.*<\/script>/, "")); documento.close();
   setTimeout(() => { f.contentWindow?.print(); setTimeout(() => f.remove(), 2000); }, 200);
 }

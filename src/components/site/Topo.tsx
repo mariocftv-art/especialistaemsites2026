@@ -135,21 +135,21 @@ export function Cabecalho() {
   useEffect(() => {
     let ultimo = window.scrollY;
     const f = () => {
-      const y = window.scrollY; const movil = window.innerWidth < 768;
-      const esconder = movil && y > 120 && y > ultimo + 4;
+      const y = window.scrollY;
+      const esconder = (window.innerWidth < 768 || s.slug === "rosa-de-saron") && y > 120 && y > ultimo + 4;
       if (esconder) setOculto(true); else if (y < ultimo - 4 || y < 120) setOculto(false);
       ultimo = y;
     };
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
-  }, []);
+  }, [s.slug]);
   useEffect(() => { document.documentElement.style.setProperty("--cab-h", oculto ? "0px" : "56px"); }, [oculto]);
   const links = [
     ["#catalogo", pacote(s).menu], ["#como-funciona", "Como funciona"], ["#sobre", "Sobre"],
     ["#avaliacoes", "Avaliações"], ["#localizacao", "Como chegar"],
   ].filter(([h]) => (h !== "#avaliacoes" || bundle.avaliacoes.length > 0) && (h !== "#localizacao" || !demo));
   return (
-    <header data-oculto={oculto} className={`cab-app ${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
+    <header data-oculto={oculto} className={`cab-app ${s.slug === "rosa-de-saron" ? "rosa-cab" : ""} ${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 md:h-16">
         <a href="#topo" className="flex min-w-0 items-center" aria-label={`${s.nome}, início`}><Marca /></a>
         <nav aria-label="Principal" className="ml-4 hidden gap-5 whitespace-nowrap text-sm font-semibold lg:flex">

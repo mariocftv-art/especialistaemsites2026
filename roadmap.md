@@ -1,5 +1,13 @@
 # Especialista em Sites — Roadmap
 
+## Auditoria Rosa — pedido 94 (sem publicar)
+- [x] Aviso discreto só no celular, remover talheres da mensagem/recibo, bloquear serviços na Rosa; MR Serviços preservado.
+- [x] Salvar nome/telefone localmente só na Rosa; ícones PNG; menu desktop com direção de rolagem; manter grade desktop. Compra simulada sem gravação e sem WhatsApp real conferida.
+- [x] Mapa expansível implementado somente no administrador.
+- [ ] Conferência visual do mapa no administrador — aguardando confirmação de senha do usuário; proteção existente preservada.
+- [x] Preparar correção das duas categorias sem aplicar: scripts/rosa-categorias-preparadas.sql; outros suspeitos listados, nenhum dado alterado.
+- [ ] Horários terça a domingo — aguardando dono informar; não inventar.
+
 ## Rosa — pedidos 82/83
 - [x] Pedido 92: Rosa omite barras/aviso dos itens sem código; recibo 58mm conferido na prévia com dados reais sem gravar pedido; lista entregue com 308 produtos, 179 nomes e motivos; nada publicado ou alterado no cadastro.
 - [x] Carrinho lateral conforme referência, só Rosa; quantidade, lixeira, fotos e total conferidos no computador/celular; envio simulado sem gravar pedido real.
