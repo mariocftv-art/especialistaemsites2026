@@ -51,7 +51,7 @@ describe("modos do código de barras", () => {
     const recibo = cupomHtml("Rosa de Saron", p, 58, extra);
     expect(extra).not.toContain("Pão");
     expect(recibo.match(/Pão/g)).toHaveLength(1);
-    expect(recibo).toContain("R$&nbsp;5,00".replace("&nbsp;", "\u00a0"));
+    expect(recibo).toContain("R$ 5,00");
     expect(recibo).not.toContain("sem código cadastrado");
     expect(extra).toContain(">7891000100103<");
     expect(extra.match(/<svg/g)).toHaveLength(2);
