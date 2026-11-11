@@ -127,7 +127,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
     finally { setSalvando(false); segurarRolagem(); }
   };
 
-  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length, unidade: null, preco_promocional: null, data_produto: null, mostrar_data: false, subcategoria: null, forma_venda: null, peso_unidade_g: null });
+  const novoProduto = (): Produto => ({ id: crypto.randomUUID(), site_id: s.id, categoria: b.produtos.at(-1)?.categoria ?? (s.tipo === "agendamento" ? "Serviços" : "Pratos"), nome: "Novo item", descricao: "", preco: 0, a_partir_de: false, preco_texto: null, tag: null, dias: [], foto_url: null, foto_exemplo: false, ativo: true, ordem: b.produtos.length, unidade: null, preco_promocional: null, data_produto: null, mostrar_data: false, subcategoria: null, forma_venda: null, peso_unidade_g: null, codigo_barras: null });
   const importar = async (rows: NovoProdutoCsv[]) => {
     const novos: Produto[] = rows.map((r, k) => ({ ...novoProduto(), id: crypto.randomUUID(), ordem: b.produtos.length + k, nome: r.nome, descricao: r.descricao, preco: r.preco, preco_promocional: r.preco_promocional, unidade: r.unidade, categoria: r.categoria, subcategoria: r.subcategoria, foto_url: r.imagem }));
     const todos = [...b.produtos, ...novos];
@@ -366,6 +366,7 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
                         <option value="">Forma de venda (automática)</option>{FORMAS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                       </select>
                       {p.forma_venda === "unidade_peso" && <Input aria-label="Peso médio de 1 unidade em gramas" type="number" min={1} placeholder="Peso médio de 1 unidade (g)" value={p.peso_unidade_g ?? ""} onChange={(e) => upd(i, { peso_unidade_g: e.target.value === "" ? null : Math.max(1, Math.round(Number(e.target.value))) })} />}
+                      <Input aria-label="Código de barras (EAN)" inputMode="numeric" placeholder="Código de barras (EAN)" value={p.codigo_barras ?? ""} onChange={(e) => upd(i, { codigo_barras: e.target.value.replace(/\D/g, "") || null })} />
                       <div className="flex items-center gap-3"><Input aria-label="Data do produto" type="date" className="min-w-0 flex-1" value={p.data_produto ?? ""} onChange={(e) => upd(i, { data_produto: e.target.value || null })} />
                         <label className="flex shrink-0 items-center gap-2 text-sm"><Switch checked={p.mostrar_data} onCheckedChange={(v) => upd(i, { mostrar_data: v })} />Mostrar data</label></div>
                       <Input aria-label="Preço em texto" placeholder='Preço em texto (ex.: "Grátis")' value={p.preco_texto ?? ""} onChange={(e) => upd(i, { preco_texto: e.target.value || null })} />
@@ -572,13 +573,17 @@ export function EditorSite({ id, dono = false }: { id: string; dono?: boolean })
 
             {aba === "historico" && <Historico siteId={s.id} />}
             {aba === "orcamentos" && <Orcamentos siteId={s.id} slug={s.slug} empresa={empresaDo(s)} validadePadrao={s.orcamento_validade || 7} condicoes={s.orcamento_condicoes ?? CONDICOES_PADRAO} garantia={s.orcamento_garantia ?? GARANTIA_PADRAO} onConfig={(c) => set(c)} />}
-            {aba === "pedidos" && <Pedidos siteId={s.id} nomeSite={s.nome} termica={s.impressao_termica} auto={s.impressao_auto} codigos={s.impressao_codigos} />}
+            {aba === "pedidos" && <Pedidos siteId={s.id} nomeSite={s.nome} termica={s.impressao_termica} auto={s.impressao_auto} codigos={s.impressao_codigos} modoBarras={(s.codigo_barras_modo ?? "pedido") as "off" | "pedido" | "produto"} />}
             {aba === "impressao" && (
               <Bloco titulo="Impressão térmica (não fiscal)">
                 <p className="text-sm text-muted-foreground">Vale só para este site. O pedido sempre vai para o WhatsApp da loja e fica salvo em Pedidos. Depois de mudar, clique em Salvar alterações.</p>
                 <label className="flex items-center gap-3 text-sm"><Switch checked={s.impressao_termica} onCheckedChange={(v) => set({ impressao_termica: v, impressao_auto: v ? s.impressao_auto : false })} />Impressão térmica</label>
                 <label className={`flex items-center gap-3 text-sm ${!s.impressao_termica ? "opacity-50" : ""}`}><Switch disabled={!s.impressao_termica} checked={s.impressao_termica && s.impressao_auto} onCheckedChange={(v) => set({ impressao_auto: v })} />Imprimir automático ao receber pedido</label>
-                <p className="text-sm text-muted-foreground">Todo papel de pedido sai com QR Code (compra inteira) e código de barras (número do pedido).</p>
+                <p className="text-sm text-muted-foreground">Todo papel de pedido sai com QR Code (compra inteira: itens, quantidades, preços e total).</p>
+                <label className="flex items-center gap-3 text-sm"><Switch checked={s.codigo_barras_modo !== "off"} onCheckedChange={(v) => set({ codigo_barras_modo: v ? "pedido" : "off" })} />Código de barras no papel</label>
+                {s.codigo_barras_modo !== "off" && <div className="flex flex-wrap gap-2">{([["pedido", "Compra e total"], ["produto", "Cada produto"]] as const).map(([v, l]) => <Button key={v} type="button" size="sm" variant={s.codigo_barras_modo === v ? "default" : "outline"} onClick={() => set({ codigo_barras_modo: v })}>{l}</Button>)}</div>}
+                {s.codigo_barras_modo === "pedido" && <p className="text-xs text-muted-foreground">Um código só, com o número do pedido.</p>}
+                {s.codigo_barras_modo === "produto" && <p className="text-xs text-muted-foreground">Ao lado de cada item sai o código de barras cadastrado no produto (campo "Código de barras" em Produtos). Produto sem código sai sem código, e o aviso mostra quais são.</p>}
                 <p className="text-xs text-muted-foreground">A impressão automática só funciona com a aba Pedidos aberta no computador ou tablet do balcão, ligado à impressora 58mm ou 80mm. O celular do cliente nunca imprime na loja.</p>
               </Bloco>
             )}

@@ -4,6 +4,7 @@ import { CheckCircle2, ChevronDown, Printer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { imprimirPedido, type PedidoImpressao } from "@/lib/imprimir";
+import { semCodigo, type ModoBarras } from "@/lib/codigos";
 import { faixaFiltro, type Filtro } from "@/lib/filtroPedidos";
 
 type Linha = { id: string; codigo: string; criado_em: string; tipo: string; cliente_nome: string; cliente_telefone: string; itens: PedidoImpressao["itens"]; total: string; extra: string[]; mensagem: string; atendido: boolean; foto_url?: string | null };
@@ -12,12 +13,24 @@ const quando = (d: string) => new Date(d).toLocaleString("pt-BR", { timeZone: "A
 const paraImpressao = (p: Linha): PedidoImpressao => ({ codigo: p.codigo, mensagem: p.mensagem, ag: p.tipo === "agendamento", itens: p.itens, total: p.total, extra: p.extra, cliente: p.cliente_nome, telefone: p.cliente_telefone, quando: quando(p.criado_em) });
 
 /** Orders of one site only (RLS: agency or that site's owner). New orders arrive live; auto-print when enabled. */
-export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false, titulo = "Pedidos" }: { siteId: string; nomeSite: string; termica: boolean; auto: boolean; codigos?: boolean; titulo?: string }) {
+export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false, modoBarras = "pedido", titulo = "Pedidos" }: { siteId: string; nomeSite: string; termica: boolean; auto: boolean; codigos?: boolean; modoBarras?: ModoBarras; titulo?: string }) {
   const [lista, setLista] = useState<Linha[] | null>(null);
   const [aberto, setAberto] = useState<string | null>(null);
   const [mm, setMm] = useState<58 | 80>(() => (typeof localStorage !== "undefined" && localStorage.getItem("impressora:mm") === "58" ? 58 : 80));
-  const cfg = useRef({ termica, auto, mm, nomeSite, codigos });
-  cfg.current = { termica, auto, mm, nomeSite, codigos };
+  const [eans, setEans] = useState<Map<string, string>>(new Map());
+  useEffect(() => {
+    if (modoBarras !== "produto") return;
+    supabase.from("produtos").select("nome,codigo_barras").eq("site_id", siteId).not("codigo_barras", "is", null).limit(10000)
+      .then(({ data }) => setEans(new Map((data ?? []).filter((x) => x.codigo_barras?.trim()).map((x) => [x.nome, x.codigo_barras!]))));
+  }, [siteId, modoBarras]);
+  const comEan = (p: PedidoImpressao): PedidoImpressao => ({ ...p, itens: p.itens.map((it) => ({ ...it, ean: it.ean ?? eans.get(it.nome) ?? null })) });
+  const imprimir = (p: Linha, x: 58 | 80 | "a4", silencioso = false) => {
+    const pi = comEan(paraImpressao(p));
+    if (modoBarras === "produto" && !silencioso) { const f = semCodigo(pi); if (f.length) toast.warning(`Sem código de barras cadastrado: ${f.join(", ")}`); }
+    imprimirPedido(nomeSite, pi, x, silencioso, modoBarras);
+  };
+  const cfg = useRef({ termica, auto, mm, nomeSite, codigos, imprimir });
+  cfg.current = { termica, auto, mm, nomeSite, codigos, imprimir };
 
   const [filtro, setFiltro] = useState<Filtro>({ modo: "dias", dias: 10 });
   const faixa = faixaFiltro(filtro);
@@ -39,7 +52,7 @@ export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false, titu
         if (!faixaRef.current.ate) setLista((l) => (l?.some((x) => x.id === p.id) ? l : [p, ...(l ?? [])]));
         toast.success(`Novo pedido #${p.codigo} — ${p.cliente_nome}`);
         const c = cfg.current;
-        if (c.termica && c.auto) imprimirPedido(c.nomeSite, paraImpressao(p), c.mm, true);
+        if (c.termica && c.auto) c.imprimir(p, c.mm, true);
       })
       .subscribe();
     return () => { void supabase.removeChannel(ch); };
@@ -102,7 +115,7 @@ export function Pedidos({ siteId, nomeSite, termica, auto, codigos = false, titu
               )}
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button type="button" size="sm" variant="outline" aria-expanded={aberto === p.id} onClick={() => setAberto(aberto === p.id ? null : p.id)}><ChevronDown className={aberto === p.id ? "rotate-180" : ""} />Ver detalhes</Button>
-                {(termica ? ([58, 80, "a4"] as const) : (["a4"] as const)).map((x) => <Button key={x} type="button" size="sm" variant="outline" onClick={() => imprimirPedido(nomeSite, paraImpressao(p), x)}><Printer />Imprimir {x === "a4" ? "A4" : `${x}mm`}</Button>)}
+                {(termica ? ([58, 80, "a4"] as const) : (["a4"] as const)).map((x) => <Button key={x} type="button" size="sm" variant="outline" onClick={() => imprimir(p, x)}><Printer />Imprimir {x === "a4" ? "A4" : `${x}mm`}</Button>)}
                 <Button type="button" size="sm" variant={p.atendido ? "ghost" : "default"} onClick={() => atender(p)}><CheckCircle2 />{p.atendido ? "Desmarcar atendido" : "Marcar como atendido"}</Button>
               </div>
               {aberto === p.id && <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-3 font-sans text-xs">{p.mensagem}</pre>}

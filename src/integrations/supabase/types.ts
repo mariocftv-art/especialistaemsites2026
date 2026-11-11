@@ -407,6 +407,7 @@ export type Database = {
           a_partir_de: boolean
           ativo: boolean
           categoria: string
+          codigo_barras: string | null
           data_produto: string | null
           descricao: string | null
           dias: number[]
@@ -430,6 +431,7 @@ export type Database = {
           a_partir_de?: boolean
           ativo?: boolean
           categoria?: string
+          codigo_barras?: string | null
           data_produto?: string | null
           descricao?: string | null
           dias?: number[]
@@ -453,6 +455,7 @@ export type Database = {
           a_partir_de?: boolean
           ativo?: boolean
           categoria?: string
+          codigo_barras?: string | null
           data_produto?: string | null
           descricao?: string | null
           dias?: number[]
@@ -589,6 +592,7 @@ export type Database = {
           aviso_sem_foto: boolean
           bloquear_por_dia: boolean
           cnpj: string | null
+          codigo_barras_modo: string
           cor_destaque: string | null
           cor_fundo_escuro: string | null
           cor_principal: string | null
@@ -666,6 +670,7 @@ export type Database = {
           aviso_sem_foto?: boolean
           bloquear_por_dia?: boolean
           cnpj?: string | null
+          codigo_barras_modo?: string
           cor_destaque?: string | null
           cor_fundo_escuro?: string | null
           cor_principal?: string | null
@@ -743,6 +748,7 @@ export type Database = {
           aviso_sem_foto?: boolean
           bloquear_por_dia?: boolean
           cnpj?: string | null
+          codigo_barras_modo?: string
           cor_destaque?: string | null
           cor_fundo_escuro?: string | null
           cor_principal?: string | null
