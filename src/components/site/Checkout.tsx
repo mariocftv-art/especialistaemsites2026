@@ -8,7 +8,8 @@ import { z } from "zod";
 import { ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, Trash2, WifiOff, X } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { Quantidade, WhatsIcon } from "./ui";
-import { brl, waLink } from "@/lib/site/tipos";
+import { brl, img, waLink } from "@/lib/site/tipos";
+import { Button } from "@/components/ui/button";
 import { precoEfetivo } from "@/lib/site/produto";
 import { supabase } from "@/integrations/supabase/client";
 import { AVISO_VALOR, linhasFoto } from "@/lib/site/servico";
@@ -86,6 +87,31 @@ export function Resumo({ recolhivel = true }: { recolhivel?: boolean }) {
   const consulta = calc.grupos.some((g) => g.itens.some((it) => !Number(it.produto.preco)));
   const totalTxt = ag && consulta ? (calc.total > 0 ? `${brl(calc.total)} + a combinar` : "A combinar") : `${calc.aPartir ? "a partir de " : ""}${brl(calc.total)}`;
   const servicos = ag && calc.itens === 0 ? bundle.produtos.filter((p) => p.ativo !== false) : [];
+  if (bundle.site.slug === "rosa-de-saron" && !ag) return (
+    <div className="rosa-carrinho">
+      <ul className="divide-y divide-s-line">
+        {calc.grupos.flatMap((g) => g.itens).map((it) => (
+          <li key={it.produto.id} className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 py-4">
+            <div className="relative aspect-square self-start overflow-hidden rounded-md border border-s-line bg-s-card">
+              {it.produto.foto_url ? <><img src={img(it.produto.foto_url)} alt={it.produto.nome} className="h-full w-full object-contain p-1" />{bundle.site.aviso_sem_foto && <span className="rosa-aviso-foto">Imagem meramente ilustrativa</span>}</> : <span className="flex h-full items-center justify-center text-center text-[10px] text-s-soft">Sem foto</span>}
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-start gap-2">
+                <p className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug">{it.produto.nome}</p>
+                <Button type="button" variant="ghost" size="icon" className="shrink-0 text-s-soft hover:bg-s-surface hover:text-c1" aria-label={`Remover ${it.produto.nome}`} title={`Remover ${it.produto.nome}`} onClick={() => setQtd(it.produto.id, 0)}><Trash2 size={16} /></Button>
+              </div>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                <Quantidade nome={it.produto.nome} valor={it.qtd} onChange={(v) => setQtd(it.produto.id, v)} passo={passoInicial(it.produto)} max={maxQtd(it.produto)} sufixo={formaVenda(it.produto) === "fracionado" ? "g" : formaVenda(it.produto) === "quilo" ? "kg" : undefined} />
+                <span className="ml-auto whitespace-nowrap text-sm font-bold">{brl(it.subtotal)}</span>
+              </div>
+              {formaVenda(it.produto) !== "unidade" && <p className="mt-1 text-xs text-s-soft">{textoQtd(it.produto, it.qtd)} · {textoPrecoBase(it.produto)}{aproximado(it.produto) ? " · Peso aproximado" : ""}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 flex justify-between gap-3 border-t border-s-line pt-4 text-lg font-extrabold"><span>Total</span><span>{totalTxt}</span></p>
+    </div>
+  );
   return (
     <div className="scard p-5">
       <div className="flex items-center justify-between gap-2">
@@ -380,6 +406,8 @@ export function Checkout() {
 }
 
 function Folha({ ag, pedido, fechar, onNovo, onEnviado }: { ag: boolean; pedido: PedidoFeito | null; fechar: () => void; onNovo: () => void; onEnviado: (p: PedidoFeito) => void }) {
+  const { bundle } = useSite();
+  const lateral = bundle.site.slug === "rosa-de-saron" && !ag;
   const ref = useRef<HTMLDivElement>(null);
   const inicio = useRef<number | null>(null);
   const [dy, setDy] = useState(0);
@@ -387,15 +415,15 @@ function Folha({ ag, pedido, fechar, onNovo, onEnviado }: { ag: boolean; pedido:
   const move = (e: React.PointerEvent) => { if (inicio.current !== null) setDy(Math.max(0, e.clientY - inicio.current)); };
   const up = () => { if (inicio.current === null) return; inicio.current = null; if (dy > 110) fechar(); setDy(0); };
   return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/55 animate-in fade-in duration-200 md:items-center md:p-6" onClick={fechar}>
+    <div className={lateral ? "rosa-carrinho-fundo fixed inset-0 z-[80] flex justify-end animate-in fade-in duration-200" : "fixed inset-0 z-[80] flex items-end justify-center bg-black/55 animate-in fade-in duration-200 md:items-center md:p-6"} onClick={fechar}>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="checkout-t" onClick={(e) => e.stopPropagation()}
         style={{ transform: dy ? `translateY(${dy}px)` : undefined, transition: dy ? "none" : undefined }}
-        className="flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-[calc(var(--r)*1.3)] bg-s-bg shadow-2xl animate-in slide-in-from-bottom duration-250 md:h-auto md:max-h-[90vh] md:max-w-xl md:rounded-[calc(var(--r)*1.3)] md:zoom-in-95 md:slide-in-from-bottom-0">
-        <div className="touch-none cursor-grab pb-1 pt-2" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-          <div className="alca mx-auto" aria-hidden="true" />
+        className={lateral ? "rosa-carrinho-painel flex h-dvh w-full max-w-[440px] flex-col overflow-hidden bg-s-bg animate-in slide-in-from-right duration-200" : "flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-[calc(var(--r)*1.3)] bg-s-bg shadow-2xl animate-in slide-in-from-bottom duration-250 md:h-auto md:max-h-[90vh] md:max-w-xl md:rounded-[calc(var(--r)*1.3)] md:zoom-in-95 md:slide-in-from-bottom-0"}>
+        <div className={lateral ? "border-b border-s-line pb-4 pt-3" : "touch-none cursor-grab pb-1 pt-2"} onPointerDown={lateral ? undefined : down} onPointerMove={lateral ? undefined : move} onPointerUp={lateral ? undefined : up} onPointerCancel={lateral ? undefined : up}>
+          {!lateral && <div className="alca mx-auto" aria-hidden="true" />}
           <div className="flex items-center justify-between px-5 pt-2">
-            <h2 id="checkout-t" className="font-title text-2xl font-bold">{ag ? "Agendamento" : "Finalizar pedido"}</h2>
-            <button className="icon-btn" aria-label="Fechar" onClick={fechar} onPointerDown={(e) => e.stopPropagation()}><X size={18} /></button>
+            <h2 id="checkout-t" className={`font-title ${lateral ? "text-xl" : "text-2xl"} font-bold`}>{lateral ? "Carrinho de compras" : ag ? "Agendamento" : "Finalizar pedido"}</h2>
+            <Button type="button" variant="ghost" size="icon" className="icon-btn shrink-0 hover:bg-s-surface hover:text-s-text" aria-label="Fechar" onClick={fechar} onPointerDown={(e) => e.stopPropagation()}><X size={18} /></Button>
           </div>
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain">
