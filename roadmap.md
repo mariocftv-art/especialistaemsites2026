@@ -1,5 +1,10 @@
 # Especialista em Sites — Roadmap
 
+## Rosa — pedidos 82/83
+- [x] Carrinho lateral conforme referência, só Rosa; quantidade, lixeira, fotos e total conferidos no computador/celular; envio simulado sem gravar pedido real.
+- [ ] Novas fotos diretamente criadas, por lotes — bloqueado pela exigência de só prévia: fotos salvas no cadastro também afetam o publicado.
+- [x] Prints e vídeos do carrinho e confirmação na prévia; WhatsApp e gravação real interceptados para não enviar pedido à loja.
+
 - [x] Recuperação de senha e mostrar/ocultar senha — solicitação aceita e link inválido bloqueado; sem erros na tela.
 - [ ] Confirmar nova senha pelo link recebido — depende de publicar a página nova e o usuário abrir o e-mail; entrega na caixa de entrada não confirmada.
 

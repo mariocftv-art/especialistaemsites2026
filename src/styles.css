@@ -279,6 +279,12 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
 .site .cab-app { transition: transform .2s ease; }
 @media (max-width: 767px) { .site .cab-app[data-oculto="true"] { transform: translateY(-110%); } }
 .site .alca { width: 44px; height: 5px; border-radius: 99px; background: var(--s-line); }
+.site .rosa-carrinho-fundo { background: color-mix(in srgb, var(--c2) 55%, transparent); }
+.site .rosa-carrinho-painel { box-shadow: -12px 0 36px color-mix(in srgb, var(--c2) 25%, transparent); }
+.site .rosa-carrinho [data-pedido] { border-radius: 6px; gap: 0; padding: 0; }
+.site .rosa-carrinho [data-pedido] button { width: 30px; height: 34px; border-radius: 4px; }
+.site .rosa-carrinho [data-pedido] input { font-size: 13px; }
+.site .rosa-aviso-foto { position: absolute; bottom: 2px; right: 2px; left: 2px; border-radius: 2px; padding: 2px; font-size: 6px; line-height: 1.1; text-align: center; color: var(--on-c1); background: color-mix(in srgb, var(--c2) 55%, transparent); pointer-events: none; }
 .site .chip { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--s-line); background: var(--s-card); font-weight: 700; transition: background .15s, color .15s, border-color .15s; }
 .site .chip[aria-pressed="true"] { background: var(--c1); color: var(--on-c1); border-color: var(--c1); }
 .site .chip:disabled { opacity: .4; }
