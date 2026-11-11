@@ -40,9 +40,21 @@ describe("QR do pedido DEMO-59AN2L", () => {
 });
 
 import { blocoCodigos as bloco2, semCodigo as sem2 } from "./codigos";
+import { cupomHtml } from "./imprimir";
 describe("modos do código de barras", () => {
   const p = { codigo: "ABC123", ag: false, total: "R$ 10,00", extra: [], itens: [{ nome: "Leite", qtd: 1, preco: 5, ean: "7891000100103" }, { nome: "Pão", qtd: 1, preco: 5 }] };
   it("desligado: só QR", () => { const h = bloco2("L", p, 80, "off"); expect(h).not.toContain(">ABC123<"); expect(h).not.toContain("7891000100103"); });
   it("compra e total: número do pedido", () => { expect(bloco2("L", p, 58, "pedido")).toContain(">ABC123<"); });
   it("cada produto: código real e nunca inventado", () => { const h = bloco2("L", p, 80, "produto"); expect(h).toContain(">7891000100103<"); expect(h).toContain("sem código cadastrado"); expect(sem2(p)).toEqual(["Pão"]); });
+  it("Rosa: no térmico 58mm, item sem código mantém nome e valor apenas na lista de itens", () => {
+    const extra = bloco2("Rosa de Saron", p, 58, "produto", true);
+    const recibo = cupomHtml("Rosa de Saron", p, 58, extra);
+    expect(extra).not.toContain("Pão");
+    expect(recibo.match(/Pão/g)).toHaveLength(1);
+    expect(recibo).toContain("R$ 5,00");
+    expect(recibo).not.toContain("sem código cadastrado");
+    expect(extra).toContain(">7891000100103<");
+    expect(extra.match(/<svg/g)).toHaveLength(2);
+    expect(sem2(p)).toEqual(["Pão"]);
+  });
 });
