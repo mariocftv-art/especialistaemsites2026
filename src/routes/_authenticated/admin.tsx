@@ -14,11 +14,12 @@ import { Configuracoes } from "@/components/painel/Configuracoes";
 import { DemonstracaoAba } from "@/components/painel/Demonstracao";
 import { EnviarSite } from "@/components/painel/EnviarSite";
 import { MinhaSenha } from "@/components/painel/Donos";
+import { MapaSistema } from "@/components/painel/MapaSistema";
 
-const abas = ["visao", "aparencia", "modelos", "sites", "novo", "donos", "demo", "enviar", "config", "historico", "senha"] as const;
+const abas = ["visao", "mapa", "aparencia", "modelos", "sites", "novo", "donos", "demo", "enviar", "config", "historico", "senha"] as const;
 type Aba = (typeof abas)[number];
-const ICONES: Record<Aba, LucideIcon> = { visao: LayoutDashboard, aparencia: Palette, modelos: LayoutTemplate, sites: Globe, novo: PlusCircle, donos: Users, demo: Presentation, enviar: Send, config: Settings, historico: History, senha: KeyRound };
-const NOMES: Record<Aba, string> = { visao: "Visão geral", aparencia: "Aparência do Especialista", modelos: "Modelos", sites: "Sites", novo: "Novo site", donos: "Donos", demo: "Demonstração", enviar: "Enviar site", config: "Configurações", historico: "Histórico", senha: "Minha senha" };
+const ICONES: Record<Aba, LucideIcon> = { mapa: Globe, visao: LayoutDashboard, aparencia: Palette, modelos: LayoutTemplate, sites: Globe, novo: PlusCircle, donos: Users, demo: Presentation, enviar: Send, config: Settings, historico: History, senha: KeyRound };
+const NOMES: Record<Aba, string> = { mapa: "Mapa do sistema", visao: "Visão geral", aparencia: "Aparência do Especialista", modelos: "Modelos", sites: "Sites", novo: "Novo site", donos: "Donos", demo: "Demonstração", enviar: "Enviar site", config: "Configurações", historico: "Histórico", senha: "Minha senha" };
 
 export const Route = createFileRoute("/_authenticated/admin")({
   validateSearch: (s) => z.object({ aba: z.enum(abas).optional() }).parse(s),
@@ -28,6 +29,8 @@ export const Route = createFileRoute("/_authenticated/admin")({
       { name: "description", content: "Administrador principal do Especialista em Sites, dono de todos os sites." },
       { property: "og:title", content: "Admin — Especialista em Sites" },
       { property: "og:description", content: "Administrador principal do Especialista em Sites." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -150,6 +153,7 @@ function Admin() {
           {aberta && <button type="button" aria-label="Fechar menu" className="fixed inset-0 z-30 bg-foreground/30 md:hidden" onClick={() => setAberta(false)} />}
           <div className="min-w-0 space-y-4">
             {aba === "visao" && <VisaoGeral />}
+            {aba === "mapa" && <MapaSistema />}
             {aba === "aparencia" && <><p className="text-sm text-muted-foreground">Cor do painel e modelo inicial dos novos sites ficam no fim do formulário. Nenhum site já criado muda.</p><Configuracoes /></>}
             {aba === "modelos" && <SitesProntos />}
             {aba === "sites" && <MeusSites />}

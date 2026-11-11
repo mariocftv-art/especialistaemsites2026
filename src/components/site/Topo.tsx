@@ -149,7 +149,7 @@ export function Cabecalho() {
     ["#avaliacoes", "Avaliações"], ["#localizacao", "Como chegar"],
   ].filter(([h]) => (h !== "#avaliacoes" || bundle.avaliacoes.length > 0) && (h !== "#localizacao" || !demo));
   return (
-    <header data-oculto={oculto} className={`cab-app ${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
+    <header data-oculto={oculto} className={`cab-app ${s.slug === "rosa-de-saron" ? "rosa-cab" : ""} ${preview ? "sticky top-0" : "fixed"} inset-x-0 z-40 glass`} style={preview ? undefined : { top: `calc(var(--admin-h, 0px) + ${topo}px)` }}>
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 md:h-16">
         <a href="#topo" className="flex min-w-0 items-center" aria-label={`${s.nome}, início`}><Marca /></a>
         <nav aria-label="Principal" className="ml-4 hidden gap-5 whitespace-nowrap text-sm font-semibold lg:flex">

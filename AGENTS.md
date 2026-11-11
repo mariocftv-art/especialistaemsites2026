@@ -28,3 +28,6 @@
 - Site sale price lives in public.site_valores (agency-only RLS; public only via valor_site_publico when mostrar_publico). Why: sites rows are public-readable. Public /s/ pages never render admin bars or preview marks.
 - Checkout presentation may branch by site slug; the Rosa drawer reuses Quantidade, calculated subtotals and FormPedido stages. Why: a site-specific cart design must not change other sites or the purchase engine.
 - Receipt barcode blocks accept an uncoded-item omission flag enabled only for Rosa de Saron by imprimirPedido; its normal item list retains name and price. Why: avoid printing uncoded warnings or repeated items without changing other stores or their orders.
+- Rosa audit presentation/contact changes are slug-scoped; clienteLocal stores only name/phone per device, and rosaAuditoria sanitizes only legacy message headings. Why: other stores and purchase calculations stay unchanged.
+- The admin system tree reuses existing authenticated admin guards and reads paginated site/category data without writes; prepared category SQL is never run on page load. Why: inspection must not mutate the shared production database.
+- Rosa manifest icons are committed PNGs in public/icons at 192/512 with separate maskable padding. Why: portable installation without native image libraries or platform-only conversion at runtime.
