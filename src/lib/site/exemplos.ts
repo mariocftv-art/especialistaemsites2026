@@ -121,7 +121,7 @@ export function aplicarExemplo(base: SiteBundle, exemploId: string): SiteBundle 
   const produtos: Produto[] = e.itens.map(([nome, descricao, n], i) => ({
     id: `ex:${e.id}:${i}`, site_id: sid, nome, descricao, categoria: e.categoria, subcategoria: null, preco: 0, preco_promocional: null,
     preco_texto: null, a_partir_de: false, ativo: true, ordem: i, dias: [], data_produto: null, mostrar_data: false, foto_exemplo: true,
-    foto_url: fotoExemplo(e.id, n) || null, forma_venda: null, peso_unidade_g: null, tag: null, unidade: null,
+    foto_url: fotoExemplo(e.id, n) || null, forma_venda: null, peso_unidade_g: null, codigo_barras: null, tag: null, unidade: null,
   }));
   const site = {
     ...base.site, nome: e.nome, nicho: e.nicho, tipo: e.tipo, slogan: e.slogan, descricao: e.sobre, frase_marca: null,
