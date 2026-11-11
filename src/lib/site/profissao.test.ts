@@ -42,3 +42,15 @@ describe("qualquer profissão", () => {
   it("pacote da IA de outro nicho é ignorado", () => expect(pacote({ nicho: "Tatuador", tipo: "agendamento", pacote_ia: { nicho: "Padeiro", botao: "X" } }).botao).toBe("Agendar"));
   it("desconhecido nunca cai em comida", () => expect(pacote({ nicho: "Astrólogo" }).comida).toBe(false));
 });
+
+import { describe as d2, it as i2, expect as e2 } from "vitest";
+import { pacote as pk2 } from "./profissao";
+d2("mercado sem linguagem de restaurante", () => {
+  i2("Rosa de Saron fala de mercado", () => {
+    const p = pk2({ nicho: "Mercado, Mercearia, Padaria e Açougue" });
+    e2(p.menu).toBe("Produtos");
+    e2(p.tituloFinal).toBe("Fez a lista do mercado?");
+    e2(p.textoFinal).toBe("Monte seu pedido e mande pelo WhatsApp. Pagamento na loja.");
+    e2(JSON.stringify(p).toLowerCase()).not.toMatch(/fome|quentinho|cardápio|prato/);
+  });
+});

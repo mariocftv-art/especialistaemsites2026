@@ -39,13 +39,13 @@ const P: Record<ProfissaoId, Pacote> = {
     botao: "Fazer encomenda", botaoFechado: "Encomendar para o próximo dia de abertura", destaque: "Feito à mão", comida: false,
     historia: "Doces feitos à mão, com ingredientes escolhidos com carinho.",
   },
-  // Mercado mantém exatamente os textos atuais (Rosa de Saron não pode mudar sem o dono pedir).
+  // Mercado: linguagem de mercado, nunca de restaurante (pedido do dono da Rosa de Saron).
   mercado: {
-    id: "mercado", nome: "Mercado e mercearia", tipo: "pedido", menu: "Cardápio", catalogo: "Nossos produtos",
+    id: "mercado", nome: "Mercado e mercearia", tipo: "pedido", menu: "Produtos", catalogo: "Nossos produtos",
     subCatalogo: "Escolha os produtos e monte sua lista.",
     passos: [["Escolha seus itens", "Toque no + dos produtos que quiser."], ["Confira o total", "Veja o resumo e escolha entrega ou retirada."], ["Envie pelo WhatsApp", "O pedido chega pronto para a gente confirmar."]],
-    tituloFinal: "Bateu a fome?", textoFinal: "Monte seu pedido e mande pelo WhatsApp. Sai quentinho.",
-    botao: "Pedido para hoje", botaoFechado: "Pedido para o próximo dia de abertura", destaque: "Feito com cuidado", comida: false,
+    tituloFinal: "Fez a lista do mercado?", textoFinal: "Monte seu pedido e mande pelo WhatsApp. Pagamento na loja.",
+    botao: "Pedido para hoje", botaoFechado: "Pedido para o próximo dia de abertura", destaque: "Atendimento de perto", comida: false,
     historia: "Um mercado do bairro, com atendimento de perto.",
   },
   pet: {
