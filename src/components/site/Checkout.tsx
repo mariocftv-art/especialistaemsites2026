@@ -328,7 +328,7 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
         {alertas}
         {etapa === 1 && semLista && calc.itens === 0 && <div className="scard p-5"><label className="block font-title text-xl font-bold" htmlFor="servico-livre">Qual serviço você quer?</label><p className="mt-1 text-sm text-s-soft">Escreva em poucas palavras. O valor é combinado pelo WhatsApp.</p><input id="servico-livre" className="sinput mt-3" value={servico} onChange={(e) => setServico(e.target.value)} placeholder="Ex.: avaliação, orçamento" /></div>}
         {etapa === 1 && ag && !semLista && calc.itens === 0 && <Resumo recolhivel={false} />}
-        {etapa === 1 && !ag && calc.itens === 0 && <div className="rounded-2xl border border-s-line p-5 text-center"><p className="font-semibold">Seu pedido está vazio — escolha um produto no cardápio.</p><button type="button" className="sbtn mt-4" onClick={verProdutos}>Ver produtos</button></div>}
+        {etapa === 1 && !ag && calc.itens === 0 && <div className="rounded-2xl border border-s-line p-5 text-center"><p className="font-semibold">Seu pedido está vazio — escolha um produto.</p><button type="button" className="sbtn mt-4" onClick={verProdutos}>Ver produtos</button></div>}
         {etapa === 1 && calc.itens > 0 && <Resumo recolhivel={false} />}
         {etapa === 2 && opcoes}
         {etapa === 3 && dados}

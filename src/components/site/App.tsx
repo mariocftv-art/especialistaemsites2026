@@ -15,13 +15,13 @@ export function BarraApp() {
   const temGaleria = bundle.fotos.some((f) => f.tipo === "galeria");
   const abas: { id: string; rotulo: string; I: typeof Home; href?: string }[] = app ? [
     { id: "topo", rotulo: "Início", I: Home },
-    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : UtensilsCrossed },
+    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : pacote(s).id === "mercado" ? ShoppingBag : UtensilsCrossed },
     temGaleria ? { id: "galeria", rotulo: "Galeria", I: Images } : { id: "localizacao", rotulo: "Local", I: MapPin },
     // Demo never links to the site owner's WhatsApp.
     demo ? { id: "contato", rotulo: "Contato", I: MessageCircle } : { id: "whats", rotulo: "WhatsApp", I: MessageCircle, href: waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`) },
   ] : ([
     { id: "topo", rotulo: "Início", I: Home },
-    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : UtensilsCrossed },
+    { id: "catalogo", rotulo: pacote(s).menu, I: ag || pacote(s).tipo === "agendamento" ? Wrench : pacote(s).id === "seguranca" ? ShieldCheck : pacote(s).id === "mercado" ? ShoppingBag : UtensilsCrossed },
     { id: "localizacao", rotulo: "Local", I: MapPin },
     { id: "contato", rotulo: "Contato", I: MessageCircle },
   ] as { id: string; rotulo: string; I: typeof Home; href?: string }[]);
