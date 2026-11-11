@@ -1,10 +1,11 @@
 # Especialista em Sites — Roadmap
 
 ## Auditoria Rosa — pedido 94 (sem publicar)
-- [ ] Aviso discreto só no celular, remover talheres da mensagem/recibo, bloquear serviços na Rosa.
-- [ ] Salvar nome/telefone localmente só na Rosa; ícones PNG; menu desktop com direção de rolagem; manter grade desktop.
-- [ ] Mapa expansível somente no administrador.
-- [ ] Preparar correção das duas categorias, sem aplicar no banco compartilhado; listar outros suspeitos.
+- [x] Aviso discreto só no celular, remover talheres da mensagem/recibo, bloquear serviços na Rosa; MR Serviços preservado.
+- [x] Salvar nome/telefone localmente só na Rosa; ícones PNG; menu desktop com direção de rolagem; manter grade desktop. Compra simulada sem gravação e sem WhatsApp real conferida.
+- [x] Mapa expansível implementado somente no administrador.
+- [ ] Conferência visual do mapa no administrador — aguardando confirmação de senha do usuário; proteção existente preservada.
+- [x] Preparar correção das duas categorias sem aplicar: scripts/rosa-categorias-preparadas.sql; outros suspeitos listados, nenhum dado alterado.
 - [ ] Horários terça a domingo — aguardando dono informar; não inventar.
 
 ## Rosa — pedidos 82/83
