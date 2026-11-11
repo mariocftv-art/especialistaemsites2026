@@ -425,6 +425,9 @@ function Folha({ ag, pedido, fechar, onNovo, onEnviado }: { ag: boolean; pedido:
             <h2 id="checkout-t" className={`font-title ${lateral ? "text-xl" : "text-2xl"} font-bold`}>{lateral ? "Carrinho de compras" : ag ? "Agendamento" : "Finalizar pedido"}</h2>
             <Button type="button" variant="ghost" size="icon" className="icon-btn shrink-0 hover:bg-s-surface hover:text-s-text" aria-label="Fechar" onClick={fechar} onPointerDown={(e) => e.stopPropagation()}><X size={18} /></Button>
           </div>
+          {!ag && <div className="px-5 pt-3 md:hidden">
+            <Button type="button" variant="outline" className="sbtn sbtn-outline w-full" onClick={fechar} onPointerDown={(e) => e.stopPropagation()}><ArrowLeft size={18} aria-hidden="true" />Continuar comprando</Button>
+          </div>}
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain">
           {pedido ? <Confirmacao pedido={pedido} onNovo={onNovo} onClose={fechar} /> : <FormPedido passos onEnviado={onEnviado} />}
