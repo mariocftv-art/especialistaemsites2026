@@ -1,6 +1,7 @@
 # Especialista em Sites — Roadmap
 
 ## Rosa — pedidos 82/83
+- [ ] Pedido 92: na Rosa, omitir o bloco de barras dos itens sem código; conferir recibo 58mm e entregar 308 produtos com motivo, sem publicar ou alterar dados.
 - [x] Carrinho lateral conforme referência, só Rosa; quantidade, lixeira, fotos e total conferidos no computador/celular; envio simulado sem gravar pedido real.
 - [ ] Fotos Rosa: feitas Laticínios, Mercearia e quase toda Limpeza; faltam 591 (Limpeza 27, Higiene 392, Utilidades 172) — parou por falta de créditos
 - [x] Prints e vídeos do carrinho e confirmação na prévia; WhatsApp e gravação real interceptados para não enviar pedido à loja.

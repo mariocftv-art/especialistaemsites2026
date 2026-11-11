@@ -58,7 +58,7 @@ ${p.extra.map((x) => `<p>${esc(x)}</p>`).join("")}${extra}<div class="hr"></div>
 /** Opens the receipt in a new tab (must be called directly in a click). Falls back to a hidden frame. */
 export function imprimirPedido(nomeSite: string, p: PedidoImpressao, mm: 58 | 80 | "a4", silencioso = false, modo: ModoBarras = "pedido") {
   // Every order receipt, on every site and paper size, ends with QR (whole purchase) + Code 128 (order number).
-  const extra = p.ag ? "" : blocoCodigos(nomeSite, p, mm, modo);
+  const extra = p.ag ? "" : blocoCodigos(nomeSite, p, mm, modo, nomeSite.trim().toLocaleLowerCase("pt-BR") === "rosa de saron");
   const html = p.mensagem?.trim() ? cupomMensagemHtml(p.codigo, p.mensagem, mm, extra) : cupomHtml(nomeSite, p, mm, extra);
   const w = silencioso ? null : window.open("", "_blank");
   if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }

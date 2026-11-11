@@ -60,7 +60,7 @@ export type ModoBarras = "off" | "pedido" | "produto";
 export const semCodigo = (p: PedidoImpressao) => p.itens.filter((it) => !it.ean?.trim()).map((it) => it.nome);
 
 /** Block appended to the receipt: QR with the whole purchase always; barcode by mode (order number, each product's real code, or none). */
-export function blocoCodigos(nomeLoja: string, p: PedidoImpressao, mm: 58 | 80 | "a4", modo: ModoBarras = "pedido") {
+export function blocoCodigos(nomeLoja: string, p: PedidoImpressao, mm: 58 | 80 | "a4", modo: ModoBarras = "pedido", omitirSemCodigo = false) {
   const lado = mm === 58 ? 44 : mm === 80 ? 56 : 70;
   const larg = mm === 58 ? 46 : mm === 80 ? 64 : 90;
   let barras = "", legenda = "QR Code: lista completa da compra.";
@@ -70,6 +70,8 @@ export function blocoCodigos(nomeLoja: string, p: PedidoImpressao, mm: 58 | 80 |
   } else if (modo === "produto") {
     barras = p.itens.map((it, i) => {
       const c = it.ean?.replace(/\D/g, "") ?? "";
+      // The receipt already lists the item's name and price; do not repeat uncoded Rosa items here.
+      if (!c && omitirSemCodigo) return "";
       return `<div style="margin-top:6px;border-top:1px dotted #000;padding-top:4px;text-align:left"><p style="margin:0">${i + 1}) ${it.qtdTxt ? esc(it.qtdTxt) : `${it.qtd}x`} ${esc(it.nome)}</p>${c ? `<div style="text-align:center">${barrasSvg(c, larg)}<p style="margin:0;font-family:monospace">${c}</p></div>` : `<p style="margin:0;font-style:italic">sem código cadastrado</p>`}</div>`;
     }).join("");
     legenda += " Código de barras: o código de cada produto, leia um por vez.";
