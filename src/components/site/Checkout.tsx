@@ -22,6 +22,7 @@ import { novoCodigoDemo, salvarPedidoDemo } from "@/lib/demoPedidos";
 import { toast } from "sonner";
 import { emojiCategoria } from "@/lib/site/modelos";
 import { type Horarios } from "@/lib/site/horario";
+import { lerClienteLocal, salvarClienteLocal } from "@/lib/clienteLocal";
 
 /** Next 7 open days and 30-min slots inside business hours (America/Sao_Paulo). */
 function useAgenda(h: Horarios) {
@@ -211,6 +212,13 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
   });
   const modo = watch("modo");
   const pagamento = watch("pagamento");
+  useEffect(() => {
+    if (s.slug !== "rosa-de-saron" || demo || preview) return;
+    try {
+      const cliente = lerClienteLocal(window.localStorage);
+      if (cliente) { setValue("nome", cliente.nome); setValue("telefone", cliente.telefone); }
+    } catch { /* Storage is optional. */ }
+  }, [s.slug, demo, preview, setValue]);
 
   const enviar = (d: Dados) => {
     if (!temItens) { setErroItens(true); return; }
@@ -230,6 +238,9 @@ export function FormPedido({ onEnviado, passos = false }: { onEnviado: (p: Pedid
     const pedido: PedidoFeito = { codigo: String(codigo), mensagem: msg, demo, ag, total, extra, cliente: d.nome.trim(), telefone: d.telefone, quando: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }), itens: !calc.itens && semLista ? [{ nome: servico.trim(), qtd: 1, preco: 0, categoria: "Serviços", subcategoria: null, subtotal: 0 }] : calc.grupos.flatMap((g) => g.itens.map((it) => ({ nome: it.produto.nome, qtd: it.qtd, preco: precoEfetivo(it.produto) || 0, categoria: it.produto.categoria, subcategoria: it.produto.subcategoria, subtotal: it.subtotal, qtdTxt: it.produto.forma_venda && formaVenda(it.produto) !== "unidade" ? `${textoQtd(it.produto, it.qtd)} · ${textoPrecoBase(it.produto)}` : undefined }))) };
     if (!demo && !preview) void supabase.from("pedidos").insert({ site_id: s.id, codigo: pedido.codigo, tipo: ag ? "agendamento" : "pedido", cliente_nome: pedido.cliente ?? "", cliente_telefone: pedido.telefone ?? "", itens: pedido.itens, total: pedido.total, extra: pedido.extra, mensagem: msgFinal, foto_url: foto }).then(({ error }) => { if (error) console.warn("pedido não salvo no painel", error.message); });
     if (demo) salvarPedidoDemo({ ...pedido, site: s.nome, criadoEm: pedido.quando ?? "" });
+    if (s.slug === "rosa-de-saron" && !demo && !preview) {
+      try { salvarClienteLocal(window.localStorage, d.nome, d.telefone); } catch { /* Storage is optional. */ }
+    }
     limpar();
     onEnviado(pedido);
   };

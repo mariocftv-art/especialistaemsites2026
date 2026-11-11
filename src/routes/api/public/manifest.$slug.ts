@@ -25,7 +25,10 @@ export const Route = createFileRoute("/api/public/manifest/$slug")({
           display: "standalone",
           background_color: (s.cores_extra as { splash?: string } | null)?.splash ?? s.cor_fundo_escuro ?? "#111",
           theme_color: (s.cores_extra as { splash?: string } | null)?.splash ?? s.cor_fundo_escuro ?? "#111",
-          icons: [
+          icons: s.slug === "rosa-de-saron" ? [192, 512].flatMap((size) => [
+            { src: `/icons/rosa-de-saron-${size}.png`, sizes: `${size}x${size}`, type: "image/png", purpose: "any" },
+            { src: `/icons/rosa-de-saron-${size}-maskable.png`, sizes: `${size}x${size}`, type: "image/png", purpose: "maskable" },
+          ]) : [
             { src: icone, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
             { src: icone, sizes: "512x512", type: "image/svg+xml", purpose: "any" },
             { src: `${icone}?m=1`, sizes: "512x512", type: "image/svg+xml", purpose: "maskable" },

@@ -47,7 +47,7 @@ export function headDoSite(b: SiteBundle & { origem: string }, chaveTema: string
       { rel: "manifest", href: `/api/public/manifest/${s.slug}` },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
       { rel: "stylesheet", href: fontsHref(s.fonte_titulo || m.titulo, m.tituloPeso, s.fonte_texto || m.texto) },
-      { rel: "apple-touch-icon", href: `/api/public/icone/${s.slug}?m=1` },
+      { rel: "apple-touch-icon", href: s.slug === "rosa-de-saron" ? "/icons/rosa-de-saron-192.png" : `/api/public/icone/${s.slug}?m=1` },
       ...(s.logo_url ? [{ rel: "icon", href: img(s.logo_url) }] : []),
     ],
     scripts: [{ children: script }],

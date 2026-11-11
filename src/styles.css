@@ -278,6 +278,11 @@ html:has(.site), html:has(.site) body { overflow-x: clip; max-width: 100%; }
 .site .aba-app[aria-current="true"] .aba-ico { background: color-mix(in oklab, var(--c1) 16%, transparent); }
 .site .cab-app { transition: transform .2s ease; }
 @media (max-width: 767px) { .site .cab-app[data-oculto="true"] { transform: translateY(-110%); } }
+@media (min-width: 768px) { .site:has(.rosa-carrinho-painel) .cab-app[data-oculto="true"], .site .cab-app.rosa-cab[data-oculto="true"] { transform: translateY(-110%); } }
+@media (max-width: 767px) {
+  .site .rosa-selo-ilustrativa { left: auto; right: 2px; bottom: 2px; width: max-content; max-width: calc(100% - 4px); white-space: nowrap; font-size: 6px; line-height: 1; padding: 2px 3px; }
+  .site .rosa-aviso-foto { left: auto; width: max-content; white-space: nowrap; font-size: 4px; }
+}
 .site .alca { width: 44px; height: 5px; border-radius: 99px; background: var(--s-line); }
 .site .rosa-carrinho-fundo { background: color-mix(in srgb, var(--c2) 55%, transparent); }
 .site .rosa-carrinho-painel { box-shadow: -12px 0 36px color-mix(in srgb, var(--c2) 25%, transparent); }

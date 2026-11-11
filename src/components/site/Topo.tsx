@@ -135,14 +135,14 @@ export function Cabecalho() {
   useEffect(() => {
     let ultimo = window.scrollY;
     const f = () => {
-      const y = window.scrollY; const movil = window.innerWidth < 768;
-      const esconder = movil && y > 120 && y > ultimo + 4;
+      const y = window.scrollY;
+      const esconder = (window.innerWidth < 768 || s.slug === "rosa-de-saron") && y > 120 && y > ultimo + 4;
       if (esconder) setOculto(true); else if (y < ultimo - 4 || y < 120) setOculto(false);
       ultimo = y;
     };
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
-  }, []);
+  }, [s.slug]);
   useEffect(() => { document.documentElement.style.setProperty("--cab-h", oculto ? "0px" : "56px"); }, [oculto]);
   const links = [
     ["#catalogo", pacote(s).menu], ["#como-funciona", "Como funciona"], ["#sobre", "Sobre"],
