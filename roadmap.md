@@ -2,7 +2,7 @@
 
 ## Rosa — pedidos 82/83
 - [x] Carrinho lateral conforme referência, só Rosa; quantidade, lixeira, fotos e total conferidos no computador/celular; envio simulado sem gravar pedido real.
-- [ ] Novas fotos por lotes: Laticínios feito (141); faltam Mercearia 1152, Limpeza 535, Higiene 392, Utilidades 172 — aguardando o dono liberar o gasto
+- [ ] Fotos Rosa: feitas Laticínios, Mercearia e quase toda Limpeza; faltam 591 (Limpeza 27, Higiene 392, Utilidades 172) — parou por falta de créditos
 - [x] Prints e vídeos do carrinho e confirmação na prévia; WhatsApp e gravação real interceptados para não enviar pedido à loja.
 
 - [x] Recuperação de senha e mostrar/ocultar senha — solicitação aceita e link inválido bloqueado; sem erros na tela.
