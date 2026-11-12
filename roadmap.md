@@ -6,7 +6,7 @@
 - [x] Mapa expansível implementado somente no administrador.
 - [ ] Conferência visual do mapa no administrador — aguardando confirmação de senha do usuário; proteção existente preservada.
 - [x] Preparar correção das duas categorias sem aplicar: scripts/rosa-categorias-preparadas.sql; outros suspeitos listados, nenhum dado alterado.
-- [ ] Pedido 95: horários confirmados somente na prévia (seg–sáb 06:00–20:30; domingos/feriados 06:00–14:00), conferir aberto/fechado e listar produtos de limpeza em Bebidas sem mover.
+- [x] Pedido 95: horários somente na prévia (seg–sáb 06:00–20:30; domingos/feriados 06:00–14:00); 5 testes passaram e aberto/fechado conferidos no computador/celular; cadastro compartilhado intocado, nada publicado; três nomes confirmados e BUFALO-AGUA SANITARIA 2L encontrado adicionalmente, nenhum produto movido.
 
 ## Rosa — pedidos 82/83
 - [x] Pedido 92: Rosa omite barras/aviso dos itens sem código; recibo 58mm conferido na prévia com dados reais sem gravar pedido; lista entregue com 308 produtos, 179 nomes e motivos; nada publicado ou alterado no cadastro.
