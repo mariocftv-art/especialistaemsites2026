@@ -31,3 +31,4 @@
 - Rosa audit presentation/contact changes are slug-scoped; clienteLocal stores only name/phone per device, and rosaAuditoria sanitizes only legacy message headings. Why: other stores and purchase calculations stay unchanged.
 - The admin system tree reuses existing authenticated admin guards and reads paginated site/category data without writes; prepared category SQL is never run on page load. Why: inspection must not mutate the shared production database.
 - Rosa manifest icons are committed PNGs in public/icons at 192/512 with separate maskable padding. Why: portable installation without native image libraries or platform-only conversion at runtime.
+- Preview-only store hours are overlaid after hydration for the specific slug on allowlisted preview hosts, never written to shared site rows; the Rosa holiday status uses Brazil/São Paulo holidays. Why: preview and published app share a database, so saving would change the live store.

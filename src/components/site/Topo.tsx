@@ -9,6 +9,7 @@ import { img, iniciais, waLink } from "@/lib/site/tipos";
 import { formatarDataHora, statusAberto, type Horarios } from "@/lib/site/horario";
 import { getModelo } from "@/lib/site/modelos";
 import { CHAVE_TEMA, temaInicial } from "@/lib/site/head";
+import { HORARIOS_ROSA_PREVIA, statusRosaPrevia } from "@/lib/site/rosaHorarioPrevia";
 
 export function useTema(_slug?: string) {
   const [tema, setTema] = useState<"claro" | "escuro">("claro");
@@ -241,7 +242,9 @@ export function Hero() {
   const m = getModelo(s.modelo_visual);
   const heros = bundle.fotos.filter((f) => f.tipo === "hero");
   const fotos = heros.length ? heros : bundle.fotos.filter((f) => f.tipo === "galeria");
-  const st = statusAberto((s.horarios ?? {}) as Horarios);
+  const [, atualizarHorario] = useState(0);
+  useEffect(() => { const t = setInterval(() => atualizarHorario((v) => v + 1), 30_000); return () => clearInterval(t); }, []);
+  const st = s.horarios === HORARIOS_ROSA_PREVIA ? statusRosaPrevia() : statusAberto((s.horarios ?? {}) as Horarios);
   const ag = s.tipo === "agendamento";
   const texto = s.slogan || s.frase_marca || s.descricao?.slice(0, 120);
   const wa = waLink(s.whatsapp ?? "", `Olá, ${s.nome}! Vim pelo site.`);

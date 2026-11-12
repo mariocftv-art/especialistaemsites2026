@@ -14,6 +14,7 @@ import { cssVars, estiloExtra, type CoresExtra, type Trio } from "@/lib/site/cor
 import { fontsHref, getModelo } from "@/lib/site/modelos";
 import { brl, img, waLink, type SiteBundle } from "@/lib/site/tipos";
 import { getSitePublico } from "@/lib/site/site.functions";
+import { HORARIOS_ROSA_PREVIA, usaHorarioRosaPrevia } from "@/lib/site/rosaHorarioPrevia";
 
 function Raiz({ children }: { children: ReactNode }) {
   const { bundle, trio, demo, preview } = useSite();
@@ -168,7 +169,12 @@ export function Vitrine() {
 }
 
 export function SiteView({ bundle: bruto, preview, trio, demo, children }: { bundle: SiteBundle; preview?: boolean; trio?: Trio; demo?: boolean; children?: ReactNode }) {
-  const bundle = useMemo(() => (bruto.promocoes?.length ? { ...bruto, produtos: aplicarPromocoes(bruto.produtos, bruto.promocoes, hojeSP()) } : bruto), [bruto]);
+  const [horarioPrevia, setHorarioPrevia] = useState(false);
+  useEffect(() => { setHorarioPrevia(usaHorarioRosaPrevia(bruto.site.slug, window.location.hostname)); }, [bruto.site.slug]);
+  const bundle = useMemo(() => {
+    const base = horarioPrevia ? { ...bruto, site: { ...bruto.site, horarios: HORARIOS_ROSA_PREVIA } } : bruto;
+    return base.promocoes?.length ? { ...base, produtos: aplicarPromocoes(base.produtos, base.promocoes, hojeSP()) } : base;
+  }, [bruto, horarioPrevia]);
   return (
     <SiteProvider bundle={bundle} preview={preview} trioOverride={trio} demo={demo}>
       <Raiz>{children ?? <Vitrine />}</Raiz>
