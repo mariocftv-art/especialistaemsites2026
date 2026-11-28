@@ -819,6 +819,62 @@ export type Database = {
         }
         Relationships: []
       }
+      solicitacoes_site: {
+        Row: {
+          criado_em: string
+          estilo_categoria: string
+          estilo_nome: string
+          estilo_slug: string
+          estilo_url: string
+          horarios: string
+          id: string
+          nome: string
+          origem: string
+          ramo: string
+          site_id: string | null
+          status: string
+          whatsapp: string
+        }
+        Insert: {
+          criado_em?: string
+          estilo_categoria: string
+          estilo_nome: string
+          estilo_slug: string
+          estilo_url: string
+          horarios: string
+          id?: string
+          nome: string
+          origem?: string
+          ramo: string
+          site_id?: string | null
+          status?: string
+          whatsapp: string
+        }
+        Update: {
+          criado_em?: string
+          estilo_categoria?: string
+          estilo_nome?: string
+          estilo_slug?: string
+          estilo_url?: string
+          horarios?: string
+          id?: string
+          nome?: string
+          origem?: string
+          ramo?: string
+          site_id?: string | null
+          status?: string
+          whatsapp?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solicitacoes_site_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string

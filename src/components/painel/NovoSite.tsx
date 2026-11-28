@@ -34,6 +34,7 @@ import { EscolhaMenu } from "./MenuEscolha";
 import { MenuCategorias } from "@/components/site/MenuGrade";
 import { img, iniciais, slugify } from "@/lib/site/tipos";
 import type { Horarios } from "@/lib/site/horario";
+import type { Solicitacao } from "./Solicitacoes";
 
 const schema = z.object({
   nome: z.string().trim().min(2, "Informe o nome da empresa").max(120),
@@ -63,7 +64,38 @@ interface Extra {
   fotos_hero?: number[]; foto_sobre?: number; fotos_galeria?: number[];
 }
 
-export function NovoSite() {
+const DIAS_TEXTO: Record<string, number> = { dom: 0, seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, sab: 6 };
+
+/** Converte o texto de horários da ficha ("Seg a sáb 06:00–20:30 · Dom 06:00–14:00") no mapa Horarios do editor. Devolve null se nada for reconhecido. */
+function horariosDeTexto(texto?: string | null): Horarios | null {
+  if (!texto) return null;
+  const dias: Record<string, [string, string] | null> = { 0: null, 1: null, 2: null, 3: null, 4: null, 5: null, 6: null };
+  let achou = false;
+  for (const parte of texto.split("·")) {
+    const mHora = parte.match(/(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})/) ?? parte.match(/(\d{1,2})h(\d{2})?\s*às\s*(\d{1,2})h(\d{2})?/);
+    if (!mHora) continue;
+    const abre = `${mHora[1].padStart(2, "0")}:${(mHora[2] ?? "00").padStart(2, "0")}`;
+    const fecha = `${mHora[3].padStart(2, "0")}:${(mHora[4] ?? "00").padStart(2, "0")}`;
+    const faixa = parte.match(/(dom|seg|ter|qua|qui|sex|s[áa]b)\s*a\s*(dom|seg|ter|qua|qui|sex|s[áa]b)/i);
+    let lista: number[] = [];
+    if (/todos os dias/i.test(parte)) lista = [0, 1, 2, 3, 4, 5, 6];
+    else if (faixa) {
+      const ini = DIAS_TEXTO[faixa[1].toLowerCase().replace("á", "a")];
+      const fim = DIAS_TEXTO[faixa[2].toLowerCase().replace("á", "a")];
+      for (let d = ini; d <= fim; d++) lista.push(d);
+    } else {
+      const toks = parte.toLowerCase().match(/dom|seg|ter|qua|qui|sex|s[áa]b/g) ?? [];
+      lista = [...new Set(toks.map((x) => DIAS_TEXTO[x.replace("á", "a")]))];
+    }
+    for (const d of lista) {
+      dias[String(d)] = [abre, fecha];
+      achou = true;
+    }
+  }
+  return achou ? dias : null;
+}
+
+export function NovoSite({ inicial }: { inicial?: Solicitacao | null }) {
   const nav = useNavigate();
   const pasta = useMemo(() => crypto.randomUUID(), []);
   const enviar = (f: File) => enviarArquivo(f, pasta).catch((e) => { toast.error(e.message); throw e; });
@@ -77,7 +109,7 @@ export function NovoSite() {
   const [telaPrevia, setTelaPrevia] = useState<"celular" | "pc">("celular");
   const [fotos, setFotos] = useState<Arquivo[]>([]);
   const [fotosProd, setFotosProd] = useState<Arquivo[]>([]);
-  const [horarios, setHorarios] = useState<Horarios>({ 0: null, 1: ["10:00", "18:00"], 2: ["10:00", "18:00"], 3: ["10:00", "18:00"], 4: ["10:00", "18:00"], 5: ["10:00", "18:00"], 6: ["10:00", "14:00"] });
+  const [horarios, setHorarios] = useState<Horarios>(() => horariosDeTexto(inicial?.horarios) ?? { 0: null, 1: ["10:00", "18:00"], 2: ["10:00", "18:00"], 3: ["10:00", "18:00"], 4: ["10:00", "18:00"], 5: ["10:00", "18:00"], 6: ["10:00", "14:00"] });
   const [pags, setPags] = useState<string[]>(PAGS);
   const [modelo, setModelo] = useState("brasa");
   const [menu, setMenu] = useState<ModoMenu>("linha");
@@ -99,7 +131,7 @@ export function NovoSite() {
   const melhorarFn = useServerFn(melhorarFoto);
 
   const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<F>({
-    resolver: zodResolver(schema), defaultValues: { nome: "", nicho: "", tipo: "pedido", entrega: true, retirada: true },
+    resolver: zodResolver(schema), defaultValues: { nome: inicial?.nome ?? "", nicho: inicial?.nicho ?? "", whatsapp: inicial?.whatsapp ?? "", tipo: "pedido", entrega: true, retirada: true },
   });
   const tipo = watch("tipo");
   const nichoAtual = watch("nicho");
@@ -219,6 +251,14 @@ export function NovoSite() {
           if (r.tipo === "cliente") await supabase.from("sites").update({ gestao: "cliente" }).eq("id", pasta);
         } catch (e) { toast.error(e instanceof Error ? `Site criado, mas o login não: ${e.message}` : "Site criado, mas o login não foi salvo."); }
       }
+      if (inicial) {
+        try {
+          const { error: erroSol } = await supabase.from("solicitacoes_site").update({ status: "criado", site_id: pasta }).eq("id", inicial.id);
+          if (erroSol) toast.warning("Site criado, mas a solicitação não foi marcada como criada.");
+        } catch {
+          toast.warning("Site criado, mas a solicitação não foi marcada como criada.");
+        }
+      }
       toast.success("Site gerado em prévia!");
       nav({ to: "/painel/site/$id", params: { id: pasta } });
     } catch (e) {
@@ -232,6 +272,19 @@ export function NovoSite() {
 
   return (
     <form onSubmit={gerar} className="grid gap-6 lg:grid-cols-3">
+      {inicial && (
+        <div className="rounded-2xl border border-accent/60 bg-accent/10 p-5 lg:col-span-3">
+          <h2 className="font-display text-lg font-bold">Solicitação da vitrine do Módulo 1341</h2>
+          <p className="mt-1 text-sm">
+            Estilo escolhido pelo cliente: <b>{inicial.estilo_nome}</b> ({inicial.estilo_categoria}) —{" "}
+            <a href={inicial.estilo_url} target="_blank" rel="noreferrer" className="font-semibold underline">
+              ver prévia do estilo
+            </a>
+            . Os dados da ficha já estão preenchidos abaixo. O estilo do módulo 1341 é aplicado depois de
+            criar o site; o modelo escolhido aqui é só a base da fábrica.
+          </p>
+        </div>
+      )}
       <div className="space-y-6 lg:col-span-2">
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="font-display text-xl font-bold">1. Empresa</h2>

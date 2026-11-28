@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
-import { ExternalLink, FileUp, FolderDown, Loader2, LogOut, Pencil, LayoutDashboard, Palette, LayoutTemplate, Globe, PlusCircle, Users, Presentation, Send, Settings, History, KeyRound, PanelLeftOpen, PanelLeftClose, type LucideIcon } from "lucide-react";
+import { ExternalLink, FileUp, FolderDown, Inbox, Loader2, LogOut, Pencil, LayoutDashboard, Palette, LayoutTemplate, Globe, PlusCircle, Users, Presentation, Send, Settings, History, KeyRound, PanelLeftOpen, PanelLeftClose, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
 import { conferirNoBanco } from "@/lib/importacao";
@@ -15,11 +15,12 @@ import { DemonstracaoAba } from "@/components/painel/Demonstracao";
 import { EnviarSite } from "@/components/painel/EnviarSite";
 import { MinhaSenha } from "@/components/painel/Donos";
 import { MapaSistema } from "@/components/painel/MapaSistema";
+import { Solicitacoes, type Solicitacao } from "@/components/painel/Solicitacoes";
 
-const abas = ["visao", "mapa", "aparencia", "modelos", "sites", "novo", "donos", "demo", "enviar", "config", "historico", "senha"] as const;
+const abas = ["visao", "mapa", "aparencia", "modelos", "sites", "novo", "solicitacoes", "donos", "demo", "enviar", "config", "historico", "senha"] as const;
 type Aba = (typeof abas)[number];
-const ICONES: Record<Aba, LucideIcon> = { mapa: Globe, visao: LayoutDashboard, aparencia: Palette, modelos: LayoutTemplate, sites: Globe, novo: PlusCircle, donos: Users, demo: Presentation, enviar: Send, config: Settings, historico: History, senha: KeyRound };
-const NOMES: Record<Aba, string> = { mapa: "Mapa do sistema", visao: "Visão geral", aparencia: "Aparência do Especialista", modelos: "Modelos", sites: "Sites", novo: "Novo site", donos: "Donos", demo: "Demonstração", enviar: "Enviar site", config: "Configurações", historico: "Histórico", senha: "Minha senha" };
+const ICONES: Record<Aba, LucideIcon> = { mapa: Globe, visao: LayoutDashboard, aparencia: Palette, modelos: LayoutTemplate, sites: Globe, novo: PlusCircle, solicitacoes: Inbox, donos: Users, demo: Presentation, enviar: Send, config: Settings, historico: History, senha: KeyRound };
+const NOMES: Record<Aba, string> = { mapa: "Mapa do sistema", visao: "Visão geral", aparencia: "Aparência do Especialista", modelos: "Modelos", sites: "Sites", novo: "Novo site", solicitacoes: "Solicitações", donos: "Donos", demo: "Demonstração", enviar: "Enviar site", config: "Configurações", historico: "Histórico", senha: "Minha senha" };
 
 export const Route = createFileRoute("/_authenticated/admin")({
   validateSearch: (s) => z.object({ aba: z.enum(abas).optional() }).parse(s),
@@ -133,6 +134,7 @@ function Admin() {
   const nav = useNavigate({ from: "/admin" });
   // Sidebar do admin principal: sempre visível, recolhida em ícones; um clique abre com os nomes.
   const [aberta, setAberta] = useState(false);
+  const [paraCriar, setParaCriar] = useState<Solicitacao | null>(null);
   const item = `flex w-full items-center gap-3 whitespace-nowrap rounded-lg py-2.5 text-left text-sm font-semibold ${aberta ? "px-3" : "justify-center px-0"}`;
   const Rot = ({ t }: { t: string }) => aberta ? <span>{t}</span> : <span className="sr-only">{t}</span>;
   return (
@@ -157,7 +159,8 @@ function Admin() {
             {aba === "aparencia" && <><p className="text-sm text-muted-foreground">Cor do painel e modelo inicial dos novos sites ficam no fim do formulário. Nenhum site já criado muda.</p><Configuracoes /></>}
             {aba === "modelos" && <SitesProntos />}
             {aba === "sites" && <MeusSites />}
-            {aba === "novo" && <NovoSite />}
+            {aba === "novo" && <NovoSite inicial={paraCriar} />}
+            {aba === "solicitacoes" && <Solicitacoes onCriar={(s) => { setParaCriar(s); nav({ search: { aba: "novo" } }); }} />}
             {aba === "donos" && <><p className="text-sm text-muted-foreground">Quem administra cada site. Clique em Logins para trocar o e-mail e a senha do cliente.</p><ListaSites donos /></>}
             {aba === "demo" && <DemonstracaoAba />}
             {aba === "enviar" && <EnviarSite />}
