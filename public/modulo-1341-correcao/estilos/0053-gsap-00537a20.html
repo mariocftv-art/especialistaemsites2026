@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padaria Sol Nascente — Estilo #0053 Gsap</title>
+<meta name="description" content="Prévia do estilo Gsap do Módulo 1341 com os dados da Padaria Sol Nascente.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter', system-ui, sans-serif;background:#0e100f;color:#fffce1;line-height:1.5}
+a{color:inherit}
+img{max-width:100%;display:block}
+.nav{max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.nav-marca{font-weight:700;text-decoration:none;font-size:17px}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font-size:14px;color:#7c7c6f}
+.nav-cta{background:#abff84;color:#ffffff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:16px}
+.hero{max-width:1200px;margin:0 auto;padding:40px 20px}
+.hero h1{font-size:44px;line-height:1.05;margin:12px 0}
+.rotulo{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7c7c6f}
+.hero-sub{color:#7c7c6f;max-width:560px;margin:10px 0 18px}
+.botao-pedido{display:inline-block;background:#abff84;color:#ffffff;text-decoration:none;font-weight:600;padding:13px 26px;border-radius:16px}
+.botao-fantasma{display:inline-block;border:1px solid #42433d;text-decoration:none;padding:13px 26px;border-radius:16px}
+.link-texto{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.secao{max-width:1200px;margin:0 auto;padding:56px 20px}
+.secao h2{font-size:30px;line-height:1.15;margin:8px 0}
+.secao-sub{color:#7c7c6f;max-width:560px;margin-bottom:22px}
+.grade-produtos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(min-width:760px){.grade-produtos{grid-template-columns:repeat(4,1fr)}}
+.produto{background:#191919;border:1px solid #42433d;border-radius:16px;overflow:hidden}
+.produto-foto{aspect-ratio:4/3;overflow:hidden;background:#fff}
+.produto-foto img{width:100%;height:100%;object-fit:cover}
+.produto h3{font-size:16px;padding:12px 14px 0}
+.produto p{font-size:14px;color:#7c7c6f;padding:6px 14px 12px}
+.produto-rodape{display:flex;justify-content:space-between;align-items:center;padding:0 14px 14px}
+.preco{font-weight:700;font-size:14px}
+.ver{font-size:13px;font-weight:600}
+.passos{list-style:none;display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
+.passos li{border:1px solid #42433d;border-radius:16px;padding:18px;background:#191919}
+.passos b{display:block;margin-bottom:6px}
+.passos span{color:#7c7c6f;font-size:14px}
+#historia p{max-width:640px;margin-top:10px}
+#chegar p{margin-top:8px}
+#chegar .botao-pedido{margin-top:18px}
+.rodape{max-width:1200px;margin:0 auto;padding:40px 20px 56px;border-top:1px solid #42433d;text-align:center}
+.rodape p{margin:8px 0}
+.botao-quero{display:inline-block;background:#abff84;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 34px;border-radius:16px;margin:10px 0}
+.creditos{font-size:13px;color:#7c7c6f}
+
+.nav{position:sticky;top:12px;z-index:5;background:rgba(17,18,20,.75);backdrop-filter:blur(16px);border:1px solid #363739;border-radius:12px;max-width:1100px}
+.nav *{color:#fffce1}
+.nav-cta{background:#e6e6e6;color:#454647;border-radius:8px}
+.hero{text-align:center;padding-top:80px}
+.diamante{color:#abff84;font-size:28px}
+.hero h1{font-size:56px;font-weight:400;letter-spacing:.01em}
+.paleta{max-width:520px;margin:26px auto;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid #42433d;border-radius:8px;padding:10px 14px}
+.paleta input{flex:1;background:transparent;border:0;color:#fff;font:inherit;outline:none}
+.recursos{display:grid;gap:14px;margin-top:44px;text-align:left}
+@media(min-width:760px){.recursos{grid-template-columns:repeat(3,1fr)}}
+.recurso{border:1px solid #42433d;border-radius:16px;padding:24px;background:#191919;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.2)}
+.recurso b{display:block;margin-bottom:6px}
+.recurso span{color:#7c7c6f;font-size:14px}
+.produto .botao-pedido,.botao-pedido{background:#e6e6e6;color:#454647;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="nav-marca" href="../index.html" data-ficha="nome">Padaria Sol Nascente</a>
+  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#como-funciona">Como funciona</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a></nav>
+  <a class="nav-cta" data-whats href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230053%20Gsap.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Quero este</a>
+</header>
+<section class="hero">
+  <p class="diamante" aria-hidden="true">◆</p>
+  <h1>O pão em movimento.</h1>
+  <p class="hero-sub">Lousa animada no estúdio escuro: o pão desliza pela página e o pedido acompanha o movimento.</p>
+  <div class="paleta"><span>⌘</span><input type="text" placeholder="Buscar pão, bolo, coxinha..." aria-label="Buscar produto"></div>
+  <div class="recursos">
+    <div class="recurso"><b>Rápido</b><span>Pedido em menos de 1 minuto no WhatsApp.</span></div>
+    <div class="recurso"><b>Fresco</b><span>Forno aceso de madrugada, todos os dias.</span></div>
+    <div class="recurso"><b>Encomenda</b><span>Bolo e salgado para festa, com antecedência.</span></div>
+  </div>
+</section>
+
+<section id="produtos" class="secao">
+  <p class="rotulo">Nossos produtos</p>
+  <h2>Feito na hora, todo dia.</h2>
+  <p class="secao-sub">Pão, bolo e salgado com foto de verdade — nada de bloco de cor nem ícone genérico.</p>
+  <div class="grade-produtos"><article class="produto">
+  <div class="produto-foto"><img src="../assets/img/produtos/pao-frances.webp" alt="Foto de Pão Francês" loading="lazy"></div>
+  <h3>Pão Francês</h3><p>Crocante por fora, macio por dentro. Assado na hora, todos os dias.</p>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230053%20Gsap.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Ver produto</a></div>
+</article><article class="produto">
+  <div class="produto-foto"><img src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto de Bolo de Chocolate" loading="lazy"></div>
+  <h3>Bolo de Chocolate</h3><p>Cobertura brilhante e fatia generosa. O queridinho da casa.</p>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230053%20Gsap.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Ver produto</a></div>
+</article><article class="produto">
+  <div class="produto-foto"><img src="../assets/img/produtos/coxinha.webp" alt="Foto de Coxinha" loading="lazy"></div>
+  <h3>Coxinha</h3><p>Dourada e crocante, com recheio de frango. Feita na hora.</p>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230053%20Gsap.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Ver produto</a></div>
+</article><article class="produto">
+  <div class="produto-foto"><img src="../assets/img/produtos/pao-doce.webp" alt="Foto de Pão Doce" loading="lazy"></div>
+  <h3>Pão Doce</h3><p>Macio, com açúcar cristalizado. Perfeito com um café passado.</p>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230053%20Gsap.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Ver produto</a></div>
+</article></div>
+</section>
+<section id="como-funciona" class="secao">
+  <p class="rotulo">Como funciona</p>
+  <h2>Do forno para a sua mesa em 3 passos.</h2>
+  <ol class="passos">
+    <li><b>01 · Escolha</b><span>Veja os produtos com foto e escolha o que quiser.</span></li>
+    <li><b>02 · Peça</b><span>Chame no WhatsApp e confirme o pedido para hoje.</span></li>
+    <li><b>03 · Retire</b><span>Busque no balcão no horário combinado, quentinho.</span></li>
+  </ol>
+</section>
+<section id="historia" class="secao">
+  <p class="rotulo">Nossa história</p>
+  <h2>Uma padaria de bairro, do jeito antigo.</h2>
+  <p>A <b data-ficha="nome">Padaria Sol Nascente</b> abre cedo, assa o pão na hora e conhece cada cliente pelo nome. Aqui o fermento é natural, o bolo é de receita de família e o salgado sai do forno o dia todo.</p>
+</section>
+<section id="chegar" class="secao">
+  <p class="rotulo">Como chegar</p>
+  <h2>Estamos abertos agora.</h2>
+  <p><b>Horários:</b> <span data-ficha="horarios">Seg a sáb 06:00–20:30 · Dom 06:00–14:00</span></p>
+  <p><b>WhatsApp:</b> <span data-ficha="whatsapp">(11) 96915-8729</span> · <b>Ramo:</b> <span data-ficha="ramo">Padaria</span></p>
+  <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230053%20Gsap.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Pedido para hoje</a>
+</section>
+<footer class="rodape">
+  <p><b data-ficha="nome">Padaria Sol Nascente</b> · <span data-ficha="ramo">Padaria</span></p>
+  <a class="botao-quero" data-whats href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230053%20Gsap.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Quero este</a>
+  <p class="creditos">Site criado por <b>Link MR Store</b> · Estilo #0053 Gsap · Referência de design: Codecrate</p>
+  <p><a href="../index.html">← Voltar para a vitrine</a></p>
+</footer>
+
+
+<script src="../assets/js/ficha.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var f=(window.FICHA_1341&&window.FICHA_1341.ler())||{nome:'Padaria Sol Nascente'};
+  var texto='Olá! Quero este estilo: #0053 Gsap. Empresa: '+(f.nome||'Padaria Sol Nascente')+'.';
+  var url='https://api.whatsapp.com/send?phone=5511956915920&text='+encodeURIComponent(texto);
+  document.querySelectorAll('[data-whats]').forEach(function(a){a.href=url;});
+});
+</script>
+</body>
+</html>
