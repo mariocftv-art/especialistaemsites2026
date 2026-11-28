@@ -4,7 +4,7 @@ Gera a vitrine (index.html) e uma página por estilo (estilos/*.html)
 a partir dos dados reais extraídos das páginas do Codecrate em 28/11/2026.
 Rodar: python3 gerar.py   (na pasta do projeto)
 """
-import os, urllib.parse
+import json, os, urllib.parse
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 WHATS_PHONE = "5511956915920"
@@ -112,7 +112,7 @@ STYLES = [
      "destaque": "Herói em gradiente, vidro fosco e lista numerada 01 a 04."},
 ]
 
-def wa_link(numero, nome, empresa="Padaria Sol Nascente"):
+def wa_link(numero, nome, empresa="Minha empresa"):
     texto = "Olá! Quero este estilo: #%s %s. Empresa: %s." % (numero, nome, empresa)
     return "https://api.whatsapp.com/send?phone=%s&text=%s" % (WHATS_PHONE, urllib.parse.quote(texto))
 
@@ -338,12 +338,12 @@ TOKENS = {
 
 def produtos_html(style):
     itens = []
-    for p in PRODUTOS:
+    for i, p in enumerate(PRODUTOS, 1):
         itens.append("""<article class="produto">
-  <div class="produto-foto"><img src="%(img)s" alt="Foto de %(nome)s" loading="lazy"></div>
-  <h3>%(nome)s</h3><p>%(desc)s</p>
+  <div class="produto-foto"><img data-foto="produto-%(i)d" src="%(img)s" alt="Foto do produto" loading="lazy"></div>
+  <h3 data-nicho="produto-%(i)d-nome"></h3><p data-nicho="produto-%(i)d-desc"></p>
   <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="%(wa)s">Ver produto</a></div>
-</article>""" % {"img": p["img"], "nome": p["nome"], "desc": p["desc"], "wa": wa_link(style["numero"], style["nome"])})
+</article>""" % {"i": i, "img": p["img"], "wa": wa_link(style["numero"], style["nome"])})
     return '<div class="grade-produtos">%s</div>' % "".join(itens)
 
 def secoes_comuns(style):
@@ -351,23 +351,23 @@ def secoes_comuns(style):
     return """
 <section id="produtos" class="secao">
   <p class="rotulo">Nossos produtos</p>
-  <h2>Feito na hora, todo dia.</h2>
-  <p class="secao-sub">Pão, bolo e salgado com foto de verdade — nada de bloco de cor nem ícone genérico.</p>
+  <h2 data-nicho="produtos-titulo"></h2>
+  <p class="secao-sub" data-nicho="produtos-sub"></p>
   %(produtos)s
 </section>
 <section id="como-funciona" class="secao">
   <p class="rotulo">Como funciona</p>
-  <h2>Do forno para a sua mesa em 3 passos.</h2>
+  <h2 data-nicho="passos-titulo"></h2>
   <ol class="passos">
-    <li><b>01 · Escolha</b><span>Veja os produtos com foto e escolha o que quiser.</span></li>
-    <li><b>02 · Peça</b><span>Chame no WhatsApp e confirme o pedido para hoje.</span></li>
-    <li><b>03 · Retire</b><span>Busque no balcão no horário combinado, quentinho.</span></li>
+    <li><b data-nicho="passo-1-titulo"></b><span data-nicho="passo-1-texto"></span></li>
+    <li><b data-nicho="passo-2-titulo"></b><span data-nicho="passo-2-texto"></span></li>
+    <li><b data-nicho="passo-3-titulo"></b><span data-nicho="passo-3-texto"></span></li>
   </ol>
 </section>
 <section id="historia" class="secao">
   <p class="rotulo">Nossa história</p>
-  <h2>Uma padaria de bairro, do jeito antigo.</h2>
-  <p>A <b data-ficha="nome">Padaria Sol Nascente</b> abre cedo, assa o pão na hora e conhece cada cliente pelo nome. Aqui o fermento é natural, o bolo é de receita de família e o salgado sai do forno o dia todo.</p>
+  <h2 data-nicho="sobre-titulo"></h2>
+  <p data-nicho="sobre-texto"></p>
 </section>
 <section id="chegar" class="secao">
   <p class="rotulo">Como chegar</p>
@@ -399,59 +399,59 @@ def hero_html(style):
         return nav_html(style) + """
 <section class="hero">
   <div class="hero-faixa">
-    <div class="hero-texto"><p class="rotulo">01 · Vitrine — Padaria</p>
-    <h1>%(t)s</h1><p>%(s)s</p>
+    <div class="hero-texto"><p class="rotulo">01 · Vitrine — <span data-ficha="ramo">Padaria</span></p>
+    <h1 data-nicho="hero-titulo"></h1><p data-nicho="hero-sub"></p>
     <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a></div>
-    <div class="hero-foto"><img src="../assets/img/produtos/pao-frances.webp" alt="Pão francês fresco"></div>
+    <div class="hero-foto"><img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja"></div>
   </div>
-  <p class="hero-faixa-sub">Pão fresco · Bolo de chocolate · Coxinha · Pão doce — tudo com foto de verdade.</p>
-</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa}
+  <p class="hero-faixa-sub" data-nicho="produtos-lista"></p>
+</section>""" % {"wa": wa}
     if L == "agence":
         return """<div class="circulo circulo-menu" aria-hidden="true">☰</div>
-<div class="circulo circulo-marca" aria-hidden="true">PSN</div>
+<div class="circulo circulo-marca" aria-hidden="true"></div>
 """ + nav_html(style) + """
 <section class="hero">
-  <p class="rotulo">Agência · Padaria · 2026</p>
-  <h1>%(t)s</h1>
-  <p class="hero-sub">%(s)s</p>
-  <div class="selos"><span>Forno a lenha</span><span>Receita de família</span><span>Aberto cedo</span></div>
+  <p class="rotulo">Agência · <span data-ficha="ramo">Padaria</span> · 2026</p>
+  <h1 data-ficha="nome">Padaria Sol Nascente</h1>
+  <p class="hero-sub" data-nicho="hero-sub"></p>
+  <div class="selos"><span data-nicho="selo-1"></span><span data-nicho="selo-2"></span><span data-nicho="selo-3"></span></div>
   <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
-</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa}
+</section>""" % {"wa": wa}
     if L == "oryzo":
         return nav_html(style) + """
 <section class="hero">
-  <div class="hero-foto-fundo"><img src="../assets/img/produtos/pao-doce.webp" alt="Pão doce com açúcar cristalizado"></div>
+  <div class="hero-foto-fundo"><img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja"></div>
   <div class="hero-conteudo">
-    <p class="hero-etiqueta">Feito para a mesa, pensado para o dia.</p>
-    <h1>%(t)s</h1>
-    <div class="cartao-info"><p class="rotulo">Sobre a padaria</p><p>%(s)s</p>
+    <p class="hero-etiqueta">Feito para você, pensado para o dia.</p>
+    <h1 data-nicho="hero-titulo"></h1>
+    <div class="cartao-info"><p class="rotulo">Sobre a loja</p><p data-nicho="hero-sub"></p>
     <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a></div>
   </div>
-  <div class="etiqueta-lateral" aria-hidden="true">PADARIA · 001</div>
+  <div class="etiqueta-lateral" aria-hidden="true"><span data-ficha="ramo">Padaria</span> · %(numero)s</div>
 </section>
 <section class="revelacao">
-  <p class="rev-texto">Não é só pão.</p>
-  <div class="rev-foto"><img src="../assets/img/produtos/bolo-chocolate.webp" alt="Bolo de chocolate"></div>
-  <p class="rev-texto">É o cheiro da manhã, o forno aceso e a mesa posta — todos os dias, sem falta.</p>
-</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa}
+  <p class="rev-texto" data-nicho="revelacao-1"></p>
+  <div class="rev-foto"><img data-foto="produto-2" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto do produto"></div>
+  <p class="rev-texto" data-nicho="revelacao-2"></p>
+</section>""" % {"wa": wa, "numero": style["numero"]}
     if L == "seline":
         return nav_html(style) + """
 <section class="hero">
-  <p class="rotulo">Software · Padaria · Simples</p>
-  <h1>Simples e direto, como <span class="destaque-texto">pão na chapa</span>.</h1>
-  <p class="hero-sub">%(s)s</p>
+  <p class="rotulo">Software · <span data-ficha="ramo">Padaria</span> · Simples</p>
+  <h1 data-nicho="hero-titulo"></h1>
+  <p class="hero-sub" data-nicho="hero-sub"></p>
   <div class="hero-botoes"><a class="botao-pedido" href="%(wa)s">Pedido para hoje</a><a class="botao-fantasma" href="#produtos">Ver produtos</a></div>
   <p class="confianca">★ 4,9 · mais de 2.000 clientes no bairro</p>
   <div class="previa-flutuante"><p class="rotulo">Prévia da vitrine</p>
     <div class="previa-mini">%(minis)s</div>
   </div>
-</section>""" % {"s": style["hero_sub"], "wa": wa,
-        "minis": "".join('<img src="%s" alt="%s">' % (p["img"], p["nome"]) for p in PRODUTOS)}
+</section>""" % {"wa": wa,
+        "minis": "".join('<img data-foto="produto-%d" src="%s" alt="Foto do produto">' % (i + 1, p["img"]) for i, p in enumerate(PRODUTOS))}
     if L == "wise":
         return nav_html(style) + """
 <section class="hero">
-  <h1>%(t)s</h1>
-  <p class="hero-sub">%(s)s</p>
+  <h1 data-nicho="hero-titulo"></h1>
+  <p class="hero-sub" data-nicho="hero-sub"></p>
   <div class="hero-botoes"><a class="botao-pedido" href="%(wa)s">Pedido para hoje</a><a class="link-texto" href="#produtos">Ver produtos →</a></div>
 </section>
 <section class="cartao-pedido">
@@ -459,74 +459,74 @@ def hero_html(style):
   <p>Escolha os produtos e confirme no WhatsApp. Preço sob consulta.</p>
   %(linhas)s
   <a class="botao-pedido" href="%(wa)s">Confirmar no WhatsApp</a>
-</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa,
-        "linhas": "".join('<div class="linha-pedido"><span>%s</span><span>Sob consulta</span></div>' % p["nome"] for p in PRODUTOS)}
+</section>""" % {"wa": wa,
+        "linhas": "".join('<div class="linha-pedido"><span data-nicho="produto-%d-nome"></span><span>Sob consulta</span></div>' % (i + 1) for i, p in enumerate(PRODUTOS))}
     if L == "raycast":
         return nav_html(style) + """
 <section class="hero">
   <p class="diamante" aria-hidden="true">◆</p>
-  <h1>%(t)s</h1>
-  <p class="hero-sub">%(s)s</p>
-  <div class="paleta"><span>⌘</span><input type="text" placeholder="Buscar pão, bolo, coxinha..." aria-label="Buscar produto"></div>
+  <h1 data-nicho="hero-titulo"></h1>
+  <p class="hero-sub" data-nicho="hero-sub"></p>
+  <div class="paleta"><span>⌘</span><input type="text" placeholder="Buscar produto..." aria-label="Buscar produto"></div>
   <div class="recursos">
-    <div class="recurso"><b>Rápido</b><span>Pedido em menos de 1 minuto no WhatsApp.</span></div>
-    <div class="recurso"><b>Fresco</b><span>Forno aceso de madrugada, todos os dias.</span></div>
-    <div class="recurso"><b>Encomenda</b><span>Bolo e salgado para festa, com antecedência.</span></div>
+    <div class="recurso"><b data-nicho="passo-1-titulo"></b><span data-nicho="passo-1-texto"></span></div>
+    <div class="recurso"><b data-nicho="passo-2-titulo"></b><span data-nicho="passo-2-texto"></span></div>
+    <div class="recurso"><b data-nicho="passo-3-titulo"></b><span data-nicho="passo-3-texto"></span></div>
   </div>
-</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"]}
+</section>"""
     if L == "linear":
         return nav_html(style) + """
 <section class="hero">
   <div class="hero-linha">
-    <h1>%(t)s</h1>
+    <h1 data-nicho="hero-titulo"></h1>
     <a class="link-texto" href="%(wa)s">Pedido para hoje →</a>
   </div>
-  <p class="hero-sub">%(s)s</p>
+  <p class="hero-sub" data-nicho="hero-sub"></p>
   <div class="moldura">
-    <p class="moldura-barra">padaria-sol-nascente — vitrine <span>● ao vivo</span></p>
-    <img src="../assets/img/produtos/pao-frances.webp" alt="Pão francês fresco">
+    <p class="moldura-barra"><span data-ficha="nome">Padaria Sol Nascente</span> — vitrine <span>● ao vivo</span></p>
+    <img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja">
   </div>
-  <p class="meta">vitrine · 001 · padaria · atualizado hoje</p>
-</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa}
+  <p class="meta">vitrine · %(numero)s · <span data-ficha="ramo">Padaria</span> · atualizado hoje</p>
+</section>""" % {"wa": wa, "numero": style["numero"]}
     if L == "structured":
         return nav_html(style) + """
 <section class="hero">
-  <p class="rotulo">Padaria · Desde cedo · Todos os dias</p>
-  <p class="hero-stats"><span><b>06:00</b> abre</span><span><b>4</b> produtos frescos</span><span><b>7</b> dias por semana</span></p>
+  <p class="rotulo"><span data-ficha="ramo">Padaria</span> · Desde cedo · Todos os dias</p>
+  <p class="hero-stats"><span><b>06:00</b> abre</span><span><b>4</b> produtos</span><span><b>7</b> dias por semana</span></p>
   <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
-  <h1 class="palavra-gigante">Sol Nascente</h1>
+  <h1 class="palavra-gigante" data-ficha="nome">Padaria Sol Nascente</h1>
 </section>""" % {"wa": wa}
     if L == "hyer":
         return nav_html(style) + """
 <section class="hero">
-  <p class="palavra-gigante">Sol Nascente<sup>®</sup></p>
-  <h1>Além<br>do pão.</h1>
-  <div class="hero-foto-flutuante"><img src="../assets/img/produtos/coxinha.webp" alt="Coxinha dourada"></div>
-  <p class="hero-sub">%(s)s</p>
+  <p class="palavra-gigante"><span data-ficha="nome">Padaria Sol Nascente</span><sup>®</sup></p>
+  <h1 data-nicho="hero-titulo"></h1>
+  <div class="hero-foto-flutuante"><img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja"></div>
+  <p class="hero-sub" data-nicho="hero-sub"></p>
   <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
 </section>
 <section class="cartao-argila">
   <p class="rotulo">Destaque da semana</p>
-  <h2>Bolo de chocolate</h2>
-  <p>Cobertura brilhante, fatia generosa. O queridinho da casa — peça antes que acabe.</p>
-  <img src="../assets/img/produtos/bolo-chocolate.webp" alt="Bolo de chocolate">
-</section>""" % {"s": style["hero_sub"], "wa": wa}
+  <h2 data-nicho="produto-2-nome"></h2>
+  <p data-nicho="produto-2-desc"></p>
+  <img data-foto="produto-2" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto do produto">
+</section>""" % {"wa": wa}
     if L == "dimension":
         return nav_html(style) + """
 <section class="hero">
   <div class="hero-esquerda">
-    <h1>%(t)s</h1>
-    <ul class="lista-recursos"><li>✓ Pão assado na hora</li><li>✓ Bolo de receita de família</li><li>✓ Salgado feito no dia</li></ul>
+    <h1 data-nicho="hero-titulo"></h1>
+    <ul class="lista-recursos"><li>✓ <span data-nicho="produto-1-nome"></span></li><li>✓ <span data-nicho="produto-2-nome"></span></li><li>✓ <span data-nicho="produto-3-nome"></span></li></ul>
     <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
   </div>
-  <div class="hero-direita"><img src="../assets/img/produtos/bolo-chocolate.webp" alt="Bolo de chocolate"></div>
+  <div class="hero-direita"><img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja"></div>
 </section>
 <section class="lista-numerada">
-  <p class="rotulo">O que a padaria resolve para você</p>
+  <p class="rotulo">O que a loja resolve para você</p>
   %(itens)s
-</section>""" % {"t": style["hero_titulo"], "wa": wa,
-        "itens": "".join('<div class="item-numerado"><span>%s</span><span class="num">%02d</span></div>' % (p["nome"], i + 1) for i, p in enumerate(PRODUTOS))}
-    return nav_html(style) + "<section class='hero'><h1>%s</h1><p>%s</p></section>" % (style["hero_titulo"], style["hero_sub"])
+</section>""" % {"wa": wa,
+        "itens": "".join('<div class="item-numerado"><span data-nicho="produto-%d-nome"></span><span class="num">%02d</span></div>' % (i + 1, i + 1) for i, p in enumerate(PRODUTOS))}
+    return nav_html(style) + "<section class='hero'><h1 data-nicho=\"hero-titulo\"></h1><p data-nicho=\"hero-sub\"></p></section>"
 
 BASE_CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
@@ -598,7 +598,7 @@ body{font-family:'Inter',system-ui,sans-serif}
 .circulo-menu{top:16px;left:16px}
 .circulo-marca{top:16px;right:16px;font-size:12px}
 .hero{min-height:80vh;display:flex;flex-direction:column;justify-content:flex-end}
-.hero h1{font-family:%(display)s;font-size:clamp(64px,14vw,200px);line-height:.75;color:%(acento)s;word-break:break-word}
+.hero h1{font-family:%(display)s;font-size:clamp(64px,14vw,200px);line-height:.75;color:%(acento)s;word-break:break-word;text-transform:uppercase}
 .hero-sub{font-size:20px;max-width:60ch}
 .selos{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .selos span{border:1px solid %(borda)s;background:%(bg2)s;color:%(texto)s;border-radius:9999px;padding:7px 15px;font-size:13px}
@@ -746,6 +746,7 @@ def render_estilo(style):
     wa = wa_link(style["numero"], style["nome"])
     js = """
 <script src="../assets/js/ficha.js"></script>
+<script src="../assets/js/conteudo-nicho.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var f=(window.FICHA_1341&&window.FICHA_1341.ler())||{nome:'Padaria Sol Nascente'};
@@ -759,8 +760,8 @@ document.addEventListener('DOMContentLoaded',function(){
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%(nome_empresa)s — Estilo #%(numero)s %(nome)s</title>
-<meta name="description" content="Prévia do estilo %(nome)s do Módulo 1341 com os dados da %(nome_empresa)s.">
+<title>Prévia — Estilo #%(numero)s %(nome)s</title>
+<meta name="description" content="Prévia do estilo %(nome)s do Módulo 1341 com os dados da sua empresa.">
 <style>%(css)s</style>
 </head>
 <body>
@@ -769,18 +770,37 @@ document.addEventListener('DOMContentLoaded',function(){
 %(js)s
 </body>
 </html>
-""" % {"nome_empresa": "Padaria Sol Nascente", "numero": style["numero"], "nome": style["nome"],
+""" % {"numero": style["numero"], "nome": style["nome"],
        "css": css, "hero": hero_html(style), "secoes": secoes_comuns(style), "js": js}
+
+def carregar_estilos():
+    """Todos os estilos publicados: 10 do piloto (STYLES) + 40 do lote 1.
+    O lote 1 vive em lote1.json com tokens e layout por estilo.
+    ATENÇÃO: este gerador NÃO reescreve index.html — a vitrine é
+    editada à mão (cards, datalist de nichos) e precisa ser preservada."""
+    estilos = list(STYLES)
+    caminho = os.path.join(BASE, "lote1.json")
+    with open(caminho, encoding="utf-8") as f:
+        lote1 = json.load(f)
+    for e in lote1:
+        fontes = e.get("fontes") or ["Inter"]
+        estilos.append({
+            "numero": e["numero"], "slug": e["slug"], "nome": e["nome"],
+            "categoria": e["categoria"], "tema": e["tema"], "layout": e["layout"],
+            "fonte": "'%s', 'Inter', system-ui, sans-serif" % fontes[0],
+            "hero_titulo": e.get("hero_titulo", ""), "hero_sub": e.get("hero_sub", ""),
+        })
+        TOKENS[e["numero"]] = e["tokens"]
+    return estilos
 
 def main():
     os.makedirs(os.path.join(BASE, "estilos"), exist_ok=True)
-    with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_vitrine())
-    for style in STYLES:
+    estilos = carregar_estilos()
+    for style in estilos:
         caminho = os.path.join(BASE, "estilos", style["slug"] + ".html")
         with open(caminho, "w", encoding="utf-8") as f:
             f.write(render_estilo(style))
-    print("OK: index.html + %d estilos" % len(STYLES))
+    print("OK: %d estilos (index.html NÃO tocado)" % len(estilos))
 
 if __name__ == "__main__":
     main()
