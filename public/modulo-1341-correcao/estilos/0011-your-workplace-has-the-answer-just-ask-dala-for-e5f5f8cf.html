@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Padaria Sol Nascente — Estilo #0011 Dala</title>
-<meta name="description" content="Prévia do estilo Dala do Módulo 1341 com os dados da Padaria Sol Nascente.">
+<title>Prévia — Estilo #0011 Dala</title>
+<meta name="description" content="Prévia do estilo Dala do Módulo 1341 com os dados da sua empresa.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans', 'Inter', system-ui, sans-serif;background:#000000;color:#ffffff;line-height:1.5}
+body{font-family:'PPNeueMontreal', 'Inter', system-ui, sans-serif;background:#000000;color:#ffffff;line-height:1.5}
 a{color:inherit}
 img{max-width:100%;display:block}
 .nav{max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -69,73 +69,74 @@ img{max-width:100%;display:block}
 <header class="nav">
   <a class="nav-marca" href="../index.html" data-ficha="nome">Padaria Sol Nascente</a>
   <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#como-funciona">Como funciona</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a></nav>
-  <a class="nav-cta" data-whats href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Quero este</a>
+  <a class="nav-cta" data-whats href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Minha%20empresa.">Quero este</a>
 </header>
 <section class="hero">
   <div class="hero-esquerda">
-    <h1>A resposta está no forno.</h1>
-    <ul class="lista-recursos"><li>✓ Pão assado na hora</li><li>✓ Bolo de receita de família</li><li>✓ Salgado feito no dia</li></ul>
-    <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Pedido para hoje</a>
+    <h1 data-nicho="hero-titulo"></h1>
+    <ul class="lista-recursos"><li>✓ <span data-nicho="produto-1-nome"></span></li><li>✓ <span data-nicho="produto-2-nome"></span></li><li>✓ <span data-nicho="produto-3-nome"></span></li></ul>
+    <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Minha%20empresa.">Pedido para hoje</a>
   </div>
-  <div class="hero-direita"><img src="../assets/img/produtos/bolo-chocolate.webp" alt="Bolo de chocolate"></div>
+  <div class="hero-direita"><img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja"></div>
 </section>
 <section class="lista-numerada">
-  <p class="rotulo">O que a padaria resolve para você</p>
-  <div class="item-numerado"><span>Pão Francês</span><span class="num">01</span></div><div class="item-numerado"><span>Bolo de Chocolate</span><span class="num">02</span></div><div class="item-numerado"><span>Coxinha</span><span class="num">03</span></div><div class="item-numerado"><span>Pão Doce</span><span class="num">04</span></div>
+  <p class="rotulo">O que a loja resolve para você</p>
+  <div class="item-numerado"><span data-nicho="produto-1-nome"></span><span class="num">01</span></div><div class="item-numerado"><span data-nicho="produto-2-nome"></span><span class="num">02</span></div><div class="item-numerado"><span data-nicho="produto-3-nome"></span><span class="num">03</span></div><div class="item-numerado"><span data-nicho="produto-4-nome"></span><span class="num">04</span></div>
 </section>
 
 <section id="produtos" class="secao">
   <p class="rotulo">Nossos produtos</p>
-  <h2>Feito na hora, todo dia.</h2>
-  <p class="secao-sub">Pão, bolo e salgado com foto de verdade — nada de bloco de cor nem ícone genérico.</p>
+  <h2 data-nicho="produtos-titulo"></h2>
+  <p class="secao-sub" data-nicho="produtos-sub"></p>
   <div class="grade-produtos"><article class="produto">
-  <div class="produto-foto"><img src="../assets/img/produtos/pao-frances.webp" alt="Foto de Pão Francês" loading="lazy"></div>
-  <h3>Pão Francês</h3><p>Crocante por fora, macio por dentro. Assado na hora, todos os dias.</p>
-  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Ver produto</a></div>
+  <div class="produto-foto"><img data-foto="produto-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto do produto" loading="lazy"></div>
+  <h3 data-nicho="produto-1-nome"></h3><p data-nicho="produto-1-desc"></p>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
 </article><article class="produto">
-  <div class="produto-foto"><img src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto de Bolo de Chocolate" loading="lazy"></div>
-  <h3>Bolo de Chocolate</h3><p>Cobertura brilhante e fatia generosa. O queridinho da casa.</p>
-  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Ver produto</a></div>
+  <div class="produto-foto"><img data-foto="produto-2" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto do produto" loading="lazy"></div>
+  <h3 data-nicho="produto-2-nome"></h3><p data-nicho="produto-2-desc"></p>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
 </article><article class="produto">
-  <div class="produto-foto"><img src="../assets/img/produtos/coxinha.webp" alt="Foto de Coxinha" loading="lazy"></div>
-  <h3>Coxinha</h3><p>Dourada e crocante, com recheio de frango. Feita na hora.</p>
-  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Ver produto</a></div>
+  <div class="produto-foto"><img data-foto="produto-3" src="../assets/img/produtos/coxinha.webp" alt="Foto do produto" loading="lazy"></div>
+  <h3 data-nicho="produto-3-nome"></h3><p data-nicho="produto-3-desc"></p>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
 </article><article class="produto">
-  <div class="produto-foto"><img src="../assets/img/produtos/pao-doce.webp" alt="Foto de Pão Doce" loading="lazy"></div>
-  <h3>Pão Doce</h3><p>Macio, com açúcar cristalizado. Perfeito com um café passado.</p>
-  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Ver produto</a></div>
+  <div class="produto-foto"><img data-foto="produto-4" src="../assets/img/produtos/pao-doce.webp" alt="Foto do produto" loading="lazy"></div>
+  <h3 data-nicho="produto-4-nome"></h3><p data-nicho="produto-4-desc"></p>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
 </article></div>
 </section>
 <section id="como-funciona" class="secao">
   <p class="rotulo">Como funciona</p>
-  <h2>Do forno para a sua mesa em 3 passos.</h2>
+  <h2 data-nicho="passos-titulo"></h2>
   <ol class="passos">
-    <li><b>01 · Escolha</b><span>Veja os produtos com foto e escolha o que quiser.</span></li>
-    <li><b>02 · Peça</b><span>Chame no WhatsApp e confirme o pedido para hoje.</span></li>
-    <li><b>03 · Retire</b><span>Busque no balcão no horário combinado, quentinho.</span></li>
+    <li><b data-nicho="passo-1-titulo"></b><span data-nicho="passo-1-texto"></span></li>
+    <li><b data-nicho="passo-2-titulo"></b><span data-nicho="passo-2-texto"></span></li>
+    <li><b data-nicho="passo-3-titulo"></b><span data-nicho="passo-3-texto"></span></li>
   </ol>
 </section>
 <section id="historia" class="secao">
   <p class="rotulo">Nossa história</p>
-  <h2>Uma padaria de bairro, do jeito antigo.</h2>
-  <p>A <b data-ficha="nome">Padaria Sol Nascente</b> abre cedo, assa o pão na hora e conhece cada cliente pelo nome. Aqui o fermento é natural, o bolo é de receita de família e o salgado sai do forno o dia todo.</p>
+  <h2 data-nicho="sobre-titulo"></h2>
+  <p data-nicho="sobre-texto"></p>
 </section>
 <section id="chegar" class="secao">
   <p class="rotulo">Como chegar</p>
   <h2>Estamos abertos agora.</h2>
   <p><b>Horários:</b> <span data-ficha="horarios">Seg a sáb 06:00–20:30 · Dom 06:00–14:00</span></p>
   <p><b>WhatsApp:</b> <span data-ficha="whatsapp">(11) 96915-8729</span> · <b>Ramo:</b> <span data-ficha="ramo">Padaria</span></p>
-  <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Pedido para hoje</a>
+  <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Minha%20empresa.">Pedido para hoje</a>
 </section>
 <footer class="rodape">
   <p><b data-ficha="nome">Padaria Sol Nascente</b> · <span data-ficha="ramo">Padaria</span></p>
-  <a class="botao-quero" data-whats href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Padaria%20Sol%20Nascente.">Quero este</a>
+  <a class="botao-quero" data-whats href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230011%20Dala.%20Empresa%3A%20Minha%20empresa.">Quero este</a>
   <p class="creditos">Site criado por <b>Link MR Store</b> · Estilo #0011 Dala · Referência de design: Codecrate</p>
   <p><a href="../index.html">← Voltar para a vitrine</a></p>
 </footer>
 
 
 <script src="../assets/js/ficha.js"></script>
+<script src="../assets/js/conteudo-nicho.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var f=(window.FICHA_1341&&window.FICHA_1341.ler())||{nome:'Padaria Sol Nascente'};
