@@ -140,7 +140,53 @@ html[data-theme="escuro"] .filtros button.ativo{background:var(--dourado);color:
 <p>Estes dados aparecem em todos os estilos, na hora. Nada é enviado para servidor nenhum.</p>
 <form id="form-ficha">
 <div><label for="ficha-nome">Nome da empresa</label><input id="ficha-nome" type="text"></div>
-<div><label for="ficha-ramo">Ramo</label><input id="ficha-ramo" type="text"></div>
+<div><label for="ficha-ramo">Ramo / nicho</label><input id="ficha-ramo" type="text" list="lista-ramos" placeholder="Escolha ou digite o ramo"></div>
+<datalist id="lista-ramos">
+<option value="Padaria"></option>
+<option value="Confeitaria"></option>
+<option value="Mercado"></option>
+<option value="Mercadinho"></option>
+<option value="Restaurante"></option>
+<option value="Lanchonete"></option>
+<option value="Pizzaria"></option>
+<option value="Açougue"></option>
+<option value="Hortifruti"></option>
+<option value="Sorveteria"></option>
+<option value="Marmitaria"></option>
+<option value="Doceria"></option>
+<option value="Café"></option>
+<option value="Eletrônicos"></option>
+<option value="Celulares"></option>
+<option value="Informática"></option>
+<option value="Loja de roupas"></option>
+<option value="Calçados"></option>
+<option value="Cosméticos"></option>
+<option value="Farmácia"></option>
+<option value="Papelaria"></option>
+<option value="Floricultura"></option>
+<option value="Pet shop"></option>
+<option value="Móveis"></option>
+<option value="Decoração"></option>
+<option value="Brinquedos"></option>
+<option value="Esporte"></option>
+<option value="Ótica"></option>
+<option value="Autopeças"></option>
+<option value="Eletricista"></option>
+<option value="Segurança"></option>
+<option value="Segurança eletrônica"></option>
+<option value="Técnico em segurança"></option>
+<option value="Oficina mecânica"></option>
+<option value="Salão de beleza"></option>
+<option value="Barbearia"></option>
+<option value="Academia"></option>
+<option value="Clínica"></option>
+<option value="Odontologia"></option>
+<option value="Advocacia"></option>
+<option value="Contabilidade"></option>
+<option value="Imobiliária"></option>
+<option value="Construção"></option>
+<option value="Marcenaria"></option>
+</datalist>
 <div><label for="ficha-whatsapp">WhatsApp</label><input id="ficha-whatsapp" type="text"></div>
 <div><label for="ficha-horarios">Horários</label><input id="ficha-horarios" type="text"></div>
 <button type="submit">Salvar ficha</button>

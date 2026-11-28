@@ -4,7 +4,11 @@
    a prévia inteira muda — textos E fotos — ao carregar a página.
    Ramo fora do catálogo cai no conteúdo da padaria (demo padrão), mas
    nome, ramo, WhatsApp e horários continuam vindo da ficha.
-   Chave = ramo normalizado (minúsculo, sem acento). */
+   Chave = ramo normalizado (minúsculo, sem acento).
+   Apelidos (ALIASES): "Técnico em segurança" e "Segurança eletrônica"
+   usam o pacote do nicho Segurança (câmeras, alarme, fechadura digital,
+   interfone). As fotos de técnico em segurança continuam no disco
+   (assets/img/produtos/tecnico-seguranca/) para um pacote próprio futuro. */
 (function () {
   var BASE = "../assets/img/produtos/";
   var CONTEUDO_NICHO = {
@@ -123,29 +127,6 @@
         { nome: "Interfone", desc: "Veja e fale com quem chega antes de abrir.", img: BASE + "seguranca/interfone.webp" }
       ]
     },
-    "tecnico em seguranca": {
-      heroTitulo: "Proteção instalada, monitorada e garantida.",
-      heroSub: "Projeto de segurança completo: câmeras, alarme, cerca e controle de acesso.",
-      produtosTitulo: "Serviços de segurança para casa e empresa.",
-      produtosSub: "Serviço com foto de verdade — nada de bloco de cor nem ícone genérico.",
-      passosTitulo: "Do pedido à proteção em 3 passos.",
-      passos: [
-        { titulo: "01 · Escolha", texto: "Diga o que precisa proteger: casa, loja ou empresa." },
-        { titulo: "02 · Peça", texto: "Chame no WhatsApp e agende a visita técnica." },
-        { titulo: "03 · Protegido", texto: "Instalação, configuração e monitoramento funcionando." }
-      ],
-      sobreTitulo: "Um técnico de segurança que cuida de tudo.",
-      sobreTexto: "A {nome} faz o projeto, instala e deixa o monitoramento funcionando, com suporte sempre que precisar.",
-      revelacao: ["Não é só equipamento.", "É o projeto certo, a instalação limpa e o monitoramento ligado — sempre."],
-      selos: ["Projeto completo", "Monitoramento", "Suporte sempre"],
-      heroImg: BASE + "tecnico-seguranca/hero.webp",
-      produtos: [
-        { nome: "Instalação de câmeras", desc: "Câmeras no lugar certo, com imagem nítida e gravação.", img: BASE + "tecnico-seguranca/instalacao-de-cameras.webp" },
-        { nome: "Alarme monitorado", desc: "Alarme ligado ao monitoramento, 24 horas por dia.", img: BASE + "tecnico-seguranca/alarme-monitorado.webp" },
-        { nome: "Cerca elétrica", desc: "Cerca instalada e testada, com aviso de segurança.", img: BASE + "tecnico-seguranca/cerca-eletrica.webp" },
-        { nome: "Controle de acesso", desc: "Porta e portão com senha, cartão ou digital.", img: BASE + "tecnico-seguranca/controle-de-acesso.webp" }
-      ]
-    },
     "mercadinho": {
       heroTitulo: "Tudo para a casa, perto de você.",
       heroSub: "O básico da dispensa com preço justo e atendimento de vizinho.",
@@ -171,13 +152,21 @@
     }
   };
 
+  /* Apelidos: estes rótulos usam o pacote do nicho indicado. */
+  var ALIASES = {
+    "tecnico em seguranca": "seguranca",
+    "seguranca eletronica": "seguranca"
+  };
+
   function norm(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
   }
 
   function aplicar() {
     var f = (window.FICHA_1341 && window.FICHA_1341.ler()) || {};
-    var c = CONTEUDO_NICHO[norm(f.ramo)] || CONTEUDO_NICHO["padaria"];
+    var chave = norm(f.ramo);
+    if (ALIASES[chave]) chave = ALIASES[chave];
+    var c = CONTEUDO_NICHO[chave] || CONTEUDO_NICHO["padaria"];
     var nome = (f.nome || "").trim();
     function txt(s) { return (s || "").replace(/\{nome\}/g, nome); }
     var mapa = {
