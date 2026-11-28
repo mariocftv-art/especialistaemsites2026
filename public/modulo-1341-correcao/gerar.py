@@ -1,0 +1,786 @@
+# -*- coding: utf-8 -*-
+"""Gerador do Módulo 1341 corrigido — Especialista em Sites.
+Gera a vitrine (index.html) e uma página por estilo (estilos/*.html)
+a partir dos dados reais extraídos das páginas do Codecrate em 28/11/2026.
+Rodar: python3 gerar.py   (na pasta do projeto)
+"""
+import os, urllib.parse
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+WHATS_PHONE = "5511956915920"
+
+PRODUTOS = [
+    {"nome": "Pão Francês", "img": "../assets/img/produtos/pao-frances.webp",
+     "desc": "Crocante por fora, macio por dentro. Assado na hora, todos os dias."},
+    {"nome": "Bolo de Chocolate", "img": "../assets/img/produtos/bolo-chocolate.webp",
+     "desc": "Cobertura brilhante e fatia generosa. O queridinho da casa."},
+    {"nome": "Coxinha", "img": "../assets/img/produtos/coxinha.webp",
+     "desc": "Dourada e crocante, com recheio de frango. Feita na hora."},
+    {"nome": "Pão Doce", "img": "../assets/img/produtos/pao-doce.webp",
+     "desc": "Macio, com açúcar cristalizado. Perfeito com um café passado."},
+]
+
+CATEGORIAS = [
+    ("ecommerce", "Loja virtual"), ("agency", "Agência"), ("design", "Design"),
+    ("saas", "Software"), ("fintech", "Finanças"), ("productivity", "Produtividade"),
+    ("devtools", "Ferramentas"), ("crypto", "Cripto"), ("other", "Outros"), ("ai", "Inteligência artificial"),
+]
+CAT_LABEL = dict(CATEGORIAS)
+
+# Dados extraídos das páginas do Codecrate (DESIGN.md extended + tokens).
+# Fonte de cada um: https://codecrate.space/style/<id>/ — ver RESUMO.md.
+STYLES = [
+    {"numero": "012", "slug": "0012-teenage-engineering-aecf9dda", "nome": "teenage engineering",
+     "categoria": "ecommerce", "tema": "claro", "layout": "teenage",
+     "codecrate": "https://codecrate.space/style/0012-teenage-engineering-aecf9dda/",
+     "cores": [("#f6f8f7", "Canvas"), ("#0f0e12", "Carbon"), ("#000000", "Tinta"), ("#e5e5e5", "Aço"), ("#b2b2b2", "Grafite")],
+     "fonte": "'Inter', system-ui, sans-serif",
+     "hero_titulo": "Pão fresco, feito como instrumento.",
+     "hero_sub": "Catálogo industrial sob luz de estúdio. O produto é o único objeto rico da página — todo o resto é sussurrado ao redor dele.",
+     "destaque": "Grade de produtos em 3 colunas, regras hairline e faixa escura de vitrine."},
+    {"numero": "017", "slug": "0017-agence-foudre-c1534c74", "nome": "Agence Foudre",
+     "categoria": "agency", "tema": "claro", "layout": "agence",
+     "codecrate": "https://codecrate.space/style/0017-agence-foudre-c1534c74/",
+     "cores": [("#db3c8a", "Magenta"), ("#00522d", "Verde"), ("#fce5df", "Blush"), ("#fff8f6", "Giz"), ("#f29ebd", "Chiclete")],
+     "fonte": "'Archivo Black', 'Arial Black', sans-serif",
+     "hero_titulo": "PADARIA SOL NASCENTE",
+     "hero_sub": "Página de revista em rosa batom. Uma ideia por tela, tipografia gigante e espaço para respirar.",
+     "destaque": "Tipografia display massiva, dois círculos rosa e uma ideia por tela."},
+    {"numero": "005", "slug": "0005-oryzo-ai-1f204e95", "nome": "ORYZO AI",
+     "categoria": "design", "tema": "escuro", "layout": "oryzo",
+     "codecrate": "https://codecrate.space/style/0005-oryzo-ai-1f204e95/",
+     "cores": [("#ffedd7", "Creme"), ("#100904", "Nogueira"), ("#382416", "Casca"), ("#dc5000", "Brasa"), ("#40372e", "Cortiça")],
+     "fonte": "'Inter', 'Söhne', system-ui, sans-serif",
+     "hero_titulo": "PADARIA SOL NASCENTE",
+     "hero_sub": "Editorial de produto em quarto escuro. Um só objeto flutuando na escuridão quente, tipografia creme como única decoração.",
+     "destaque": "Tela cheia, divisores tracejados e o produto como peça de museu."},
+    {"numero": "003", "slug": "0003-seline-analytics-7967c6d9", "nome": "Seline Analytics",
+     "categoria": "saas", "tema": "claro", "layout": "seline",
+     "codecrate": "https://codecrate.space/style/0003-seline-analytics-7967c6d9/",
+     "cores": [("#fafaf9", "Pedra"), ("#ffffff", "Branco"), ("#0c0a09", "Tinta"), ("#3ba6f1", "Ciano"), ("#e8e6e5", "Borda")],
+     "fonte": "'Inter Tight', 'Inter', system-ui, sans-serif",
+     "hero_titulo": "Simples e direto, como pão na chapa.",
+     "hero_sub": "A mesa tranquila do analista sobre papel quente. Títulos calmos, um só destaque ciano e a vitrine flutuando.",
+     "destaque": "Papel quente, botões em pílula e prévia flutuante em largura total."},
+    {"numero": "019", "slug": "0019-wise-367c0c6e", "nome": "Wise",
+     "categoria": "fintech", "tema": "claro", "layout": "wise",
+     "codecrate": "https://codecrate.space/style/0019-wise-367c0c6e/",
+     "cores": [("#163300", "Mata"), ("#9fe870", "Lima"), ("#ffffff", "Papel"), ("#454745", "Carvão"), ("#e2f6d5", "Linho")],
+     "fonte": "'Inter', system-ui, sans-serif",
+     "hero_titulo": "PÃO FRESCO PARA TODO O BAIRRO.",
+     "hero_sub": "Verde mata com lima elétrico. Tipo display gigante anunciando cada passo, com ritmo de seções claras e escuras.",
+     "destaque": "Título gigante, botão lima em pílula e cartão escuro de pedido."},
+    {"numero": "006", "slug": "0006-raycast-3b6a17f0", "nome": "Raycast",
+     "categoria": "productivity", "tema": "escuro", "layout": "raycast",
+     "codecrate": "https://codecrate.space/style/0006-raycast-3b6a17f0/",
+     "cores": [("#040506", "Vazio"), ("#ff6363", "Coral"), ("#e6e6e6", "Névoa"), ("#111214", "Obsidiana"), ("#9c9c9d", "Cinza")],
+     "fonte": "'Inter', system-ui, sans-serif",
+     "hero_titulo": "Tudo da padaria num só comando.",
+     "hero_sub": "Central de comando à meia-noite, coral neon. Navegação flutuante em vidro e cartões com sombra de tecla.",
+     "destaque": "Herói em tela cheia, barra flutuante e cartões táteis."},
+    {"numero": "022", "slug": "0022-linear-90ce5883", "nome": "Linear",
+     "categoria": "devtools", "tema": "escuro", "layout": "linear",
+     "codecrate": "https://codecrate.space/style/0022-linear-90ce5883/",
+     "cores": [("#08090a", "Vazio"), ("#0f1011", "Carbono"), ("#e4f222", "Lima ácido"), ("#d0d6e0", "Névoa"), ("#8a8f98", "Fumaça")],
+     "fonte": "'Inter', system-ui, sans-serif",
+     "hero_titulo": "Precisão de instrumento, pão de verdade.",
+     "hero_sub": "Instrumento de precisão à meia-noite. Título grande à esquerda, um só botão lima e bordas finas no lugar de sombras.",
+     "destaque": "Herói à esquerda, botão lima ácido e moldura de vitrine."},
+    {"numero": "009", "slug": "0009-structured-6c0b77d3", "nome": "Structured",
+     "categoria": "crypto", "tema": "misto", "layout": "structured",
+     "codecrate": "https://codecrate.space/style/0009-structured-6c0b77d3/",
+     "cores": [("#c4c3b6", "Massa"), ("#000000", "Tinta"), ("#e7e5e4", "Osso"), ("#dfdcd5", "Velino"), ("#ffffff", "Papel")],
+     "fonte": "'Playfair Display', Georgia, serif",
+     "hero_titulo": "Structured",
+     "hero_sub": "Galeria renascentista sobre papel massa. O pão tratado como exposição de arte, com palavra gigante e pinturas em círculo.",
+     "destaque": "Palavra gigante em serif, seções claras e escuras em cortes duros."},
+    {"numero": "020", "slug": "0020-hyer-aviation-f61cf515", "nome": "Hyer Aviation",
+     "categoria": "other", "tema": "misto", "layout": "hyer",
+     "codecrate": "https://codecrate.space/style/0020-hyer-aviation-f61cf515/",
+     "cores": [("#000d10", "Tinta"), ("#ffffff", "Branco"), ("#bc7155", "Argila"), ("#0f0f1c", "Casco"), ("#8e8e95", "Cinza")],
+     "fonte": "'Helvetica Neue', 'Inter', system-ui, sans-serif",
+     "hero_titulo": "Além do pão.",
+     "hero_sub": "Crepúsculo de cabine sobre pergaminho. Palavra gigante do tamanho de uma fuselagem e um só acento quente de argila.",
+     "destaque": "Herói assimétrico, palavra gigante e um cartão de argila."},
+    {"numero": "013", "slug": "0013-dimension-fbcf9cbb", "nome": "Dimension",
+     "categoria": "ai", "tema": "escuro", "layout": "dimension",
+     "codecrate": "https://codecrate.space/style/0013-dimension-fbcf9cbb/",
+     "cores": [("#0a0a0a", "Vazio"), ("#161616", "Grafite"), ("#ededed", "Osso"), ("#6b62f2", "Violeta"), ("#ffffff", "Neve")],
+     "fonte": "'DM Sans', 'Inter', system-ui, sans-serif",
+     "hero_titulo": "A padaria em outra dimensão.",
+     "hero_sub": "Ateliê ao entardecer com painéis de vidro fosco. Navegação flutuante, gradiente quente para frio e lista numerada.",
+     "destaque": "Herói em gradiente, vidro fosco e lista numerada 01 a 04."},
+]
+
+def wa_link(numero, nome, empresa="Padaria Sol Nascente"):
+    texto = "Olá! Quero este estilo: #%s %s. Empresa: %s." % (numero, nome, empresa)
+    return "https://api.whatsapp.com/send?phone=%s&text=%s" % (WHATS_PHONE, urllib.parse.quote(texto))
+
+def dots(style):
+    return "".join(
+        '<span class="bolinha" style="background:%s" title="%s %s"></span>' % (hex_, nome, hex_)
+        for hex_, nome in style["cores"])
+
+def card(style):
+    tema_label = {"claro": "Claro", "escuro": "Escuro", "misto": "Misto"}[style["tema"]]
+    return """<article class="cartao" data-numero="%(numero)s" data-nome="%(nome_lower)s" data-categoria="%(categoria)s" data-tema="%(tema)s">
+  <a class="cartao-link" href="estilos/%(slug)s.html">
+    <div class="capa"><img src="assets/img/capas/%(slug)s.jpg" alt="Prévia do estilo %(nome)s" loading="lazy">
+    <span class="selo">Screenshot · Codecrate</span></div>
+    <div class="cartao-corpo">
+      <div class="cartao-topo"><span class="cartao-numero">#%(numero)s</span><span class="cartao-tema">%(tema_label)s</span></div>
+      <h3 class="cartao-nome">%(nome)s</h3>
+      <div class="cartao-cores">%(dots)s</div>
+      <p class="cartao-cat">%(cat)s</p>
+    </div>
+  </a>
+</article>""" % {
+        "numero": style["numero"], "nome_lower": style["nome"].lower(), "nome": style["nome"],
+        "categoria": style["categoria"], "tema": style["tema"], "slug": style["slug"],
+        "tema_label": tema_label, "dots": dots(style), "cat": CAT_LABEL[style["categoria"]]}
+
+VITRINE_CSS = """
+:root{--dourado:#c9a24b;--escuro:#141210;--texto:#1c1917;--suave:#78716c;--borda:#e8e6e5;--fundo:#fafaf9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+a{color:inherit}
+.topo{background:var(--escuro);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topo .marca{font-weight:800;letter-spacing:.02em}
+.topo .marca span{color:var(--dourado)}
+.topo .selo-modulo{font-size:12px;border:1px solid var(--dourado);color:var(--dourado);border-radius:999px;padding:4px 10px}
+main{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 4px}
+.sub{color:var(--suave);max-width:640px;margin-bottom:20px}
+.ficha{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:18px;margin-bottom:24px}
+.ficha h2{font-size:17px;margin-bottom:4px}
+.ficha p{color:var(--suave);font-size:14px;margin-bottom:12px}
+.ficha form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ficha label{font-size:12px;font-weight:600;display:block;margin-bottom:4px}
+.ficha input{width:100%;padding:10px 12px;border:1px solid var(--borda);border-radius:8px;font:inherit}
+.ficha button{grid-column:1/-1;background:var(--escuro);color:#fff;border:0;border-radius:999px;padding:12px;font:inherit;font-weight:600;cursor:pointer}
+.ficha button:hover{background:#000}
+#ficha-aviso{font-size:13px;color:#166534;margin-top:8px;min-height:18px}
+.busca{margin-bottom:14px}
+.busca input{width:100%;padding:13px 14px;border:1px solid var(--borda);border-radius:999px;font:inherit;background:#fff}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filtros button{border:1px solid var(--borda);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.filtros button.ativo{background:var(--escuro);color:#fff;border-color:var(--escuro)}
+.contagem{font-size:14px;color:var(--suave);margin:6px 0 16px}
+.pastas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:26px}
+.pasta{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:14px;display:flex;gap:10px;align-items:center;text-align:left;font:inherit;cursor:pointer;width:100%}
+.pasta:hover{border-color:var(--dourado)}
+.pasta.ativo{border-color:var(--escuro);box-shadow:0 0 0 1px var(--escuro)}
+.pasta .icone{font-size:20px}
+.pasta b{display:block;font-size:15px}
+.pasta span{font-size:13px;color:var(--suave)}
+.pasta.vazia{opacity:.45}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(min-width:760px){.grade{grid-template-columns:repeat(4,1fr)}.pastas{grid-template-columns:repeat(5,1fr)}.ficha form{grid-template-columns:repeat(4,1fr)}}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.cartao:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.cartao-link{text-decoration:none;display:block}
+.capa{position:relative;aspect-ratio:16/10;overflow:hidden;background:#eee}
+.capa img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.selo{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;border-radius:999px;padding:3px 8px}
+.cartao-corpo{padding:12px}
+.cartao-topo{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-bottom:4px}
+.cartao-nome{font-size:15px;line-height:1.25}
+.cartao-cores{display:flex;gap:5px;margin:8px 0 6px}
+.bolinha{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
+.cartao-cat{font-size:12px;color:var(--suave)}
+.sem-resultado{display:none;text-align:center;color:var(--suave);padding:32px 0}
+.rodape-vitrine{margin-top:40px;border-top:1px solid var(--borda);padding-top:16px;font-size:13px;color:var(--suave)}
+.rodape-vitrine b{color:var(--texto)}
+"""
+
+def render_vitrine():
+    pastas = []
+    for cat, rotulo in CATEGORIAS:
+        estilos = [s for s in STYLES if s["categoria"] == cat]
+        n = len(estilos)
+        tema = estilos[0]["tema"] if estilos else ""
+        tema_label = {"claro": "Claro", "escuro": "Escuro", "misto": "Misto"}.get(tema, "")
+        pastas.append(
+            '<button class="pasta" data-pasta-categoria="%s" data-pasta-tema="%s">'
+            '<span class="icone">📁</span><span><b>%s (%d)</b><span>%s %d</span></span></button>'
+            % (cat, tema, rotulo, n, tema_label, n))
+    botoes_cat = ['<button data-filtro-cat="todas" class="ativo">Todas 10</button>'] + [
+        '<button data-filtro-cat="%s">%s %d</button>' % (cat, rotulo, len([s for s in STYLES if s["categoria"] == cat]))
+        for cat, rotulo in CATEGORIAS]
+    botoes_tema = ['<button data-filtro-tema="todos" class="ativo">Todos</button>',
+                   '<button data-filtro-tema="claro">Claro</button>',
+                   '<button data-filtro-tema="escuro">Escuro</button>',
+                   '<button data-filtro-tema="misto">Misto</button>']
+    cartoes = "\n".join(card(s) for s in STYLES)
+    return """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine de estilos — Módulo 1341</title>
+<meta name="description" content="Vitrine de estilos do Módulo 1341: 10 modelos de site prontos para a sua empresa.">
+<style>%s</style>
+</head>
+<body>
+<header class="topo"><div class="marca">Link <span>MR Store</span> · Especialista em Sites</div><div class="selo-modulo">Módulo 1341 · Piloto com 10 estilos</div></header>
+<main>
+<h1>Vitrine de estilos</h1>
+<p class="sub">Toque num estilo para ver o site funcionando com os dados da sua empresa. Trocar de estilo não apaga a ficha.</p>
+
+<section class="ficha" aria-label="Ficha da empresa">
+<h2>Ficha da empresa — preencha uma vez só</h2>
+<p>Estes dados aparecem em todos os estilos, na hora. Nada é enviado para servidor nenhum.</p>
+<form id="form-ficha">
+<div><label for="ficha-nome">Nome da empresa</label><input id="ficha-nome" type="text"></div>
+<div><label for="ficha-ramo">Ramo</label><input id="ficha-ramo" type="text"></div>
+<div><label for="ficha-whatsapp">WhatsApp</label><input id="ficha-whatsapp" type="text"></div>
+<div><label for="ficha-horarios">Horários</label><input id="ficha-horarios" type="text"></div>
+<button type="submit">Salvar ficha</button>
+</form>
+<p id="ficha-aviso" role="status"></p>
+</section>
+
+<div class="busca"><input id="busca" type="search" placeholder="Buscar estilo pelo nome — ex.: Wise" aria-label="Buscar estilo pelo nome"></div>
+<div class="filtros" id="filtros-cat">%s</div>
+<div class="filtros" id="filtros-tema">%s</div>
+<p class="contagem" id="contagem">Mostrando 10 de 10 estilos.</p>
+
+<div class="pastas" id="pastas">%s</div>
+<div class="grade" id="grade">%s</div>
+<p class="sem-resultado" id="sem-resultado">Nenhum estilo encontrado com essa busca. Toque em “Todas” para ver os 10 de novo.</p>
+
+<footer class="rodape-vitrine"><b>Site criado por Link MR Store</b> · Módulo 1341 — vitrine piloto com 10 estilos do Codecrate. As capturas são referências de design do Codecrate; o site do cliente é montado com os dados da ficha dele.</footer>
+</main>
+<script src="assets/js/ficha.js"></script>
+<script>
+(function(){
+  var cat='todas', tema='todos', q='';
+  var cartoes=Array.prototype.slice.call(document.querySelectorAll('.cartao'));
+  var pastas=Array.prototype.slice.call(document.querySelectorAll('.pasta'));
+  function normalizar(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}
+  function aplicar(){
+    var visiveis=0, catsVisiveis={};
+    cartoes.forEach(function(c){
+      var okCat=(cat==='todas'||c.dataset.categoria===cat);
+      var okTema=(tema==='todos'||c.dataset.tema===tema);
+      var okQ=(!q||normalizar(c.dataset.nome+' '+c.dataset.numero).indexOf(normalizar(q))!==-1);
+      var ok=okCat&&okTema&&okQ;
+      c.style.display=ok?'':'none';
+      if(ok){visiveis++;catsVisiveis[c.dataset.categoria]=true;}
+    });
+    pastas.forEach(function(p){
+      var tem=catsVisiveis[p.dataset.pastaCategoria];
+      p.style.display=tem?'':'none';
+      p.classList.toggle('vazia',!tem);
+    });
+    document.getElementById('contagem').textContent='Mostrando '+visiveis+' de 10 estilos.';
+    document.getElementById('sem-resultado').style.display=visiveis?'none':'block';
+  }
+  document.getElementById('busca').addEventListener('input',function(e){q=e.target.value.trim();aplicar();});
+  document.getElementById('filtros-cat').addEventListener('click',function(e){
+    var b=e.target.closest('[data-filtro-cat]');if(!b)return;
+    cat=b.dataset.filtroCat;
+    document.querySelectorAll('#filtros-cat button').forEach(function(x){x.classList.toggle('ativo',x===b);});
+    aplicar();
+  });
+  document.getElementById('filtros-tema').addEventListener('click',function(e){
+    var b=e.target.closest('[data-filtro-tema]');if(!b)return;
+    tema=b.dataset.filtroTema;
+    document.querySelectorAll('#filtros-tema button').forEach(function(x){x.classList.toggle('ativo',x===b);});
+    aplicar();
+  });
+  document.getElementById('pastas').addEventListener('click',function(e){
+    var p=e.target.closest('.pasta');if(!p)return;
+    cat=p.dataset.pastaCategoria;
+    document.querySelectorAll('#filtros-cat button').forEach(function(x){x.classList.toggle('ativo',x.dataset.filtroCat===cat);});
+    document.getElementById('grade').scrollIntoView({behavior:'smooth'});
+    aplicar();
+  });
+  aplicar();
+})();
+</script>
+</body>
+</html>
+""" % (VITRINE_CSS, "".join(botoes_cat), "".join(botoes_tema), "".join(pastas), cartoes)
+
+TOKENS = {
+    "012": {"bg": "#f6f8f7", "bg2": "#0f0e12", "texto": "#000000", "texto2": "#555555",
+            "acento": "#0071bb", "acento_texto": "#ffffff", "borda": "#e5e5e5", "raio": "0px",
+            "display": "'Inter', system-ui, sans-serif"},
+    "017": {"bg": "#fff8f6", "bg2": "#fce5df", "texto": "#00522d", "texto2": "#00522d",
+            "acento": "#db3c8a", "acento_texto": "#ffffff", "borda": "#f29ebd", "raio": "9999px",
+            "display": "'Archivo Black', 'Arial Black', sans-serif"},
+    "005": {"bg": "#100904", "bg2": "#382416", "texto": "#ffedd7", "texto2": "#c9b8a3",
+            "acento": "#dc5000", "acento_texto": "#ffedd7", "borda": "#40372e", "raio": "12px",
+            "display": "'Inter', system-ui, sans-serif"},
+    "003": {"bg": "#fafaf9", "bg2": "#ffffff", "texto": "#0c0a09", "texto2": "#78716c",
+            "acento": "#3ba6f1", "acento_texto": "#ffffff", "borda": "#e8e6e5", "raio": "10px",
+            "display": "'Inter Tight', 'Inter', system-ui, sans-serif"},
+    "019": {"bg": "#ffffff", "bg2": "#163300", "texto": "#454745", "texto2": "#6a6c6a",
+            "acento": "#9fe870", "acento_texto": "#163300", "borda": "#e8ebe6", "raio": "28px",
+            "display": "'Inter', system-ui, sans-serif"},
+    "006": {"bg": "#040506", "bg2": "#111214", "texto": "#ffffff", "texto2": "#9c9c9d",
+            "acento": "#ff6363", "acento_texto": "#ffffff", "borda": "#2f3031", "raio": "16px",
+            "display": "'Inter', system-ui, sans-serif"},
+    "022": {"bg": "#08090a", "bg2": "#0f1011", "texto": "#ffffff", "texto2": "#8a8f98",
+            "acento": "#e4f222", "acento_texto": "#08090a", "borda": "#23252a", "raio": "12px",
+            "display": "'Inter', system-ui, sans-serif"},
+    "009": {"bg": "#c4c3b6", "bg2": "#000000", "texto": "#000000", "texto2": "#595855",
+            "acento": "#000000", "acento_texto": "#ffffff", "borda": "#dfdcd5", "raio": "9px",
+            "display": "'Playfair Display', Georgia, serif"},
+    "020": {"bg": "#ffffff", "bg2": "#0f0f1c", "texto": "#000d10", "texto2": "#8e8e95",
+            "acento": "#bc7155", "acento_texto": "#ffffff", "borda": "#d5d3d4", "raio": "1000px",
+            "display": "'Helvetica Neue', 'Inter', system-ui, sans-serif"},
+    "013": {"bg": "#0a0a0a", "bg2": "#161616", "texto": "#ededed", "texto2": "#c2c2c2",
+            "acento": "#6b62f2", "acento_texto": "#161616", "borda": "#e5e5e5", "raio": "24px",
+            "display": "'DM Sans', 'Inter', system-ui, sans-serif"},
+}
+
+def produtos_html(style):
+    itens = []
+    for p in PRODUTOS:
+        itens.append("""<article class="produto">
+  <div class="produto-foto"><img src="%(img)s" alt="Foto de %(nome)s" loading="lazy"></div>
+  <h3>%(nome)s</h3><p>%(desc)s</p>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="%(wa)s">Ver produto</a></div>
+</article>""" % {"img": p["img"], "nome": p["nome"], "desc": p["desc"], "wa": wa_link(style["numero"], style["nome"])})
+    return '<div class="grade-produtos">%s</div>' % "".join(itens)
+
+def secoes_comuns(style):
+    wa = wa_link(style["numero"], style["nome"])
+    return """
+<section id="produtos" class="secao">
+  <p class="rotulo">Nossos produtos</p>
+  <h2>Feito na hora, todo dia.</h2>
+  <p class="secao-sub">Pão, bolo e salgado com foto de verdade — nada de bloco de cor nem ícone genérico.</p>
+  %(produtos)s
+</section>
+<section id="como-funciona" class="secao">
+  <p class="rotulo">Como funciona</p>
+  <h2>Do forno para a sua mesa em 3 passos.</h2>
+  <ol class="passos">
+    <li><b>01 · Escolha</b><span>Veja os produtos com foto e escolha o que quiser.</span></li>
+    <li><b>02 · Peça</b><span>Chame no WhatsApp e confirme o pedido para hoje.</span></li>
+    <li><b>03 · Retire</b><span>Busque no balcão no horário combinado, quentinho.</span></li>
+  </ol>
+</section>
+<section id="historia" class="secao">
+  <p class="rotulo">Nossa história</p>
+  <h2>Uma padaria de bairro, do jeito antigo.</h2>
+  <p>A <b data-ficha="nome">Padaria Sol Nascente</b> abre cedo, assa o pão na hora e conhece cada cliente pelo nome. Aqui o fermento é natural, o bolo é de receita de família e o salgado sai do forno o dia todo.</p>
+</section>
+<section id="chegar" class="secao">
+  <p class="rotulo">Como chegar</p>
+  <h2>Estamos abertos agora.</h2>
+  <p><b>Horários:</b> <span data-ficha="horarios">Seg a sáb 06:00–20:30 · Dom 06:00–14:00</span></p>
+  <p><b>WhatsApp:</b> <span data-ficha="whatsapp">(11) 96915-8729</span> · <b>Ramo:</b> <span data-ficha="ramo">Padaria</span></p>
+  <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+</section>
+<footer class="rodape">
+  <p><b data-ficha="nome">Padaria Sol Nascente</b> · <span data-ficha="ramo">Padaria</span></p>
+  <a class="botao-quero" data-whats href="%(wa)s">Quero este</a>
+  <p class="creditos">Site criado por <b>Link MR Store</b> · Estilo #%(numero)s %(nome)s · Referência de design: Codecrate</p>
+  <p><a href="../index.html">← Voltar para a vitrine</a></p>
+</footer>
+""" % {"produtos": produtos_html(style), "wa": wa, "numero": style["numero"], "nome": style["nome"]}
+
+def nav_html(style):
+    wa = wa_link(style["numero"], style["nome"])
+    return """<header class="nav">
+  <a class="nav-marca" href="../index.html" data-ficha="nome">Padaria Sol Nascente</a>
+  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#como-funciona">Como funciona</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a></nav>
+  <a class="nav-cta" data-whats href="%(wa)s">Quero este</a>
+</header>""" % {"wa": wa}
+
+def hero_html(style):
+    wa = wa_link(style["numero"], style["nome"])
+    L = style["layout"]
+    if L == "teenage":
+        return nav_html(style) + """
+<section class="hero">
+  <div class="hero-faixa">
+    <div class="hero-texto"><p class="rotulo">01 · Vitrine — Padaria</p>
+    <h1>%(t)s</h1><p>%(s)s</p>
+    <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a></div>
+    <div class="hero-foto"><img src="../assets/img/produtos/pao-frances.webp" alt="Pão francês fresco"></div>
+  </div>
+  <p class="hero-faixa-sub">Pão fresco · Bolo de chocolate · Coxinha · Pão doce — tudo com foto de verdade.</p>
+</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa}
+    if L == "agence":
+        return """<div class="circulo circulo-menu" aria-hidden="true">☰</div>
+<div class="circulo circulo-marca" aria-hidden="true">PSN</div>
+""" + nav_html(style) + """
+<section class="hero">
+  <p class="rotulo">Agência · Padaria · 2026</p>
+  <h1>%(t)s</h1>
+  <p class="hero-sub">%(s)s</p>
+  <div class="selos"><span>Forno a lenha</span><span>Receita de família</span><span>Aberto cedo</span></div>
+  <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa}
+    if L == "oryzo":
+        return nav_html(style) + """
+<section class="hero">
+  <div class="hero-foto-fundo"><img src="../assets/img/produtos/pao-doce.webp" alt="Pão doce com açúcar cristalizado"></div>
+  <div class="hero-conteudo">
+    <p class="hero-etiqueta">Feito para a mesa, pensado para o dia.</p>
+    <h1>%(t)s</h1>
+    <div class="cartao-info"><p class="rotulo">Sobre a padaria</p><p>%(s)s</p>
+    <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a></div>
+  </div>
+  <div class="etiqueta-lateral" aria-hidden="true">PADARIA · 001</div>
+</section>
+<section class="revelacao">
+  <p class="rev-texto">Não é só pão.</p>
+  <div class="rev-foto"><img src="../assets/img/produtos/bolo-chocolate.webp" alt="Bolo de chocolate"></div>
+  <p class="rev-texto">É o cheiro da manhã, o forno aceso e a mesa posta — todos os dias, sem falta.</p>
+</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa}
+    if L == "seline":
+        return nav_html(style) + """
+<section class="hero">
+  <p class="rotulo">Software · Padaria · Simples</p>
+  <h1>Simples e direto, como <span class="destaque-texto">pão na chapa</span>.</h1>
+  <p class="hero-sub">%(s)s</p>
+  <div class="hero-botoes"><a class="botao-pedido" href="%(wa)s">Pedido para hoje</a><a class="botao-fantasma" href="#produtos">Ver produtos</a></div>
+  <p class="confianca">★ 4,9 · mais de 2.000 clientes no bairro</p>
+  <div class="previa-flutuante"><p class="rotulo">Prévia da vitrine</p>
+    <div class="previa-mini">%(minis)s</div>
+  </div>
+</section>""" % {"s": style["hero_sub"], "wa": wa,
+        "minis": "".join('<img src="%s" alt="%s">' % (p["img"], p["nome"]) for p in PRODUTOS)}
+    if L == "wise":
+        return nav_html(style) + """
+<section class="hero">
+  <h1>%(t)s</h1>
+  <p class="hero-sub">%(s)s</p>
+  <div class="hero-botoes"><a class="botao-pedido" href="%(wa)s">Pedido para hoje</a><a class="link-texto" href="#produtos">Ver produtos →</a></div>
+</section>
+<section class="cartao-pedido">
+  <h2>Monte seu pedido</h2>
+  <p>Escolha os produtos e confirme no WhatsApp. Preço sob consulta.</p>
+  %(linhas)s
+  <a class="botao-pedido" href="%(wa)s">Confirmar no WhatsApp</a>
+</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa,
+        "linhas": "".join('<div class="linha-pedido"><span>%s</span><span>Sob consulta</span></div>' % p["nome"] for p in PRODUTOS)}
+    if L == "raycast":
+        return nav_html(style) + """
+<section class="hero">
+  <p class="diamante" aria-hidden="true">◆</p>
+  <h1>%(t)s</h1>
+  <p class="hero-sub">%(s)s</p>
+  <div class="paleta"><span>⌘</span><input type="text" placeholder="Buscar pão, bolo, coxinha..." aria-label="Buscar produto"></div>
+  <div class="recursos">
+    <div class="recurso"><b>Rápido</b><span>Pedido em menos de 1 minuto no WhatsApp.</span></div>
+    <div class="recurso"><b>Fresco</b><span>Forno aceso de madrugada, todos os dias.</span></div>
+    <div class="recurso"><b>Encomenda</b><span>Bolo e salgado para festa, com antecedência.</span></div>
+  </div>
+</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"]}
+    if L == "linear":
+        return nav_html(style) + """
+<section class="hero">
+  <div class="hero-linha">
+    <h1>%(t)s</h1>
+    <a class="link-texto" href="%(wa)s">Pedido para hoje →</a>
+  </div>
+  <p class="hero-sub">%(s)s</p>
+  <div class="moldura">
+    <p class="moldura-barra">padaria-sol-nascente — vitrine <span>● ao vivo</span></p>
+    <img src="../assets/img/produtos/pao-frances.webp" alt="Pão francês fresco">
+  </div>
+  <p class="meta">vitrine · 001 · padaria · atualizado hoje</p>
+</section>""" % {"t": style["hero_titulo"], "s": style["hero_sub"], "wa": wa}
+    if L == "structured":
+        return nav_html(style) + """
+<section class="hero">
+  <p class="rotulo">Padaria · Desde cedo · Todos os dias</p>
+  <p class="hero-stats"><span><b>06:00</b> abre</span><span><b>4</b> produtos frescos</span><span><b>7</b> dias por semana</span></p>
+  <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+  <h1 class="palavra-gigante">Sol Nascente</h1>
+</section>""" % {"wa": wa}
+    if L == "hyer":
+        return nav_html(style) + """
+<section class="hero">
+  <p class="palavra-gigante">Sol Nascente<sup>®</sup></p>
+  <h1>Além<br>do pão.</h1>
+  <div class="hero-foto-flutuante"><img src="../assets/img/produtos/coxinha.webp" alt="Coxinha dourada"></div>
+  <p class="hero-sub">%(s)s</p>
+  <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+</section>
+<section class="cartao-argila">
+  <p class="rotulo">Destaque da semana</p>
+  <h2>Bolo de chocolate</h2>
+  <p>Cobertura brilhante, fatia generosa. O queridinho da casa — peça antes que acabe.</p>
+  <img src="../assets/img/produtos/bolo-chocolate.webp" alt="Bolo de chocolate">
+</section>""" % {"s": style["hero_sub"], "wa": wa}
+    if L == "dimension":
+        return nav_html(style) + """
+<section class="hero">
+  <div class="hero-esquerda">
+    <h1>%(t)s</h1>
+    <ul class="lista-recursos"><li>✓ Pão assado na hora</li><li>✓ Bolo de receita de família</li><li>✓ Salgado feito no dia</li></ul>
+    <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+  </div>
+  <div class="hero-direita"><img src="../assets/img/produtos/bolo-chocolate.webp" alt="Bolo de chocolate"></div>
+</section>
+<section class="lista-numerada">
+  <p class="rotulo">O que a padaria resolve para você</p>
+  %(itens)s
+</section>""" % {"t": style["hero_titulo"], "wa": wa,
+        "itens": "".join('<div class="item-numerado"><span>%s</span><span class="num">%02d</span></div>' % (p["nome"], i + 1) for i, p in enumerate(PRODUTOS))}
+    return nav_html(style) + "<section class='hero'><h1>%s</h1><p>%s</p></section>" % (style["hero_titulo"], style["hero_sub"])
+
+BASE_CSS = """
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:%(fonte)s;background:%(bg)s;color:%(texto)s;line-height:1.5}
+a{color:inherit}
+img{max-width:100%%;display:block}
+.nav{max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.nav-marca{font-weight:700;text-decoration:none;font-size:17px}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font-size:14px;color:%(texto2)s}
+.nav-cta{background:%(acento)s;color:%(acento_texto)s;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:%(raio)s}
+.hero{max-width:1200px;margin:0 auto;padding:40px 20px}
+.hero h1{font-size:44px;line-height:1.05;margin:12px 0}
+.rotulo{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:%(texto2)s}
+.hero-sub{color:%(texto2)s;max-width:560px;margin:10px 0 18px}
+.botao-pedido{display:inline-block;background:%(acento)s;color:%(acento_texto)s;text-decoration:none;font-weight:600;padding:13px 26px;border-radius:%(raio)s}
+.botao-fantasma{display:inline-block;border:1px solid %(borda)s;text-decoration:none;padding:13px 26px;border-radius:%(raio)s}
+.link-texto{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.secao{max-width:1200px;margin:0 auto;padding:56px 20px}
+.secao h2{font-size:30px;line-height:1.15;margin:8px 0}
+.secao-sub{color:%(texto2)s;max-width:560px;margin-bottom:22px}
+.grade-produtos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(min-width:760px){.grade-produtos{grid-template-columns:repeat(4,1fr)}}
+.produto{background:%(bg2)s;border:1px solid %(borda)s;border-radius:%(raio)s;overflow:hidden}
+.produto-foto{aspect-ratio:4/3;overflow:hidden;background:#fff}
+.produto-foto img{width:100%%;height:100%%;object-fit:cover}
+.produto h3{font-size:16px;padding:12px 14px 0}
+.produto p{font-size:14px;color:%(texto2)s;padding:6px 14px 12px}
+.produto-rodape{display:flex;justify-content:space-between;align-items:center;padding:0 14px 14px}
+.preco{font-weight:700;font-size:14px}
+.ver{font-size:13px;font-weight:600}
+.passos{list-style:none;display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
+.passos li{border:1px solid %(borda)s;border-radius:%(raio)s;padding:18px;background:%(bg2)s}
+.passos b{display:block;margin-bottom:6px}
+.passos span{color:%(texto2)s;font-size:14px}
+#historia p{max-width:640px;margin-top:10px}
+#chegar p{margin-top:8px}
+#chegar .botao-pedido{margin-top:18px}
+.rodape{max-width:1200px;margin:0 auto;padding:40px 20px 56px;border-top:1px solid %(borda)s;text-align:center}
+.rodape p{margin:8px 0}
+.botao-quero{display:inline-block;background:%(acento)s;color:%(acento_texto)s;text-decoration:none;font-weight:700;padding:14px 34px;border-radius:%(raio)s;margin:10px 0}
+.creditos{font-size:13px;color:%(texto2)s}
+"""
+
+LAYOUT_CSS = {
+"teenage": """
+body{font-weight:300}
+.nav{border-bottom:1px solid %(borda)s;max-width:none}
+.hero{max-width:none;padding:0}
+.hero-faixa{background:%(bg2)s;color:#f6f8f7;display:grid;gap:24px;padding:48px 20px}
+@media(min-width:760px){.hero-faixa{grid-template-columns:1fr 1fr;align-items:center;padding:64px 40px}}
+.hero-faixa h1{font-weight:300;font-size:40px}
+.hero-faixa .rotulo{color:#b2b2b2}
+.hero-faixa p{color:#e5e5e5}
+.hero-faixa .botao-pedido{background:#f6f8f7;color:#0f0e12;border-radius:0}
+.hero-foto img{border:1px solid #333}
+.hero-faixa-sub{text-align:center;padding:14px;color:%(texto2)s;font-size:13px;border-bottom:1px solid %(borda)s}
+.grade-produtos{grid-template-columns:repeat(3,1fr);gap:0}
+@media(max-width:759px){.grade-produtos{grid-template-columns:repeat(2,1fr)}}
+.produto{border:0;border-right:1px solid %(borda)s;border-radius:0;background:transparent}
+.produto h3{font-weight:300;font-size:13px}
+.produto .preco{font-weight:300}
+""",
+"agence": """
+body{font-family:'Inter',system-ui,sans-serif}
+.nav{position:relative;z-index:2}
+.circulo{position:fixed;width:50px;height:50px;border-radius:50%%;background:%(acento)s;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:3}
+.circulo-menu{top:16px;left:16px}
+.circulo-marca{top:16px;right:16px;font-size:12px}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-family:%(display)s;font-size:clamp(64px,14vw,200px);line-height:.75;color:%(acento)s;word-break:break-word}
+.hero-sub{font-size:20px;max-width:60ch}
+.selos{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.selos span{border:1px solid %(borda)s;background:%(bg2)s;color:%(texto)s;border-radius:9999px;padding:7px 15px;font-size:13px}
+.hero .botao-pedido{border-radius:9999px;align-self:flex-start}
+.secao h2{font-family:%(display)s;font-size:clamp(34px,6vw,64px);line-height:.85}
+.produto{border-radius:0}
+""",
+"oryzo": """
+body{text-transform:none}
+.nav{position:absolute;top:0;left:0;right:0;max-width:none;z-index:2;background:transparent}
+.nav *{color:%(texto)s}
+.nav-cta{border:1px solid %(texto)s;background:transparent;border-radius:36px}
+.hero{position:relative;max-width:none;min-height:100vh;padding:0;overflow:hidden}
+.hero-foto-fundo{position:absolute;inset:0}
+.hero-foto-fundo img{width:100%%;height:100%%;object-fit:cover;filter:brightness(.55)}
+.hero-conteudo{position:relative;z-index:1;padding:120px 24px 40px;min-height:100vh;display:flex;flex-direction:column}
+.hero-etiqueta{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-size:clamp(48px,9vw,110px);line-height:.9;font-weight:500;text-transform:uppercase;max-width:900px}
+.cartao-info{margin-top:auto;max-width:420px;background:rgba(16,9,4,.72);border:1px dashed %(borda)s;border-radius:12px;padding:18px}
+.cartao-info p{font-size:14px}
+.cartao-info .botao-pedido{margin-top:12px;background:%(bg2)s;border-radius:36px}
+.etiqueta-lateral{position:absolute;right:14px;top:50%%;transform:translateY(-50%%) rotate(90deg);transform-origin:center;font-size:11px;letter-spacing:.2em;z-index:1}
+.revelacao{display:grid;gap:18px;align-items:center;padding:80px 20px;border-top:1px dashed %(borda)s;border-bottom:1px dashed %(borda)s}
+@media(min-width:760px){.revelacao{grid-template-columns:1fr 1.4fr 1fr}}
+.rev-texto{font-size:26px;line-height:1.2;font-weight:500;text-transform:uppercase}
+.rev-foto img{width:100%%;border-radius:12px}
+.secao h2{text-transform:uppercase;font-weight:500;font-size:34px}
+.produto .botao-pedido,.botao-pedido{border-radius:36px}
+""",
+"seline": """
+.hero h1{font-size:52px;font-weight:400;line-height:1.05;max-width:640px}
+.destaque-texto{color:%(acento)s;background:#c1e1f7;border-radius:9999px;padding:0 12px}
+.hero-botoes{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.hero .botao-pedido{border-radius:9999px;padding:10px 20px}
+.botao-fantasma{border-radius:9999px;padding:10px 20px}
+.confianca{font-size:13px;color:%(texto2)s}
+.previa-flutuante{background:#fff;border:1px solid %(borda)s;border-radius:16px;box-shadow:0 12px 45px rgba(17,12,46,.12);padding:16px;margin-top:28px}
+.previa-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.previa-mini img{border-radius:8px;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(.94)}
+.secao h2{font-weight:400;font-size:32px}
+.produto{border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+""",
+"wise": """
+.hero{text-align:center;padding-top:64px}
+.hero h1{font-family:%(display)s;font-weight:900;font-size:clamp(48px,9vw,100px);line-height:.9;letter-spacing:-.03em;color:#0e0f0c;text-transform:uppercase}
+.hero-sub{margin:18px auto;color:%(texto)s;max-width:560px}
+.hero-botoes{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}
+.hero .botao-pedido{border-radius:9999px;padding:12px 26px}
+.cartao-pedido{max-width:1200px;margin:0 auto 20px;padding:40px 20px;background:%(bg2)s;color:#fff;border-radius:28px}
+.cartao-pedido h2{color:%(acento)s;font-size:30px;margin-bottom:6px}
+.cartao-pedido p{color:#e2f6d5}
+.linha-pedido{display:flex;justify-content:space-between;gap:12px;background:#fff;color:#163300;border-radius:10px;padding:14px 16px;margin:10px 0}
+.cartao-pedido .botao-pedido{margin-top:14px}
+.secao h2{font-weight:900;letter-spacing:-.02em}
+""",
+"raycast": """
+.nav{position:sticky;top:12px;z-index:5;background:rgba(17,18,20,.75);backdrop-filter:blur(16px);border:1px solid #363739;border-radius:12px;max-width:1100px}
+.nav *{color:%(texto)s}
+.nav-cta{background:#e6e6e6;color:#454647;border-radius:8px}
+.hero{text-align:center;padding-top:80px}
+.diamante{color:%(acento)s;font-size:28px}
+.hero h1{font-size:56px;font-weight:400;letter-spacing:.01em}
+.paleta{max-width:520px;margin:26px auto;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid %(borda)s;border-radius:8px;padding:10px 14px}
+.paleta input{flex:1;background:transparent;border:0;color:#fff;font:inherit;outline:none}
+.recursos{display:grid;gap:14px;margin-top:44px;text-align:left}
+@media(min-width:760px){.recursos{grid-template-columns:repeat(3,1fr)}}
+.recurso{border:1px solid %(borda)s;border-radius:16px;padding:24px;background:%(bg2)s;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.2)}
+.recurso b{display:block;margin-bottom:6px}
+.recurso span{color:%(texto2)s;font-size:14px}
+.produto .botao-pedido,.botao-pedido{background:#e6e6e6;color:#454647;border-radius:8px}
+""",
+"linear": """
+.nav{border-bottom:1px solid %(borda)s;max-width:none}
+.hero-linha{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hero h1{font-size:clamp(44px,7vw,72px);font-weight:500;letter-spacing:-.02em;max-width:640px}
+.moldura{margin-top:28px;border:1px solid %(borda)s;border-radius:12px;overflow:hidden;background:%(bg2)s;padding:24px}
+.moldura-barra{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:%(texto2)s;margin-bottom:14px}
+.moldura-barra span{color:%(acento)s}
+.moldura img{border-radius:8px;width:100%%}
+.meta{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:%(texto2)s;margin-top:14px}
+.secao h2{font-size:32px;font-weight:500;letter-spacing:-.02em}
+.botao-pedido{background:%(acento)s;color:%(acento_texto)s;border-radius:6px;padding:10px 16px}
+""",
+"structured": """
+.nav{border-bottom:1px solid %(borda)s}
+.hero{text-align:center;padding:64px 20px 0}
+.hero-stats{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.hero-stats span{font-size:14px;color:%(texto2)s}
+.hero-stats b{color:%(texto)s;font-size:18px}
+.hero .botao-pedido{background:#000;color:#fff;border-radius:28.8px;padding:9px 17px;font-size:12px}
+.palavra-gigante{font-family:%(display)s;font-weight:500;font-size:clamp(72px,18vw,300px);line-height:.84;letter-spacing:-.03em;margin-top:30px;white-space:nowrap;overflow:hidden}
+#produtos{background:#000;color:#fff}
+#produtos .rotulo,#produtos .secao-sub{color:#c4c3b6}
+#produtos h2{color:#fff;font-family:%(display)s;font-size:clamp(40px,8vw,94px);text-align:center}
+#produtos .produto{background:transparent;border:0}
+#produtos .produto h3{color:#fff;font-family:%(display)s;font-size:22px;text-align:center}
+#produtos .produto p{color:#c4c3b6;text-align:center}
+#produtos .produto-foto img{border-radius:50%%;aspect-ratio:1}
+#produtos .produto-foto{aspect-ratio:1}
+#produtos .preco{color:#fff}
+#produtos .ver{color:#fff}
+.secao h2{font-family:%(display)s;font-size:52px}
+""",
+"hyer": """
+.nav{background:transparent}
+.nav-cta{border-radius:1000px}
+.hero{position:relative;padding-top:20px}
+.palavra-gigante{font-size:clamp(64px,13vw,131px);font-weight:700;letter-spacing:-.02em;line-height:.8}
+.palavra-gigante sup{font-size:.25em}
+.hero h1{font-size:clamp(40px,6vw,63px);font-weight:700;line-height:1;margin:26px 0 12px}
+.hero-foto-flutuante{max-width:720px;margin:26px auto}
+.hero-foto-flutuante img{border-radius:8px;width:100%%}
+.hero-sub{max-width:480px}
+.cartao-argila{max-width:1200px;margin:0 auto 20px;padding:53px 40px;background:%(acento)s;color:#fff;border-radius:0}
+.cartao-argila h2{font-size:32px;margin:8px 0}
+.cartao-argila .rotulo{color:#fff}
+.cartao-argila img{margin-top:18px;border-radius:0;max-width:420px}
+.secao h2{font-size:32px;font-weight:700}
+""",
+"dimension": """
+.nav{position:sticky;top:16px;z-index:5;background:rgba(22,22,22,.8);backdrop-filter:blur(4px);border:1px solid %(borda)s;border-radius:19px;max-width:1100px}
+.nav *{color:%(texto)s}
+.nav-cta{background:#fff;color:#161616;border-radius:9999px}
+.hero{display:grid;gap:28px;align-items:center;background:linear-gradient(100deg,#f59e0b 0%%,#f97362 30%%,#6b62f2 70%%,#2563eb 100%%);border-radius:24px;color:#fff}
+@media(min-width:760px){.hero{grid-template-columns:1fr 1fr}}
+.hero h1{font-family:%(display)s;font-size:clamp(40px,6vw,72px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.hero-sub{color:#fff}
+.lista-recursos{list-style:none;margin:16px 0}
+.lista-recursos li{margin:8px 0;font-size:16px}
+.hero .botao-pedido{background:#fff;color:#161616;border-radius:9999px}
+.hero-direita img{border-radius:16px;width:100%%}
+.lista-numerada{max-width:1200px;margin:0 auto;padding:40px 20px}
+.item-numerado{display:flex;justify-content:space-between;padding:18px 4px;border-bottom:1px solid %(borda)s;font-size:18px}
+.item-numerado .num{color:%(texto2)s}
+.produto{background:rgba(212,212,212,.1);backdrop-filter:blur(4px);border-radius:24px}
+""",
+}
+
+def render_estilo(style):
+    t = TOKENS[style["numero"]]
+    css = (BASE_CSS + LAYOUT_CSS[style["layout"]]) % {
+        "fonte": style["fonte"], "bg": t["bg"], "bg2": t["bg2"], "texto": t["texto"],
+        "texto2": t["texto2"], "acento": t["acento"], "acento_texto": t["acento_texto"],
+        "borda": t["borda"], "raio": t["raio"], "display": t["display"]}
+    wa = wa_link(style["numero"], style["nome"])
+    js = """
+<script src="../assets/js/ficha.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var f=(window.FICHA_1341&&window.FICHA_1341.ler())||{nome:'Padaria Sol Nascente'};
+  var texto='Olá! Quero este estilo: #%s %s. Empresa: '+(f.nome||'Padaria Sol Nascente')+'.';
+  var url='https://api.whatsapp.com/send?phone=%s&text='+encodeURIComponent(texto);
+  document.querySelectorAll('[data-whats]').forEach(function(a){a.href=url;});
+});
+</script>""" % (style["numero"], style["nome"], WHATS_PHONE)
+    return """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(nome_empresa)s — Estilo #%(numero)s %(nome)s</title>
+<meta name="description" content="Prévia do estilo %(nome)s do Módulo 1341 com os dados da %(nome_empresa)s.">
+<style>%(css)s</style>
+</head>
+<body>
+%(hero)s
+%(secoes)s
+%(js)s
+</body>
+</html>
+""" % {"nome_empresa": "Padaria Sol Nascente", "numero": style["numero"], "nome": style["nome"],
+       "css": css, "hero": hero_html(style), "secoes": secoes_comuns(style), "js": js}
+
+def main():
+    os.makedirs(os.path.join(BASE, "estilos"), exist_ok=True)
+    with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_vitrine())
+    for style in STYLES:
+        caminho = os.path.join(BASE, "estilos", style["slug"] + ".html")
+        with open(caminho, "w", encoding="utf-8") as f:
+            f.write(render_estilo(style))
+    print("OK: index.html + %d estilos" % len(STYLES))
+
+if __name__ == "__main__":
+    main()
