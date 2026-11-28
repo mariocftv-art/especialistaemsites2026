@@ -336,6 +336,33 @@ TOKENS = {
             "display": "'DM Sans', 'Inter', system-ui, sans-serif"},
 }
 
+def _lum(hexcolor):
+    """Luminância relativa WCAG (0 = preto, 1 = branco)."""
+    h = hexcolor.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+    def lin(c):
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = lin(r), lin(g), lin(b)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+def _contraste(a, b):
+    """Razão de contraste WCAG entre duas cores hex."""
+    la, lb = _lum(a), _lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+def _cor_cartao(bg2, cor, claro):
+    """Cor do texto dentro de um cartão com fundo bg2 (.passos li / .recurso).
+    bg2 claro: mantém a cor de hoje, como o desenho original.
+    bg2 escuro: mantém a cor se ela já lê bem (contraste >= 4.5);
+    senão usa a cor clara (branco).
+    Sem isso, em 4 estilos o texto escuro sumia no cartão escuro
+    (Structured 009, Teenage 012, Wise 019, Hyer 020)."""
+    if _lum(bg2) >= 0.25:
+        return cor
+    if _contraste(cor, bg2) >= 4.5:
+        return cor
+    return claro
+
 def produtos_html(style):
     itens = []
     for i, p in enumerate(PRODUTOS, 1):
@@ -561,8 +588,8 @@ img{max-width:100%%;display:block}
 .passos{list-style:none;display:grid;gap:14px;margin-top:18px}
 @media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
 .passos li{border:1px solid %(borda)s;border-radius:%(raio)s;padding:18px;background:%(bg2)s}
-.passos b{display:block;margin-bottom:6px}
-.passos span{color:%(texto2)s;font-size:14px}
+.passos b{display:block;margin-bottom:6px;color:%(card_texto)s}
+.passos span{color:%(card_texto2)s;font-size:14px}
 #historia p{max-width:640px;margin-top:10px}
 #chegar p{margin-top:8px}
 #chegar .botao-pedido{margin-top:18px}
@@ -666,8 +693,8 @@ body{text-transform:none}
 .recursos{display:grid;gap:14px;margin-top:44px;text-align:left}
 @media(min-width:760px){.recursos{grid-template-columns:repeat(3,1fr)}}
 .recurso{border:1px solid %(borda)s;border-radius:16px;padding:24px;background:%(bg2)s;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.2)}
-.recurso b{display:block;margin-bottom:6px}
-.recurso span{color:%(texto2)s;font-size:14px}
+.recurso b{display:block;margin-bottom:6px;color:%(card_texto)s}
+.recurso span{color:%(card_texto2)s;font-size:14px}
 .produto .botao-pedido,.botao-pedido{background:#e6e6e6;color:#454647;border-radius:8px}
 """,
 "linear": """
@@ -739,10 +766,13 @@ body{text-transform:none}
 
 def render_estilo(style):
     t = TOKENS[style["numero"]]
+    card_texto = _cor_cartao(t["bg2"], t["texto"], "#ffffff")
+    card_texto2 = _cor_cartao(t["bg2"], t["texto2"], "#ffffff")
     css = (BASE_CSS + LAYOUT_CSS[style["layout"]]) % {
         "fonte": style["fonte"], "bg": t["bg"], "bg2": t["bg2"], "texto": t["texto"],
         "texto2": t["texto2"], "acento": t["acento"], "acento_texto": t["acento_texto"],
-        "borda": t["borda"], "raio": t["raio"], "display": t["display"]}
+        "borda": t["borda"], "raio": t["raio"], "display": t["display"],
+        "card_texto": card_texto, "card_texto2": card_texto2}
     wa = wa_link(style["numero"], style["nome"])
     js = """
 <script src="../assets/js/ficha.js"></script>
