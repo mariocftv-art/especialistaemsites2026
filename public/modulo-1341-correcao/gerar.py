@@ -220,6 +220,29 @@ h1{font-size:30px;line-height:1.15;margin:8px 0 4px}
 .cartao.reveal{transition:opacity .6s ease,transform .6s ease,box-shadow .25s ease,border-color .25s ease}
 .cartao.reveal.entrou{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.capa img{transition:none}}
+.vagalumes{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden}
+.vagalumes i{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#ffe9a8 0%,rgba(201,162,75,.85) 35%,rgba(201,162,75,0) 70%);opacity:.35;animation:flutuar 9s ease-in-out infinite alternate}
+.vagalumes i:nth-child(1){left:4%;top:22%;width:6px;height:6px;animation-duration:7s;animation-delay:-1s}
+.vagalumes i:nth-child(2){left:12%;top:64%;width:8px;height:8px;animation-duration:11s;animation-delay:-3s}
+.vagalumes i:nth-child(3){left:20%;top:12%;width:5px;height:5px;animation-duration:8s;animation-delay:-2s}
+.vagalumes i:nth-child(4){left:28%;top:78%;width:9px;height:9px;animation-duration:13s;animation-delay:-5s}
+.vagalumes i:nth-child(5){left:36%;top:30%;width:6px;height:6px;animation-duration:9s}
+.vagalumes i:nth-child(6){left:44%;top:8%;width:4px;height:4px;animation-duration:6s;animation-delay:-4s}
+.vagalumes i:nth-child(7){left:52%;top:56%;width:8px;height:8px;animation-duration:12s;animation-delay:-2s}
+.vagalumes i:nth-child(8){left:60%;top:20%;width:5px;height:5px;animation-duration:7s;animation-delay:-6s}
+.vagalumes i:nth-child(9){left:68%;top:70%;width:10px;height:10px;animation-duration:14s;animation-delay:-1s}
+.vagalumes i:nth-child(10){left:76%;top:38%;width:6px;height:6px;animation-duration:10s;animation-delay:-3s}
+.vagalumes i:nth-child(11){left:84%;top:14%;width:7px;height:7px;animation-duration:8s;animation-delay:-5s}
+.vagalumes i:nth-child(12){left:90%;top:60%;width:5px;height:5px;animation-duration:9s}
+.vagalumes i:nth-child(13){left:16%;top:44%;width:7px;height:7px;animation-duration:10s;animation-delay:-4s}
+.vagalumes i:nth-child(14){left:48%;top:88%;width:6px;height:6px;animation-duration:12s;animation-delay:-2s}
+.vagalumes i:nth-child(15){left:72%;top:86%;width:8px;height:8px;animation-duration:11s;animation-delay:-6s}
+.vagalumes i:nth-child(16){left:94%;top:32%;width:6px;height:6px;animation-duration:7s;animation-delay:-1s}
+@keyframes flutuar{from{transform:translate(0,0);opacity:.2}to{transform:translate(14px,-22px);opacity:.85}}
+.brilho-mouse{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(201,162,75,.13) 0%,rgba(201,162,75,.05) 45%,rgba(201,162,75,0) 70%);opacity:0;transition:opacity .5s ease}
+.brilho-mouse.aceso{opacity:1}
+main,header.topo{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.vagalumes i{animation:none;opacity:.3}.brilho-mouse{display:none}}
 .sem-resultado{display:none;text-align:center;color:var(--suave);padding:32px 0}
 .rodape-vitrine{margin-top:40px;border-top:1px solid var(--borda);padding-top:16px;font-size:13px;color:var(--suave)}
 .rodape-vitrine b{color:var(--texto)}
@@ -241,8 +264,7 @@ def render_vitrine():
         for cat, rotulo in CATEGORIAS]
     botoes_tema = ['<button data-filtro-tema="todos" class="ativo">Todos</button>',
                    '<button data-filtro-tema="claro">Claro</button>',
-                   '<button data-filtro-tema="escuro">Escuro</button>',
-                   '<button data-filtro-tema="misto">Misto</button>']
+                   '<button data-filtro-tema="escuro">Escuro</button>']
     cartoes = "\n".join(card(s) for s in STYLES)
     return """<!DOCTYPE html>
 <html lang="pt-BR">
@@ -254,6 +276,8 @@ def render_vitrine():
 <style>%s</style>
 </head>
 <body>
+<div class="vagalumes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="brilho-mouse" id="brilho-mouse" aria-hidden="true"></div>
 <header class="topo"><div class="marca">Link <span>MR Store</span> · Especialista em Sites</div><div class="selo-modulo">Módulo 1341 · Piloto com 10 estilos</div></header>
 <main>
 <h1>Vitrine de estilos</h1>
@@ -380,6 +404,9 @@ def render_vitrine():
   });
   aplicar();
 })();
+</script>
+<script>
+(function(){var brilho=document.getElementById('brilho-mouse');if(!brilho||!window.matchMedia||!window.matchMedia('(pointer:fine)').matches){return;}document.addEventListener('mousemove',function(e){brilho.style.left=e.clientX+'px';brilho.style.top=e.clientY+'px';brilho.classList.add('aceso');});document.addEventListener('mouseleave',function(){brilho.classList.remove('aceso');});})();
 </script>
 </body>
 </html>
