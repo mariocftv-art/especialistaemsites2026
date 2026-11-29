@@ -19,6 +19,14 @@ import { Input } from "@/components/ui/input";
 const VITRINE = "https://especialista-em-sites.vercel.app";
 const ESTILOS_URL = `${VITRINE}/estilos.json`;
 
+/** Mensagem para mandar o módulo INTEIRO para um cliente testar sozinho:
+ * ele abre a vitrine, preenche os dados da empresa dele na ficha e
+ * escolhe o estilo — sem o dono precisar mostrar um por um. O link
+ * wa.me sem número abre o WhatsApp e deixa escolher o contato. */
+const MSG_ENVIAR_MODULO =
+  "Olá! Escolha o estilo do seu site: abra o link, preencha os dados da sua empresa no topo da página (nome, ramo, logo, endereço, CNPJ/CPF e WhatsApp) e navegue pelos 90 estilos com os seus dados. Quando escolher o seu favorito, aperte \"Quero este\". Link: https://especialista-em-sites.vercel.app/";
+const LINK_ENVIAR_MODULO = `https://wa.me/?text=${encodeURIComponent(MSG_ENVIAR_MODULO)}`;
+
 export type Estilo1341 = {
   numero: string;
   slug: string;
@@ -161,6 +169,11 @@ export function Modulo1341() {
         Editar site, Ver o site e Copiar o link. A ficha é única: trocar os dados na vitrine muda a prévia de
         todos os estilos.
       </p>
+      <a href={LINK_ENVIAR_MODULO} target="_blank" rel="noopener noreferrer">
+        <Button className="bg-wa text-primary-foreground hover:bg-wa/90">
+          <MessageCircle /> Enviar o módulo para um cliente
+        </Button>
+      </a>
       {!estilos && !erro ? (
         <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 size={16} className="animate-spin" />Carregando estilos…
