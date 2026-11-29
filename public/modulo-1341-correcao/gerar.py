@@ -38,7 +38,8 @@ STYLES = [
      "fonte": "'Inter', system-ui, sans-serif",
      "hero_titulo": "Pão fresco, feito como instrumento.",
      "hero_sub": "Catálogo industrial sob luz de estúdio. O produto é o único objeto rico da página — todo o resto é sussurrado ao redor dele.",
-     "destaque": "Grade de produtos em 3 colunas, regras hairline e faixa escura de vitrine."},
+     "destaque": "Grade de produtos em 3 colunas, regras hairline e faixa escura de vitrine.",
+     "descricao_pt": "Grade de produtos em 3 colunas, regras hairline e faixa escura de vitrine."},
     {"numero": "017", "slug": "0017-agence-foudre-c1534c74", "nome": "Agence Foudre",
      "categoria": "agency", "tema": "claro", "layout": "agence",
      "codecrate": "https://codecrate.space/style/0017-agence-foudre-c1534c74/",
@@ -46,7 +47,8 @@ STYLES = [
      "fonte": "'Archivo Black', 'Arial Black', sans-serif",
      "hero_titulo": "PADARIA SOL NASCENTE",
      "hero_sub": "Página de revista em rosa batom. Uma ideia por tela, tipografia gigante e espaço para respirar.",
-     "destaque": "Tipografia display massiva, dois círculos rosa e uma ideia por tela."},
+     "destaque": "Tipografia display massiva, dois círculos rosa e uma ideia por tela.",
+     "descricao_pt": "Tipografia display massiva, dois círculos rosa e uma ideia por tela."},
     {"numero": "005", "slug": "0005-oryzo-ai-1f204e95", "nome": "ORYZO AI",
      "categoria": "design", "tema": "escuro", "layout": "oryzo",
      "codecrate": "https://codecrate.space/style/0005-oryzo-ai-1f204e95/",
@@ -54,7 +56,8 @@ STYLES = [
      "fonte": "'Inter', 'Söhne', system-ui, sans-serif",
      "hero_titulo": "PADARIA SOL NASCENTE",
      "hero_sub": "Editorial de produto em quarto escuro. Um só objeto flutuando na escuridão quente, tipografia creme como única decoração.",
-     "destaque": "Tela cheia, divisores tracejados e o produto como peça de museu."},
+     "destaque": "Tela cheia, divisores tracejados e o produto como peça de museu.",
+     "descricao_pt": "Tela cheia, divisores tracejados e o produto como peça de museu."},
     {"numero": "003", "slug": "0003-seline-analytics-7967c6d9", "nome": "Seline Analytics",
      "categoria": "saas", "tema": "claro", "layout": "seline",
      "codecrate": "https://codecrate.space/style/0003-seline-analytics-7967c6d9/",
@@ -62,7 +65,8 @@ STYLES = [
      "fonte": "'Inter Tight', 'Inter', system-ui, sans-serif",
      "hero_titulo": "Simples e direto, como pão na chapa.",
      "hero_sub": "A mesa tranquila do analista sobre papel quente. Títulos calmos, um só destaque ciano e a vitrine flutuando.",
-     "destaque": "Papel quente, botões em pílula e prévia flutuante em largura total."},
+     "destaque": "Papel quente, botões em pílula e prévia flutuante em largura total.",
+     "descricao_pt": "Papel quente, botões em pílula e prévia flutuante em largura total."},
     {"numero": "019", "slug": "0019-wise-367c0c6e", "nome": "Wise",
      "categoria": "fintech", "tema": "claro", "layout": "wise",
      "codecrate": "https://codecrate.space/style/0019-wise-367c0c6e/",
@@ -70,7 +74,8 @@ STYLES = [
      "fonte": "'Inter', system-ui, sans-serif",
      "hero_titulo": "PÃO FRESCO PARA TODO O BAIRRO.",
      "hero_sub": "Verde mata com lima elétrico. Tipo display gigante anunciando cada passo, com ritmo de seções claras e escuras.",
-     "destaque": "Título gigante, botão lima em pílula e cartão escuro de pedido."},
+     "destaque": "Título gigante, botão lima em pílula e cartão escuro de pedido.",
+     "descricao_pt": "Título gigante, botão lima em pílula e cartão escuro de pedido."},
     {"numero": "006", "slug": "0006-raycast-3b6a17f0", "nome": "Raycast",
      "categoria": "productivity", "tema": "escuro", "layout": "raycast",
      "codecrate": "https://codecrate.space/style/0006-raycast-3b6a17f0/",
@@ -78,7 +83,8 @@ STYLES = [
      "fonte": "'Inter', system-ui, sans-serif",
      "hero_titulo": "Tudo da padaria num só comando.",
      "hero_sub": "Central de comando à meia-noite, coral neon. Navegação flutuante em vidro e cartões com sombra de tecla.",
-     "destaque": "Herói em tela cheia, barra flutuante e cartões táteis."},
+     "destaque": "Herói em tela cheia, barra flutuante e cartões táteis.",
+     "descricao_pt": "Herói em tela cheia, barra flutuante e cartões táteis."},
     {"numero": "022", "slug": "0022-linear-90ce5883", "nome": "Linear",
      "categoria": "devtools", "tema": "escuro", "layout": "linear",
      "codecrate": "https://codecrate.space/style/0022-linear-90ce5883/",
@@ -86,7 +92,8 @@ STYLES = [
      "fonte": "'Inter', system-ui, sans-serif",
      "hero_titulo": "Precisão de instrumento, pão de verdade.",
      "hero_sub": "Instrumento de precisão à meia-noite. Título grande à esquerda, um só botão lima e bordas finas no lugar de sombras.",
-     "destaque": "Herói à esquerda, botão lima ácido e moldura de vitrine."},
+     "destaque": "Herói à esquerda, botão lima ácido e moldura de vitrine.",
+     "descricao_pt": "Herói à esquerda, botão lima ácido e moldura de vitrine."},
     {"numero": "009", "slug": "0009-structured-6c0b77d3", "nome": "Structured",
      "categoria": "crypto", "tema": "misto", "layout": "structured",
      "codecrate": "https://codecrate.space/style/0009-structured-6c0b77d3/",
@@ -94,7 +101,8 @@ STYLES = [
      "fonte": "'Playfair Display', Georgia, serif",
      "hero_titulo": "Structured",
      "hero_sub": "Galeria renascentista sobre papel massa. O pão tratado como exposição de arte, com palavra gigante e pinturas em círculo.",
-     "destaque": "Palavra gigante em serif, seções claras e escuras em cortes duros."},
+     "destaque": "Palavra gigante em serif, seções claras e escuras em cortes duros.",
+     "descricao_pt": "Palavra gigante em serif, seções claras e escuras em cortes duros."},
     {"numero": "020", "slug": "0020-hyer-aviation-f61cf515", "nome": "Hyer Aviation",
      "categoria": "other", "tema": "misto", "layout": "hyer",
      "codecrate": "https://codecrate.space/style/0020-hyer-aviation-f61cf515/",
@@ -102,7 +110,8 @@ STYLES = [
      "fonte": "'Helvetica Neue', 'Inter', system-ui, sans-serif",
      "hero_titulo": "Além do pão.",
      "hero_sub": "Crepúsculo de cabine sobre pergaminho. Palavra gigante do tamanho de uma fuselagem e um só acento quente de argila.",
-     "destaque": "Herói assimétrico, palavra gigante e um cartão de argila."},
+     "destaque": "Herói assimétrico, palavra gigante e um cartão de argila.",
+     "descricao_pt": "Herói assimétrico, palavra gigante e um cartão de argila."},
     {"numero": "013", "slug": "0013-dimension-fbcf9cbb", "nome": "Dimension",
      "categoria": "ai", "tema": "escuro", "layout": "dimension",
      "codecrate": "https://codecrate.space/style/0013-dimension-fbcf9cbb/",
@@ -110,7 +119,8 @@ STYLES = [
      "fonte": "'DM Sans', 'Inter', system-ui, sans-serif",
      "hero_titulo": "A padaria em outra dimensão.",
      "hero_sub": "Ateliê ao entardecer com painéis de vidro fosco. Navegação flutuante, gradiente quente para frio e lista numerada.",
-     "destaque": "Herói em gradiente, vidro fosco e lista numerada 01 a 04."},
+     "destaque": "Herói em gradiente, vidro fosco e lista numerada 01 a 04.",
+     "descricao_pt": "Herói em gradiente, vidro fosco e lista numerada 01 a 04."},
 ]
 
 def wa_link(numero, nome, empresa="Minha empresa"):
@@ -124,21 +134,28 @@ def dots(style):
 
 def card(style):
     tema_label = {"claro": "Claro", "escuro": "Escuro", "misto": "Misto"}[style["tema"]]
-    return """<article class="cartao" data-numero="%(numero)s" data-nome="%(nome_lower)s" data-categoria="%(categoria)s" data-tema="%(tema)s">
-  <a class="cartao-link" href="estilos/%(slug)s.html">
+    cat_label = CAT_LABEL[style["categoria"]]
+    desc_pt = style.get("descricao_pt", "")
+    busca = "%s %s %s %s %s" % (style["nome"].lower(), style["numero"], cat_label, tema_label, desc_pt)
+    href = "estilos/%s.html" % style["slug"]
+    return """<article class="cartao reveal" data-numero="%(numero)s" data-nome="%(nome_lower)s" data-categoria="%(categoria)s" data-tema="%(tema)s" data-busca="%(busca)s">
+  <a class="cartao-link" href="%(href)s">
     <div class="capa"><img src="assets/img/capas/%(slug)s.jpg" alt="Prévia do estilo %(nome)s" loading="lazy">
+    <span class="selo-categoria">%(cat)s</span>
     <span class="selo">Screenshot · Codecrate</span></div>
-    <div class="cartao-corpo">
-      <div class="cartao-topo"><span class="cartao-numero">#%(numero)s</span><span class="cartao-tema">%(tema_label)s</span></div>
-      <h3 class="cartao-nome">%(nome)s</h3>
-      <div class="cartao-cores">%(dots)s</div>
-      <p class="cartao-cat">%(cat)s</p>
-    </div>
   </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#%(numero)s</span><span class="cartao-tema">%(tema_label)s</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="%(href)s">%(nome)s</a></h3>
+    <div class="cartao-cores">%(dots)s</div>
+    <p class="cartao-desc">%(desc)s</p>
+    <div class="cartao-rodape"><a class="cartao-ver" href="%(href)s">Ver prévia</a><a class="cartao-quero" href="%(href)s">Quero este</a></div>
+  </div>
 </article>""" % {
         "numero": style["numero"], "nome_lower": style["nome"].lower(), "nome": style["nome"],
         "categoria": style["categoria"], "tema": style["tema"], "slug": style["slug"],
-        "tema_label": tema_label, "dots": dots(style), "cat": CAT_LABEL[style["categoria"]]}
+        "tema_label": tema_label, "dots": dots(style), "cat": cat_label,
+        "busca": busca, "href": href, "desc": desc_pt}
 
 VITRINE_CSS = """
 :root{--dourado:#c9a24b;--escuro:#141210;--texto:#1c1917;--suave:#78716c;--borda:#e8e6e5;--fundo:#fafaf9}
@@ -177,18 +194,32 @@ h1{font-size:30px;line-height:1.15;margin:8px 0 4px}
 .pasta.vazia{opacity:.45}
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(min-width:760px){.grade{grid-template-columns:repeat(4,1fr)}.pastas{grid-template-columns:repeat(5,1fr)}.ficha form{grid-template-columns:repeat(4,1fr)}}
-.cartao{background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.cartao:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.cartao:hover{transform:translateY(-4px);border-color:#c9a24b;box-shadow:0 0 0 1px #c9a24b,0 12px 32px rgba(201,162,75,.25)}
 .cartao-link{text-decoration:none;display:block}
-.capa{position:relative;aspect-ratio:16/10;overflow:hidden;background:#eee}
-.capa img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.capa{position:relative;aspect-ratio:2/1;overflow:hidden;background:#eee;margin:12px 12px 0;border-radius:12px}
+.capa img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .25s ease}
+.cartao:hover .capa img{transform:scale(1.03)}
 .selo{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;border-radius:999px;padding:3px 8px}
-.cartao-corpo{padding:12px}
+.selo-categoria{position:absolute;left:8px;top:8px;background:var(--dourado);color:#141210;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px}
+.cartao-corpo{padding:20px;display:flex;flex-direction:column;flex:1}
 .cartao-topo{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-bottom:4px}
-.cartao-nome{font-size:15px;line-height:1.25}
+.cartao-nome{font-size:20px;line-height:1.25;font-weight:700}
+.cartao-nome-link{color:inherit;text-decoration:none}
+.cartao-nome-link:hover{text-decoration:underline}
 .cartao-cores{display:flex;gap:5px;margin:8px 0 6px}
 .bolinha{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
-.cartao-cat{font-size:12px;color:var(--suave)}
+.cartao-desc{font-size:14px;color:var(--suave);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cartao-rodape{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cartao-ver{font-size:14px;font-weight:700;color:var(--texto);text-decoration:none}
+.cartao-ver:hover{text-decoration:underline}
+.cartao-quero{background:var(--dourado);color:#141210;font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 16px;white-space:nowrap}
+.cartao-quero:hover{filter:brightness(1.08)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.cartao.reveal{transition:opacity .6s ease,transform .6s ease,box-shadow .25s ease,border-color .25s ease}
+.cartao.reveal.entrou{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.capa img{transition:none}}
 .sem-resultado{display:none;text-align:center;color:var(--suave);padding:32px 0}
 .rodape-vitrine{margin-top:40px;border-top:1px solid var(--borda);padding-top:16px;font-size:13px;color:var(--suave)}
 .rodape-vitrine b{color:var(--texto)}
@@ -291,14 +322,14 @@ def render_vitrine():
 <p id="ficha-aviso" role="status"></p>
 </section>
 
-<div class="busca"><input id="busca" type="search" placeholder="Buscar estilo pelo nome — ex.: Wise" aria-label="Buscar estilo pelo nome"></div>
+<div class="busca"><input id="busca" type="search" placeholder="Buscar em tudo — nome, categoria ou estilo…" aria-label="Buscar em tudo — nome, categoria ou estilo"></div>
 <div class="filtros" id="filtros-cat">%s</div>
 <div class="filtros" id="filtros-tema">%s</div>
 <p class="contagem" id="contagem">Mostrando 10 de 10 estilos.</p>
 
 <div class="pastas" id="pastas">%s</div>
 <div class="grade" id="grade">%s</div>
-<p class="sem-resultado" id="sem-resultado">Nenhum estilo encontrado com essa busca. Toque em “Todas” para ver os 10 de novo.</p>
+<p class="sem-resultado" id="sem-resultado">Nenhum estilo encontrado para essa busca. Toque em “Todas” para ver os 10 de novo.</p>
 
 <footer class="rodape-vitrine"><b>Site criado por Link MR Store</b> · Módulo 1341 — vitrine piloto com 10 estilos do Codecrate. As capturas são referências de design do Codecrate; o site do cliente é montado com os dados da ficha dele.</footer>
 </main>
@@ -314,7 +345,7 @@ def render_vitrine():
     cartoes.forEach(function(c){
       var okCat=(cat==='todas'||c.dataset.categoria===cat);
       var okTema=(tema==='todos'||c.dataset.tema===tema);
-      var okQ=(!q||normalizar(c.dataset.nome+' '+c.dataset.numero).indexOf(normalizar(q))!==-1);
+      var okQ=(!q||normalizar(c.dataset.busca||(c.dataset.nome+' '+c.dataset.numero)).indexOf(normalizar(q))!==-1);
       var ok=okCat&&okTema&&okQ;
       c.style.display=ok?'':'none';
       if(ok){visiveis++;catsVisiveis[c.dataset.categoria]=true;}
@@ -417,7 +448,7 @@ def _cor_cartao(bg2, cor, claro):
 def produtos_html(style):
     itens = []
     for i, p in enumerate(PRODUTOS, 1):
-        itens.append("""<article class="produto">
+        itens.append("""<article class="produto reveal">
   <div class="produto-foto"><img data-foto="produto-%(i)d" src="%(img)s" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-%(i)d-nome"></h3><p data-nicho="produto-%(i)d-desc"></p>
   <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="%(wa)s">Ver produto</a></div>
@@ -434,7 +465,7 @@ def categorias_html(style):
             "../assets/img/produtos/pao-doce.webp"]
     itens = []
     for i in range(1, 5):
-        itens.append("""<article class="produto categoria">
+        itens.append("""<article class="produto categoria reveal">
   <div class="produto-foto"><img data-foto="categoria-%(i)d" src="%(img)s" alt="Foto da categoria" loading="lazy"></div>
   <h3 data-nicho="categoria-%(i)d-nome"></h3>
 </article>""" % {"i": i, "img": imgs[i - 1]})
@@ -458,42 +489,42 @@ def secoes_comuns(style):
   <p class="rotulo">Por que escolher a gente</p>
   <h2 data-nicho="beneficios-titulo">O melhor da casa, todos os dias.</h2>
   <div class="grade-beneficios">
-    <article class="beneficio"><h3 data-nicho="beneficio-1-titulo">Pão fresquinho</h3><p data-nicho="beneficio-1-texto">Assado na hora, todos os dias, do café da manhã ao lanche da tarde.</p></article>
-    <article class="beneficio"><h3 data-nicho="beneficio-2-titulo">Feito com carinho</h3><p data-nicho="beneficio-2-texto">Receitas de família, ingredientes frescos e aquele cheiro de pão no forno.</p></article>
-    <article class="beneficio"><h3 data-nicho="beneficio-3-titulo">Preço justo</h3><p data-nicho="beneficio-3-texto">Qualidade de padaria artesanal sem pesar no bolso.</p></article>
-    <article class="beneficio"><h3 data-nicho="beneficio-4-titulo">Perto de você</h3><p data-nicho="beneficio-4-texto">No coração do bairro, com atendimento de quem conhece cada cliente.</p></article>
+    <article class="beneficio reveal"><h3 data-nicho="beneficio-1-titulo">Pão fresquinho</h3><p data-nicho="beneficio-1-texto">Assado na hora, todos os dias, do café da manhã ao lanche da tarde.</p></article>
+    <article class="beneficio reveal"><h3 data-nicho="beneficio-2-titulo">Feito com carinho</h3><p data-nicho="beneficio-2-texto">Receitas de família, ingredientes frescos e aquele cheiro de pão no forno.</p></article>
+    <article class="beneficio reveal"><h3 data-nicho="beneficio-3-titulo">Preço justo</h3><p data-nicho="beneficio-3-texto">Qualidade de padaria artesanal sem pesar no bolso.</p></article>
+    <article class="beneficio reveal"><h3 data-nicho="beneficio-4-titulo">Perto de você</h3><p data-nicho="beneficio-4-texto">No coração do bairro, com atendimento de quem conhece cada cliente.</p></article>
   </div>
 </section>
 <section id="selos" class="secao selos-faixa">
-  <div class="selos-faixa-itens"><span data-nicho="selo-1"></span><span data-nicho="selo-2"></span><span data-nicho="selo-3"></span></div>
+  <div class="selos-faixa-itens"><span class="reveal" data-nicho="selo-1"></span><span class="reveal" data-nicho="selo-2"></span><span class="reveal" data-nicho="selo-3"></span></div>
 </section>
 <section id="como-funciona" class="secao">
   <p class="rotulo">Como funciona</p>
   <h2 data-nicho="passos-titulo"></h2>
   <ol class="passos">
-    <li><b data-nicho="passo-1-titulo"></b><span data-nicho="passo-1-texto"></span></li>
-    <li><b data-nicho="passo-2-titulo"></b><span data-nicho="passo-2-texto"></span></li>
-    <li><b data-nicho="passo-3-titulo"></b><span data-nicho="passo-3-texto"></span></li>
+    <li class="reveal"><b data-nicho="passo-1-titulo"></b><span data-nicho="passo-1-texto"></span></li>
+    <li class="reveal"><b data-nicho="passo-2-titulo"></b><span data-nicho="passo-2-texto"></span></li>
+    <li class="reveal"><b data-nicho="passo-3-titulo"></b><span data-nicho="passo-3-texto"></span></li>
   </ol>
 </section>
 <section id="avaliacoes" class="secao">
   <p class="rotulo">O que dizem nossos clientes</p>
   <h2 data-nicho="avaliacoes-titulo">Quem conhece, recomenda.</h2>
   <div class="grade-avaliacoes">
-    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-1-inicial">M</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-1-nome">Maria Silva</b><span class="avaliacao-tempo" data-nicho="avaliacao-1-tempo">há 2 semanas</span><p data-nicho="avaliacao-1-texto">Pão fresquinho todos os dias, atendimento impecável. Virou parada obrigatória no caminho do trabalho.</p></article>
-    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-2-inicial">A</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-2-nome">João Santos</b><span class="avaliacao-tempo" data-nicho="avaliacao-2-tempo">há 1 mês</span><p data-nicho="avaliacao-2-texto">O bolo de chocolate é o melhor do bairro. Encomendo toda semana e nunca decepciona.</p></article>
-    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-3-inicial">C</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-3-nome">Ana Oliveira</b><span class="avaliacao-tempo" data-nicho="avaliacao-3-tempo">há 3 semanas</span><p data-nicho="avaliacao-3-texto">Qualidade e preço justo. A coxinha é crocante e o café passado na hora acompanha perfeito.</p></article>
+    <article class="avaliacao reveal"><span class="avatar-avaliacao" data-nicho="avaliacao-1-inicial">M</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-1-nome">Maria Silva</b><span class="avaliacao-tempo" data-nicho="avaliacao-1-tempo">há 2 semanas</span><p data-nicho="avaliacao-1-texto">Pão fresquinho todos os dias, atendimento impecável. Virou parada obrigatória no caminho do trabalho.</p></article>
+    <article class="avaliacao reveal"><span class="avatar-avaliacao" data-nicho="avaliacao-2-inicial">A</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-2-nome">João Santos</b><span class="avaliacao-tempo" data-nicho="avaliacao-2-tempo">há 1 mês</span><p data-nicho="avaliacao-2-texto">O bolo de chocolate é o melhor do bairro. Encomendo toda semana e nunca decepciona.</p></article>
+    <article class="avaliacao reveal"><span class="avatar-avaliacao" data-nicho="avaliacao-3-inicial">C</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-3-nome">Ana Oliveira</b><span class="avaliacao-tempo" data-nicho="avaliacao-3-tempo">há 3 semanas</span><p data-nicho="avaliacao-3-texto">Qualidade e preço justo. A coxinha é crocante e o café passado na hora acompanha perfeito.</p></article>
   </div>
 </section>
 <section id="galeria" class="secao">
   <p class="rotulo">Galeria</p>
   <h2 data-nicho="galeria-titulo">Um pouco da nossa loja.</h2>
   <div class="grade-galeria">
-    <img data-foto="galeria-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
-    <img data-foto="galeria-2" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
-    <img data-foto="galeria-3" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto da loja" loading="lazy">
-    <img data-foto="galeria-4" src="../assets/img/produtos/coxinha.webp" alt="Foto da loja" loading="lazy">
-    <img data-foto="galeria-5" src="../assets/img/produtos/pao-doce.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-2" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-3" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-4" src="../assets/img/produtos/coxinha.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-5" src="../assets/img/produtos/pao-doce.webp" alt="Foto da loja" loading="lazy">
   </div>
 </section>
 <section id="historia" class="secao">
@@ -504,10 +535,10 @@ def secoes_comuns(style):
 <section id="faq" class="secao">
   <p class="rotulo">Perguntas frequentes</p>
   <h2 data-nicho="faq-titulo">Tire suas dúvidas.</h2>
-  <div class="faq-item"><h3 data-nicho="faq-1-pergunta">Vocês assam pão todos os dias?</h3><p data-nicho="faq-1-resposta">Sim, o pão sai do forno fresquinho várias vezes ao dia.</p></div>
-  <div class="faq-item"><h3 data-nicho="faq-2-pergunta">Posso encomendar bolo para festa?</h3><p data-nicho="faq-2-resposta">Sim, encomende pelo WhatsApp com pelo menos 2 dias de antecedência.</p></div>
-  <div class="faq-item"><h3 data-nicho="faq-3-pergunta">Vocês entregam em casa?</h3><p data-nicho="faq-3-resposta">Sim, combine a entrega pelo WhatsApp.</p></div>
-  <div class="faq-item"><h3 data-nicho="faq-4-pergunta">Quais as formas de pagamento?</h3><p data-nicho="faq-4-resposta">Aceitamos dinheiro, cartão e Pix.</p></div>
+  <div class="faq-item reveal"><h3 data-nicho="faq-1-pergunta">Vocês assam pão todos os dias?</h3><p data-nicho="faq-1-resposta">Sim, o pão sai do forno fresquinho várias vezes ao dia.</p></div>
+  <div class="faq-item reveal"><h3 data-nicho="faq-2-pergunta">Posso encomendar bolo para festa?</h3><p data-nicho="faq-2-resposta">Sim, encomende pelo WhatsApp com pelo menos 2 dias de antecedência.</p></div>
+  <div class="faq-item reveal"><h3 data-nicho="faq-3-pergunta">Vocês entregam em casa?</h3><p data-nicho="faq-3-resposta">Sim, combine a entrega pelo WhatsApp.</p></div>
+  <div class="faq-item reveal"><h3 data-nicho="faq-4-pergunta">Quais as formas de pagamento?</h3><p data-nicho="faq-4-resposta">Aceitamos dinheiro, cartão e Pix.</p></div>
 </section>
 <section id="horarios" class="secao">
   <p class="rotulo">Horários de funcionamento</p>
@@ -703,22 +734,32 @@ img{max-width:100%%;display:block}
 .secao{max-width:1200px;margin:0 auto;padding:56px 20px}
 .secao h2{font-size:30px;line-height:1.15;margin:8px 0}
 .secao-sub{color:%(texto2)s;max-width:560px;margin-bottom:22px}
+/* Linguagem de card estilo ziligz (reforma visual Módulo 1341):
+   entrada fade + subida, mesma receita da vitrine. O stagger vem do
+   JS (setTimeout por ordem de aparição). Fica ANTES das regras dos
+   cards de propósito: a transição de cada card (que inclui opacity
+   .6s) vence o empate de especificidade e o hover segue em .25s. */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
 .grade-produtos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media(min-width:760px){.grade-produtos{grid-template-columns:repeat(4,1fr)}}
-.produto{background:%(bg2)s;border:1px solid %(borda)s;border-radius:%(raio)s;overflow:hidden}
-.produto-foto{aspect-ratio:4/3;overflow:hidden;background:#fff}
-.produto-foto img{width:100%%;height:100%%;object-fit:cover}
-.produto h3{font-size:16px;padding:12px 14px 0}
-.produto p{font-size:14px;color:%(texto2)s;padding:6px 14px 12px}
-.produto.categoria h3{padding-bottom:14px}
-.produto-rodape{display:flex;justify-content:space-between;align-items:center;padding:0 14px 14px}
+.produto{background:%(bg2)s;border:1px solid %(borda)s;border-radius:16px;overflow:hidden;padding:20px;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.produto:hover{border-color:%(acento)s;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px %(acento)s;transform:translateY(-4px)}
+.produto-foto{aspect-ratio:2/1;overflow:hidden;background:#fff;border-radius:12px}
+.produto-foto img{width:100%%;height:100%%;object-fit:cover;transition:transform .25s ease}
+.produto:hover .produto-foto img{transform:scale(1.03)}
+.produto h3{font-size:16px;font-weight:700;padding:14px 0 0}
+.produto p{font-size:14px;color:%(texto2)s;padding:6px 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.produto.categoria h3{padding-bottom:0}
+.produto-rodape{display:flex;justify-content:space-between;align-items:center}
 .preco{font-weight:700;font-size:14px}
 .ver{font-size:13px;font-weight:600}
 .passos{list-style:none;display:grid;gap:14px;margin-top:18px}
 @media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
-.passos li{border:1px solid %(borda)s;border-radius:%(raio)s;padding:18px;background:%(bg2)s}
+.passos li{border:1px solid %(borda)s;border-radius:16px;padding:20px;background:%(bg2)s;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.passos li:hover{border-color:%(acento)s;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px %(acento)s;transform:translateY(-4px)}
 .passos b{display:block;margin-bottom:6px;color:%(card_texto)s}
-.passos span{color:%(card_texto2)s;font-size:14px}
+.passos span{color:%(card_texto2)s;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #historia p{max-width:640px;margin-top:10px}
 #chegar p{margin-top:8px}
 #chegar .botao-pedido{margin-top:18px}
@@ -728,15 +769,18 @@ img{max-width:100%%;display:block}
 .creditos{font-size:13px;color:%(texto2)s}
 .grade-beneficios{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
 @media(min-width:760px){.grade-beneficios{grid-template-columns:repeat(4,1fr)}}
-.beneficio{border:1px solid %(borda)s;border-radius:%(raio)s;padding:18px;background:%(bg2)s}
-.beneficio h3{font-size:16px;margin-bottom:6px;color:%(card_texto)s}
-.beneficio p{font-size:14px;color:%(card_texto2)s}
+.beneficio{border:1px solid %(borda)s;border-radius:16px;padding:20px;background:%(bg2)s;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.beneficio:hover{border-color:%(acento)s;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px %(acento)s;transform:translateY(-4px)}
+.beneficio h3{font-size:16px;font-weight:700;margin-bottom:6px;color:%(card_texto)s}
+.beneficio p{font-size:14px;color:%(card_texto2)s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .selos-faixa{padding-top:28px;padding-bottom:28px}
 .selos-faixa-itens{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.selos-faixa-itens span{border:1px solid %(borda)s;background:%(bg2)s;color:%(card_texto)s;border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:600}
+.selos-faixa-itens span{display:inline-block;border:1px solid %(borda)s;background:%(bg2)s;color:%(card_texto)s;border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:600;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.selos-faixa-itens span:hover{border-color:%(acento)s;box-shadow:0 8px 20px rgba(0,0,0,.12),0 0 0 1px %(acento)s;transform:translateY(-4px)}
 .grade-avaliacoes{display:grid;gap:14px;margin-top:18px}
 @media(min-width:760px){.grade-avaliacoes{grid-template-columns:repeat(3,1fr)}}
-.avaliacao{border:1px solid %(borda)s;border-radius:%(raio)s;padding:18px;background:%(bg2)s}
+.avaliacao{border:1px solid %(borda)s;border-radius:16px;padding:20px;background:%(bg2)s;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.avaliacao:hover{border-color:%(acento)s;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px %(acento)s;transform:translateY(-4px)}
 .avatar-avaliacao{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%%;background:%(acento)s;color:%(acento_texto)s;font-weight:700;font-size:18px}
 .estrelas{display:block;color:%(acento)s;font-size:15px;letter-spacing:2px;margin:10px 0 4px}
 .avaliacao b{display:block;color:%(card_texto)s}
@@ -744,8 +788,10 @@ img{max-width:100%%;display:block}
 .avaliacao p{font-size:14px;color:%(card_texto2)s;margin-top:8px}
 .grade-galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
 @media(min-width:760px){.grade-galeria{grid-template-columns:repeat(5,1fr)}}
-.grade-galeria img{border-radius:%(raio)s;aspect-ratio:4/3;object-fit:cover;width:100%%;height:100%%}
-.faq-item{border:1px solid %(borda)s;border-radius:%(raio)s;padding:18px;margin-top:14px;background:%(bg2)s}
+.grade-galeria img{border:1px solid %(borda)s;border-radius:12px;aspect-ratio:2/1;object-fit:cover;width:100%%;height:100%%;transition:border-color .25s ease,box-shadow .25s ease,opacity .6s ease}
+.grade-galeria img:hover{border-color:%(acento)s;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px %(acento)s}
+.faq-item{border:1px solid %(borda)s;border-radius:16px;padding:20px;margin-top:14px;background:%(bg2)s;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.faq-item:hover{border-color:%(acento)s;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px %(acento)s;transform:translateY(-4px)}
 .faq-item h3{font-size:16px;color:%(card_texto)s}
 .faq-item p{font-size:14px;color:%(card_texto2)s;margin-top:6px}
 #horarios p{margin-top:10px;font-size:18px}
@@ -940,6 +986,24 @@ document.addEventListener('DOMContentLoaded',function(){
   var texto='Olá! Quero este estilo: #%s %s. Empresa: '+(f.nome||'Padaria Sol Nascente')+'.';
   var url='https://api.whatsapp.com/send?phone=%s&text='+encodeURIComponent(texto);
   document.querySelectorAll('[data-whats]').forEach(function(a){a.href=url;});
+});
+/* Entrada dos cards (receita da vitrine): IntersectionObserver adiciona
+   .visible com leve stagger (60ms por posição, em grupos de 6).
+   Listener separado do WhatsApp de propósito: se a lógica do WhatsApp
+   falhar, a animação continua funcionando — e vice-versa. */
+document.addEventListener('DOMContentLoaded',function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('visible');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting)return;
+      var el=entry.target;
+      io.unobserve(el);
+      var idx=Array.prototype.indexOf.call(els,el);
+      setTimeout(function(){el.classList.add('visible');},(idx%%6)*60);
+    });
+  },{threshold:0.1});
+  els.forEach(function(el){io.observe(el);});
 });
 </script>""" % (style["numero"], style["nome"], WHATS_PHONE)
     return """<!DOCTYPE html>
