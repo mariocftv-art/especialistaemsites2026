@@ -13,8 +13,10 @@ img{max-width:100%;display:block}
 .nav{max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .nav-marca{font-weight:700;text-decoration:none;font-size:17px}
 .nav-logo{display:inline-block;vertical-align:middle;max-height:36px;max-width:170px;width:auto}
-.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;font-size:14px;color:#8e8e95}
+@media(max-width:759px){.nav-links{gap:10px}.nav-links a{font-size:13px}}
+.aviso-nicho{background:#0f0f1c;color:#ffffff;text-align:center;font-size:13px;padding:10px 16px;border-bottom:1px solid #d5d3d4}
 .nav-cta{background:#bc7155;color:#ffffff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:1000px}
 .hero{max-width:1200px;margin:0 auto;padding:40px 20px}
 .hero h1{font-size:44px;line-height:1.05;margin:12px 0}
@@ -49,6 +51,34 @@ img{max-width:100%;display:block}
 .rodape p{margin:8px 0}
 .botao-quero{display:inline-block;background:#bc7155;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 34px;border-radius:1000px;margin:10px 0}
 .creditos{font-size:13px;color:#8e8e95}
+.grade-beneficios{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+@media(min-width:760px){.grade-beneficios{grid-template-columns:repeat(4,1fr)}}
+.beneficio{border:1px solid #d5d3d4;border-radius:1000px;padding:18px;background:#0f0f1c}
+.beneficio h3{font-size:16px;margin-bottom:6px;color:#ffffff}
+.beneficio p{font-size:14px;color:#8e8e95}
+.selos-faixa{padding-top:28px;padding-bottom:28px}
+.selos-faixa-itens{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.selos-faixa-itens span{border:1px solid #d5d3d4;background:#0f0f1c;color:#ffffff;border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:600}
+.grade-avaliacoes{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.grade-avaliacoes{grid-template-columns:repeat(3,1fr)}}
+.avaliacao{border:1px solid #d5d3d4;border-radius:1000px;padding:18px;background:#0f0f1c}
+.avatar-avaliacao{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#bc7155;color:#ffffff;font-weight:700;font-size:18px}
+.estrelas{display:block;color:#bc7155;font-size:15px;letter-spacing:2px;margin:10px 0 4px}
+.avaliacao b{display:block;color:#ffffff}
+.avaliacao-tempo{font-size:13px;color:#8e8e95}
+.avaliacao p{font-size:14px;color:#8e8e95;margin-top:8px}
+.grade-galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+@media(min-width:760px){.grade-galeria{grid-template-columns:repeat(5,1fr)}}
+.grade-galeria img{border-radius:1000px;aspect-ratio:4/3;object-fit:cover;width:100%;height:100%}
+.faq-item{border:1px solid #d5d3d4;border-radius:1000px;padding:18px;margin-top:14px;background:#0f0f1c}
+.faq-item h3{font-size:16px;color:#ffffff}
+.faq-item p{font-size:14px;color:#8e8e95;margin-top:6px}
+#horarios p{margin-top:10px;font-size:18px}
+.mapa{margin-top:18px}
+.mapa iframe{border:0;border-radius:1000px;width:100%}
+.mapa p{color:#8e8e95;font-size:14px}
+.cta-final{max-width:1200px;margin:0 auto;padding:56px 20px;text-align:center;background:#0f0f1c}
+.cta-final h2{font-size:30px;line-height:1.15;color:#ffffff;margin-bottom:18px}
 
 .nav{background:transparent}
 .nav-cta{border-radius:1000px}
@@ -69,15 +99,16 @@ img{max-width:100%;display:block}
 <body>
 <header class="nav">
   <a class="nav-marca" href="../index.html"><img data-ficha="logo" class="nav-logo" style="display:none" alt="Logo da empresa"><span data-ficha="nome">Padaria Sol Nascente</span></a>
-  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#como-funciona">Como funciona</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a></nav>
+  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#beneficios">Benefícios</a><a href="#avaliacoes">Avaliações</a><a href="#galeria">Galeria</a><a href="#faq">FAQ</a><a href="#chegar">Como chegar</a></nav>
   <a class="nav-cta" data-whats href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Quero este</a>
 </header>
+<p class="aviso-nicho" data-aviso-nicho style="display:none">Este ramo ainda não tem conteúdo próprio — mostrando a demonstração de padaria.</p>
 <section class="hero">
   <p class="palavra-gigante"><span data-ficha="nome">Padaria Sol Nascente</span><sup>®</sup></p>
   <h1 data-nicho="hero-titulo"></h1>
   <div class="hero-foto-flutuante"><img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja"></div>
   <p class="hero-sub" data-nicho="hero-sub"></p>
-  <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Pedido para hoje</a>
+  <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa." data-nicho="cta-pedido">Pedido para hoje</a>
 </section>
 <section class="cartao-argila">
   <p class="rotulo">Destaque da semana</p>
@@ -87,25 +118,25 @@ img{max-width:100%;display:block}
 </section>
 
 <section id="produtos" class="secao">
-  <p class="rotulo">Nossos produtos</p>
+  <p class="rotulo" data-nicho="produtos-rotulo">Nossos produtos</p>
   <h2 data-nicho="produtos-titulo"></h2>
   <p class="secao-sub" data-nicho="produtos-sub"></p>
   <div class="grade-produtos"><article class="produto">
   <div class="produto-foto"><img data-foto="produto-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-1-nome"></h3><p data-nicho="produto-1-desc"></p>
-  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
 </article><article class="produto">
   <div class="produto-foto"><img data-foto="produto-2" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-2-nome"></h3><p data-nicho="produto-2-desc"></p>
-  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
 </article><article class="produto">
   <div class="produto-foto"><img data-foto="produto-3" src="../assets/img/produtos/coxinha.webp" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-3-nome"></h3><p data-nicho="produto-3-desc"></p>
-  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
 </article><article class="produto">
   <div class="produto-foto"><img data-foto="produto-4" src="../assets/img/produtos/pao-doce.webp" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-4-nome"></h3><p data-nicho="produto-4-desc"></p>
-  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
 </article></div>
 </section>
 <section id="categorias" class="secao">
@@ -125,6 +156,19 @@ img{max-width:100%;display:block}
   <h3 data-nicho="categoria-4-nome"></h3>
 </article></div>
 </section>
+<section id="beneficios" class="secao">
+  <p class="rotulo">Por que escolher a gente</p>
+  <h2 data-nicho="beneficios-titulo">O melhor da casa, todos os dias.</h2>
+  <div class="grade-beneficios">
+    <article class="beneficio"><h3 data-nicho="beneficio-1-titulo">Pão fresquinho</h3><p data-nicho="beneficio-1-texto">Assado na hora, todos os dias, do café da manhã ao lanche da tarde.</p></article>
+    <article class="beneficio"><h3 data-nicho="beneficio-2-titulo">Feito com carinho</h3><p data-nicho="beneficio-2-texto">Receitas de família, ingredientes frescos e aquele cheiro de pão no forno.</p></article>
+    <article class="beneficio"><h3 data-nicho="beneficio-3-titulo">Preço justo</h3><p data-nicho="beneficio-3-texto">Qualidade de padaria artesanal sem pesar no bolso.</p></article>
+    <article class="beneficio"><h3 data-nicho="beneficio-4-titulo">Perto de você</h3><p data-nicho="beneficio-4-texto">No coração do bairro, com atendimento de quem conhece cada cliente.</p></article>
+  </div>
+</section>
+<section id="selos" class="secao selos-faixa">
+  <div class="selos-faixa-itens"><span data-nicho="selo-1"></span><span data-nicho="selo-2"></span><span data-nicho="selo-3"></span></div>
+</section>
 <section id="como-funciona" class="secao">
   <p class="rotulo">Como funciona</p>
   <h2 data-nicho="passos-titulo"></h2>
@@ -134,10 +178,42 @@ img{max-width:100%;display:block}
     <li><b data-nicho="passo-3-titulo"></b><span data-nicho="passo-3-texto"></span></li>
   </ol>
 </section>
+<section id="avaliacoes" class="secao">
+  <p class="rotulo">O que dizem nossos clientes</p>
+  <h2 data-nicho="avaliacoes-titulo">Quem conhece, recomenda.</h2>
+  <div class="grade-avaliacoes">
+    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-1-inicial">M</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-1-nome">Maria Silva</b><span class="avaliacao-tempo" data-nicho="avaliacao-1-tempo">há 2 semanas</span><p data-nicho="avaliacao-1-texto">Pão fresquinho todos os dias, atendimento impecável. Virou parada obrigatória no caminho do trabalho.</p></article>
+    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-2-inicial">A</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-2-nome">João Santos</b><span class="avaliacao-tempo" data-nicho="avaliacao-2-tempo">há 1 mês</span><p data-nicho="avaliacao-2-texto">O bolo de chocolate é o melhor do bairro. Encomendo toda semana e nunca decepciona.</p></article>
+    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-3-inicial">C</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-3-nome">Ana Oliveira</b><span class="avaliacao-tempo" data-nicho="avaliacao-3-tempo">há 3 semanas</span><p data-nicho="avaliacao-3-texto">Qualidade e preço justo. A coxinha é crocante e o café passado na hora acompanha perfeito.</p></article>
+  </div>
+</section>
+<section id="galeria" class="secao">
+  <p class="rotulo">Galeria</p>
+  <h2 data-nicho="galeria-titulo">Um pouco da nossa loja.</h2>
+  <div class="grade-galeria">
+    <img data-foto="galeria-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
+    <img data-foto="galeria-2" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
+    <img data-foto="galeria-3" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto da loja" loading="lazy">
+    <img data-foto="galeria-4" src="../assets/img/produtos/coxinha.webp" alt="Foto da loja" loading="lazy">
+    <img data-foto="galeria-5" src="../assets/img/produtos/pao-doce.webp" alt="Foto da loja" loading="lazy">
+  </div>
+</section>
 <section id="historia" class="secao">
   <p class="rotulo">Nossa história</p>
   <h2 data-nicho="sobre-titulo"></h2>
   <p data-nicho="sobre-texto"></p>
+</section>
+<section id="faq" class="secao">
+  <p class="rotulo">Perguntas frequentes</p>
+  <h2 data-nicho="faq-titulo">Tire suas dúvidas.</h2>
+  <div class="faq-item"><h3 data-nicho="faq-1-pergunta">Vocês assam pão todos os dias?</h3><p data-nicho="faq-1-resposta">Sim, o pão sai do forno fresquinho várias vezes ao dia.</p></div>
+  <div class="faq-item"><h3 data-nicho="faq-2-pergunta">Posso encomendar bolo para festa?</h3><p data-nicho="faq-2-resposta">Sim, encomende pelo WhatsApp com pelo menos 2 dias de antecedência.</p></div>
+  <div class="faq-item"><h3 data-nicho="faq-3-pergunta">Vocês entregam em casa?</h3><p data-nicho="faq-3-resposta">Sim, combine a entrega pelo WhatsApp.</p></div>
+  <div class="faq-item"><h3 data-nicho="faq-4-pergunta">Quais as formas de pagamento?</h3><p data-nicho="faq-4-resposta">Aceitamos dinheiro, cartão e Pix.</p></div>
+</section>
+<section id="horarios" class="secao">
+  <p class="rotulo">Horários de funcionamento</p>
+  <p><span data-ficha="horarios">Seg a sáb 06:00–20:30 · Dom 06:00–14:00</span></p>
 </section>
 <section id="chegar" class="secao">
   <p class="rotulo">Como chegar</p>
@@ -145,7 +221,12 @@ img{max-width:100%;display:block}
   <p><b>Horários:</b> <span data-ficha="horarios">Seg a sáb 06:00–20:30 · Dom 06:00–14:00</span></p>
   <p><b>WhatsApp:</b> <span data-ficha="whatsapp">(11) 96915-8729</span> · <b>Ramo:</b> <span data-ficha="ramo">Padaria</span></p>
   <p data-linha="endereco"><b>Endereço:</b> <span data-ficha="endereco"></span></p>
-  <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Pedido para hoje</a>
+  <div class="mapa"><iframe data-mapa src="" style="display:none" width="100%" height="300" frameborder="0" loading="lazy" title="Mapa da loja"></iframe><p data-mapa-vazio>Adicione o endereço na ficha para ver o mapa aqui.</p></div>
+  <a class="botao-pedido" data-nicho="cta-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Pedido para hoje</a>
+</section>
+<section class="cta-final">
+  <h2>Pronto para começar?</h2>
+  <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%23020%20Hyer%20Aviation.%20Empresa%3A%20Minha%20empresa.">Chamar no WhatsApp</a>
 </section>
 <footer class="rodape">
   <p><b data-ficha="nome">Padaria Sol Nascente</b> · <span data-ficha="ramo">Padaria</span></p>
