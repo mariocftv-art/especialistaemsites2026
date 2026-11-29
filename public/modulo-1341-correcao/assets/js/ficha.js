@@ -65,7 +65,52 @@
       var nome = marca.querySelector('span[data-ficha="nome"]');
       if (img && nome) nome.style.display = logo ? 'none' : '';
     });
+
+    /* Mapa ("Como chegar"): se há endereço, embute o mapa do Google
+       com ele; se não há, esconde o iframe e mostra o aviso. Só mexe
+       nesses elementos quando eles existem na página. */
+    var mapa = document.querySelector('iframe[data-mapa]');
+    var mapaVazio = document.querySelector('[data-mapa-vazio]');
+    if (mapa) {
+      if (endereco) {
+        mapa.setAttribute('src', 'https://www.google.com/maps?q=' + encodeURIComponent(endereco) + '&output=embed');
+        mapa.style.display = '';
+      } else {
+        mapa.style.display = 'none';
+      }
+    }
+    if (mapaVazio) mapaVazio.style.display = endereco ? 'none' : '';
   }
+
+  /* Aviso de ramo sem pacote (só existe na vitrine, logo após o campo
+     ramo): mostra quando o ramo digitado não é vazio e nem o ramo nem
+     o nome resolvem para um pacote. Sem window.RESOLVER_TEXTO (a
+     vitrine ainda não carrega conteudo-nicho.js), esconde o aviso e
+     nunca quebra. Só visual: nunca bloqueia o salvar. */
+  function atualizarAvisoRamo() {
+    var aviso = document.getElementById('ramo-aviso');
+    if (!aviso) return;
+    if (typeof window.RESOLVER_TEXTO !== 'function') { aviso.style.display = 'none'; return; }
+    var campoRamo = document.getElementById('ficha-ramo');
+    var campoNome = document.getElementById('ficha-nome');
+    var ficha = ler();
+    /* Campo presente vale o que está digitado (mesmo vazio); só sem
+       campo (prévias) usa a ficha salva. */
+    var ramo = (campoRamo ? campoRamo.value : (ficha.ramo || '')).trim();
+    var nome = (campoNome ? campoNome.value : (ficha.nome || '')).trim();
+    var semPacote = ramo !== '' && !window.RESOLVER_TEXTO(ramo) && !window.RESOLVER_TEXTO(nome);
+    aviso.style.display = semPacote ? '' : 'none';
+  }
+
+  /* Atualização ao vivo entre abas: o evento storage só dispara nas
+     OUTRAS abas — exatamente o caso (a vitrine salva, a prévia aberta
+     atualiza). Reaplica a ficha e reavalia o aviso de ramo, sem
+     recarregar a página. */
+  window.addEventListener('storage', function (ev) {
+    if (!ev || ev.key !== CHAVE) return;
+    aplicarFicha(ler());
+    atualizarAvisoRamo();
+  });
 
   document.addEventListener('DOMContentLoaded', function () {
     var ficha = ler();
@@ -85,6 +130,28 @@
     var campoHor = document.getElementById('ficha-horarios');
     var logoAtual = ficha.logo || '';
     var ramoFoiEditado = !!ficha.ramoEditado;
+    var avisoSalvo = document.getElementById('ficha-aviso');
+    var timerAvisoSalvo = null;
+
+    /* Mensagem de salvar: aparece ao salvar e some sozinha após 4s;
+       um novo salvar reinicia o contador. Qualquer edição num campo
+       do formulário apaga a mensagem na hora. */
+    function esconderAvisoSalvo() {
+      if (timerAvisoSalvo !== null) { clearTimeout(timerAvisoSalvo); timerAvisoSalvo = null; }
+      if (avisoSalvo) avisoSalvo.textContent = '';
+    }
+    function mostrarAvisoSalvo() {
+      if (!avisoSalvo) return;
+      if (timerAvisoSalvo !== null) clearTimeout(timerAvisoSalvo);
+      avisoSalvo.textContent = 'Ficha salva. Ela continua igual em todos os estilos.';
+      timerAvisoSalvo = setTimeout(esconderAvisoSalvo, 4000);
+    }
+    [campoNome, campoRamo, campoLogo, campoEndereco, campoCnpj, campoWhats, campoHor].forEach(function (campo) {
+      if (campo) campo.addEventListener('input', esconderAvisoSalvo);
+    });
+    /* O campo de logo é de arquivo: o 'change' é o evento garantido
+       ao escolher/remover a imagem. */
+    if (campoLogo) campoLogo.addEventListener('change', esconderAvisoSalvo);
 
     function mostrarMini() {
       if (!miniLogo) return;
@@ -99,7 +166,9 @@
     if (campoHor) campoHor.value = ficha.horarios;
     mostrarMini();
 
-    if (campoRamo) campoRamo.addEventListener('input', function () { ramoFoiEditado = true; });
+    if (campoRamo) campoRamo.addEventListener('input', function () { ramoFoiEditado = true; atualizarAvisoRamo(); });
+    if (campoNome) campoNome.addEventListener('input', atualizarAvisoRamo);
+    atualizarAvisoRamo();
 
     /* Logo: ao escolher a imagem, redimensiona para no máximo 320px
        e guarda como data URL na ficha; mostra a miniatura. */
@@ -146,8 +215,8 @@
       };
       salvar(nova);
       aplicarFicha(nova);
-      var aviso = document.getElementById('ficha-aviso');
-      if (aviso) aviso.textContent = 'Ficha salva. Ela continua igual em todos os estilos.';
+      mostrarAvisoSalvo();
+      atualizarAvisoRamo();
     });
   });
 })();

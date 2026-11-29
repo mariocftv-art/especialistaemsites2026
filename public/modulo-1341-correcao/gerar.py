@@ -24,6 +24,7 @@ CATEGORIAS = [
     ("ecommerce", "Loja virtual"), ("agency", "Agência"), ("design", "Design"),
     ("saas", "Software"), ("fintech", "Finanças"), ("productivity", "Produtividade"),
     ("devtools", "Ferramentas"), ("crypto", "Cripto"), ("other", "Outros"), ("ai", "Inteligência artificial"),
+    ("media", "Mídia"),
 ]
 CAT_LABEL = dict(CATEGORIAS)
 
@@ -233,6 +234,7 @@ def render_vitrine():
 <form id="form-ficha">
 <div><label for="ficha-nome">Nome da empresa</label><input id="ficha-nome" type="text"></div>
 <div><label for="ficha-ramo">Ramo / nicho</label><input id="ficha-ramo" type="text" list="lista-ramos" placeholder="Escolha ou digite o ramo"></div>
+<p id="ramo-aviso" role="status" style="display:none">Este ramo ainda não tem conteúdo próprio — mostrando a demonstração de padaria.</p>
 <datalist id="lista-ramos">
 <option value="Padaria"></option>
 <option value="Confeitaria"></option>
@@ -418,7 +420,7 @@ def produtos_html(style):
         itens.append("""<article class="produto">
   <div class="produto-foto"><img data-foto="produto-%(i)d" src="%(img)s" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-%(i)d-nome"></h3><p data-nicho="produto-%(i)d-desc"></p>
-  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="%(wa)s">Ver produto</a></div>
+  <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="%(wa)s">Ver produto</a></div>
 </article>""" % {"i": i, "img": p["img"], "wa": wa_link(style["numero"], style["nome"])})
     return '<div class="grade-produtos">%s</div>' % "".join(itens)
 
@@ -442,7 +444,7 @@ def secoes_comuns(style):
     wa = wa_link(style["numero"], style["nome"])
     return """
 <section id="produtos" class="secao">
-  <p class="rotulo">Nossos produtos</p>
+  <p class="rotulo" data-nicho="produtos-rotulo">Nossos produtos</p>
   <h2 data-nicho="produtos-titulo"></h2>
   <p class="secao-sub" data-nicho="produtos-sub"></p>
   %(produtos)s
@@ -451,6 +453,19 @@ def secoes_comuns(style):
   <p class="rotulo">Categorias</p>
   <h2>Navegue por categoria.</h2>
   %(categorias)s
+</section>
+<section id="beneficios" class="secao">
+  <p class="rotulo">Por que escolher a gente</p>
+  <h2 data-nicho="beneficios-titulo">O melhor da casa, todos os dias.</h2>
+  <div class="grade-beneficios">
+    <article class="beneficio"><h3 data-nicho="beneficio-1-titulo">Pão fresquinho</h3><p data-nicho="beneficio-1-texto">Assado na hora, todos os dias, do café da manhã ao lanche da tarde.</p></article>
+    <article class="beneficio"><h3 data-nicho="beneficio-2-titulo">Feito com carinho</h3><p data-nicho="beneficio-2-texto">Receitas de família, ingredientes frescos e aquele cheiro de pão no forno.</p></article>
+    <article class="beneficio"><h3 data-nicho="beneficio-3-titulo">Preço justo</h3><p data-nicho="beneficio-3-texto">Qualidade de padaria artesanal sem pesar no bolso.</p></article>
+    <article class="beneficio"><h3 data-nicho="beneficio-4-titulo">Perto de você</h3><p data-nicho="beneficio-4-texto">No coração do bairro, com atendimento de quem conhece cada cliente.</p></article>
+  </div>
+</section>
+<section id="selos" class="secao selos-faixa">
+  <div class="selos-faixa-itens"><span data-nicho="selo-1"></span><span data-nicho="selo-2"></span><span data-nicho="selo-3"></span></div>
 </section>
 <section id="como-funciona" class="secao">
   <p class="rotulo">Como funciona</p>
@@ -461,10 +476,42 @@ def secoes_comuns(style):
     <li><b data-nicho="passo-3-titulo"></b><span data-nicho="passo-3-texto"></span></li>
   </ol>
 </section>
+<section id="avaliacoes" class="secao">
+  <p class="rotulo">O que dizem nossos clientes</p>
+  <h2 data-nicho="avaliacoes-titulo">Quem conhece, recomenda.</h2>
+  <div class="grade-avaliacoes">
+    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-1-inicial">M</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-1-nome">Maria Silva</b><span class="avaliacao-tempo" data-nicho="avaliacao-1-tempo">há 2 semanas</span><p data-nicho="avaliacao-1-texto">Pão fresquinho todos os dias, atendimento impecável. Virou parada obrigatória no caminho do trabalho.</p></article>
+    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-2-inicial">A</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-2-nome">João Santos</b><span class="avaliacao-tempo" data-nicho="avaliacao-2-tempo">há 1 mês</span><p data-nicho="avaliacao-2-texto">O bolo de chocolate é o melhor do bairro. Encomendo toda semana e nunca decepciona.</p></article>
+    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-3-inicial">C</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-3-nome">Ana Oliveira</b><span class="avaliacao-tempo" data-nicho="avaliacao-3-tempo">há 3 semanas</span><p data-nicho="avaliacao-3-texto">Qualidade e preço justo. A coxinha é crocante e o café passado na hora acompanha perfeito.</p></article>
+  </div>
+</section>
+<section id="galeria" class="secao">
+  <p class="rotulo">Galeria</p>
+  <h2 data-nicho="galeria-titulo">Um pouco da nossa loja.</h2>
+  <div class="grade-galeria">
+    <img data-foto="galeria-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
+    <img data-foto="galeria-2" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
+    <img data-foto="galeria-3" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto da loja" loading="lazy">
+    <img data-foto="galeria-4" src="../assets/img/produtos/coxinha.webp" alt="Foto da loja" loading="lazy">
+    <img data-foto="galeria-5" src="../assets/img/produtos/pao-doce.webp" alt="Foto da loja" loading="lazy">
+  </div>
+</section>
 <section id="historia" class="secao">
   <p class="rotulo">Nossa história</p>
   <h2 data-nicho="sobre-titulo"></h2>
   <p data-nicho="sobre-texto"></p>
+</section>
+<section id="faq" class="secao">
+  <p class="rotulo">Perguntas frequentes</p>
+  <h2 data-nicho="faq-titulo">Tire suas dúvidas.</h2>
+  <div class="faq-item"><h3 data-nicho="faq-1-pergunta">Vocês assam pão todos os dias?</h3><p data-nicho="faq-1-resposta">Sim, o pão sai do forno fresquinho várias vezes ao dia.</p></div>
+  <div class="faq-item"><h3 data-nicho="faq-2-pergunta">Posso encomendar bolo para festa?</h3><p data-nicho="faq-2-resposta">Sim, encomende pelo WhatsApp com pelo menos 2 dias de antecedência.</p></div>
+  <div class="faq-item"><h3 data-nicho="faq-3-pergunta">Vocês entregam em casa?</h3><p data-nicho="faq-3-resposta">Sim, combine a entrega pelo WhatsApp.</p></div>
+  <div class="faq-item"><h3 data-nicho="faq-4-pergunta">Quais as formas de pagamento?</h3><p data-nicho="faq-4-resposta">Aceitamos dinheiro, cartão e Pix.</p></div>
+</section>
+<section id="horarios" class="secao">
+  <p class="rotulo">Horários de funcionamento</p>
+  <p><span data-ficha="horarios">Seg a sáb 06:00–20:30 · Dom 06:00–14:00</span></p>
 </section>
 <section id="chegar" class="secao">
   <p class="rotulo">Como chegar</p>
@@ -472,7 +519,12 @@ def secoes_comuns(style):
   <p><b>Horários:</b> <span data-ficha="horarios">Seg a sáb 06:00–20:30 · Dom 06:00–14:00</span></p>
   <p><b>WhatsApp:</b> <span data-ficha="whatsapp">(11) 96915-8729</span> · <b>Ramo:</b> <span data-ficha="ramo">Padaria</span></p>
   <p data-linha="endereco"><b>Endereço:</b> <span data-ficha="endereco"></span></p>
-  <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+  <div class="mapa"><iframe data-mapa src="" style="display:none" width="100%%" height="300" frameborder="0" loading="lazy" title="Mapa da loja"></iframe><p data-mapa-vazio>Adicione o endereço na ficha para ver o mapa aqui.</p></div>
+  <a class="botao-pedido" data-nicho="cta-pedido" href="%(wa)s">Pedido para hoje</a>
+</section>
+<section class="cta-final">
+  <h2>Pronto para começar?</h2>
+  <a class="botao-pedido" href="%(wa)s">Chamar no WhatsApp</a>
 </section>
 <footer class="rodape">
   <p><b data-ficha="nome">Padaria Sol Nascente</b> · <span data-ficha="ramo">Padaria</span></p>
@@ -487,9 +539,10 @@ def nav_html(style):
     wa = wa_link(style["numero"], style["nome"])
     return """<header class="nav">
   <a class="nav-marca" href="../index.html"><img data-ficha="logo" class="nav-logo" style="display:none" alt="Logo da empresa"><span data-ficha="nome">Padaria Sol Nascente</span></a>
-  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#como-funciona">Como funciona</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a></nav>
+  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#beneficios">Benefícios</a><a href="#avaliacoes">Avaliações</a><a href="#galeria">Galeria</a><a href="#faq">FAQ</a><a href="#chegar">Como chegar</a></nav>
   <a class="nav-cta" data-whats href="%(wa)s">Quero este</a>
-</header>""" % {"wa": wa}
+</header>
+<p class="aviso-nicho" data-aviso-nicho style="display:none">Este ramo ainda não tem conteúdo próprio — mostrando a demonstração de padaria.</p>""" % {"wa": wa}
 
 def hero_html(style):
     wa = wa_link(style["numero"], style["nome"])
@@ -500,7 +553,7 @@ def hero_html(style):
   <div class="hero-faixa">
     <div class="hero-texto"><p class="rotulo">01 · Vitrine — <span data-ficha="ramo">Padaria</span></p>
     <h1 data-nicho="hero-titulo"></h1><p data-nicho="hero-sub"></p>
-    <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a></div>
+    <a class="botao-pedido" href="%(wa)s" data-nicho="cta-pedido">Pedido para hoje</a></div>
     <div class="hero-foto"><img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja"></div>
   </div>
   <p class="hero-faixa-sub" data-nicho="produtos-lista"></p>
@@ -514,7 +567,7 @@ def hero_html(style):
   <h1 data-ficha="nome">Padaria Sol Nascente</h1>
   <p class="hero-sub" data-nicho="hero-sub"></p>
   <div class="selos"><span data-nicho="selo-1"></span><span data-nicho="selo-2"></span><span data-nicho="selo-3"></span></div>
-  <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+  <a class="botao-pedido" href="%(wa)s" data-nicho="cta-pedido">Pedido para hoje</a>
 </section>""" % {"wa": wa}
     if L == "oryzo":
         return nav_html(style) + """
@@ -524,7 +577,7 @@ def hero_html(style):
     <p class="hero-etiqueta">Feito para você, pensado para o dia.</p>
     <h1 data-nicho="hero-titulo"></h1>
     <div class="cartao-info"><p class="rotulo">Sobre a loja</p><p data-nicho="hero-sub"></p>
-    <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a></div>
+    <a class="botao-pedido" href="%(wa)s" data-nicho="cta-pedido">Pedido para hoje</a></div>
   </div>
   <div class="etiqueta-lateral" aria-hidden="true"><span data-ficha="ramo">Padaria</span> · %(numero)s</div>
 </section>
@@ -539,7 +592,7 @@ def hero_html(style):
   <p class="rotulo">Software · <span data-ficha="ramo">Padaria</span> · Simples</p>
   <h1 data-nicho="hero-titulo"></h1>
   <p class="hero-sub" data-nicho="hero-sub"></p>
-  <div class="hero-botoes"><a class="botao-pedido" href="%(wa)s">Pedido para hoje</a><a class="botao-fantasma" href="#produtos">Ver produtos</a></div>
+  <div class="hero-botoes"><a class="botao-pedido" href="%(wa)s" data-nicho="cta-pedido">Pedido para hoje</a><a class="botao-fantasma" href="#produtos" data-nicho="ver-produtos">Ver produtos</a></div>
   <p class="confianca">★ 4,9 · mais de 2.000 clientes no bairro</p>
   <div class="previa-flutuante"><p class="rotulo">Prévia da vitrine</p>
     <div class="previa-mini">%(minis)s</div>
@@ -551,7 +604,7 @@ def hero_html(style):
 <section class="hero">
   <h1 data-nicho="hero-titulo"></h1>
   <p class="hero-sub" data-nicho="hero-sub"></p>
-  <div class="hero-botoes"><a class="botao-pedido" href="%(wa)s">Pedido para hoje</a><a class="link-texto" href="#produtos">Ver produtos →</a></div>
+  <div class="hero-botoes"><a class="botao-pedido" href="%(wa)s" data-nicho="cta-pedido">Pedido para hoje</a><a class="link-texto" href="#produtos" data-nicho="ver-produtos">Ver produtos →</a></div>
 </section>
 <section class="cartao-pedido">
   <h2>Monte seu pedido</h2>
@@ -578,7 +631,7 @@ def hero_html(style):
 <section class="hero">
   <div class="hero-linha">
     <h1 data-nicho="hero-titulo"></h1>
-    <a class="link-texto" href="%(wa)s">Pedido para hoje →</a>
+    <a class="link-texto" href="%(wa)s" data-nicho="cta-pedido">Pedido para hoje →</a>
   </div>
   <p class="hero-sub" data-nicho="hero-sub"></p>
   <div class="moldura">
@@ -592,7 +645,7 @@ def hero_html(style):
 <section class="hero">
   <p class="rotulo"><span data-ficha="ramo">Padaria</span> · Desde cedo · Todos os dias</p>
   <p class="hero-stats"><span><b>06:00</b> abre</span><span><b>4</b> produtos</span><span><b>7</b> dias por semana</span></p>
-  <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+  <a class="botao-pedido" href="%(wa)s" data-nicho="cta-pedido">Pedido para hoje</a>
   <h1 class="palavra-gigante" data-ficha="nome">Padaria Sol Nascente</h1>
 </section>""" % {"wa": wa}
     if L == "hyer":
@@ -602,7 +655,7 @@ def hero_html(style):
   <h1 data-nicho="hero-titulo"></h1>
   <div class="hero-foto-flutuante"><img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja"></div>
   <p class="hero-sub" data-nicho="hero-sub"></p>
-  <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+  <a class="botao-pedido" href="%(wa)s" data-nicho="cta-pedido">Pedido para hoje</a>
 </section>
 <section class="cartao-argila">
   <p class="rotulo">Destaque da semana</p>
@@ -616,7 +669,7 @@ def hero_html(style):
   <div class="hero-esquerda">
     <h1 data-nicho="hero-titulo"></h1>
     <ul class="lista-recursos"><li>✓ <span data-nicho="produto-1-nome"></span></li><li>✓ <span data-nicho="produto-2-nome"></span></li><li>✓ <span data-nicho="produto-3-nome"></span></li></ul>
-    <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
+    <a class="botao-pedido" href="%(wa)s" data-nicho="cta-pedido">Pedido para hoje</a>
   </div>
   <div class="hero-direita"><img data-foto="hero" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja"></div>
 </section>
@@ -635,8 +688,10 @@ img{max-width:100%%;display:block}
 .nav{max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .nav-marca{font-weight:700;text-decoration:none;font-size:17px}
 .nav-logo{display:inline-block;vertical-align:middle;max-height:36px;max-width:170px;width:auto}
-.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;font-size:14px;color:%(texto2)s}
+@media(max-width:759px){.nav-links{gap:10px}.nav-links a{font-size:13px}}
+.aviso-nicho{background:%(bg2)s;color:%(card_texto)s;text-align:center;font-size:13px;padding:10px 16px;border-bottom:1px solid %(borda)s}
 .nav-cta{background:%(acento)s;color:%(acento_texto)s;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:%(raio)s}
 .hero{max-width:1200px;margin:0 auto;padding:40px 20px}
 .hero h1{font-size:44px;line-height:1.05;margin:12px 0}
@@ -671,6 +726,34 @@ img{max-width:100%%;display:block}
 .rodape p{margin:8px 0}
 .botao-quero{display:inline-block;background:%(acento)s;color:%(acento_texto)s;text-decoration:none;font-weight:700;padding:14px 34px;border-radius:%(raio)s;margin:10px 0}
 .creditos{font-size:13px;color:%(texto2)s}
+.grade-beneficios{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+@media(min-width:760px){.grade-beneficios{grid-template-columns:repeat(4,1fr)}}
+.beneficio{border:1px solid %(borda)s;border-radius:%(raio)s;padding:18px;background:%(bg2)s}
+.beneficio h3{font-size:16px;margin-bottom:6px;color:%(card_texto)s}
+.beneficio p{font-size:14px;color:%(card_texto2)s}
+.selos-faixa{padding-top:28px;padding-bottom:28px}
+.selos-faixa-itens{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.selos-faixa-itens span{border:1px solid %(borda)s;background:%(bg2)s;color:%(card_texto)s;border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:600}
+.grade-avaliacoes{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.grade-avaliacoes{grid-template-columns:repeat(3,1fr)}}
+.avaliacao{border:1px solid %(borda)s;border-radius:%(raio)s;padding:18px;background:%(bg2)s}
+.avatar-avaliacao{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%%;background:%(acento)s;color:%(acento_texto)s;font-weight:700;font-size:18px}
+.estrelas{display:block;color:%(acento)s;font-size:15px;letter-spacing:2px;margin:10px 0 4px}
+.avaliacao b{display:block;color:%(card_texto)s}
+.avaliacao-tempo{font-size:13px;color:%(card_texto2)s}
+.avaliacao p{font-size:14px;color:%(card_texto2)s;margin-top:8px}
+.grade-galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+@media(min-width:760px){.grade-galeria{grid-template-columns:repeat(5,1fr)}}
+.grade-galeria img{border-radius:%(raio)s;aspect-ratio:4/3;object-fit:cover;width:100%%;height:100%%}
+.faq-item{border:1px solid %(borda)s;border-radius:%(raio)s;padding:18px;margin-top:14px;background:%(bg2)s}
+.faq-item h3{font-size:16px;color:%(card_texto)s}
+.faq-item p{font-size:14px;color:%(card_texto2)s;margin-top:6px}
+#horarios p{margin-top:10px;font-size:18px}
+.mapa{margin-top:18px}
+.mapa iframe{border:0;border-radius:%(raio)s;width:100%%}
+.mapa p{color:%(texto2)s;font-size:14px}
+.cta-final{max-width:1200px;margin:0 auto;padding:56px 20px;text-align:center;background:%(bg2)s}
+.cta-final h2{font-size:30px;line-height:1.15;color:%(card_texto)s;margin-bottom:18px}
 """
 
 LAYOUT_CSS = {
@@ -878,23 +961,25 @@ document.addEventListener('DOMContentLoaded',function(){
        "css": css, "hero": hero_html(style), "secoes": secoes_comuns(style), "js": js}
 
 def carregar_estilos():
-    """Todos os estilos publicados: 10 do piloto (STYLES) + 40 do lote 1.
-    O lote 1 vive em lote1.json com tokens e layout por estilo.
+    """Todos os estilos publicados: 10 do piloto (STYLES) + 40 do lote 1
+    + 40 do lote 2. Os lotes vivem em lote1.json / lote2.json com tokens
+    e layout por estilo.
     ATENÇÃO: este gerador NÃO reescreve index.html — a vitrine é
     editada à mão (cards, datalist de nichos) e precisa ser preservada."""
     estilos = list(STYLES)
-    caminho = os.path.join(BASE, "lote1.json")
-    with open(caminho, encoding="utf-8") as f:
-        lote1 = json.load(f)
-    for e in lote1:
-        fontes = e.get("fontes") or ["Inter"]
-        estilos.append({
-            "numero": e["numero"], "slug": e["slug"], "nome": e["nome"],
-            "categoria": e["categoria"], "tema": e["tema"], "layout": e["layout"],
-            "fonte": "'%s', 'Inter', system-ui, sans-serif" % fontes[0],
-            "hero_titulo": e.get("hero_titulo", ""), "hero_sub": e.get("hero_sub", ""),
-        })
-        TOKENS[e["numero"]] = e["tokens"]
+    for arquivo in ("lote1.json", "lote2.json"):
+        caminho = os.path.join(BASE, arquivo)
+        with open(caminho, encoding="utf-8") as f:
+            lote = json.load(f)
+        for e in lote:
+            fontes = e.get("fontes") or ["Inter"]
+            estilos.append({
+                "numero": e["numero"], "slug": e["slug"], "nome": e["nome"],
+                "categoria": e["categoria"], "tema": e["tema"], "layout": e["layout"],
+                "fonte": "'%s', 'Inter', system-ui, sans-serif" % fontes[0],
+                "hero_titulo": e.get("hero_titulo", ""), "hero_sub": e.get("hero_sub", ""),
+            })
+            TOKENS[e["numero"]] = e["tokens"]
     return estilos
 
 def main():
