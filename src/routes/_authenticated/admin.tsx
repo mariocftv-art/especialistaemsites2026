@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
-import { ExternalLink, FileUp, FolderDown, Loader2, LogOut, Pencil, LayoutDashboard, Palette, LayoutTemplate, Globe, PlusCircle, Users, Presentation, Send, Settings, History, KeyRound, PanelLeftOpen, PanelLeftClose, type LucideIcon } from "lucide-react";
+import { ExternalLink, FileUp, FolderDown, Loader2, LogOut, Pencil, LayoutDashboard, LayoutGrid, Palette, LayoutTemplate, Globe, PlusCircle, Users, Presentation, Send, Settings, History, KeyRound, PanelLeftOpen, PanelLeftClose, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { ImportarCsv, type NovoProdutoCsv, type ProdutoExistente } from "@/components/painel/ImportarCsv";
 import { conferirNoBanco } from "@/lib/importacao";
@@ -15,11 +15,12 @@ import { DemonstracaoAba } from "@/components/painel/Demonstracao";
 import { EnviarSite } from "@/components/painel/EnviarSite";
 import { MinhaSenha } from "@/components/painel/Donos";
 import { MapaSistema } from "@/components/painel/MapaSistema";
+import { Modulo1341 } from "@/components/painel/Modulo1341";
 
-const abas = ["visao", "mapa", "aparencia", "modelos", "sites", "novo", "donos", "demo", "enviar", "config", "historico", "senha"] as const;
+const abas = ["visao", "mapa", "aparencia", "modelos", "modulo1341", "sites", "novo", "donos", "demo", "enviar", "config", "historico", "senha"] as const;
 type Aba = (typeof abas)[number];
-const ICONES: Record<Aba, LucideIcon> = { mapa: Globe, visao: LayoutDashboard, aparencia: Palette, modelos: LayoutTemplate, sites: Globe, novo: PlusCircle, donos: Users, demo: Presentation, enviar: Send, config: Settings, historico: History, senha: KeyRound };
-const NOMES: Record<Aba, string> = { mapa: "Mapa do sistema", visao: "Visão geral", aparencia: "Aparência do Especialista", modelos: "Modelos", sites: "Sites", novo: "Novo site", donos: "Donos", demo: "Demonstração", enviar: "Enviar site", config: "Configurações", historico: "Histórico", senha: "Minha senha" };
+const ICONES: Record<Aba, LucideIcon> = { mapa: Globe, visao: LayoutDashboard, aparencia: Palette, modelos: LayoutTemplate, modulo1341: LayoutGrid, sites: Globe, novo: PlusCircle, donos: Users, demo: Presentation, enviar: Send, config: Settings, historico: History, senha: KeyRound };
+const NOMES: Record<Aba, string> = { mapa: "Mapa do sistema", visao: "Visão geral", aparencia: "Aparência do Especialista", modelos: "Modelos", modulo1341: "Módulo 1341", sites: "Sites", novo: "Novo site", donos: "Donos", demo: "Demonstração", enviar: "Enviar site", config: "Configurações", historico: "Histórico", senha: "Minha senha" };
 
 export const Route = createFileRoute("/_authenticated/admin")({
   validateSearch: (s) => z.object({ aba: z.enum(abas).optional() }).parse(s),
@@ -156,6 +157,7 @@ function Admin() {
             {aba === "mapa" && <MapaSistema />}
             {aba === "aparencia" && <><p className="text-sm text-muted-foreground">Cor do painel e modelo inicial dos novos sites ficam no fim do formulário. Nenhum site já criado muda.</p><Configuracoes /></>}
             {aba === "modelos" && <SitesProntos />}
+            {aba === "modulo1341" && <Modulo1341 />}
             {aba === "sites" && <MeusSites />}
             {aba === "novo" && <NovoSite />}
             {aba === "donos" && <><p className="text-sm text-muted-foreground">Quem administra cada site. Clique em Logins para trocar o e-mail e a senha do cliente.</p><ListaSites donos /></>}
