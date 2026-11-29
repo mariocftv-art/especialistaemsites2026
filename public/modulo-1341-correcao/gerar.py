@@ -8,6 +8,7 @@ import json, os, urllib.parse
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 WHATS_PHONE = "5511956915920"
+BASE_URL = "https://especialista-em-sites.vercel.app"
 
 PRODUTOS = [
     {"nome": "Pão Francês", "img": "../assets/img/produtos/pao-frances.webp",
@@ -141,6 +142,7 @@ def card(style):
     url = "https://especialista-em-sites.vercel.app/" + href
     qr = "https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=" + urllib.parse.quote(url, safe="")
     zap = "https://wa.me/?text=" + urllib.parse.quote("Veja este estilo de site: " + url, safe="")
+    wa_card = wa_link(style["numero"], style["nome"])
     return """<article class="cartao reveal" data-numero="%(numero)s" data-nome="%(nome_lower)s" data-categoria="%(categoria)s" data-tema="%(tema)s" data-busca="%(busca)s">
   <a class="cartao-link" href="%(href)s">
     <div class="capa"><img src="assets/img/capas/%(slug)s.jpg" alt="Prévia do estilo %(nome)s" loading="lazy">
@@ -152,13 +154,14 @@ def card(style):
     <h3 class="cartao-nome"><a class="cartao-nome-link" href="%(href)s">%(nome)s</a></h3>
     <div class="cartao-cores">%(dots)s</div>
     <p class="cartao-desc">%(desc)s</p>
-    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="%(qr)s" alt="QR code para abrir o estilo %(nome_lower)s" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="%(href)s">Ver site</a><a class="cartao-quero" href="%(href)s">Quero este</a></div></div><button class="cartao-copiar" type="button" data-link="%(url)s">Copiar link</button><a class="cartao-zap" href="%(zap)s" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="%(qr)s" alt="QR code para abrir o estilo %(nome_lower)s" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="%(href)s">Ver site</a><a class="cartao-quero" data-quero data-numero="%(numero)s" data-slug="%(slug)s" data-nome="%(nome)s" data-categoria="%(categoria)s" data-categoria-rotulo="%(cat)s" href="%(wa_card)s">Quero este</a></div></div><button class="cartao-copiar" type="button" data-link="%(url)s">Copiar link</button><a class="cartao-zap" href="%(zap)s" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
   </div>
 </article>""" % {
         "numero": style["numero"], "nome_lower": style["nome"].lower(), "nome": style["nome"],
         "categoria": style["categoria"], "tema": style["tema"], "slug": style["slug"],
         "tema_label": tema_label, "dots": dots(style), "cat": cat_label,
-        "busca": busca, "href": href, "desc": desc_pt, "url": url, "qr": qr, "zap": zap}
+        "busca": busca, "href": href, "desc": desc_pt, "url": url, "qr": qr, "zap": zap,
+        "wa_card": wa_card}
 
 VITRINE_CSS = """
 :root{--dourado:#c9a24b;--escuro:#141210;--texto:#1c1917;--suave:#78716c;--borda:#e8e6e5;--fundo:#fafaf9}
@@ -612,11 +615,11 @@ def secoes_comuns(style):
 <footer class="rodape">
   <p><b data-ficha="nome">Padaria Sol Nascente</b> · <span data-ficha="ramo">Padaria</span></p>
   <p data-linha="cnpj"><b>CNPJ/CPF:</b> <span data-ficha="cnpjCpf"></span></p>
-  <a class="botao-quero" data-whats href="%(wa)s">Quero este</a>
+  <a class="botao-quero" data-whats data-quero data-numero="%(numero)s" data-slug="%(slug)s" data-nome="%(nome)s" data-categoria="%(categoria)s" data-categoria-rotulo="%(cat)s" href="%(wa)s">Quero este</a>
   <p class="creditos">Site criado por <b>Link MR Store</b> · Estilo #%(numero)s %(nome)s · Referência de design: Codecrate</p>
   <p><a href="../index.html">← Voltar para a vitrine</a></p>
 </footer>
-""" % {"produtos": produtos_html(style), "categorias": categorias_html(style), "wa": wa, "numero": style["numero"], "nome": style["nome"]}
+""" % {"produtos": produtos_html(style), "categorias": categorias_html(style), "wa": wa, "numero": style["numero"], "nome": style["nome"], "slug": style["slug"], "categoria": style["categoria"], "cat": CAT_LABEL[style["categoria"]]}
 
 def nav_html(style):
     wa = wa_link(style["numero"], style["nome"])
@@ -624,9 +627,9 @@ def nav_html(style):
   <a class="nav-marca" href="../index.html"><img data-ficha="logo" class="nav-logo" style="display:none" alt="Logo da empresa"><span data-ficha="nome">Padaria Sol Nascente</span></a>
   <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#beneficios">Benefícios</a><a href="#avaliacoes">Avaliações</a><a href="#galeria">Galeria</a><a href="#faq">FAQ</a><a href="#chegar">Como chegar</a></nav>
   <button class="lampada" id="lampada" type="button" aria-label="Trocar entre claro e escuro"><svg class="lampada-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="lampada-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="lampada-rotulo">Escuro</span></button>
-  <a class="nav-cta" data-whats href="%(wa)s">Quero este</a>
+  <a class="nav-cta" data-whats data-quero data-numero="%(numero)s" data-slug="%(slug)s" data-nome="%(nome)s" data-categoria="%(categoria)s" data-categoria-rotulo="%(cat)s" href="%(wa)s">Quero este</a>
 </header>
-<p class="aviso-nicho" data-aviso-nicho style="display:none">Este ramo ainda não tem conteúdo próprio — mostrando a demonstração de padaria.</p>""" % {"wa": wa}
+<p class="aviso-nicho" data-aviso-nicho style="display:none">Este ramo ainda não tem conteúdo próprio — mostrando a demonstração de padaria.</p>""" % {"wa": wa, "numero": style["numero"], "slug": style["slug"], "nome": style["nome"], "categoria": style["categoria"], "cat": CAT_LABEL[style["categoria"]]}
 
 def hero_html(style):
     wa = wa_link(style["numero"], style["nome"])
@@ -1037,12 +1040,23 @@ def render_estilo(style):
     js = """
 <script src="../assets/js/ficha.js"></script>
 <script src="../assets/js/conteudo-nicho.js"></script>
+<script src="../assets/js/solicitacao.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-  var f=(window.FICHA_1341&&window.FICHA_1341.ler())||{nome:'Padaria Sol Nascente'};
-  var texto='Olá! Quero este estilo: #%s %s. Empresa: '+(f.nome||'Padaria Sol Nascente')+'.';
+  var f=(window.FICHA_1341&&window.FICHA_1341.ler())||{};
+  var urlPrevia='https://especialista-em-sites.vercel.app/estilos/%s.html';
+  var texto='Olá! Quero este estilo: #%s %s. Empresa: '+(f.nome||'')+'. Ramo: '+(f.ramo||'')+'. WhatsApp: '+(f.whatsapp||'')+'. Horários: '+(f.horarios||'')+'. Prévia: '+urlPrevia;
   var url='https://api.whatsapp.com/send?phone=%s&text='+encodeURIComponent(texto);
   document.querySelectorAll('[data-whats]').forEach(function(a){a.href=url;});
+  /* "Quero este" salva a escolha na fábrica e abre o Zap do Rogério.
+     Sem o script, o href do wa_link abre o Zap com a mensagem curta. */
+  document.querySelectorAll('[data-quero]').forEach(function(b){
+    b.addEventListener('click',function(ev){
+      if(!window.QUERO_ESTE_1341){return;}
+      ev.preventDefault();
+      window.QUERO_ESTE_1341.queroEste({numero:b.dataset.numero,slug:b.dataset.slug,nome:b.dataset.nome,categoria:b.dataset.categoria,categoriaRotulo:b.dataset.categoriaRotulo,url:'https://especialista-em-sites.vercel.app/estilos/'+b.dataset.slug+'.html'});
+    });
+  });
 });
 /* Entrada dos cards (receita da vitrine): IntersectionObserver adiciona
    .visible com leve stagger (60ms por posição, em grupos de 6).
@@ -1088,7 +1102,7 @@ document.addEventListener('DOMContentLoaded',function(){
     mostrar();
   });
 });
-</script>""" % (style["numero"], style["nome"], WHATS_PHONE)
+</script>""" % (style["slug"], style["numero"], style["nome"], WHATS_PHONE)
     return """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
