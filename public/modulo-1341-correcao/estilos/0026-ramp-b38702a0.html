@@ -12,6 +12,7 @@ a{color:inherit}
 img{max-width:100%;display:block}
 .nav{max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .nav-marca{font-weight:700;text-decoration:none;font-size:17px}
+.nav-logo{display:inline-block;vertical-align:middle;max-height:36px;max-width:170px;width:auto}
 .nav-links{display:flex;gap:18px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;font-size:14px;color:#6d6c6b}
 .nav-cta{background:#e4f222;color:#0c0a08;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:9px}
@@ -32,6 +33,7 @@ img{max-width:100%;display:block}
 .produto-foto img{width:100%;height:100%;object-fit:cover}
 .produto h3{font-size:16px;padding:12px 14px 0}
 .produto p{font-size:14px;color:#6d6c6b;padding:6px 14px 12px}
+.produto.categoria h3{padding-bottom:14px}
 .produto-rodape{display:flex;justify-content:space-between;align-items:center;padding:0 14px 14px}
 .preco{font-weight:700;font-size:14px}
 .ver{font-size:13px;font-weight:600}
@@ -70,8 +72,8 @@ img{max-width:100%;display:block}
 </head>
 <body>
 <header class="nav">
-  <a class="nav-marca" href="../index.html" data-ficha="nome">Padaria Sol Nascente</a>
-  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#como-funciona">Como funciona</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a></nav>
+  <a class="nav-marca" href="../index.html"><img data-ficha="logo" class="nav-logo" style="display:none" alt="Logo da empresa"><span data-ficha="nome">Padaria Sol Nascente</span></a>
+  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#como-funciona">Como funciona</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a></nav>
   <a class="nav-cta" data-whats href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230026%20Ramp.%20Empresa%3A%20Minha%20empresa.">Quero este</a>
 </header>
 <section class="hero">
@@ -103,6 +105,23 @@ img{max-width:100%;display:block}
   <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230026%20Ramp.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
 </article></div>
 </section>
+<section id="categorias" class="secao">
+  <p class="rotulo">Categorias</p>
+  <h2>Navegue por categoria.</h2>
+  <div class="grade-produtos"><article class="produto categoria">
+  <div class="produto-foto"><img data-foto="categoria-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto da categoria" loading="lazy"></div>
+  <h3 data-nicho="categoria-1-nome"></h3>
+</article><article class="produto categoria">
+  <div class="produto-foto"><img data-foto="categoria-2" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto da categoria" loading="lazy"></div>
+  <h3 data-nicho="categoria-2-nome"></h3>
+</article><article class="produto categoria">
+  <div class="produto-foto"><img data-foto="categoria-3" src="../assets/img/produtos/coxinha.webp" alt="Foto da categoria" loading="lazy"></div>
+  <h3 data-nicho="categoria-3-nome"></h3>
+</article><article class="produto categoria">
+  <div class="produto-foto"><img data-foto="categoria-4" src="../assets/img/produtos/pao-doce.webp" alt="Foto da categoria" loading="lazy"></div>
+  <h3 data-nicho="categoria-4-nome"></h3>
+</article></div>
+</section>
 <section id="como-funciona" class="secao">
   <p class="rotulo">Como funciona</p>
   <h2 data-nicho="passos-titulo"></h2>
@@ -122,10 +141,12 @@ img{max-width:100%;display:block}
   <h2>Estamos abertos agora.</h2>
   <p><b>Horários:</b> <span data-ficha="horarios">Seg a sáb 06:00–20:30 · Dom 06:00–14:00</span></p>
   <p><b>WhatsApp:</b> <span data-ficha="whatsapp">(11) 96915-8729</span> · <b>Ramo:</b> <span data-ficha="ramo">Padaria</span></p>
+  <p data-linha="endereco"><b>Endereço:</b> <span data-ficha="endereco"></span></p>
   <a class="botao-pedido" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230026%20Ramp.%20Empresa%3A%20Minha%20empresa.">Pedido para hoje</a>
 </section>
 <footer class="rodape">
   <p><b data-ficha="nome">Padaria Sol Nascente</b> · <span data-ficha="ramo">Padaria</span></p>
+  <p data-linha="cnpj"><b>CNPJ/CPF:</b> <span data-ficha="cnpjCpf"></span></p>
   <a class="botao-quero" data-whats href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230026%20Ramp.%20Empresa%3A%20Minha%20empresa.">Quero este</a>
   <p class="creditos">Site criado por <b>Link MR Store</b> · Estilo #0026 Ramp · Referência de design: Codecrate</p>
   <p><a href="../index.html">← Voltar para a vitrine</a></p>
