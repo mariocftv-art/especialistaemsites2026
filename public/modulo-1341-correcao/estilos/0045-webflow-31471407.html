@@ -28,22 +28,32 @@ img{max-width:100%;display:block}
 .secao{max-width:1200px;margin:0 auto;padding:56px 20px}
 .secao h2{font-size:30px;line-height:1.15;margin:8px 0}
 .secao-sub{color:#bdbdbd;max-width:560px;margin-bottom:22px}
+/* Linguagem de card estilo ziligz (reforma visual Módulo 1341):
+   entrada fade + subida, mesma receita da vitrine. O stagger vem do
+   JS (setTimeout por ordem de aparição). Fica ANTES das regras dos
+   cards de propósito: a transição de cada card (que inclui opacity
+   .6s) vence o empate de especificidade e o hover segue em .25s. */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
 .grade-produtos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media(min-width:760px){.grade-produtos{grid-template-columns:repeat(4,1fr)}}
-.produto{background:#f0f0f0;border:1px solid #d8d8d8;border-radius:9999px;overflow:hidden}
-.produto-foto{aspect-ratio:4/3;overflow:hidden;background:#fff}
-.produto-foto img{width:100%;height:100%;object-fit:cover}
-.produto h3{font-size:16px;padding:12px 14px 0}
-.produto p{font-size:14px;color:#bdbdbd;padding:6px 14px 12px}
-.produto.categoria h3{padding-bottom:14px}
-.produto-rodape{display:flex;justify-content:space-between;align-items:center;padding:0 14px 14px}
+.produto{background:#f0f0f0;border:1px solid #d8d8d8;border-radius:16px;overflow:hidden;padding:20px;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.produto:hover{border-color:#6ca7ff;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px #6ca7ff;transform:translateY(-4px)}
+.produto-foto{aspect-ratio:2/1;overflow:hidden;background:#fff;border-radius:12px}
+.produto-foto img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.produto:hover .produto-foto img{transform:scale(1.03)}
+.produto h3{font-size:16px;font-weight:700;padding:14px 0 0}
+.produto p{font-size:14px;color:#bdbdbd;padding:6px 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.produto.categoria h3{padding-bottom:0}
+.produto-rodape{display:flex;justify-content:space-between;align-items:center}
 .preco{font-weight:700;font-size:14px}
 .ver{font-size:13px;font-weight:600}
 .passos{list-style:none;display:grid;gap:14px;margin-top:18px}
 @media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
-.passos li{border:1px solid #d8d8d8;border-radius:9999px;padding:18px;background:#f0f0f0}
+.passos li{border:1px solid #d8d8d8;border-radius:16px;padding:20px;background:#f0f0f0;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.passos li:hover{border-color:#6ca7ff;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px #6ca7ff;transform:translateY(-4px)}
 .passos b{display:block;margin-bottom:6px;color:#080808}
-.passos span{color:#bdbdbd;font-size:14px}
+.passos span{color:#bdbdbd;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #historia p{max-width:640px;margin-top:10px}
 #chegar p{margin-top:8px}
 #chegar .botao-pedido{margin-top:18px}
@@ -53,15 +63,18 @@ img{max-width:100%;display:block}
 .creditos{font-size:13px;color:#bdbdbd}
 .grade-beneficios{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
 @media(min-width:760px){.grade-beneficios{grid-template-columns:repeat(4,1fr)}}
-.beneficio{border:1px solid #d8d8d8;border-radius:9999px;padding:18px;background:#f0f0f0}
-.beneficio h3{font-size:16px;margin-bottom:6px;color:#080808}
-.beneficio p{font-size:14px;color:#bdbdbd}
+.beneficio{border:1px solid #d8d8d8;border-radius:16px;padding:20px;background:#f0f0f0;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.beneficio:hover{border-color:#6ca7ff;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px #6ca7ff;transform:translateY(-4px)}
+.beneficio h3{font-size:16px;font-weight:700;margin-bottom:6px;color:#080808}
+.beneficio p{font-size:14px;color:#bdbdbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .selos-faixa{padding-top:28px;padding-bottom:28px}
 .selos-faixa-itens{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.selos-faixa-itens span{border:1px solid #d8d8d8;background:#f0f0f0;color:#080808;border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:600}
+.selos-faixa-itens span{display:inline-block;border:1px solid #d8d8d8;background:#f0f0f0;color:#080808;border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:600;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.selos-faixa-itens span:hover{border-color:#6ca7ff;box-shadow:0 8px 20px rgba(0,0,0,.12),0 0 0 1px #6ca7ff;transform:translateY(-4px)}
 .grade-avaliacoes{display:grid;gap:14px;margin-top:18px}
 @media(min-width:760px){.grade-avaliacoes{grid-template-columns:repeat(3,1fr)}}
-.avaliacao{border:1px solid #d8d8d8;border-radius:9999px;padding:18px;background:#f0f0f0}
+.avaliacao{border:1px solid #d8d8d8;border-radius:16px;padding:20px;background:#f0f0f0;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.avaliacao:hover{border-color:#6ca7ff;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px #6ca7ff;transform:translateY(-4px)}
 .avatar-avaliacao{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#6ca7ff;color:#080808;font-weight:700;font-size:18px}
 .estrelas{display:block;color:#6ca7ff;font-size:15px;letter-spacing:2px;margin:10px 0 4px}
 .avaliacao b{display:block;color:#080808}
@@ -69,8 +82,10 @@ img{max-width:100%;display:block}
 .avaliacao p{font-size:14px;color:#bdbdbd;margin-top:8px}
 .grade-galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
 @media(min-width:760px){.grade-galeria{grid-template-columns:repeat(5,1fr)}}
-.grade-galeria img{border-radius:9999px;aspect-ratio:4/3;object-fit:cover;width:100%;height:100%}
-.faq-item{border:1px solid #d8d8d8;border-radius:9999px;padding:18px;margin-top:14px;background:#f0f0f0}
+.grade-galeria img{border:1px solid #d8d8d8;border-radius:12px;aspect-ratio:2/1;object-fit:cover;width:100%;height:100%;transition:border-color .25s ease,box-shadow .25s ease,opacity .6s ease}
+.grade-galeria img:hover{border-color:#6ca7ff;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px #6ca7ff}
+.faq-item{border:1px solid #d8d8d8;border-radius:16px;padding:20px;margin-top:14px;background:#f0f0f0;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.faq-item:hover{border-color:#6ca7ff;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px #6ca7ff;transform:translateY(-4px)}
 .faq-item h3{font-size:16px;color:#080808}
 .faq-item p{font-size:14px;color:#bdbdbd;margin-top:6px}
 #horarios p{margin-top:10px;font-size:18px}
@@ -116,19 +131,19 @@ body{font-family:'Inter',system-ui,sans-serif}
   <p class="rotulo" data-nicho="produtos-rotulo">Nossos produtos</p>
   <h2 data-nicho="produtos-titulo"></h2>
   <p class="secao-sub" data-nicho="produtos-sub"></p>
-  <div class="grade-produtos"><article class="produto">
+  <div class="grade-produtos"><article class="produto reveal">
   <div class="produto-foto"><img data-foto="produto-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-1-nome"></h3><p data-nicho="produto-1-desc"></p>
   <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230045%20Webflow.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
-</article><article class="produto">
+</article><article class="produto reveal">
   <div class="produto-foto"><img data-foto="produto-2" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-2-nome"></h3><p data-nicho="produto-2-desc"></p>
   <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230045%20Webflow.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
-</article><article class="produto">
+</article><article class="produto reveal">
   <div class="produto-foto"><img data-foto="produto-3" src="../assets/img/produtos/coxinha.webp" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-3-nome"></h3><p data-nicho="produto-3-desc"></p>
   <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230045%20Webflow.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
-</article><article class="produto">
+</article><article class="produto reveal">
   <div class="produto-foto"><img data-foto="produto-4" src="../assets/img/produtos/pao-doce.webp" alt="Foto do produto" loading="lazy"></div>
   <h3 data-nicho="produto-4-nome"></h3><p data-nicho="produto-4-desc"></p>
   <div class="produto-rodape"><span class="preco">Sob consulta</span><a class="ver" data-nicho="ver-produto" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230045%20Webflow.%20Empresa%3A%20Minha%20empresa.">Ver produto</a></div>
@@ -137,16 +152,16 @@ body{font-family:'Inter',system-ui,sans-serif}
 <section id="categorias" class="secao">
   <p class="rotulo">Categorias</p>
   <h2>Navegue por categoria.</h2>
-  <div class="grade-produtos"><article class="produto categoria">
+  <div class="grade-produtos"><article class="produto categoria reveal">
   <div class="produto-foto"><img data-foto="categoria-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto da categoria" loading="lazy"></div>
   <h3 data-nicho="categoria-1-nome"></h3>
-</article><article class="produto categoria">
+</article><article class="produto categoria reveal">
   <div class="produto-foto"><img data-foto="categoria-2" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto da categoria" loading="lazy"></div>
   <h3 data-nicho="categoria-2-nome"></h3>
-</article><article class="produto categoria">
+</article><article class="produto categoria reveal">
   <div class="produto-foto"><img data-foto="categoria-3" src="../assets/img/produtos/coxinha.webp" alt="Foto da categoria" loading="lazy"></div>
   <h3 data-nicho="categoria-3-nome"></h3>
-</article><article class="produto categoria">
+</article><article class="produto categoria reveal">
   <div class="produto-foto"><img data-foto="categoria-4" src="../assets/img/produtos/pao-doce.webp" alt="Foto da categoria" loading="lazy"></div>
   <h3 data-nicho="categoria-4-nome"></h3>
 </article></div>
@@ -155,42 +170,42 @@ body{font-family:'Inter',system-ui,sans-serif}
   <p class="rotulo">Por que escolher a gente</p>
   <h2 data-nicho="beneficios-titulo">O melhor da casa, todos os dias.</h2>
   <div class="grade-beneficios">
-    <article class="beneficio"><h3 data-nicho="beneficio-1-titulo">Pão fresquinho</h3><p data-nicho="beneficio-1-texto">Assado na hora, todos os dias, do café da manhã ao lanche da tarde.</p></article>
-    <article class="beneficio"><h3 data-nicho="beneficio-2-titulo">Feito com carinho</h3><p data-nicho="beneficio-2-texto">Receitas de família, ingredientes frescos e aquele cheiro de pão no forno.</p></article>
-    <article class="beneficio"><h3 data-nicho="beneficio-3-titulo">Preço justo</h3><p data-nicho="beneficio-3-texto">Qualidade de padaria artesanal sem pesar no bolso.</p></article>
-    <article class="beneficio"><h3 data-nicho="beneficio-4-titulo">Perto de você</h3><p data-nicho="beneficio-4-texto">No coração do bairro, com atendimento de quem conhece cada cliente.</p></article>
+    <article class="beneficio reveal"><h3 data-nicho="beneficio-1-titulo">Pão fresquinho</h3><p data-nicho="beneficio-1-texto">Assado na hora, todos os dias, do café da manhã ao lanche da tarde.</p></article>
+    <article class="beneficio reveal"><h3 data-nicho="beneficio-2-titulo">Feito com carinho</h3><p data-nicho="beneficio-2-texto">Receitas de família, ingredientes frescos e aquele cheiro de pão no forno.</p></article>
+    <article class="beneficio reveal"><h3 data-nicho="beneficio-3-titulo">Preço justo</h3><p data-nicho="beneficio-3-texto">Qualidade de padaria artesanal sem pesar no bolso.</p></article>
+    <article class="beneficio reveal"><h3 data-nicho="beneficio-4-titulo">Perto de você</h3><p data-nicho="beneficio-4-texto">No coração do bairro, com atendimento de quem conhece cada cliente.</p></article>
   </div>
 </section>
 <section id="selos" class="secao selos-faixa">
-  <div class="selos-faixa-itens"><span data-nicho="selo-1"></span><span data-nicho="selo-2"></span><span data-nicho="selo-3"></span></div>
+  <div class="selos-faixa-itens"><span class="reveal" data-nicho="selo-1"></span><span class="reveal" data-nicho="selo-2"></span><span class="reveal" data-nicho="selo-3"></span></div>
 </section>
 <section id="como-funciona" class="secao">
   <p class="rotulo">Como funciona</p>
   <h2 data-nicho="passos-titulo"></h2>
   <ol class="passos">
-    <li><b data-nicho="passo-1-titulo"></b><span data-nicho="passo-1-texto"></span></li>
-    <li><b data-nicho="passo-2-titulo"></b><span data-nicho="passo-2-texto"></span></li>
-    <li><b data-nicho="passo-3-titulo"></b><span data-nicho="passo-3-texto"></span></li>
+    <li class="reveal"><b data-nicho="passo-1-titulo"></b><span data-nicho="passo-1-texto"></span></li>
+    <li class="reveal"><b data-nicho="passo-2-titulo"></b><span data-nicho="passo-2-texto"></span></li>
+    <li class="reveal"><b data-nicho="passo-3-titulo"></b><span data-nicho="passo-3-texto"></span></li>
   </ol>
 </section>
 <section id="avaliacoes" class="secao">
   <p class="rotulo">O que dizem nossos clientes</p>
   <h2 data-nicho="avaliacoes-titulo">Quem conhece, recomenda.</h2>
   <div class="grade-avaliacoes">
-    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-1-inicial">M</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-1-nome">Maria Silva</b><span class="avaliacao-tempo" data-nicho="avaliacao-1-tempo">há 2 semanas</span><p data-nicho="avaliacao-1-texto">Pão fresquinho todos os dias, atendimento impecável. Virou parada obrigatória no caminho do trabalho.</p></article>
-    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-2-inicial">A</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-2-nome">João Santos</b><span class="avaliacao-tempo" data-nicho="avaliacao-2-tempo">há 1 mês</span><p data-nicho="avaliacao-2-texto">O bolo de chocolate é o melhor do bairro. Encomendo toda semana e nunca decepciona.</p></article>
-    <article class="avaliacao"><span class="avatar-avaliacao" data-nicho="avaliacao-3-inicial">C</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-3-nome">Ana Oliveira</b><span class="avaliacao-tempo" data-nicho="avaliacao-3-tempo">há 3 semanas</span><p data-nicho="avaliacao-3-texto">Qualidade e preço justo. A coxinha é crocante e o café passado na hora acompanha perfeito.</p></article>
+    <article class="avaliacao reveal"><span class="avatar-avaliacao" data-nicho="avaliacao-1-inicial">M</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-1-nome">Maria Silva</b><span class="avaliacao-tempo" data-nicho="avaliacao-1-tempo">há 2 semanas</span><p data-nicho="avaliacao-1-texto">Pão fresquinho todos os dias, atendimento impecável. Virou parada obrigatória no caminho do trabalho.</p></article>
+    <article class="avaliacao reveal"><span class="avatar-avaliacao" data-nicho="avaliacao-2-inicial">A</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-2-nome">João Santos</b><span class="avaliacao-tempo" data-nicho="avaliacao-2-tempo">há 1 mês</span><p data-nicho="avaliacao-2-texto">O bolo de chocolate é o melhor do bairro. Encomendo toda semana e nunca decepciona.</p></article>
+    <article class="avaliacao reveal"><span class="avatar-avaliacao" data-nicho="avaliacao-3-inicial">C</span><span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><b data-nicho="avaliacao-3-nome">Ana Oliveira</b><span class="avaliacao-tempo" data-nicho="avaliacao-3-tempo">há 3 semanas</span><p data-nicho="avaliacao-3-texto">Qualidade e preço justo. A coxinha é crocante e o café passado na hora acompanha perfeito.</p></article>
   </div>
 </section>
 <section id="galeria" class="secao">
   <p class="rotulo">Galeria</p>
   <h2 data-nicho="galeria-titulo">Um pouco da nossa loja.</h2>
   <div class="grade-galeria">
-    <img data-foto="galeria-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
-    <img data-foto="galeria-2" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
-    <img data-foto="galeria-3" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto da loja" loading="lazy">
-    <img data-foto="galeria-4" src="../assets/img/produtos/coxinha.webp" alt="Foto da loja" loading="lazy">
-    <img data-foto="galeria-5" src="../assets/img/produtos/pao-doce.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-1" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-2" src="../assets/img/produtos/pao-frances.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-3" src="../assets/img/produtos/bolo-chocolate.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-4" src="../assets/img/produtos/coxinha.webp" alt="Foto da loja" loading="lazy">
+    <img class="reveal" data-foto="galeria-5" src="../assets/img/produtos/pao-doce.webp" alt="Foto da loja" loading="lazy">
   </div>
 </section>
 <section id="historia" class="secao">
@@ -201,10 +216,10 @@ body{font-family:'Inter',system-ui,sans-serif}
 <section id="faq" class="secao">
   <p class="rotulo">Perguntas frequentes</p>
   <h2 data-nicho="faq-titulo">Tire suas dúvidas.</h2>
-  <div class="faq-item"><h3 data-nicho="faq-1-pergunta">Vocês assam pão todos os dias?</h3><p data-nicho="faq-1-resposta">Sim, o pão sai do forno fresquinho várias vezes ao dia.</p></div>
-  <div class="faq-item"><h3 data-nicho="faq-2-pergunta">Posso encomendar bolo para festa?</h3><p data-nicho="faq-2-resposta">Sim, encomende pelo WhatsApp com pelo menos 2 dias de antecedência.</p></div>
-  <div class="faq-item"><h3 data-nicho="faq-3-pergunta">Vocês entregam em casa?</h3><p data-nicho="faq-3-resposta">Sim, combine a entrega pelo WhatsApp.</p></div>
-  <div class="faq-item"><h3 data-nicho="faq-4-pergunta">Quais as formas de pagamento?</h3><p data-nicho="faq-4-resposta">Aceitamos dinheiro, cartão e Pix.</p></div>
+  <div class="faq-item reveal"><h3 data-nicho="faq-1-pergunta">Vocês assam pão todos os dias?</h3><p data-nicho="faq-1-resposta">Sim, o pão sai do forno fresquinho várias vezes ao dia.</p></div>
+  <div class="faq-item reveal"><h3 data-nicho="faq-2-pergunta">Posso encomendar bolo para festa?</h3><p data-nicho="faq-2-resposta">Sim, encomende pelo WhatsApp com pelo menos 2 dias de antecedência.</p></div>
+  <div class="faq-item reveal"><h3 data-nicho="faq-3-pergunta">Vocês entregam em casa?</h3><p data-nicho="faq-3-resposta">Sim, combine a entrega pelo WhatsApp.</p></div>
+  <div class="faq-item reveal"><h3 data-nicho="faq-4-pergunta">Quais as formas de pagamento?</h3><p data-nicho="faq-4-resposta">Aceitamos dinheiro, cartão e Pix.</p></div>
 </section>
 <section id="horarios" class="secao">
   <p class="rotulo">Horários de funcionamento</p>
@@ -240,6 +255,24 @@ document.addEventListener('DOMContentLoaded',function(){
   var texto='Olá! Quero este estilo: #0045 Webflow. Empresa: '+(f.nome||'Padaria Sol Nascente')+'.';
   var url='https://api.whatsapp.com/send?phone=5511956915920&text='+encodeURIComponent(texto);
   document.querySelectorAll('[data-whats]').forEach(function(a){a.href=url;});
+});
+/* Entrada dos cards (receita da vitrine): IntersectionObserver adiciona
+   .visible com leve stagger (60ms por posição, em grupos de 6).
+   Listener separado do WhatsApp de propósito: se a lógica do WhatsApp
+   falhar, a animação continua funcionando — e vice-versa. */
+document.addEventListener('DOMContentLoaded',function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('visible');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting)return;
+      var el=entry.target;
+      io.unobserve(el);
+      var idx=Array.prototype.indexOf.call(els,el);
+      setTimeout(function(){el.classList.add('visible');},(idx%6)*60);
+    });
+  },{threshold:0.1});
+  els.forEach(function(el){io.observe(el);});
 });
 </script>
 </body>
