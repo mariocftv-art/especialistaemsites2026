@@ -2,13 +2,17 @@
    A ficha guarda só nome, ramo, WhatsApp e horários. O CONTEÚDO (textos
    e fotos) vem daqui, pelo ramo: quando a pessoa muda o ramo na ficha,
    a prévia inteira muda — textos E fotos — ao carregar a página.
-   Ramo fora do catálogo cai no conteúdo da padaria (demo padrão), mas
-   nome, ramo, WhatsApp e horários continuam vindo da ficha.
-   Chave = ramo normalizado (minúsculo, sem acento).
-   Apelidos (ALIASES): "Técnico em segurança" e "Segurança eletrônica"
-   usam o pacote do nicho Segurança (câmeras, alarme, fechadura digital,
-   interfone). As fotos de técnico em segurança continuam no disco
-   (assets/img/produtos/tecnico-seguranca/) para um pacote próprio futuro. */
+   O pacote é resolvido sozinho: ramo explícito ganha do nome; se o ramo
+   não foi editado, o NOME da empresa também vale ("mr segurança maxima"
+   vira segurança). Ramo fora do catálogo cai no conteúdo da padaria
+   (demo padrão), mas nome, ramo, WhatsApp e horários continuam vindo
+   da ficha. Chave = texto normalizado (minúsculo, sem acento).
+   Apelidos (ALIASES): "Técnico em segurança", "Segurança eletrônica",
+   "Segurança máxima", "CFTV", "Monitoramento", "Câmeras", "Alarme"
+   usam o pacote do nicho Segurança; "Celular" usa Celulares e
+   "Eletrônico" usa Eletrônicos. As fotos de técnico em segurança
+   continuam no disco (assets/img/produtos/tecnico-seguranca/) para
+   um pacote próprio futuro. */
 (function () {
   var BASE = "../assets/img/produtos/";
   var CONTEUDO_NICHO = {
@@ -33,6 +37,12 @@
         { nome: "Bolo de Chocolate", desc: "Cobertura brilhante e fatia generosa. O queridinho da casa.", img: BASE + "bolo-chocolate.webp" },
         { nome: "Coxinha", desc: "Dourada e crocante, com recheio de frango. Feita na hora.", img: BASE + "coxinha.webp" },
         { nome: "Pão Doce", desc: "Macio, com açúcar cristalizado. Perfeito com um café passado.", img: BASE + "pao-doce.webp" }
+      ],
+      categorias: [
+        { nome: "Pães", img: BASE + "pao-frances.webp" },
+        { nome: "Bolos", img: BASE + "bolo-chocolate.webp" },
+        { nome: "Salgados", img: BASE + "coxinha.webp" },
+        { nome: "Doces", img: BASE + "pao-doce.webp" }
       ]
     },
     "eletronicos": {
@@ -56,6 +66,12 @@
         { nome: "Smartphone", desc: "Câmera boa, bateria para o dia todo e tela brilhante.", img: BASE + "eletronicos/smartphone.webp" },
         { nome: "Notebook", desc: "Rápido para trabalhar, estudar e assistir.", img: BASE + "eletronicos/notebook.webp" },
         { nome: "Caixa de som", desc: "Som alto e limpo, para levar para onde quiser.", img: BASE + "eletronicos/caixa-de-som.webp" }
+      ],
+      categorias: [
+        { nome: "TVs", img: BASE + "eletronicos/smart-tv.webp" },
+        { nome: "Celulares", img: BASE + "eletronicos/smartphone.webp" },
+        { nome: "Notebooks", img: BASE + "eletronicos/notebook.webp" },
+        { nome: "Som", img: BASE + "eletronicos/caixa-de-som.webp" }
       ]
     },
     "celulares": {
@@ -79,6 +95,12 @@
         { nome: "Capa de celular", desc: "Proteção resistente, sem esconder o aparelho.", img: BASE + "celulares/capa-de-celular.webp" },
         { nome: "Carregador", desc: "Carga rápida e segura, com cabo incluído.", img: BASE + "celulares/carregador.webp" },
         { nome: "Fone de ouvido", desc: "Som limpo e grave forte, com ou sem fio.", img: BASE + "celulares/fone-de-ouvido.webp" }
+      ],
+      categorias: [
+        { nome: "Smartphones", img: BASE + "celulares/smartphone.webp" },
+        { nome: "Capas", img: BASE + "celulares/capa-de-celular.webp" },
+        { nome: "Carregadores", img: BASE + "celulares/carregador.webp" },
+        { nome: "Fones", img: BASE + "celulares/fone-de-ouvido.webp" }
       ]
     },
     "eletricista": {
@@ -102,6 +124,12 @@
         { nome: "Disjuntor", desc: "Proteção contra curto e sobrecarga, instalado certo.", img: BASE + "eletricista/disjuntor.webp" },
         { nome: "Luminária LED", desc: "Luz branca e econômica para qualquer ambiente.", img: BASE + "eletricista/luminaria-led.webp" },
         { nome: "Instalação elétrica", desc: "Instalação completa, do ponto de luz ao quadro.", img: BASE + "eletricista/instalacao-eletrica.webp" }
+      ],
+      categorias: [
+        { nome: "Quadros", img: BASE + "eletricista/quadro-de-distribuicao.webp" },
+        { nome: "Disjuntores", img: BASE + "eletricista/disjuntor.webp" },
+        { nome: "Iluminação", img: BASE + "eletricista/luminaria-led.webp" },
+        { nome: "Instalação", img: BASE + "eletricista/instalacao-eletrica.webp" }
       ]
     },
     "seguranca": {
@@ -125,6 +153,12 @@
         { nome: "Alarme", desc: "Aviso na hora se alguém tentar entrar.", img: BASE + "seguranca/alarme.webp" },
         { nome: "Fechadura digital", desc: "Abra com senha ou digital, sem chave.", img: BASE + "seguranca/fechadura-digital.webp" },
         { nome: "Interfone", desc: "Veja e fale com quem chega antes de abrir.", img: BASE + "seguranca/interfone.webp" }
+      ],
+      categorias: [
+        { nome: "Câmeras", img: BASE + "seguranca/camera-de-seguranca.webp" },
+        { nome: "Alarmes", img: BASE + "seguranca/alarme.webp" },
+        { nome: "Fechaduras", img: BASE + "seguranca/fechadura-digital.webp" },
+        { nome: "Interfones", img: BASE + "seguranca/interfone.webp" }
       ]
     },
     "mercadinho": {
@@ -148,6 +182,12 @@
         { nome: "Feijão 1kg", desc: "Feijão carioca, pacote de 1kg.", img: BASE + "mercadinho/feijao-1kg.webp" },
         { nome: "Café 500g", desc: "Café torrado e moído, pacote de 500g.", img: BASE + "mercadinho/cafe-500g.webp" },
         { nome: "Açúcar 1kg", desc: "Açúcar cristal, pacote de 1kg.", img: BASE + "mercadinho/acucar-1kg.webp" }
+      ],
+      categorias: [
+        { nome: "Arroz", img: BASE + "mercadinho/arroz-5kg.webp" },
+        { nome: "Feijão", img: BASE + "mercadinho/feijao-1kg.webp" },
+        { nome: "Café", img: BASE + "mercadinho/cafe-500g.webp" },
+        { nome: "Açúcar", img: BASE + "mercadinho/acucar-1kg.webp" }
       ]
     },
     "informatica": {
@@ -171,6 +211,12 @@
         { nome: "Computador", desc: "Pronto para o escritório e para os jogos.", img: BASE + "informatica/computador.webp" },
         { nome: "Monitor", desc: "Imagem nítida e tela grande para o trabalho.", img: BASE + "informatica/monitor.webp" },
         { nome: "Impressora", desc: "Imprime rápido e com tinta que dura.", img: BASE + "informatica/impressora.webp" }
+      ],
+      categorias: [
+        { nome: "Notebooks", img: BASE + "informatica/notebook.webp" },
+        { nome: "Computadores", img: BASE + "informatica/computador.webp" },
+        { nome: "Monitores", img: BASE + "informatica/monitor.webp" },
+        { nome: "Impressoras", img: BASE + "informatica/impressora.webp" }
       ]
     },
     "confeitaria": {
@@ -194,6 +240,12 @@
         { nome: "Brigadeiro", desc: "Cremoso, enrolado na hora, com granulado.", img: BASE + "confeitaria/brigadeiro.webp" },
         { nome: "Torta", desc: "Massa crocante e recheio generoso.", img: BASE + "confeitaria/torta.webp" },
         { nome: "Cupcake", desc: "Bolinho fofinho com cobertura caprichada.", img: BASE + "confeitaria/cupcake.webp" }
+      ],
+      categorias: [
+        { nome: "Bolos de festa", img: BASE + "confeitaria/bolo-de-festa.webp" },
+        { nome: "Brigadeiros", img: BASE + "confeitaria/brigadeiro.webp" },
+        { nome: "Tortas", img: BASE + "confeitaria/torta.webp" },
+        { nome: "Cupcakes", img: BASE + "confeitaria/cupcake.webp" }
       ]
     },
     "mercado": {
@@ -217,6 +269,12 @@
         { nome: "Feijão 1kg", desc: "Feijão carioca, pacote de 1kg.", img: BASE + "mercado/feijao.webp" },
         { nome: "Óleo 900ml", desc: "Óleo de soja, garrafa de 900ml.", img: BASE + "mercado/oleo.webp" },
         { nome: "Café 500g", desc: "Café torrado e moído, pacote de 500g.", img: BASE + "mercado/cafe.webp" }
+      ],
+      categorias: [
+        { nome: "Arroz", img: BASE + "mercado/arroz.webp" },
+        { nome: "Feijão", img: BASE + "mercado/feijao.webp" },
+        { nome: "Óleo", img: BASE + "mercado/oleo.webp" },
+        { nome: "Café", img: BASE + "mercado/cafe.webp" }
       ]
     },
     "restaurante": {
@@ -240,6 +298,12 @@
         { nome: "Feijoada", desc: "Feijoada completa, com torresmo e couve.", img: BASE + "restaurante/feijoada.webp" },
         { nome: "Salada", desc: "Salada fresca, com tomate e alface.", img: BASE + "restaurante/salada.webp" },
         { nome: "Sobremesa", desc: "Doce de família para fechar o almoço.", img: BASE + "restaurante/sobremesa.webp" }
+      ],
+      categorias: [
+        { nome: "Executivos", img: BASE + "restaurante/prato-executivo.webp" },
+        { nome: "Feijoada", img: BASE + "restaurante/feijoada.webp" },
+        { nome: "Saladas", img: BASE + "restaurante/salada.webp" },
+        { nome: "Sobremesas", img: BASE + "restaurante/sobremesa.webp" }
       ]
     },
     "lanchonete": {
@@ -263,6 +327,12 @@
         { nome: "Batata frita", desc: "Crocante por fora, macia por dentro.", img: BASE + "lanchonete/batata-frita.webp" },
         { nome: "Refrigerante", desc: "Gelado, lata ou garrafa.", img: BASE + "lanchonete/refrigerante.webp" },
         { nome: "Milk-shake", desc: "Cremoso, com calda e chantilly.", img: BASE + "lanchonete/milk-shake.webp" }
+      ],
+      categorias: [
+        { nome: "Hambúrgueres", img: BASE + "lanchonete/hamburger.webp" },
+        { nome: "Batatas", img: BASE + "lanchonete/batata-frita.webp" },
+        { nome: "Bebidas", img: BASE + "lanchonete/refrigerante.webp" },
+        { nome: "Milk-shakes", img: BASE + "lanchonete/milk-shake.webp" }
       ]
     },
     "pizzaria": {
@@ -286,6 +356,12 @@
         { nome: "Pizza de calabresa", desc: "Calabresa, cebola e azeitona.", img: BASE + "pizzaria/pizza-de-calabresa.webp" },
         { nome: "Pizza portuguesa", desc: "Presunto, ovo, cebola e ervilha.", img: BASE + "pizzaria/pizza-portuguesa.webp" },
         { nome: "Refrigerante", desc: "Gelado, para acompanhar a pizza.", img: BASE + "pizzaria/refrigerante.webp" }
+      ],
+      categorias: [
+        { nome: "Mussarela", img: BASE + "pizzaria/pizza-de-mussarela.webp" },
+        { nome: "Calabresa", img: BASE + "pizzaria/pizza-de-calabresa.webp" },
+        { nome: "Portuguesa", img: BASE + "pizzaria/pizza-portuguesa.webp" },
+        { nome: "Bebidas", img: BASE + "pizzaria/refrigerante.webp" }
       ]
     },
     "acougue": {
@@ -309,6 +385,12 @@
         { nome: "Alcatra", desc: "Macio para o dia a dia e para o churrasco.", img: BASE + "acougue/alcatra.webp" },
         { nome: "Linguiça", desc: "Linguiça fresca, para a chapa ou o churrasco.", img: BASE + "acougue/linguica.webp" },
         { nome: "Frango", desc: "Frango fresco, inteiro ou em corte.", img: BASE + "acougue/frango.webp" }
+      ],
+      categorias: [
+        { nome: "Picanha", img: BASE + "acougue/picanha.webp" },
+        { nome: "Alcatra", img: BASE + "acougue/alcatra.webp" },
+        { nome: "Linguiça", img: BASE + "acougue/linguica.webp" },
+        { nome: "Frango", img: BASE + "acougue/frango.webp" }
       ]
     },
     "hortifruti": {
@@ -332,6 +414,12 @@
         { nome: "Abacaxi", desc: "Doce e suculento, descascado na hora.", img: BASE + "hortifruti/abacaxi.webp" },
         { nome: "Tomate", desc: "Vermelho e firme, direto da feira.", img: BASE + "hortifruti/tomate.webp" },
         { nome: "Alface", desc: "Verde e crocante, folha por folha.", img: BASE + "hortifruti/alface.webp" }
+      ],
+      categorias: [
+        { nome: "Abacate", img: BASE + "hortifruti/abacate.webp" },
+        { nome: "Abacaxi", img: BASE + "hortifruti/abacaxi.webp" },
+        { nome: "Tomate", img: BASE + "hortifruti/tomate.webp" },
+        { nome: "Alface", img: BASE + "hortifruti/alface.webp" }
       ]
     },
     "sorveteria": {
@@ -355,6 +443,12 @@
         { nome: "Sorvete de morango", desc: "Cremoso, com morango de verdade.", img: BASE + "sorveteria/sorvete-de-morango.webp" },
         { nome: "Milk-shake", desc: "Cremoso, batido na hora com calda.", img: BASE + "sorveteria/milk-shake.webp" },
         { nome: "Açaí", desc: "Açaí cremoso com granola e banana.", img: BASE + "sorveteria/acai.webp" }
+      ],
+      categorias: [
+        { nome: "Chocolate", img: BASE + "sorveteria/sorvete-de-chocolate.webp" },
+        { nome: "Morango", img: BASE + "sorveteria/sorvete-de-morango.webp" },
+        { nome: "Milk-shakes", img: BASE + "sorveteria/milk-shake.webp" },
+        { nome: "Açaí", img: BASE + "sorveteria/acai.webp" }
       ]
     },
     "marmitaria": {
@@ -378,6 +472,12 @@
         { nome: "Marmita fit", desc: "Arroz integral, frango grelhado e legumes.", img: BASE + "marmitaria/marmita-fit.webp" },
         { nome: "Marmita vegetariana", desc: "Arroz, feijão, legumes e salada, sem carne.", img: BASE + "marmitaria/marmita-vegetariana.webp" },
         { nome: "Suco natural", desc: "Suco de fruta, feito na hora.", img: BASE + "marmitaria/suco-natural.webp" }
+      ],
+      categorias: [
+        { nome: "Executivas", img: BASE + "marmitaria/marmita-executiva.webp" },
+        { nome: "Fit", img: BASE + "marmitaria/marmita-fit.webp" },
+        { nome: "Vegetarianas", img: BASE + "marmitaria/marmita-vegetariana.webp" },
+        { nome: "Sucos", img: BASE + "marmitaria/suco-natural.webp" }
       ]
     }
   };
@@ -385,18 +485,57 @@
   /* Apelidos: estes rótulos usam o pacote do nicho indicado. */
   var ALIASES = {
     "tecnico em seguranca": "seguranca",
-    "seguranca eletronica": "seguranca"
+    "seguranca eletronica": "seguranca",
+    "seguranca maxima": "seguranca",
+    "cftv": "seguranca",
+    "monitoramento": "seguranca",
+    "cameras": "seguranca",
+    "camera": "seguranca",
+    "alarme": "seguranca",
+    "celular": "celulares",
+    "eletronico": "eletronicos"
   };
 
   function norm(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
   }
 
+  /* Resolve um texto (ramo ou nome) para a chave de um pacote:
+     1) chave exata; 2) apelido exato; 3) palavra inteira do texto que
+     seja chave do catálogo ou apelido ("segurança máxima" -> segurança,
+     "loja de eletrônicos" -> eletronicos). Fora disso, null. */
+  function resolver(texto) {
+    var t = norm(texto);
+    if (!t) return null;
+    if (CONTEUDO_NICHO[t]) return t;
+    if (ALIASES[t]) return ALIASES[t];
+    var palavras = t.split(" ");
+    for (var i = 0; i < palavras.length; i++) {
+      var p = palavras[i];
+      if (CONTEUDO_NICHO[p]) return p;
+      if (ALIASES[p]) return ALIASES[p];
+    }
+    return null;
+  }
+
+  /* Ordem de resolução do pacote da ficha:
+     1) ramo editado pelo usuário e que casa -> pacote do ramo;
+     2) nome da empresa que casa -> pacote do nome;
+     3) ramo que casa -> pacote do ramo;
+     4) padaria (demo padrão). O ramo explícito sempre ganha do nome. */
+  function resolverChave(f) {
+    var ramo = resolver(f.ramo);
+    if (f.ramoEditado && ramo) return ramo;
+    var nome = resolver(f.nome);
+    if (nome) return nome;
+    if (ramo) return ramo;
+    return "padaria";
+  }
+
   function aplicar() {
     var f = (window.FICHA_1341 && window.FICHA_1341.ler()) || {};
-    var chave = norm(f.ramo);
-    if (ALIASES[chave]) chave = ALIASES[chave];
-    var c = CONTEUDO_NICHO[chave] || CONTEUDO_NICHO["padaria"];
+    var chave = resolverChave(f);
+    var c = CONTEUDO_NICHO[chave];
     var nome = (f.nome || "").trim();
     function txt(s) { return (s || "").replace(/\{nome\}/g, nome); }
     var mapa = {
@@ -426,7 +565,11 @@
       "produto-3-nome": c.produtos[2].nome,
       "produto-3-desc": c.produtos[2].desc,
       "produto-4-nome": c.produtos[3].nome,
-      "produto-4-desc": c.produtos[3].desc
+      "produto-4-desc": c.produtos[3].desc,
+      "categoria-1-nome": c.categorias[0].nome,
+      "categoria-2-nome": c.categorias[1].nome,
+      "categoria-3-nome": c.categorias[2].nome,
+      "categoria-4-nome": c.categorias[3].nome
     };
     document.querySelectorAll("[data-nicho]").forEach(function (el) {
       var v = mapa[el.getAttribute("data-nicho")];
@@ -437,7 +580,11 @@
       "produto-1": { src: c.produtos[0].img, alt: "Foto de " + c.produtos[0].nome },
       "produto-2": { src: c.produtos[1].img, alt: "Foto de " + c.produtos[1].nome },
       "produto-3": { src: c.produtos[2].img, alt: "Foto de " + c.produtos[2].nome },
-      "produto-4": { src: c.produtos[3].img, alt: "Foto de " + c.produtos[3].nome }
+      "produto-4": { src: c.produtos[3].img, alt: "Foto de " + c.produtos[3].nome },
+      "categoria-1": { src: c.categorias[0].img, alt: "Foto de " + c.categorias[0].nome },
+      "categoria-2": { src: c.categorias[1].img, alt: "Foto de " + c.categorias[1].nome },
+      "categoria-3": { src: c.categorias[2].img, alt: "Foto de " + c.categorias[2].nome },
+      "categoria-4": { src: c.categorias[3].img, alt: "Foto de " + c.categorias[3].nome }
     };
     document.querySelectorAll("[data-foto]").forEach(function (img) {
       var foto = fotos[img.getAttribute("data-foto")];
@@ -453,5 +600,7 @@
   }
 
   window.CONTEUDO_NICHO = CONTEUDO_NICHO;
+  window.RESOLVER_CHAVE = resolverChave;
+  window.RESOLVER_TEXTO = resolver;
   document.addEventListener("DOMContentLoaded", aplicar);
 })();

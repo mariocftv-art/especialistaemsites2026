@@ -232,7 +232,56 @@ def render_vitrine():
 <p>Estes dados aparecem em todos os estilos, na hora. Nada é enviado para servidor nenhum.</p>
 <form id="form-ficha">
 <div><label for="ficha-nome">Nome da empresa</label><input id="ficha-nome" type="text"></div>
-<div><label for="ficha-ramo">Ramo</label><input id="ficha-ramo" type="text"></div>
+<div><label for="ficha-ramo">Ramo / nicho</label><input id="ficha-ramo" type="text" list="lista-ramos" placeholder="Escolha ou digite o ramo"></div>
+<datalist id="lista-ramos">
+<option value="Padaria"></option>
+<option value="Confeitaria"></option>
+<option value="Mercado"></option>
+<option value="Mercadinho"></option>
+<option value="Restaurante"></option>
+<option value="Lanchonete"></option>
+<option value="Pizzaria"></option>
+<option value="Açougue"></option>
+<option value="Hortifruti"></option>
+<option value="Sorveteria"></option>
+<option value="Marmitaria"></option>
+<option value="Doceria"></option>
+<option value="Café"></option>
+<option value="Eletrônicos"></option>
+<option value="Celulares"></option>
+<option value="Informática"></option>
+<option value="Loja de roupas"></option>
+<option value="Calçados"></option>
+<option value="Cosméticos"></option>
+<option value="Farmácia"></option>
+<option value="Papelaria"></option>
+<option value="Floricultura"></option>
+<option value="Pet shop"></option>
+<option value="Móveis"></option>
+<option value="Decoração"></option>
+<option value="Brinquedos"></option>
+<option value="Esporte"></option>
+<option value="Ótica"></option>
+<option value="Autopeças"></option>
+<option value="Eletricista"></option>
+<option value="Segurança"></option>
+<option value="Segurança eletrônica"></option>
+<option value="Técnico em segurança"></option>
+<option value="Oficina mecânica"></option>
+<option value="Salão de beleza"></option>
+<option value="Barbearia"></option>
+<option value="Academia"></option>
+<option value="Clínica"></option>
+<option value="Odontologia"></option>
+<option value="Advocacia"></option>
+<option value="Contabilidade"></option>
+<option value="Imobiliária"></option>
+<option value="Construção"></option>
+<option value="Marcenaria"></option>
+</datalist>
+<div><label for="ficha-logo">Logo da empresa</label><input id="ficha-logo" type="file" accept="image/*"><img id="ficha-logo-mini" alt="Logo da empresa"><button type="button" id="ficha-logo-remover">Remover logo</button></div>
+<div><label for="ficha-endereco">Endereço</label><input id="ficha-endereco" type="text" placeholder="Rua, número, bairro, cidade"></div>
+<div><label for="ficha-cnpj">CNPJ / CPF</label><input id="ficha-cnpj" type="text" placeholder="00.000.000/0001-00"></div>
 <div><label for="ficha-whatsapp">WhatsApp</label><input id="ficha-whatsapp" type="text"></div>
 <div><label for="ficha-horarios">Horários</label><input id="ficha-horarios" type="text"></div>
 <button type="submit">Salvar ficha</button>
@@ -373,6 +422,22 @@ def produtos_html(style):
 </article>""" % {"i": i, "img": p["img"], "wa": wa_link(style["numero"], style["nome"])})
     return '<div class="grade-produtos">%s</div>' % "".join(itens)
 
+def categorias_html(style):
+    """4 cartões de categoria, no mesmo visual dos cartões de produto.
+    As fotos vêm do pacote do nicho (conteudo-nicho.js); o src inicial
+    é o da padaria, como reserva — igual aos produtos."""
+    imgs = ["../assets/img/produtos/pao-frances.webp",
+            "../assets/img/produtos/bolo-chocolate.webp",
+            "../assets/img/produtos/coxinha.webp",
+            "../assets/img/produtos/pao-doce.webp"]
+    itens = []
+    for i in range(1, 5):
+        itens.append("""<article class="produto categoria">
+  <div class="produto-foto"><img data-foto="categoria-%(i)d" src="%(img)s" alt="Foto da categoria" loading="lazy"></div>
+  <h3 data-nicho="categoria-%(i)d-nome"></h3>
+</article>""" % {"i": i, "img": imgs[i - 1]})
+    return '<div class="grade-produtos">%s</div>' % "".join(itens)
+
 def secoes_comuns(style):
     wa = wa_link(style["numero"], style["nome"])
     return """
@@ -381,6 +446,11 @@ def secoes_comuns(style):
   <h2 data-nicho="produtos-titulo"></h2>
   <p class="secao-sub" data-nicho="produtos-sub"></p>
   %(produtos)s
+</section>
+<section id="categorias" class="secao">
+  <p class="rotulo">Categorias</p>
+  <h2>Navegue por categoria.</h2>
+  %(categorias)s
 </section>
 <section id="como-funciona" class="secao">
   <p class="rotulo">Como funciona</p>
@@ -401,21 +471,23 @@ def secoes_comuns(style):
   <h2>Estamos abertos agora.</h2>
   <p><b>Horários:</b> <span data-ficha="horarios">Seg a sáb 06:00–20:30 · Dom 06:00–14:00</span></p>
   <p><b>WhatsApp:</b> <span data-ficha="whatsapp">(11) 96915-8729</span> · <b>Ramo:</b> <span data-ficha="ramo">Padaria</span></p>
+  <p data-linha="endereco"><b>Endereço:</b> <span data-ficha="endereco"></span></p>
   <a class="botao-pedido" href="%(wa)s">Pedido para hoje</a>
 </section>
 <footer class="rodape">
   <p><b data-ficha="nome">Padaria Sol Nascente</b> · <span data-ficha="ramo">Padaria</span></p>
+  <p data-linha="cnpj"><b>CNPJ/CPF:</b> <span data-ficha="cnpjCpf"></span></p>
   <a class="botao-quero" data-whats href="%(wa)s">Quero este</a>
   <p class="creditos">Site criado por <b>Link MR Store</b> · Estilo #%(numero)s %(nome)s · Referência de design: Codecrate</p>
   <p><a href="../index.html">← Voltar para a vitrine</a></p>
 </footer>
-""" % {"produtos": produtos_html(style), "wa": wa, "numero": style["numero"], "nome": style["nome"]}
+""" % {"produtos": produtos_html(style), "categorias": categorias_html(style), "wa": wa, "numero": style["numero"], "nome": style["nome"]}
 
 def nav_html(style):
     wa = wa_link(style["numero"], style["nome"])
     return """<header class="nav">
-  <a class="nav-marca" href="../index.html" data-ficha="nome">Padaria Sol Nascente</a>
-  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#como-funciona">Como funciona</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a></nav>
+  <a class="nav-marca" href="../index.html"><img data-ficha="logo" class="nav-logo" style="display:none" alt="Logo da empresa"><span data-ficha="nome">Padaria Sol Nascente</span></a>
+  <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#como-funciona">Como funciona</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a></nav>
   <a class="nav-cta" data-whats href="%(wa)s">Quero este</a>
 </header>""" % {"wa": wa}
 
@@ -562,6 +634,7 @@ a{color:inherit}
 img{max-width:100%%;display:block}
 .nav{max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .nav-marca{font-weight:700;text-decoration:none;font-size:17px}
+.nav-logo{display:inline-block;vertical-align:middle;max-height:36px;max-width:170px;width:auto}
 .nav-links{display:flex;gap:18px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;font-size:14px;color:%(texto2)s}
 .nav-cta{background:%(acento)s;color:%(acento_texto)s;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:%(raio)s}
@@ -582,6 +655,7 @@ img{max-width:100%%;display:block}
 .produto-foto img{width:100%%;height:100%%;object-fit:cover}
 .produto h3{font-size:16px;padding:12px 14px 0}
 .produto p{font-size:14px;color:%(texto2)s;padding:6px 14px 12px}
+.produto.categoria h3{padding-bottom:14px}
 .produto-rodape{display:flex;justify-content:space-between;align-items:center;padding:0 14px 14px}
 .preco{font-weight:700;font-size:14px}
 .ver{font-size:13px;font-weight:600}
