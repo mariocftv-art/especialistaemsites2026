@@ -197,20 +197,20 @@ h1{font-size:30px;line-height:1.15;margin:8px 0 4px}
 .cartao{background:#fff;border:1px solid var(--borda);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .cartao:hover{transform:translateY(-4px);border-color:#c9a24b;box-shadow:0 0 0 1px #c9a24b,0 12px 32px rgba(201,162,75,.25)}
 .cartao-link{text-decoration:none;display:block}
-.capa{position:relative;aspect-ratio:2/1;overflow:hidden;background:#eee;margin:12px 12px 0;border-radius:12px}
-.capa img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .25s ease}
+.capa{position:relative;height:0;padding-top:50%;overflow:hidden;background:#eee;margin:12px 12px 0;border-radius:12px}
+.capa img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .25s ease}
 .cartao:hover .capa img{transform:scale(1.03)}
 .selo{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;border-radius:999px;padding:3px 8px}
 .selo-categoria{position:absolute;left:8px;top:8px;background:var(--dourado);color:#141210;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px}
 .cartao-corpo{padding:20px;display:flex;flex-direction:column;flex:1}
 .cartao-topo{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-bottom:4px}
-.cartao-nome{font-size:20px;line-height:1.25;font-weight:700}
+.cartao-nome{font-size:20px;line-height:1.25;font-weight:700;overflow-wrap:break-word}
 .cartao-nome-link{color:inherit;text-decoration:none}
 .cartao-nome-link:hover{text-decoration:underline}
 .cartao-cores{display:flex;gap:5px;margin:8px 0 6px}
 .bolinha{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
 .cartao-desc{font-size:14px;color:var(--suave);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cartao-rodape{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cartao-rodape{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .cartao-ver{font-size:14px;font-weight:700;color:var(--texto);text-decoration:none}
 .cartao-ver:hover{text-decoration:underline}
 .cartao-quero{background:var(--dourado);color:#141210;font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 16px;white-space:nowrap}
