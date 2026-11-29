@@ -32,7 +32,7 @@ const ROTULOS_CATEGORIA: Record<string, string> = {
   ai: "IA",
   saas: "SaaS",
   ecommerce: "Loja virtual",
-  fintech: "Financeiro",
+  fintech: "Finanças",
   devtools: "Ferramentas dev",
   design: "Design",
   productivity: "Produtividade",
@@ -72,7 +72,7 @@ function CardEstilo({ e }: { e: Estilo1341 }) {
           </div>
         )}
         <span className="absolute right-3 top-3 rounded-full bg-card px-2.5 py-1 text-xs font-bold">
-          {e.tema === "escuro" ? "Escuro" : "Claro"}
+          {e.tema === "escuro" ? "Escuro" : e.tema === "misto" ? "Misto" : "Claro"}
         </span>
       </div>
       <div className="p-4">
@@ -149,7 +149,7 @@ export function Modulo1341() {
       if (categoria !== "todas" && e.categoria !== categoria) return false;
       if (tema !== "todos" && e.tema !== tema) return false;
       if (!q) return true;
-      return `${e.nome} ${e.slug} ${e.categoria} ${e.descricao_pt}`.toLowerCase().includes(q);
+      return `${e.nome} ${e.slug} ${e.categoria} ${rotuloCategoria(e.categoria)} ${e.descricao_pt}`.toLowerCase().includes(q);
     });
   }, [estilos, busca, categoria, tema]);
 
