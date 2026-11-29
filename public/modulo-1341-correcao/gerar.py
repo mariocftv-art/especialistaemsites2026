@@ -152,7 +152,7 @@ def card(style):
     <h3 class="cartao-nome"><a class="cartao-nome-link" href="%(href)s">%(nome)s</a></h3>
     <div class="cartao-cores">%(dots)s</div>
     <p class="cartao-desc">%(desc)s</p>
-    <div class="cartao-acoes"><img class="cartao-qr" src="%(qr)s" alt="QR code para abrir o estilo %(nome_lower)s" loading="lazy" width="72" height="72"><div class="cartao-botoes"><a class="cartao-ver" href="%(href)s">Ver site</a><a class="cartao-quero" href="%(href)s">Quero este</a><button class="cartao-copiar" type="button" data-link="%(url)s">Copiar link</button><a class="cartao-zap" href="%(zap)s" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="%(qr)s" alt="QR code para abrir o estilo %(nome_lower)s" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="%(href)s">Ver site</a><a class="cartao-quero" href="%(href)s">Quero este</a></div></div><button class="cartao-copiar" type="button" data-link="%(url)s">Copiar link</button><a class="cartao-zap" href="%(zap)s" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
   </div>
 </article>""" % {
         "numero": style["numero"], "nome_lower": style["nome"].lower(), "nome": style["nome"],
@@ -245,6 +245,16 @@ h1{font-size:30px;line-height:1.15;margin:8px 0 4px}
 .brilho-mouse{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(201,162,75,.13) 0%,rgba(201,162,75,.05) 45%,rgba(201,162,75,0) 70%);opacity:0;transition:opacity .5s ease}
 .brilho-mouse.aceso{opacity:1}
 main,header.topo{position:relative;z-index:1}
+.cartao-acoes{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.cartao-acoes-topo{display:flex;gap:10px;align-items:stretch}
+.cartao-qr{width:72px;height:72px;flex:none;border:1px solid var(--borda);border-radius:8px;background:#fff}
+.cartao-botoes-topo{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cartao-botoes-topo .cartao-ver,.cartao-botoes-topo .cartao-quero{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;padding:9px 10px;border-radius:999px;text-decoration:none;text-align:center}
+.cartao-botoes-topo .cartao-ver{color:var(--texto);background:#fff;border:1px solid var(--borda)}
+.cartao-botoes-topo .cartao-quero{background:var(--dourado);color:#141210}
+.cartao-copiar,.cartao-zap{display:block;width:100%;text-align:center;font-size:14px;font-weight:700;padding:10px;border-radius:999px;text-decoration:none}
+.cartao-copiar{background:#fff;color:var(--texto);border:1px solid var(--borda);font:inherit;cursor:pointer}
+.cartao-zap{background:#25d366;color:#fff}
 @media (prefers-reduced-motion:reduce){.vagalumes i{animation:none;opacity:.3}.brilho-mouse{display:none}}
 .sem-resultado{display:none;text-align:center;color:var(--suave);padding:32px 0}
 .rodape-vitrine{margin-top:40px;border-top:1px solid var(--borda);padding-top:16px;font-size:13px;color:var(--suave)}
