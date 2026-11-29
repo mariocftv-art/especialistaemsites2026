@@ -56,6 +56,8 @@ main{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
 .ficha button{grid-column:1/-1;background:var(--dourado);color:#141210;border:0;border-radius:999px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
 .ficha button:hover{filter:brightness(1.08)}
 #ficha-aviso{font-size:13px;color:#4ade80;margin-top:8px;min-height:18px}
+#ficha-logo-mini{max-width:140px;max-height:70px;display:none;margin-top:8px;border:1px solid var(--borda);border-radius:8px}
+.ficha #ficha-logo-remover{grid-column:auto;background:var(--superficie);color:var(--texto);border:1px solid var(--borda);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;width:auto;margin-top:8px;cursor:pointer}
 .busca{margin-bottom:14px}
 .busca input{width:100%;padding:13px 14px;border:1px solid var(--borda);border-radius:999px;font:inherit;background:var(--entrada);color:var(--texto)}
 .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -187,6 +189,9 @@ html[data-theme="escuro"] .filtros button.ativo{background:var(--dourado);color:
 <option value="Construção"></option>
 <option value="Marcenaria"></option>
 </datalist>
+<div><label for="ficha-logo">Logo da empresa</label><input id="ficha-logo" type="file" accept="image/*"><img id="ficha-logo-mini" alt="Logo da empresa"><button type="button" id="ficha-logo-remover">Remover logo</button></div>
+<div><label for="ficha-endereco">Endereço</label><input id="ficha-endereco" type="text" placeholder="Rua, número, bairro, cidade"></div>
+<div><label for="ficha-cnpj">CNPJ / CPF</label><input id="ficha-cnpj" type="text" placeholder="00.000.000/0001-00"></div>
 <div><label for="ficha-whatsapp">WhatsApp</label><input id="ficha-whatsapp" type="text"></div>
 <div><label for="ficha-horarios">Horários</label><input id="ficha-horarios" type="text"></div>
 <button type="submit">Salvar ficha</button>
