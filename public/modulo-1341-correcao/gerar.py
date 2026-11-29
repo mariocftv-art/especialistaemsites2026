@@ -138,6 +138,9 @@ def card(style):
     desc_pt = style.get("descricao_pt", "")
     busca = "%s %s %s %s %s" % (style["nome"].lower(), style["numero"], cat_label, tema_label, desc_pt)
     href = "estilos/%s.html" % style["slug"]
+    url = "https://especialista-em-sites.vercel.app/" + href
+    qr = "https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=" + urllib.parse.quote(url, safe="")
+    zap = "https://wa.me/?text=" + urllib.parse.quote("Veja este estilo de site: " + url, safe="")
     return """<article class="cartao reveal" data-numero="%(numero)s" data-nome="%(nome_lower)s" data-categoria="%(categoria)s" data-tema="%(tema)s" data-busca="%(busca)s">
   <a class="cartao-link" href="%(href)s">
     <div class="capa"><img src="assets/img/capas/%(slug)s.jpg" alt="Prévia do estilo %(nome)s" loading="lazy">
@@ -149,13 +152,13 @@ def card(style):
     <h3 class="cartao-nome"><a class="cartao-nome-link" href="%(href)s">%(nome)s</a></h3>
     <div class="cartao-cores">%(dots)s</div>
     <p class="cartao-desc">%(desc)s</p>
-    <div class="cartao-rodape"><a class="cartao-ver" href="%(href)s">Ver prévia</a><a class="cartao-quero" href="%(href)s">Quero este</a></div>
+    <div class="cartao-acoes"><img class="cartao-qr" src="%(qr)s" alt="QR code para abrir o estilo %(nome_lower)s" loading="lazy" width="72" height="72"><div class="cartao-botoes"><a class="cartao-ver" href="%(href)s">Ver site</a><a class="cartao-quero" href="%(href)s">Quero este</a><button class="cartao-copiar" type="button" data-link="%(url)s">Copiar link</button><a class="cartao-zap" href="%(zap)s" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
   </div>
 </article>""" % {
         "numero": style["numero"], "nome_lower": style["nome"].lower(), "nome": style["nome"],
         "categoria": style["categoria"], "tema": style["tema"], "slug": style["slug"],
         "tema_label": tema_label, "dots": dots(style), "cat": cat_label,
-        "busca": busca, "href": href, "desc": desc_pt}
+        "busca": busca, "href": href, "desc": desc_pt, "url": url, "qr": qr, "zap": zap}
 
 VITRINE_CSS = """
 :root{--dourado:#c9a24b;--escuro:#141210;--texto:#1c1917;--suave:#78716c;--borda:#e8e6e5;--fundo:#fafaf9}
@@ -262,8 +265,7 @@ def render_vitrine():
     botoes_cat = ['<button data-filtro-cat="todas" class="ativo">Todas 10</button>'] + [
         '<button data-filtro-cat="%s">%s %d</button>' % (cat, rotulo, len([s for s in STYLES if s["categoria"] == cat]))
         for cat, rotulo in CATEGORIAS]
-    botoes_tema = ['<button data-filtro-tema="todos" class="ativo">Todos</button>',
-                   '<button data-filtro-tema="claro">Claro</button>',
+    botoes_tema = ['<button data-filtro-tema="claro">Claro</button>',
                    '<button data-filtro-tema="escuro">Escuro</button>']
     cartoes = "\n".join(card(s) for s in STYLES)
     return """<!DOCTYPE html>
@@ -391,8 +393,8 @@ def render_vitrine():
   });
   document.getElementById('filtros-tema').addEventListener('click',function(e){
     var b=e.target.closest('[data-filtro-tema]');if(!b)return;
-    tema=b.dataset.filtroTema;
-    document.querySelectorAll('#filtros-tema button').forEach(function(x){x.classList.toggle('ativo',x===b);});
+    if(b.classList.contains('ativo')){tema='todos';b.classList.remove('ativo');}
+    else{tema=b.dataset.filtroTema;document.querySelectorAll('#filtros-tema button').forEach(function(x){x.classList.toggle('ativo',x===b);});}
     aplicar();
   });
   document.getElementById('pastas').addEventListener('click',function(e){
@@ -403,6 +405,19 @@ def render_vitrine():
     aplicar();
   });
   aplicar();
+})();
+</script>
+<script>
+(function(){
+  var grade=document.getElementById('grade');if(!grade)return;
+  grade.addEventListener('click',function(e){
+    var b=e.target.closest('.cartao-copiar');if(!b)return;
+    var link=b.getAttribute('data-link')||'';
+    function ok(){var t=b.textContent;b.textContent='Link copiado';setTimeout(function(){b.textContent=t;},2000);}
+    function fallback(){var ta=document.createElement('textarea');ta.value=link;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(err){}document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(ok,function(){fallback();});}
+    else{fallback();}
+  });
 })();
 </script>
 <script>
@@ -598,6 +613,7 @@ def nav_html(style):
     return """<header class="nav">
   <a class="nav-marca" href="../index.html"><img data-ficha="logo" class="nav-logo" style="display:none" alt="Logo da empresa"><span data-ficha="nome">Padaria Sol Nascente</span></a>
   <nav class="nav-links"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#beneficios">Benefícios</a><a href="#avaliacoes">Avaliações</a><a href="#galeria">Galeria</a><a href="#faq">FAQ</a><a href="#chegar">Como chegar</a></nav>
+  <button class="lampada" id="lampada" type="button" aria-label="Trocar entre claro e escuro"><svg class="lampada-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="lampada-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="lampada-rotulo">Escuro</span></button>
   <a class="nav-cta" data-whats href="%(wa)s">Quero este</a>
 </header>
 <p class="aviso-nicho" data-aviso-nicho style="display:none">Este ramo ainda não tem conteúdo próprio — mostrando a demonstração de padaria.</p>""" % {"wa": wa}
@@ -751,6 +767,10 @@ img{max-width:100%%;display:block}
 @media(max-width:759px){.nav-links{gap:10px}.nav-links a{font-size:13px}}
 .aviso-nicho{background:%(bg2)s;color:%(card_texto)s;text-align:center;font-size:13px;padding:10px 16px;border-bottom:1px solid %(borda)s}
 .nav-cta{background:%(acento)s;color:%(acento_texto)s;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:%(raio)s}
+.lampada{display:inline-flex;align-items:center;gap:8px;border:1px solid %(borda)s;background:transparent;color:%(texto)s;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.lampada svg{width:16px;height:16px;flex:none}
+html.modo-invertido{filter:invert(1) hue-rotate(180deg)}
+html.modo-invertido img{filter:invert(1) hue-rotate(180deg)}
 .hero{max-width:1200px;margin:0 auto;padding:40px 20px}
 .hero h1{font-size:44px;line-height:1.05;margin:12px 0}
 .rotulo{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:%(texto2)s}
@@ -1031,6 +1051,32 @@ document.addEventListener('DOMContentLoaded',function(){
     });
   },{threshold:0.1});
   els.forEach(function(el){io.observe(el);});
+});
+/* Lâmpada claro/escuro: o mesmo botão de sol/lua da vitrine, em todo site.
+   Vira o estilo para o inverso (claro vira escuro, escuro vira claro) e
+   a escolha fica guardada — vale para todas as prévias. As fotos voltam
+   ao normal sozinhas (o CSS desfaz a inversão só nas imagens). */
+document.addEventListener('DOMContentLoaded',function(){
+  var btn=document.getElementById('lampada');
+  if(!btn){return;}
+  var raiz=document.documentElement;
+  var sol=btn.querySelector('.lampada-sol'), lua=btn.querySelector('.lampada-lua'), rotulo=document.getElementById('lampada-rotulo');
+  function luminancia(cor){var m=/rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(cor||'');if(!m){return 1;}var r=+m[1]/255,g=+m[2]/255,b=+m[3]/255;return 0.2126*r+0.7152*g+0.0722*b;}
+  var naturalClaro=luminancia(getComputedStyle(document.body).backgroundColor)>0.5;
+  function mostrar(){
+    var invertido=raiz.classList.contains('modo-invertido');
+    var alvoEscuro=invertido?!naturalClaro:naturalClaro;
+    if(sol){sol.style.display=alvoEscuro?'none':'';}
+    if(lua){lua.style.display=alvoEscuro?'':'none';}
+    if(rotulo){rotulo.textContent=alvoEscuro?'Escuro':'Claro';}
+  }
+  try{if(localStorage.getItem('lampada-previa')==='invertido'){raiz.classList.add('modo-invertido');}}catch(e){}
+  mostrar();
+  btn.addEventListener('click',function(){
+    raiz.classList.toggle('modo-invertido');
+    try{localStorage.setItem('lampada-previa',raiz.classList.contains('modo-invertido')?'invertido':'original');}catch(e){}
+    mostrar();
+  });
 });
 </script>""" % (style["numero"], style["nome"], WHATS_PHONE)
     return """<!DOCTYPE html>
