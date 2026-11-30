@@ -146,10 +146,9 @@ def card(style):
     return """<article class="cartao reveal" data-numero="%(numero)s" data-nome="%(nome_lower)s" data-categoria="%(categoria)s" data-tema="%(tema)s" data-busca="%(busca)s">
   <a class="cartao-link" href="%(href)s">
     <div class="capa"><img src="assets/img/capas/%(slug)s.jpg" alt="Prévia do estilo %(nome)s" loading="lazy">
-    <span class="selo-categoria">%(cat)s</span>
-    <span class="selo">Screenshot · Codecrate</span></div>
+    <span class="selo-categoria">%(cat)s</span></div>
   </a>
-  <div class="cartao-corpo">
+  <div class="cartao-corpo"><span class="selo">Screenshot · Codecrate</span>
     <div class="cartao-topo"><span class="cartao-numero">#%(numero)s</span><span class="cartao-tema">%(tema_label)s</span></div>
     <h3 class="cartao-nome"><a class="cartao-nome-link" href="%(href)s">%(nome)s</a></h3>
     <div class="cartao-cores">%(dots)s</div>
@@ -213,8 +212,9 @@ h1{font-size:30px;line-height:1.15;margin:8px 0 4px}
 .capa{position:relative;height:0;padding-top:50%;overflow:hidden;background:#eee;margin:12px 12px 0;border-radius:12px}
 .capa img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .25s ease}
 .cartao:hover .capa img{transform:scale(1.03)}
-.selo{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;border-radius:999px;padding:3px 8px}
+.selo{display:block;font-size:11px;color:var(--suave)}
 .selo-categoria{position:absolute;left:8px;top:8px;background:var(--dourado);color:#141210;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px}
+@media(max-width:759px){.cartao-acoes-topo{flex-direction:column;align-items:center}.cartao-botoes-topo{width:100%}.cartao-corpo{padding:14px}.cartao-nome{font-size:16px}}
 .cartao-corpo{padding:20px;display:flex;flex-direction:column;flex:1}
 .cartao-topo{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-bottom:4px}
 .cartao-nome{font-size:20px;line-height:1.25;font-weight:700;overflow-wrap:break-word}
