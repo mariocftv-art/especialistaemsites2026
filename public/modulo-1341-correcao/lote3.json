@@ -1,0 +1,2070 @@
+[
+  {
+    "numero": "0100",
+    "slug": "0100-monday-com-77ee57e9",
+    "nome": "monday.com",
+    "categoria": "saas",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#6161ff",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#333333",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#535768",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#808080",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#cacbcd",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "monday.com runs a white-canvas productivity language with violet as its singular brand voice. The page breathes through generous whitespace, near-black typography, and pastel-colored card surfaces…",
+    "descricao_pt": "Linguagem de produtividade em tela branca: o violeta como única voz da marca, cartões em tons pastéis e botões em pílula.",
+    "destaque": "Violeta único sobre branco, cartões pastéis e o quadro em destaque.",
+    "fontes": [
+      "Poppins"
+    ],
+    "hero_sub": "Tela branca com violeta e cartões pastéis: o pão em destaque e o pedido organizado em um toque.",
+    "hero_titulo": "O pão no quadro, tudo no lugar.",
+    "layout": "seline",
+    "northStar": "white workshop with pastel sticky notes",
+    "rank": 100,
+    "tokens": {
+      "bg": "#f5f6f8",
+      "bg2": "#d1faff",
+      "texto": "#333333",
+      "texto2": "#808080",
+      "acento": "#6161ff",
+      "acento_texto": "#ffffff",
+      "borda": "#c4eaef",
+      "raio": "10px",
+      "display": "'Inter Tight', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0101",
+    "slug": "0101-graza-f2a84e0f",
+    "nome": "GRAZA",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#3c422e",
+        "nome": "Lima"
+      },
+      {
+        "hex": "#fff4ec",
+        "nome": "Laranja claro"
+      },
+      {
+        "hex": "#f6e6d9",
+        "nome": "Laranja claro"
+      },
+      {
+        "hex": "#9eef80",
+        "nome": "Verde"
+      },
+      {
+        "hex": "#d1e030",
+        "nome": "Amarelo"
+      }
+    ],
+    "descricao": "Graza channels a sun-drenched Mediterranean deli counter — warm cream surfaces, an olive-dark ink that reads like aged wood, and occasional bursts of acid-green that feel like produce under…",
+    "descricao_pt": "Balcão de delicatessen mediterrânea sob o sol: creme quente, tinta verde-oliva como madeira envelhecida e estouros de verde ácido.",
+    "destaque": "Creme, verde-oliva e verde ácido: o azeite em destaque, direto ao pedido.",
+    "fontes": [
+      "GT Alpina Typewriter",
+      "ITC Garamond Condensed"
+    ],
+    "hero_sub": "Creme quente e verde-oliva com um toque de verde ácido: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco com azeite da casa.",
+    "layout": "teenage",
+    "northStar": "Mediterranean deli counter, sunlit and hand-set",
+    "rank": 101,
+    "tokens": {
+      "bg": "#fff4ec",
+      "bg2": "#f6e6d9",
+      "texto": "#3c422e",
+      "texto2": "#737373",
+      "acento": "#d1e030",
+      "acento_texto": "#121212",
+      "borda": "#e7d9cb",
+      "raio": "0px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0102",
+    "slug": "0102-frame-io-30c3aa18",
+    "nome": "Frame.io",
+    "categoria": "design",
+    "tema": "escuro",
+    "cores": [
+      {
+        "hex": "#fcfcfc",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#0a0a13",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#040407",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#08080c",
+        "nome": "Preto"
+      }
+    ],
+    "descricao": "Frame.io is a midnight projection room for creative teams: a near-black canvas layered with deep cosmic gradients, where large confident display type floats above product surfaces like film titles…",
+    "descricao_pt": "Sala de projeção à meia-noite: tela quase preta, um único holofote azul e tipo display grande flutuando como título de filme.",
+    "destaque": "Preto de cinema com um azul de holofote e tipo gigante.",
+    "fontes": [
+      "Times",
+      "FrameGothic"
+    ],
+    "hero_sub": "Tela escura com um azul de destaque: o pão em cena e o pedido em um toque.",
+    "hero_titulo": "Pão fresco sob o holofote.",
+    "layout": "dimension",
+    "northStar": "Midnight cinema projection room.\n\nA dark suite where a single blue spotlight does all the work and the UI recedes so creative content can project forward.",
+    "rank": 102,
+    "tokens": {
+      "bg": "#0a0a13",
+      "bg2": "#2a2a32",
+      "texto": "#fcfcfc",
+      "texto2": "#dedfee",
+      "acento": "#6199f6",
+      "acento_texto": "#121212",
+      "borda": "#3b3b42",
+      "raio": "24px",
+      "display": "'DM Sans', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0103",
+    "slug": "0103-studio-design-bb2e29c9",
+    "nome": "Studio.Design",
+    "categoria": "design",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#eeeeee",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#222222",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#333333",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#555555",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Studio.Design frames web creation as an art-board collage: a pale gray canvas, oversized near-black type, and an irregular stack of vivid portfolio previews that interrupts the grid. The interface…",
+    "descricao_pt": "Parede de galeria em movimento: cinza pálido, tipografia gigante e uma pilha irregular de prévias que quebra a grade.",
+    "destaque": "Cinza de galeria com tipo enorme e as prévias em colagem.",
+    "fontes": [
+      "sans-serif",
+      "Inter"
+    ],
+    "hero_sub": "Cinza claro com tipo grande e prévias em colagem: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, emoldurado como arte.",
+    "layout": "agence",
+    "northStar": "Gallery wall in motion. Build each screen as a quiet gray exhibition surface where editorial typography and overlapping creative work compete for attention.",
+    "rank": 103,
+    "tokens": {
+      "bg": "#eeeeee",
+      "bg2": "#eeeeee",
+      "texto": "#222222",
+      "texto2": "#737373",
+      "acento": "#222222",
+      "acento_texto": "#ffffff",
+      "borda": "#dedede",
+      "raio": "9999px",
+      "display": "'Archivo Black', 'Arial Black', sans-serif"
+    }
+  },
+  {
+    "numero": "0104",
+    "slug": "0104-chat-for-impact-18975f37",
+    "nome": "Chat for impact",
+    "categoria": "saas",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#0a3922",
+        "nome": "Turquesa escuro"
+      },
+      {
+        "hex": "#ff643b",
+        "nome": "Coral"
+      },
+      {
+        "hex": "#460095",
+        "nome": "Violeta"
+      },
+      {
+        "hex": "#1dbf73",
+        "nome": "Turquesa"
+      },
+      {
+        "hex": "#003642",
+        "nome": "Ciano escuro"
+      }
+    ],
+    "descricao": "Turn.io runs on a warm, healthcare-optimistic visual system: a deep forest green acts as the dominant brand surface and hero canvas, while soft pastel washes (mint, lavender, peach, cream, sky)…",
+    "descricao_pt": "Verde-floresta como tela principal e lavagens pastéis: otimismo de saúde, com menta, lavanda e pêssego.",
+    "destaque": "Verde-floresta com pastéis suaves e o pedido como cuidado.",
+    "fontes": [
+      "DM Sans"
+    ],
+    "hero_sub": "Verde profundo com tons pastéis: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, cuidado de verdade.",
+    "layout": "seline",
+    "northStar": "forest-green clinic with pastel rooms",
+    "rank": 104,
+    "tokens": {
+      "bg": "#eee2ff",
+      "bg2": "#e0e0e0",
+      "texto": "#003642",
+      "texto2": "#a6a6a6",
+      "acento": "#1dbf73",
+      "acento_texto": "#121212",
+      "borda": "#ced2d3",
+      "raio": "10px",
+      "display": "'Inter Tight', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0105",
+    "slug": "0105-figure-03-2997507c",
+    "nome": "Figure 03",
+    "categoria": "ai",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#0c0c0c",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#6d6d6d",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#cecece",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "FigureAI treats the website as a product dossier: expansive white fields, exact black type, and full-bleed humanoid photography carry nearly all of the visual weight. The mechanical PP Neue Machina…",
+    "descricao_pt": "Dossiê técnico em branco: tipo preto exato, campos brancos expansivos e fotografia em tela cheia.",
+    "destaque": "Branco de documento com tipo preto exato e foto em tela cheia.",
+    "fontes": [
+      "pp-neue-machina-plain",
+      "neue-haas-grot-text"
+    ],
+    "hero_sub": "Branco técnico com tipo preto exato: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, medido no ponto.",
+    "layout": "structured",
+    "northStar": "Robotics lab catalog. White technical documentation is interrupted by cinematic evidence of a humanoid moving through real interiors.",
+    "rank": 105,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#ffffff",
+      "texto": "#0c0c0c",
+      "texto2": "#737373",
+      "acento": "#0c0c0c",
+      "acento_texto": "#ffffff",
+      "borda": "#ececec",
+      "raio": "9px",
+      "display": "'Playfair Display', Georgia, serif"
+    }
+  },
+  {
+    "numero": "0106",
+    "slug": "0106-unicorn-studio-6bd8007f",
+    "nome": "Unicorn Studio",
+    "categoria": "design",
+    "tema": "escuro",
+    "cores": [
+      {
+        "hex": "#08080a",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#0d0d12",
+        "nome": "Azul escuro"
+      },
+      {
+        "hex": "#17171c",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#25252d",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#31313a",
+        "nome": "Grafite"
+      }
+    ],
+    "descricao": "Unicorn Studio lives in a near-black void where light itself becomes the product: the canvas is a matte charcoal, typography whispers in cool pearl grays, and the only chromatic voice is a violet…",
+    "descricao_pt": "Vazio quase preto onde a luz vira produto: carvão fosco, tipo pérola sussurrando e um único violeta prismático.",
+    "destaque": "Preto aveludado com luz violeta e tipo sussurrando.",
+    "fontes": [
+      "Overused Grotesk",
+      "Sprat"
+    ],
+    "hero_sub": "Carvão fosco com um violeta de aurora: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco sob luz violeta.",
+    "layout": "dimension",
+    "northStar": "aurora behind smoked glass — a black velvet void pierced by prismatic violet light, with type that breathes quietly beside it",
+    "rank": 106,
+    "tokens": {
+      "bg": "#08080a",
+      "bg2": "#31313a",
+      "texto": "#dad7de",
+      "texto2": "#a3a3a3",
+      "acento": "#8960f0",
+      "acento_texto": "#121212",
+      "borda": "#3f3e47",
+      "raio": "24px",
+      "display": "'DM Sans', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0107",
+    "slug": "0107-graphite-fd36bae9",
+    "nome": "Graphite",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "cores": [
+      {
+        "hex": "#0a0a0a",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#171717",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#262626",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#464646",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Graphite — luminous terminal lattice. The interface is a near-black developer workspace where bright off-white type, hairline graphite borders, and softly glowing product visuals carry the…",
+    "descricao_pt": "Terminal luminoso: espaço de trabalho quase preto, tipo branca precisa, bordas finas e luz espectral.",
+    "destaque": "Preto de terminal com tipo branca precisa e bordas finas.",
+    "fontes": [
+      "matterFont"
+    ],
+    "hero_sub": "Preto de terminal com tipo branca e um brilho de sinal: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, no ponto exato.",
+    "layout": "raycast",
+    "northStar": "Luminous terminal lattice. Build dark, bordered product surfaces around precise white typography and sparse bursts of spectral light.",
+    "rank": 107,
+    "tokens": {
+      "bg": "#0a0a0a",
+      "bg2": "#464646",
+      "texto": "#fafafa",
+      "texto2": "#e5e5e5",
+      "acento": "#fafafa",
+      "acento_texto": "#121212",
+      "borda": "#545454",
+      "raio": "16px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0108",
+    "slug": "0108-phantom-6144c3ae",
+    "nome": "Phantom",
+    "categoria": "crypto",
+    "tema": "misto",
+    "cores": [
+      {
+        "hex": "#3c315b",
+        "nome": "Violeta"
+      },
+      {
+        "hex": "#e2dffe",
+        "nome": "Azul claro"
+      },
+      {
+        "hex": "#ab9ff2",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#4a87f2",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#ffffc4",
+        "nome": "Amarelo claro"
+      }
+    ],
+    "descricao": "Phantom is a soft, monochromatic crypto-wallet world bathed in aubergine and lavender. The interface lives in a near-white canvas but bleeds into deep violet sections, creating a mood that…",
+    "descricao_pt": "Mundo violeta suave: tela quase branca que sangra para seções violeta profundo, tudo em pílulas macias.",
+    "destaque": "Lavanda e violeta profundo em pílulas macias.",
+    "fontes": [
+      "Phantom"
+    ],
+    "hero_sub": "Branco suave com violeta profundo: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco com um toque violeta.",
+    "layout": "structured",
+    "northStar": "lavender candy shop at dusk. A monochromatic violet world where everything is a soft pill on a near-white plane, interrupted by a mischievous ghost and pastel highlights.",
+    "rank": 108,
+    "tokens": {
+      "bg": "#fdfcfe",
+      "bg2": "#ffffc4",
+      "texto": "#1c1c1c",
+      "texto2": "#86848d",
+      "acento": "#4a87f2",
+      "acento_texto": "#121212",
+      "borda": "#ededb7",
+      "raio": "9px",
+      "display": "'Playfair Display', Georgia, serif"
+    }
+  },
+  {
+    "numero": "0109",
+    "slug": "0109-ease-health-e9f5e976",
+    "nome": "Ease Health",
+    "categoria": "other",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#0f3e17",
+        "nome": "Verde escuro"
+      },
+      {
+        "hex": "#b1dbb8",
+        "nome": "Verde"
+      },
+      {
+        "hex": "#e1f4df",
+        "nome": "Verde claro"
+      },
+      {
+        "hex": "#cfe7d3",
+        "nome": "Verde claro"
+      },
+      {
+        "hex": "#b6ced5",
+        "nome": "Ciano"
+      }
+    ],
+    "descricao": "Ease Health uses a clinical-botanical language: a warm cream canvas layered with soft sage, keylime, and slate-blue panels that feel like a greenhouse rendered on paper. Typography carries the…",
+    "descricao_pt": "Estufa botânica sobre papel creme: sálvia, verde-limão e painéis azul-ardósia que parecem uma estufa desenhada.",
+    "destaque": "Creme com sálvia e verde-limão, como uma estufa no papel.",
+    "fontes": [
+      "Faire Octave",
+      "Suisse Intl"
+    ],
+    "hero_sub": "Creme com verde sálvia e um toque de limão: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, direto da estufa.",
+    "layout": "seline",
+    "northStar": "Botanical greenhouse on cream paper",
+    "rank": 109,
+    "tokens": {
+      "bg": "#fffefc",
+      "bg2": "#e1f4df",
+      "texto": "#222222",
+      "texto2": "#b6ced5",
+      "acento": "#222222",
+      "acento_texto": "#ffffff",
+      "borda": "#d2e3d0",
+      "raio": "10px",
+      "display": "'Inter Tight', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0110",
+    "slug": "0110-ori-4ef4a6dc",
+    "nome": "Ori",
+    "categoria": "ai",
+    "tema": "escuro",
+    "cores": [
+      {
+        "hex": "#ff4f2b",
+        "nome": "Coral"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#1a1a1a",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#3c3c3c",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#737373",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Radiant (formerly Ori) operates in a dark infrastructure-at-night language: pure black canvas, bright white typography at whisper-light weight, and a single saturated orange that ignites action and…",
+    "descricao_pt": "Infraestrutura à noite: tela preta pura, tipo branca leve e um único laranja saturado que acende a ação.",
+    "destaque": "Preto puro com um laranja que acende tudo.",
+    "fontes": [
+      "TWK Everett",
+      "Switzer"
+    ],
+    "hero_sub": "Preto puro com um laranja de sinal: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, aceso na hora.",
+    "layout": "raycast",
+    "northStar": "Server-room at midnight — black void, white light, one ignited switch.",
+    "rank": 110,
+    "tokens": {
+      "bg": "#1a1a1a",
+      "bg2": "#3c3c3c",
+      "texto": "#f5f5f5",
+      "texto2": "#bfbfbf",
+      "acento": "#ff4f2b",
+      "acento_texto": "#121212",
+      "borda": "#4b4b4b",
+      "raio": "16px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0111",
+    "slug": "0111-freshman-a6284fcd",
+    "nome": "Freshman",
+    "categoria": "media",
+    "tema": "escuro",
+    "cores": [
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#101010",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#ff2936",
+        "nome": "Vermelho"
+      }
+    ],
+    "descricao": "Freshman runs a near-black canvas with almost no color noise — the white type and the lone red accent do all the heavy lifting. The visual language borrows from high-end print and cinema: a massive…",
+    "descricao_pt": "Cartão de título de cinema sobre veludo preto: quase nada de cor, tipo branca e um único vermelho fazendo todo o trabalho.",
+    "destaque": "Preto de veludo com tipo branca e um vermelho só.",
+    "fontes": [
+      "Editorial New",
+      "TT Firs Neue"
+    ],
+    "hero_sub": "Preto de veludo com tipo branca e um vermelho de sinal: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, em cartaz.",
+    "layout": "agence",
+    "northStar": "cinema title card on black velvet",
+    "rank": 111,
+    "tokens": {
+      "bg": "#101010",
+      "bg2": "#101010",
+      "texto": "#ffffff",
+      "texto2": "#a3a3a3",
+      "acento": "#ff2936",
+      "acento_texto": "#121212",
+      "borda": "#232323",
+      "raio": "9999px",
+      "display": "'Archivo Black', 'Arial Black', sans-serif"
+    }
+  },
+  {
+    "numero": "0112",
+    "slug": "0112-adanola-a54e5114",
+    "nome": "Adanola",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#e5e7eb",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#f0efe7",
+        "nome": "Creme"
+      },
+      {
+        "hex": "#f5ebd5",
+        "nome": "Amarelo claro"
+      }
+    ],
+    "descricao": "Adanola is a gallery-like fashion canvas where the product photography is the entire visual language and the UI almost disappears. The interface is near-monochrome — white surfaces, black text, and…",
+    "descricao_pt": "Lookbook editorial sobre papel branco: a fotografia do produto é toda a linguagem, com tinta preta e quase nada de interface.",
+    "destaque": "Branco de papel com foto em destaque e tinta preta.",
+    "fontes": [
+      "Favorit",
+      "Nunito Sans"
+    ],
+    "hero_sub": "Branco de papel com foto grande e tinta preta: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, em editorial.",
+    "layout": "teenage",
+    "northStar": "Editorial lookbook on white paper. A fashion editorial spread where typography and photography breathe across clean white surfaces, with black ink for type and a whisper-thin custom sans-serif (Favorit) carrying the entire brand voice.",
+    "rank": 112,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f0efe7",
+      "texto": "#1d1d1d",
+      "texto2": "#737373",
+      "acento": "#1d1d1d",
+      "acento_texto": "#ffffff",
+      "borda": "#dfded7",
+      "raio": "0px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0113",
+    "slug": "0113-hopper-e2125e17",
+    "nome": "Hopper",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#1878ec",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#f6f6f6",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#ededed",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#d9d9d9",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Hopper frames travel booking as a panoramic destination window: a full-bleed, rounded travel photograph carries the navigation and search controls, while the rest of the page returns to expansive…",
+    "descricao_pt": "Janela de destino em panorama: foto de viagem em tela cheia com a navegação e a busca suspensas sobre ela.",
+    "destaque": "Foto de destino em tela cheia com a busca por cima.",
+    "fontes": [
+      "Proxima Nova"
+    ],
+    "hero_sub": "Foto em tela cheia com controles brancos por cima: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, direto do destino.",
+    "layout": "seline",
+    "northStar": "Santorini window at dusk. A softened destination photograph acts as the atmospheric top layer, with compact white navigation and booking controls suspended over it.",
+    "rank": 113,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f6f6f6",
+      "texto": "#111111",
+      "texto2": "#b3b3b3",
+      "acento": "#1878ec",
+      "acento_texto": "#121212",
+      "borda": "#e4e4e4",
+      "raio": "10px",
+      "display": "'Inter Tight', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0114",
+    "slug": "0114-flighty-0d0de64c",
+    "nome": "Flighty",
+    "categoria": "saas",
+    "tema": "misto",
+    "cores": [
+      {
+        "hex": "#007bff",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#f7be00",
+        "nome": "Amarelo"
+      },
+      {
+        "hex": "#0d0021",
+        "nome": "Violeta escuro"
+      },
+      {
+        "hex": "#05010d",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      }
+    ],
+    "descricao": "Flighty is a departure-board-meets-control-tower: the upper page reads as a crisp white airport information panel, then the page drops into a deep midnight-violet control room with glowing screens…",
+    "descricao_pt": "Painel de aeroporto que vira torre de controle: branco nítido em cima, violeta da meia-noite com telas brilhando embaixo.",
+    "destaque": "Branco de painel que corta para violeta da meia-noite.",
+    "fontes": [
+      "sans-serif",
+      "system-ui"
+    ],
+    "hero_sub": "Branco de painel com violeta da meia-noite: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, pronto pra decolar.",
+    "layout": "structured",
+    "northStar": "Control tower at midnight — a luminous control room with glowing screens floating around a single device",
+    "rank": 114,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#faf8f7",
+      "texto": "#0d0021",
+      "texto2": "#89898e",
+      "acento": "#f7be00",
+      "acento_texto": "#121212",
+      "borda": "#e7e4e6",
+      "raio": "9px",
+      "display": "'Playfair Display', Georgia, serif"
+    }
+  },
+  {
+    "numero": "0115",
+    "slug": "0115-gleap-2eab438d",
+    "nome": "Gleap",
+    "categoria": "saas",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#edede8",
+        "nome": "Creme"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#dbdbd2",
+        "nome": "Bege"
+      },
+      {
+        "hex": "#c0c0c0",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#141414",
+        "nome": "Preto"
+      }
+    ],
+    "descricao": "Gleap operates in a warm-paper product language: a slightly cream canvas carries flat, low-elevation surfaces in sage-tinted stone, with almost no chromatic presence — one vivid green dot punctuates…",
+    "descricao_pt": "Papel creme quente com acentos de grafite: superfícies planas em pedra sálvia e um único ponto verde vivo.",
+    "destaque": "Creme quente com grafite e um ponto verde vivo.",
+    "fontes": [
+      "Switzer",
+      "system-ui"
+    ],
+    "hero_sub": "Creme quente com grafite e um verde de sinal: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, no papel certo.",
+    "layout": "seline",
+    "northStar": "warm cream-paper workspace with graphite accents — a studio where matte-black ink dots float over linen architecture.",
+    "rank": 115,
+    "tokens": {
+      "bg": "#edede8",
+      "bg2": "#dbdbd2",
+      "texto": "#141414",
+      "texto2": "#8f8f8e",
+      "acento": "#141414",
+      "acento_texto": "#ffffff",
+      "borda": "#cbcbc3",
+      "raio": "10px",
+      "display": "'Inter Tight', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0116",
+    "slug": "0116-1x-neo-7aa1dbff",
+    "nome": "1X NEO",
+    "categoria": "ai",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#f7f7f7",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#222222",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#474747",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#8f8f8f",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "1X Tech frames robotics as an intimate household presence through full-bleed, filmic photography rather than technical diagrams. The interface alternates an almost-white editorial canvas with…",
+    "descricao_pt": "Cinema doméstico silencioso: página editorial pálida que abre para cenas de filme, com rótulos minúsculos e pílulas monocromáticas.",
+    "destaque": "Página pálida com cenas de cinema e rótulos mínimos.",
+    "fontes": [
+      "ABCDiatype",
+      "ABCDiatypeMedium"
+    ],
+    "hero_sub": "Branco editorial com cenas de filme: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, cena por cena.",
+    "layout": "hyer",
+    "northStar": "1X Tech — quiet domestic cinema. A pale editorial page opens into cinematic scenes of people and a humanoid robot, with interface chrome reduced to tiny spaced labels and soft monochrome pills.",
+    "rank": 116,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f7f7f7",
+      "texto": "#0a0a0a",
+      "texto2": "#8f8f8f",
+      "acento": "#0a0a0a",
+      "acento_texto": "#ffffff",
+      "borda": "#e4e4e4",
+      "raio": "1000px",
+      "display": "'Helvetica Neue', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0117",
+    "slug": "0117-limon-f1b6a7d6",
+    "nome": "Limón",
+    "categoria": "other",
+    "tema": "escuro",
+    "cores": [
+      {
+        "hex": "#1d0b0d",
+        "nome": "Vermelho escuro"
+      },
+      {
+        "hex": "#103b15",
+        "nome": "Verde escuro"
+      },
+      {
+        "hex": "#f7ea48",
+        "nome": "Amarelo"
+      },
+      {
+        "hex": "#fcf9f0",
+        "nome": "Creme"
+      },
+      {
+        "hex": "#dbe2dc",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Limón runs on the visual grammar of an evening brasserie: deep olive-black canvases under warm overhead light, food photographed as editorial still-life, and a single flash of saturated lemon yellow…",
+    "descricao_pt": "Brasserie sob a luz de velas: telas verde-oliva escuras, comida como natureza-morta editorial e um clarão de amarelo-limão.",
+    "destaque": "Verde-oliva escuro com comida em still-life e amarelo-limão.",
+    "fontes": [
+      "VenusCom",
+      "Font Awesome 6 Free"
+    ],
+    "hero_sub": "Verde-oliva escuro com um amarelo-limão: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, à luz de velas.",
+    "layout": "oryzo",
+    "northStar": "moody brasserie under candlelight",
+    "rank": 117,
+    "tokens": {
+      "bg": "#1d0b0d",
+      "bg2": "#1d0b0d",
+      "texto": "#ffffff",
+      "texto2": "#dbe2dc",
+      "acento": "#f7ea48",
+      "acento_texto": "#121212",
+      "borda": "#2f1f20",
+      "raio": "12px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0118",
+    "slug": "0118-superpower-5d34568d",
+    "nome": "Superpower",
+    "categoria": "other",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#fc5f2b",
+        "nome": "Coral"
+      },
+      {
+        "hex": "#ff8b64",
+        "nome": "Coral"
+      },
+      {
+        "hex": "#18181b",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#71717a",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Superpower wraps a serious clinical promise in cinematic, atmospheric UI: full-bleed dark photography heroes transition into crisp white content surfaces, with one vivid sunrise-orange accent…",
+    "descricao_pt": "Promessa clínica em cinema: heróis de fotografia escura que viram superfícies brancas, com um laranja de nascer do sol.",
+    "destaque": "Foto escura que vira branco, com laranja de nascer do sol.",
+    "fontes": [
+      "NB International Pro",
+      "NB International Mono Pro"
+    ],
+    "hero_sub": "Foto escura com branco nítido e laranja de sinal: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, com energia total.",
+    "layout": "wise",
+    "northStar": "Bioluminescent health command center",
+    "rank": 118,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f4f4f5",
+      "texto": "#18181b",
+      "texto2": "#a1a1aa",
+      "acento": "#fc5f2b",
+      "acento_texto": "#121212",
+      "borda": "#e2e2e4",
+      "raio": "28px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0119",
+    "slug": "0119-huly-d018e81d",
+    "nome": "Huly",
+    "categoria": "productivity",
+    "tema": "misto",
+    "cores": [
+      {
+        "hex": "#303236",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#090a0c",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#111111",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#4a4b50",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#6b6c6d",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Huly projects a cosmic-workspace atmosphere: near-black canvas with a single violet-to-amber aurora slicing through the hero, then a quieter productivity grid below. The system lives in a narrow…",
+    "descricao_pt": "Espaço de trabalho cósmico: tela quase preta com uma aurora violeta-âmbar cortando o herói e uma grade quieta embaixo.",
+    "destaque": "Preto cósmico com aurora violeta-âmbar.",
+    "fontes": [
+      "Inter",
+      "Esbuild"
+    ],
+    "hero_sub": "Preto cósmico com aurora violeta e âmbar: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, sob a aurora.",
+    "layout": "dimension",
+    "northStar": "Aurora through a midnight observatory — the hero is a vertical beam of violet melting into coral, and every quiet section below it borrows that same two-color story told at lower volume.",
+    "rank": 119,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f6f6f6",
+      "texto": "#090a0c",
+      "texto2": "#a9a9aa",
+      "acento": "#5683da",
+      "acento_texto": "#121212",
+      "borda": "#e3e3e3",
+      "raio": "24px",
+      "display": "'DM Sans', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0120",
+    "slug": "0120-redbrick-coffee-9307193e",
+    "nome": "Redbrick Coffee",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#e82c2a",
+        "nome": "Vermelho"
+      },
+      {
+        "hex": "#212529",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#f2f2f2",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#121212",
+        "nome": "Preto"
+      }
+    ],
+    "descricao": "Redbrick is an editorial coffee storefront printed in scarlet ink on warm white pages. The system is defined by a single aggressive red (#e82c2a) that saturates every interactive surface — logo, nav…",
+    "descricao_pt": "Cafeteria editorial impressa em tinta escarlate sobre papel de açougue: um único vermelho agressivo em cada superfície.",
+    "destaque": "Vermelho escarlate sobre papel quente, direto ao pedido.",
+    "fontes": [
+      "Surt",
+      "Editorial Old"
+    ],
+    "hero_sub": "Papel quente com vermelho escarlate: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, tinta vermelha.",
+    "layout": "teenage",
+    "northStar": "Scarlet ink editorial on butcher paper",
+    "rank": 120,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f2f2f2",
+      "texto": "#121212",
+      "texto2": "#737373",
+      "acento": "#e82c2a",
+      "acento_texto": "#ffffff",
+      "borda": "#e0e0e0",
+      "raio": "0px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0121",
+    "slug": "0121-general-intelligence-company-34baa524",
+    "nome": "General Intelligence Company",
+    "categoria": "ai",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#fefffc",
+        "nome": "Lima claro"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#f9faf7",
+        "nome": "Lima"
+      },
+      {
+        "hex": "#171717",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#2c2c2c",
+        "nome": "Grafite"
+      }
+    ],
+    "descricao": "General Intelligence Company uses an editorial, almost literary visual language: a warm off-white canvas interrupted by hand-painted atmospheric illustrations (moonlit skylines, wildflower meadows)…",
+    "descricao_pt": "Revista literária ao lado da fogueira: tela bege quente com ilustrações pintadas à mão e tipo editorial.",
+    "destaque": "Bege quente com ilustrações pintadas à mão.",
+    "fontes": [
+      "ppmondwest",
+      "af"
+    ],
+    "hero_sub": "Bege quente com ilustrações à mão: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, contado como história.",
+    "layout": "hyer",
+    "northStar": "Literary journal beside a bonfire",
+    "rank": 121,
+    "tokens": {
+      "bg": "#fefffc",
+      "bg2": "#f9faf7",
+      "texto": "#171717",
+      "texto2": "#b4b8b4",
+      "acento": "#171717",
+      "acento_texto": "#ffffff",
+      "borda": "#e7e8e5",
+      "raio": "1000px",
+      "display": "'Helvetica Neue', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0122",
+    "slug": "0122-wiza-3720657f",
+    "nome": "Wiza",
+    "categoria": "saas",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#26114a",
+        "nome": "Violeta escuro"
+      },
+      {
+        "hex": "#312749",
+        "nome": "Violeta"
+      },
+      {
+        "hex": "#3e0079",
+        "nome": "Violeta"
+      },
+      {
+        "hex": "#edecff",
+        "nome": "Azul claro"
+      },
+      {
+        "hex": "#b99aff",
+        "nome": "Violeta claro"
+      }
+    ],
+    "descricao": "Wiza operates in a light-mode universe where deep violet ink commands attention against a soft lavender atmosphere. The brand lives between a confident enterprise tool and an approachable consumer…",
+    "descricao_pt": "Observatório ao entardecer em névoa lavanda: tinta violeta profunda comandando sobre uma atmosfera lilás.",
+    "destaque": "Violeta profundo sobre névoa lavanda.",
+    "fontes": [
+      "Britti Sans",
+      "Inter"
+    ],
+    "hero_sub": "Lavanda suave com violeta profundo: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, sob a névoa lilás.",
+    "layout": "dimension",
+    "northStar": "Twilight prospecting observatory bathed in lavender mist",
+    "rank": 122,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f6f7fa",
+      "texto": "#26114a",
+      "texto2": "#9491a1",
+      "acento": "#b99aff",
+      "acento_texto": "#121212",
+      "borda": "#e5e5ec",
+      "raio": "24px",
+      "display": "'DM Sans', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0123",
+    "slug": "0123-user-interviews-376baf20",
+    "nome": "User Interviews",
+    "categoria": "saas",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#1c5d5f",
+        "nome": "Ciano"
+      },
+      {
+        "hex": "#0e4749",
+        "nome": "Ciano escuro"
+      },
+      {
+        "hex": "#65b8a2",
+        "nome": "Turquesa"
+      },
+      {
+        "hex": "#2a7779",
+        "nome": "Ciano"
+      },
+      {
+        "hex": "#156152",
+        "nome": "Turquesa"
+      }
+    ],
+    "descricao": "User Interviews is a sunlit research-platform language built on a warm off-white canvas with pale mint and blush accent surfaces. Typography pairs a literary serif (P22 Mackinac Pro) for editorial…",
+    "descricao_pt": "Plataforma de pesquisa sob o sol: tela bege quente com superfícies menta e blush, e serifada literária.",
+    "destaque": "Bege quente com menta e blush, tipo serifada.",
+    "fontes": [
+      "Sofia Pro",
+      "P22 Mackinac Pro"
+    ],
+    "hero_sub": "Bege quente com menta e blush: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, ouvido de verdade.",
+    "layout": "seline",
+    "northStar": "hand-drawn research field notes on warm paper",
+    "rank": 123,
+    "tokens": {
+      "bg": "#f2f8f7",
+      "bg2": "#e4f0f1",
+      "texto": "#1a1a1a",
+      "texto2": "#d6aec1",
+      "acento": "#156152",
+      "acento_texto": "#ffffff",
+      "borda": "#d4dfe0",
+      "raio": "10px",
+      "display": "'Inter Tight', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0124",
+    "slug": "0124-claude-47cb86b6",
+    "nome": "Claude",
+    "categoria": "ai",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#f8f8f6",
+        "nome": "Creme"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#efeeeb",
+        "nome": "Creme"
+      },
+      {
+        "hex": "#121212",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#373734",
+        "nome": "Grafite"
+      }
+    ],
+    "descricao": "Claude presents a warm-paper editorial interface: off-white parchment canvas (#f8f8f6) replaces the usual cold-white SaaS backdrop, paired with a near-black warm charcoal (#121212) for typography…",
+    "descricao_pt": "Pergaminho quente impresso: tinta sobre papel osso, com o barro como único respiro de cor.",
+    "destaque": "Papel osso com tinta quente e um barro só.",
+    "fontes": [
+      "Anthropic Serif",
+      "Anthropic Sans"
+    ],
+    "hero_sub": "Pergaminho quente com tinta e barro: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, escrito à mão.",
+    "layout": "hyer",
+    "northStar": "Warm parchment printed artifact — ink on bone paper, clay as the only chromatic breath.",
+    "rank": 124,
+    "tokens": {
+      "bg": "#f8f8f6",
+      "bg2": "#efeeeb",
+      "texto": "#121212",
+      "texto2": "#b7b7b5",
+      "acento": "#121212",
+      "acento_texto": "#ffffff",
+      "borda": "#dddcda",
+      "raio": "1000px",
+      "display": "'Helvetica Neue', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0125",
+    "slug": "0125-grafbase-1c1d3939",
+    "nome": "Grafbase",
+    "categoria": "devtools",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#1b1b1b",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#eaeaea",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#60646c",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#7c7c7c",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Grafbase operates as a clinical, near-monochrome developer tool: a white canvas with charcoal text, a single gray surface tier, and zero chromatic noise in the interface itself. The system derives…",
+    "descricao_pt": "Ferramenta de desenvolvedor quase monocromática: tela branca, texto carvão e zero ruído de cor.",
+    "destaque": "Branco clínico com texto carvão, sem cor.",
+    "fontes": [
+      "Inter",
+      "sans (custom utility)"
+    ],
+    "hero_sub": "Branco clínico com texto carvão: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, sem ruído.",
+    "layout": "linear",
+    "northStar": "engineering blueprint on cool marble",
+    "rank": 125,
+    "tokens": {
+      "bg": "#eaeaea",
+      "bg2": "#e0e1e6",
+      "texto": "#1b1b1b",
+      "texto2": "#7c7c7c",
+      "acento": "#1b1b1b",
+      "acento_texto": "#ffffff",
+      "borda": "#d0d1d6",
+      "raio": "12px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0126",
+    "slug": "0126-outsource-consultants-16be276a",
+    "nome": "Outsource Consultants",
+    "categoria": "agency",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#1925aa",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#e8e6e0",
+        "nome": "Bege"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#0d1355",
+        "nome": "Azul escuro"
+      }
+    ],
+    "descricao": "Outsource Consultants operates on a stark editorial-architectural system: a warm bone-gray canvas, a single vivid indigo that detonates across full-bleed sections, and typography that swings between…",
+    "descricao_pt": "Jornal de arquitetura sobre papel osso: grade tipográfica maximalista interrompida por uma seção índigo violenta.",
+    "destaque": "Papel osso com grade maximalista e índigo violento.",
+    "fontes": [
+      "GT America Mono",
+      "PP Neue Montreal"
+    ],
+    "hero_sub": "Papel osso com tipo gigante e índigo: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, em página de jornal.",
+    "layout": "agence",
+    "northStar": "Architectural broadsheet on bone paper. A monograph aesthetic where one violent indigo section interrupts an otherwise warm, typographically maximalist grid.",
+    "rank": 126,
+    "tokens": {
+      "bg": "#e8e6e0",
+      "bg2": "#e8e6e0",
+      "texto": "#0d1355",
+      "texto2": "#737373",
+      "acento": "#0d1355",
+      "acento_texto": "#ffffff",
+      "borda": "#d6d5d5",
+      "raio": "9999px",
+      "display": "'Archivo Black', 'Arial Black', sans-serif"
+    }
+  },
+  {
+    "numero": "0127",
+    "slug": "0127-timescale-ae175f23",
+    "nome": "Timescale",
+    "categoria": "devtools",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#ff5b29",
+        "nome": "Coral"
+      },
+      {
+        "hex": "#f5ff80",
+        "nome": "Amarelo"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#fafafa",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#242424",
+        "nome": "Grafite"
+      }
+    ],
+    "descricao": "Timescale speaks the language of infrastructure diagrams: a warm off-white canvas with subtle grid texture, bold orange statement type that functions as a visual highlighter, and monospace numerals…",
+    "descricao_pt": "Diagramas de infraestrutura: papel milimetrado quente, tipo laranja em destaque e numerais monoespaçados.",
+    "destaque": "Papel milimetrado com laranja de marca-texto.",
+    "fontes": [
+      "Geist",
+      "Geist Mono"
+    ],
+    "hero_sub": "Papel quente com laranja de destaque: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, marcado em laranja.",
+    "layout": "linear",
+    "northStar": "Engineering blueprint on warm graph paper",
+    "rank": 127,
+    "tokens": {
+      "bg": "#fafafa",
+      "bg2": "#fafafa",
+      "texto": "#242424",
+      "texto2": "#b3b3b3",
+      "acento": "#ff5b29",
+      "acento_texto": "#121212",
+      "borda": "#e9e9e9",
+      "raio": "12px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0128",
+    "slug": "0128-tomorro-bc7458ba",
+    "nome": "Tomorro",
+    "categoria": "saas",
+    "tema": "misto",
+    "cores": [
+      {
+        "hex": "#122314",
+        "nome": "Verde escuro"
+      },
+      {
+        "hex": "#273f2b",
+        "nome": "Verde"
+      },
+      {
+        "hex": "#7e8371",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#b7bda5",
+        "nome": "Lima"
+      },
+      {
+        "hex": "#68ef3f",
+        "nome": "Verde"
+      }
+    ],
+    "descricao": "Tomorro is a contract-management platform that renders in a neo-botanical dark-and-light system: deep forest-canvas sections alternate with warm bone-white panels, both fed by the same Moss-Shadow…",
+    "descricao_pt": "Estufa neobotânica de claro e escuro: seções verde-floresta profundo alternando com painéis branco-osso e neon verde.",
+    "destaque": "Verde-floresta que corta para branco-osso com neon.",
+    "fontes": [
+      "Ozik",
+      "Aeonik"
+    ],
+    "hero_sub": "Verde-floresta com branco-osso e neon: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, direto da estufa.",
+    "layout": "structured",
+    "northStar": "lush greenhouse at midnight — Electric Sprout neon pierces the deep forest canvas and bone-white beds below. The brand lives in that contrast: the dark is the soil, the light is the greenhouse bench, the green is the growth.",
+    "rank": 128,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f2f5eb",
+      "texto": "#122314",
+      "texto2": "#b7bda5",
+      "acento": "#68ef3f",
+      "acento_texto": "#121212",
+      "borda": "#e0e4da",
+      "raio": "9px",
+      "display": "'Playfair Display', Georgia, serif"
+    }
+  },
+  {
+    "numero": "0129",
+    "slug": "0129-dennis-snellenberg-28e8e762",
+    "nome": "Dennis Snellenberg",
+    "categoria": "agency",
+    "tema": "escuro",
+    "cores": [
+      {
+        "hex": "#1c1d20",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#999d9e",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#494a4d",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#455ce9",
+        "nome": "Azul"
+      }
+    ],
+    "descricao": "A dark editorial portfolio language built on a near-black canvas where the only color that matters is a single vivid violet. The entire interface collapses to two tones — #1c1d20 for the world,…",
+    "descricao_pt": "Portfólio editorial escuro: tela quase preta com manchetes gigantes e quietas e um único violeta vivo.",
+    "destaque": "Preto editorial com manchete gigante e violeta vivo.",
+    "fontes": [
+      "Dennis Sans"
+    ],
+    "hero_sub": "Preto editorial com tipo gigante e violeta: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, em manchete.",
+    "layout": "agence",
+    "northStar": "Dark editorial canvas with giant quiet headlines",
+    "rank": 129,
+    "tokens": {
+      "bg": "#1c1d20",
+      "bg2": "#494a4d",
+      "texto": "#ffffff",
+      "texto2": "#a3a3a3",
+      "acento": "#455ce9",
+      "acento_texto": "#ffffff",
+      "borda": "#58585b",
+      "raio": "9999px",
+      "display": "'Archivo Black', 'Arial Black', sans-serif"
+    }
+  },
+  {
+    "numero": "0130",
+    "slug": "0130-portrait-6b51388b",
+    "nome": "Portrait",
+    "categoria": "other",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#08304c",
+        "nome": "Azul escuro"
+      },
+      {
+        "hex": "#084e72",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#26c0ff",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#8e51ff",
+        "nome": "Violeta"
+      },
+      {
+        "hex": "#3b82f6",
+        "nome": "Azul"
+      }
+    ],
+    "descricao": "Portrait is a sunlit, deeply personal canvas for identity: a near-white page where a single deep-navy ink carries almost all text and structural lines, and color appears only as warm pastel surface…",
+    "descricao_pt": "Mural de polaroids sobre papel creme: tinta azul-marinho profunda em todo o texto e superfícies pastéis quentes.",
+    "destaque": "Papel creme com tinta azul-marinho e pastéis quentes.",
+    "fontes": [
+      "Switzer",
+      "Basier Circle"
+    ],
+    "hero_sub": "Papel creme com azul-marinho e pastéis: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, guardado na memória.",
+    "layout": "hyer",
+    "northStar": "polaroid memory wall on cream paper. A bright, off-white scrapbook where deep-navy ink provides the only text, the only structural lines, and the only border color — with a single hand-drawn rainbow that appears once, on the Sign up button and on the italicized word forever, and never again.",
+    "rank": 130,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#d7ffe2",
+      "texto": "#2c2c2c",
+      "texto2": "#c7c7c7",
+      "acento": "#26c0ff",
+      "acento_texto": "#121212",
+      "borda": "#c9eed3",
+      "raio": "1000px",
+      "display": "'Helvetica Neue', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0131",
+    "slug": "0131-sequel-1bd3b2ba",
+    "nome": "Sequel",
+    "categoria": "other",
+    "tema": "escuro",
+    "cores": [
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#202020",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#333333",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#f5f5f0",
+        "nome": "Creme"
+      }
+    ],
+    "descricao": "Sequel is a private screening after dark — a pitch-black canvas hosting cinematic, warm-toned portraiture and a single warm off-white accent that acts like lamplight in an otherwise unlit room. The…",
+    "descricao_pt": "Sessão privada depois do escuro: tela preta total com retratos quentes de cinema e uma única lâmpada quente.",
+    "destaque": "Preto total com retrato quente e uma lâmpada só.",
+    "fontes": [
+      "VisueltPro",
+      "Bradford"
+    ],
+    "hero_sub": "Preto total com retrato quente e luz de lâmpada: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, sob a luz da sala.",
+    "layout": "oryzo",
+    "northStar": "Private screening after dark — a single warm lamp in an otherwise unlit cinema.",
+    "rank": 131,
+    "tokens": {
+      "bg": "#202020",
+      "bg2": "#333333",
+      "texto": "#ffffff",
+      "texto2": "#a3a3a3",
+      "acento": "#ffffff",
+      "acento_texto": "#121212",
+      "borda": "#434343",
+      "raio": "12px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0132",
+    "slug": "0132-visual-d2c0ed7b",
+    "nome": "Visual",
+    "categoria": "ai",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#f6f6f4",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#2c2c26",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#d0d0c8",
+        "nome": "Bege"
+      }
+    ],
+    "descricao": "Visual speaks an editorial design dialect: a warm cream canvas (#f6f6f4) holds a high-contrast modern serif at near-poster sizes (64–96px) paired with monospaced UI text at 12–16px. The palette is…",
+    "descricao_pt": "Zine editorial quente: papel creme, pôsteres em serifada gigante, notas em mono e um marca-texto amarelo.",
+    "destaque": "Papel creme com serifada gigante e marca-texto amarelo.",
+    "fontes": [
+      "Serif (custom — resembles a high-contrast modern editorial serif like Reckless Neue, GT Sectra, or PP Editorial New)",
+      "Mono (custom — clean geometric monospace)"
+    ],
+    "hero_sub": "Papel creme com serifada gigante e amarelo: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, em letras grandes.",
+    "layout": "structured",
+    "northStar": "Warm editorial zine. Cream paper, serif posters, mono marginalia, a single yellow highlighter mark.",
+    "rank": 132,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f6f6f4",
+      "texto": "#2c2c26",
+      "texto2": "#aaab9c",
+      "acento": "#2c2c26",
+      "acento_texto": "#ffffff",
+      "borda": "#e6e6e4",
+      "raio": "9px",
+      "display": "'Playfair Display', Georgia, serif"
+    }
+  },
+  {
+    "numero": "0133",
+    "slug": "0133-cal-com-5d7aa503",
+    "nome": "Cal.com",
+    "categoria": "other",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#101010",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#0099ff",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#f4f4f4",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#242424",
+        "nome": "Grafite"
+      }
+    ],
+    "descricao": "The design feels like a pragmatic, high-precision instrument. It's built on a strict and disciplined monochrome palette of black, white, and echelon grays, where color is intentionally excluded from…",
+    "descricao_pt": "Utilidade monocromática com toque humano: preto e branco precisos, tipografia amigável e formas arredondadas.",
+    "destaque": "Preto e branco preciso com formas arredondadas.",
+    "fontes": [
+      "Cal Sans",
+      "Cal Sans UI Variable Light"
+    ],
+    "hero_sub": "Preto e branco com formas redondas: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, marcado na hora.",
+    "layout": "wise",
+    "northStar": "Monochrome Utility, Human Touch. A system that prioritizes clarity and function with a stark black-and-white palette, but softens it with friendly typography and rounded forms.",
+    "rank": 133,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#eff6fe",
+      "texto": "#101010",
+      "texto2": "#898989",
+      "acento": "#0099ff",
+      "acento_texto": "#121212",
+      "borda": "#dde4eb",
+      "raio": "28px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0134",
+    "slug": "0134-raus-d28732de",
+    "nome": "Raus",
+    "categoria": "other",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#23212c",
+        "nome": "Violeta escuro"
+      },
+      {
+        "hex": "#f7f0e1",
+        "nome": "Creme"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#006434",
+        "nome": "Turquesa escuro"
+      },
+      {
+        "hex": "#fcbd1c",
+        "nome": "Amarelo"
+      }
+    ],
+    "descricao": "Raus is an editorial cabin-booking platform rendered as a warm, hand-printed travel journal: cream paper backgrounds, generous generous breathing room, and photography that sits beside text rather…",
+    "descricao_pt": "Diário de cabana sobre papel creme: cada página um postal da mata, com foto ao lado do texto.",
+    "destaque": "Papel creme com foto de cabana ao lado do texto.",
+    "fontes": [
+      "neue-haas-unica",
+      "fonts"
+    ],
+    "hero_sub": "Papel creme com foto ao lado do texto: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, direto da cabana.",
+    "layout": "hyer",
+    "northStar": "Warm cabin journal on cream paper — every page a postcard from the woods.",
+    "rank": 134,
+    "tokens": {
+      "bg": "#f7f0e1",
+      "bg2": "#f7f0e1",
+      "texto": "#23212c",
+      "texto2": "#737373",
+      "acento": "#fcbd1c",
+      "acento_texto": "#121212",
+      "borda": "#e6dfd3",
+      "raio": "1000px",
+      "display": "'Helvetica Neue', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0135",
+    "slug": "0135-runway-874aaea0",
+    "nome": "Runway",
+    "categoria": "fintech",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#f8f7f5",
+        "nome": "Creme"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#e3dfd5",
+        "nome": "Bege"
+      },
+      {
+        "hex": "#d5d2cd",
+        "nome": "Bege"
+      },
+      {
+        "hex": "#aca89f",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Runway renders a warm, paper-like financial workspace: a cream canvas (#f8f7f5) holds white card surfaces, linen-warm dividers (#e3dfd5), and deep espresso text (#261b07) that feels printed rather…",
+    "descricao_pt": "Caderno de contas em papel kraft sob lâmpada âmbar: papel creme, tinta espresso e um destaque quente.",
+    "destaque": "Papel creme com tinta espresso e destaque âmbar.",
+    "fontes": [
+      "Interphases Pro Variable"
+    ],
+    "hero_sub": "Papel creme com tinta espresso e âmbar: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, com as contas em dia.",
+    "layout": "wise",
+    "northStar": "Kraft paper ledger under amber desk lamp. Every screen should feel like opening a well-organized financial notebook: cream paper, espresso ink, one warm highlight color, no cold digital surfaces.",
+    "rank": 135,
+    "tokens": {
+      "bg": "#f8f7f5",
+      "bg2": "#e3dfd5",
+      "texto": "#261b07",
+      "texto2": "#aca89f",
+      "acento": "#261b07",
+      "acento_texto": "#ffffff",
+      "borda": "#d4cfc5",
+      "raio": "28px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0136",
+    "slug": "0136-function-21b71be3",
+    "nome": "Function",
+    "categoria": "other",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#b05a36",
+        "nome": "Terracota"
+      },
+      {
+        "hex": "#fef9ef",
+        "nome": "Creme"
+      },
+      {
+        "hex": "#f5eee1",
+        "nome": "Creme"
+      },
+      {
+        "hex": "#d1c9bf",
+        "nome": "Areia"
+      },
+      {
+        "hex": "#2a2b2f",
+        "nome": "Grafite"
+      }
+    ],
+    "descricao": "Function reads like a premium editorial wellness journal printed on warm cream paper: a serif display voice (Financier) delivers headlines with quiet authority while a humanist sans (Ftbase) carries…",
+    "descricao_pt": "Diário de boticário sobre pergaminho: serifada de autoridade quieta e papel creme quente.",
+    "destaque": "Pergaminho com serifada quieta e creme quente.",
+    "fontes": [
+      "Financier Display",
+      "Ftbase"
+    ],
+    "hero_sub": "Pergaminho com serifada e creme quente: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, feito com calma.",
+    "layout": "oryzo",
+    "northStar": "warm apothecary journal on parchment",
+    "rank": 136,
+    "tokens": {
+      "bg": "#fef9ef",
+      "bg2": "#f5eee1",
+      "texto": "#2a2b2f",
+      "texto2": "#808988",
+      "acento": "#b05a36",
+      "acento_texto": "#ffffff",
+      "borda": "#e5ded3",
+      "raio": "12px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0137",
+    "slug": "0137-revolut-a3161c3c",
+    "nome": "Revolut",
+    "categoria": "fintech",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#1f1f1f",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#c9c9cd",
+        "nome": "Cinza"
+      },
+      {
+        "hex": "#f7f7f7",
+        "nome": "Branco"
+      }
+    ],
+    "descricao": "Revolut runs an editorial-monochrome banking language: the product UI is nearly entirely achromatic — white surfaces, #1f1f1f ink, hairline #c9c9cd dividers — and the entire color budget is…",
+    "descricao_pt": "Banco editorial monocromático: superfícies brancas, tinta grafite, divisórias finas e uma única fita azul.",
+    "destaque": "Branco e grafite com uma fita azul só.",
+    "fontes": [
+      "Aeonik Pro",
+      "Inter"
+    ],
+    "hero_sub": "Branco com grafite e uma fita azul: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, sem complicação.",
+    "layout": "wise",
+    "northStar": "Monochrome editorial banking on cloud photography — white ink, pill buttons, one blue ribbon of color in an otherwise grayscale world.",
+    "rank": 137,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#f7f7f7",
+      "texto": "#1f1f1f",
+      "texto2": "#c9c9cd",
+      "acento": "#1f1f1f",
+      "acento_texto": "#ffffff",
+      "borda": "#e6e6e6",
+      "raio": "28px",
+      "display": "'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0138",
+    "slug": "0138-samara-934a61aa",
+    "nome": "Samara",
+    "categoria": "other",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#0096f7",
+        "nome": "Azul"
+      },
+      {
+        "hex": "#ff4000",
+        "nome": "Laranja"
+      },
+      {
+        "hex": "#000000",
+        "nome": "Preto"
+      },
+      {
+        "hex": "#ffffff",
+        "nome": "Branco"
+      },
+      {
+        "hex": "#fdfdf7",
+        "nome": "Creme"
+      }
+    ],
+    "descricao": "The design feels like an architectural plan rendered on warm, premium paper. It establishes authority through restraint, using vast negative space and a whisper-thin display font (Regola Light) for…",
+    "descricao_pt": "Maquete arquitetônica sob o sol: precisão de planta com o calor da luz natural e muito espaço vazio.",
+    "destaque": "Papel quente com precisão de planta e luz natural.",
+    "fontes": [
+      "regola"
+    ],
+    "hero_sub": "Papel quente com precisão de planta: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, desenhado com luz.",
+    "layout": "hyer",
+    "northStar": "Sunlit architectural model. The design combines the precision of a blueprint with the warmth and airiness of natural light.",
+    "rank": 138,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#fdfdf7",
+      "texto": "#375033",
+      "texto2": "#999999",
+      "acento": "#0096f7",
+      "acento_texto": "#121212",
+      "borda": "#edefe7",
+      "raio": "1000px",
+      "display": "'Helvetica Neue', 'Inter', system-ui, sans-serif"
+    }
+  },
+  {
+    "numero": "0139",
+    "slug": "0139-grove-ai-7f7d3ff7",
+    "nome": "Grove AI",
+    "categoria": "ai",
+    "tema": "claro",
+    "cores": [
+      {
+        "hex": "#0b835c",
+        "nome": "Turquesa"
+      },
+      {
+        "hex": "#1c2b27",
+        "nome": "Verde escuro"
+      },
+      {
+        "hex": "#1c1c1e",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#303033",
+        "nome": "Grafite"
+      },
+      {
+        "hex": "#676768",
+        "nome": "Cinza"
+      }
+    ],
+    "descricao": "Grove AI uses a clinical-credibility language: bright white canvas, restrained forest-green accents, and a deliberate typographic contrast between an editorial serif (Libre Caslon Text) for…",
+    "descricao_pt": "Jornal clínico na luz da manhã: tela branca, verde-floresta contido e uma palavra verde ancorando a página.",
+    "destaque": "Branco clínico com verde-floresta e uma palavra só.",
+    "fontes": [
+      "sans-serif",
+      "Libre Caslon Text"
+    ],
+    "hero_sub": "Branco clínico com verde-floresta: o pão em destaque e o pedido em um toque.",
+    "hero_titulo": "Pão fresco, com a palavra certa.",
+    "layout": "structured",
+    "northStar": "clinical journal in morning light — a single green word anchors a page of measured prose",
+    "rank": 139,
+    "tokens": {
+      "bg": "#ffffff",
+      "bg2": "#eff1f6",
+      "texto": "#1c1c1e",
+      "texto2": "#bfbfbf",
+      "acento": "#0b835c",
+      "acento_texto": "#ffffff",
+      "borda": "#dee0e5",
+      "raio": "9px",
+      "display": "'Playfair Display', Georgia, serif"
+    }
+  }
+]

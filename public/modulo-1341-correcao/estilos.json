@@ -1,722 +1,1042 @@
 [
- {
-  "numero": "012",
-  "slug": "0012-teenage-engineering-aecf9dda",
-  "nome": "teenage engineering",
-  "categoria": "ecommerce",
-  "tema": "claro",
-  "descricao_pt": "Grade de produtos em 3 colunas, regras hairline e faixa escura de vitrine."
- },
- {
-  "numero": "017",
-  "slug": "0017-agence-foudre-c1534c74",
-  "nome": "Agence Foudre",
-  "categoria": "agency",
-  "tema": "claro",
-  "descricao_pt": "Tipografia display massiva, dois círculos rosa e uma ideia por tela."
- },
- {
-  "numero": "005",
-  "slug": "0005-oryzo-ai-1f204e95",
-  "nome": "ORYZO AI",
-  "categoria": "design",
-  "tema": "escuro",
-  "descricao_pt": "Tela cheia, divisores tracejados e o produto como peça de museu."
- },
- {
-  "numero": "003",
-  "slug": "0003-seline-analytics-7967c6d9",
-  "nome": "Seline Analytics",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Papel quente, botões em pílula e prévia flutuante em largura total."
- },
- {
-  "numero": "019",
-  "slug": "0019-wise-367c0c6e",
-  "nome": "Wise",
-  "categoria": "fintech",
-  "tema": "claro",
-  "descricao_pt": "Título gigante, botão lima em pílula e cartão escuro de pedido."
- },
- {
-  "numero": "006",
-  "slug": "0006-raycast-3b6a17f0",
-  "nome": "Raycast",
-  "categoria": "productivity",
-  "tema": "escuro",
-  "descricao_pt": "Herói em tela cheia, barra flutuante e cartões táteis."
- },
- {
-  "numero": "022",
-  "slug": "0022-linear-90ce5883",
-  "nome": "Linear",
-  "categoria": "devtools",
-  "tema": "escuro",
-  "descricao_pt": "Herói à esquerda, botão lima ácido e moldura de vitrine."
- },
- {
-  "numero": "009",
-  "slug": "0009-structured-6c0b77d3",
-  "nome": "Structured",
-  "categoria": "crypto",
-  "tema": "misto",
-  "descricao_pt": "Palavra gigante em serif, seções claras e escuras em cortes duros."
- },
- {
-  "numero": "020",
-  "slug": "0020-hyer-aviation-f61cf515",
-  "nome": "Hyer Aviation",
-  "categoria": "other",
-  "tema": "misto",
-  "descricao_pt": "Herói assimétrico, palavra gigante e um cartão de argila."
- },
- {
-  "numero": "013",
-  "slug": "0013-dimension-fbcf9cbb",
-  "nome": "Dimension",
-  "categoria": "ai",
-  "tema": "escuro",
-  "descricao_pt": "Herói em gradiente, vidro fosco e lista numerada 01 a 04."
- },
- {
-  "numero": "0002",
-  "slug": "0002-openai-dc541737",
-  "nome": "OpenAI",
-  "categoria": "ai",
-  "tema": "claro",
-  "descricao_pt": "Tela editorial tipográfica: branco puro, texto quase preto e quase nenhuma cor. O sistema é definido pela contenção."
- },
- {
-  "numero": "0004",
-  "slug": "0004-perplexity-ai-81afaa5c",
-  "nome": "Perplexity AI",
-  "categoria": "ai",
-  "tema": "claro",
-  "descricao_pt": "Mesa de pesquisa em papel quente: pergaminho off-white, texto escuro, divisórias finas e um só verde-azulado contido."
- },
- {
-  "numero": "0007",
-  "slug": "0007-superhuman-418b374a",
-  "nome": "Superhuman",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Fotografia editorial com cara de software: pergaminho quente, vinho profundo e violeta vivo. Títulos sussurrados."
- },
- {
-  "numero": "0008",
-  "slug": "0008-figma-5fd3b3b4",
-  "nome": "Figma",
-  "categoria": "design",
-  "tema": "claro",
-  "descricao_pt": "Tela branca pura para criar: texto preto, superfícies brancas e um só índigo elétrico fazendo todo o trabalho."
- },
- {
-  "numero": "0010",
-  "slug": "0010-cursor-4e3b4717",
-  "nome": "Cursor",
-  "categoria": "devtools",
-  "tema": "claro",
-  "descricao_pt": "Linguagem editorial em pergaminho quente: creme, tinta preta e um só laranja brasa que acende links e destaques."
- },
- {
-  "numero": "0011",
-  "slug": "0011-your-workplace-has-the-answer-just-ask-dala-for-e5f5f8cf",
-  "nome": "Dala",
-  "categoria": "ai",
-  "tema": "escuro",
-  "descricao_pt": "Palco escuro onde vazios pretos encontram um só violeta vivo, com faíscas âmbar. Tipografia monolítica e leve."
- },
- {
-  "numero": "0014",
-  "slug": "0014-intercom-12255b63",
-  "nome": "Intercom",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Revista editorial impressa em papel creme quente: tela off-white no lugar do cinza frio de software."
- },
- {
-  "numero": "0016",
-  "slug": "0016-vercel-f24daf3a",
-  "nome": "Vercel",
-  "categoria": "devtools",
-  "tema": "claro",
-  "descricao_pt": "Monocromo disciplinado: tela quase branca, tipografia preta, bordas finas e nenhuma cor decorativa."
- },
- {
-  "numero": "0018",
-  "slug": "0018-steep-75fdb89f",
-  "nome": "Steep",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Análise como editorial: títulos serifados sobre tela branca quase monocromática e um só pêssego quente."
- },
- {
-  "numero": "0021",
-  "slug": "0021-craft-docs-9f228e72",
-  "nome": "Craft Docs",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Estética suave, criativa e tátil, como um diário pessoal ou álbum de recortes. Tela quente off-white."
- },
- {
-  "numero": "0023",
-  "slug": "0023-brex-b58d92f6",
-  "nome": "Brex",
-  "categoria": "fintech",
-  "tema": "claro",
-  "descricao_pt": "Bancada financeira de concreto branco acesa por uma só brasa laranja. Tipo Inter justo e rosto display próprio."
- },
- {
-  "numero": "0024",
-  "slug": "0024-elevenlabs-031056ff",
-  "nome": "ElevenLabs",
-  "categoria": "ai",
-  "tema": "claro",
-  "descricao_pt": "Minimalismo branco quente: tela casca de ovo, texto preto e uma só camada de superfícies taupe. Voz quieta e segura."
- },
- {
-  "numero": "0025",
-  "slug": "0025-mercury-3172cd4d",
-  "nome": "Mercury",
-  "categoria": "fintech",
-  "tema": "escuro",
-  "descricao_pt": "Banco alpino: tela quase preta que cria clima de observatório, com cartões grafite flutuando mais claros."
- },
- {
-  "numero": "0026",
-  "slug": "0026-ramp-b38702a0",
-  "nome": "Ramp",
-  "categoria": "fintech",
-  "tema": "claro",
-  "descricao_pt": "Sistema editorial preto e branco com um só amarelo marca-texto — um diário financeiro com caneta neon."
- },
- {
-  "numero": "0028",
-  "slug": "0028-auros-21cfe0c1",
-  "nome": "Auros",
-  "categoria": "crypto",
-  "tema": "escuro",
-  "descricao_pt": "Terminal fintech abissal: tela verde-azulada quase preta, orbes de dados bioluminescentes e gradientes de profundidade."
- },
- {
-  "numero": "0029",
-  "slug": "0029-notion-2bf4c61f",
-  "nome": "Notion",
-  "categoria": "productivity",
-  "tema": "claro",
-  "descricao_pt": "Caderno de papel bem usado sob a luz da tarde: tela off-white quente e tátil, tipografia generosa com peso editorial."
- },
- {
-  "numero": "0030",
-  "slug": "0030-ui-0fd67ec5",
-  "nome": "Ui",
-  "categoria": "devtools",
-  "tema": "claro",
-  "descricao_pt": "Oficina monocromática de design system: tela branca pura, superfícies cinza quente e cartões de cantos grandes."
- },
- {
-  "numero": "0031",
-  "slug": "0031-officevibe-ced1c98f",
-  "nome": "Officevibe",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Tom editorial calmo: tela creme quente, bastante respiro e tipo serifado que dá autoridade quase manuscrita."
- },
- {
-  "numero": "0032",
-  "slug": "0032-duolingo-7088d695",
-  "nome": "Duolingo",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Livro de histórias infantil: papel branco, tipo display arredondado e um só verde saturado de resposta certa."
- },
- {
-  "numero": "0033",
-  "slug": "0033-clickup-efcb73cb",
-  "nome": "ClickUp",
-  "categoria": "productivity",
-  "tema": "claro",
-  "descricao_pt": "Produtividade nítida e de alto contraste: tela branca, títulos enormes em negrito e botões compactos."
- },
- {
-  "numero": "0034",
-  "slug": "0034-dub-b0d80806",
-  "nome": "Dub",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Estética SaaS quieta e editorial: tela quase branca unida por bordas finas, com tipografia monocromática densa."
- },
- {
-  "numero": "0035",
-  "slug": "0035-amrit-palace-b753dfda",
-  "nome": "Amrit Palace",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Sala de jantar curada: pergaminho bege quente com um só momento laranja açafrão e o resto em silêncio."
- },
- {
-  "numero": "0036",
-  "slug": "0036-stripe-48e5de76",
-  "nome": "Stripe",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Instrumento financeiro quase monocromático: branco frio, títulos azul-marinho e um só índigo vivo."
- },
- {
-  "numero": "0037",
-  "slug": "0037-shop-4fa67bd1",
-  "nome": "Shop",
-  "categoria": "ecommerce",
-  "tema": "claro",
-  "descricao_pt": "Descoberta em tela branca: produtos flutuam como cartões de imagem grandes e arredondados, tudo macio."
- },
- {
-  "numero": "0038",
-  "slug": "0038-slush-8b6b547f",
-  "nome": "Slush",
-  "categoria": "crypto",
-  "tema": "claro",
-  "descricao_pt": "Lógica de álbum de adesivos: papel pastel, fitas 3D infladas em azul elétrico e adesivos vivos como confete."
- },
- {
-  "numero": "0040",
-  "slug": "0040-ai-for-business-ee403055",
-  "nome": "AI for Business",
-  "categoria": "ai",
-  "tema": "claro",
-  "descricao_pt": "Lógica brutalista editorial: tela quase monocromática, tipo display gigante em caixa alta e zero sombras."
- },
- {
-  "numero": "0041",
-  "slug": "0041-off-brand-6b667ffc",
-  "nome": "OFF+BRAND.",
-  "categoria": "agency",
-  "tema": "claro",
-  "descricao_pt": "Arquitetura tipográfica em pergaminho quente: tela quase monocromática onde um só sans geométrico carrega tudo."
- },
- {
-  "numero": "0042",
-  "slug": "0042-quizlet-528eb1d4",
-  "nome": "Quizlet",
-  "categoria": "productivity",
-  "tema": "claro",
-  "descricao_pt": "Espaço de estudo calmo em tela azul-branca e suave, com quatro cartões vivos de recursos dando cor ao conjunto."
- },
- {
-  "numero": "0043",
-  "slug": "0043-anthropic-d469cba4",
-  "nome": "Anthropic",
-  "categoria": "ai",
-  "tema": "claro",
-  "descricao_pt": "Publicação de pesquisa em papel pergaminho quente. Neutros marfim e aveia dão qualidade de papel a tudo."
- },
- {
-  "numero": "0044",
-  "slug": "0044-airbnb-c2325884",
-  "nome": "Airbnb",
-  "categoria": "ecommerce",
-  "tema": "claro",
-  "descricao_pt": "Vocabulário branco e fotográfico: molduras monocromáticas quietas deixam a foto do imóvel carregar tudo."
- },
- {
-  "numero": "0045",
-  "slug": "0045-webflow-31471407",
-  "nome": "Webflow",
-  "categoria": "design",
-  "tema": "claro",
-  "descricao_pt": "Plataforma de design nível estúdio: tela branca stark, tipo quase preto e um só azul saturado com autoridade."
- },
- {
-  "numero": "0046",
-  "slug": "0046-lusion-1b44386e",
-  "nome": "Lusion",
-  "categoria": "agency",
-  "tema": "claro",
-  "descricao_pt": "Galeria de esculturas digitais: off-white lavanda frio que faz o preto puro e o tipo gigante respirarem."
- },
- {
-  "numero": "0047",
-  "slug": "0047-supahub-a6d39bad",
-  "nome": "Supahub",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Plataforma de feedback ensolarada: espaço branco suave pontuado por confiança violeta e um só violeta vivo."
- },
- {
-  "numero": "0048",
-  "slug": "0048-sweetgreen-d91841cf",
-  "nome": "sweetgreen",
-  "categoria": "ecommerce",
-  "tema": "claro",
-  "descricao_pt": "Estética de feira com tipografia moderna: tela creme, verde-floresta estrutural e verde elétrico de destaque."
- },
- {
-  "numero": "0049",
-  "slug": "0049-slash-7c38e84b",
-  "nome": "Slash",
-  "categoria": "fintech",
-  "tema": "escuro",
-  "descricao_pt": "Galeria à meia-noite: tela quase preta, tipo branco e um só cobre quente como pontuação editorial."
- },
- {
-  "numero": "0050",
-  "slug": "0050-aker-4aa6d64c",
-  "nome": "Aker",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Vocabulário de incorporadora premium: fotografia em tela cheia e um só terracota quente no quase monocromo."
- },
- {
-  "numero": "0052",
-  "slug": "0052-awesomic-8512e28d",
-  "nome": "Awesomic",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Registro neutro e contido: escala cinza zinco em quase tudo, com um só selo laranja vivo de destaque."
- },
- {
-  "numero": "0053",
-  "slug": "0053-gsap-00537a20",
-  "nome": "Gsap",
-  "categoria": "devtools",
-  "tema": "escuro",
-  "descricao_pt": "Linguagem de tela escura para biblioteca de movimento: palco quase preto, tipo creme gigante e botões pílula."
- },
- {
-  "numero": "0054",
-  "slug": "0054-monopo-saigon-3e52dd36",
-  "nome": "monopo saigon",
-  "categoria": "agency",
-  "tema": "claro",
-  "descricao_pt": "Disciplina monocromática radical: preto e branco puros com cinzas sussurrados e tipografia Roobert gigante."
- },
- {
-  "numero": "0055",
-  "slug": "0055-origin-financial-c60f05ff",
-  "nome": "Origin Financial",
-  "categoria": "fintech",
-  "tema": "escuro",
-  "descricao_pt": "Finanças como galeria noturna: telas quase pretas, títulos serifados leves e cartões coloridos flutuantes."
- },
- {
-  "numero": "0056",
-  "slug": "0056-superr-cfd0fec1",
-  "nome": "Superr",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Estética calorosa de pátio de escola: papel creme, laranja de marcador como único acento e tipo display robusto."
- },
- {
-  "numero": "0057",
-  "slug": "0057-supabase-632249f1",
-  "nome": "Supabase",
-  "categoria": "devtools",
-  "tema": "escuro",
-  "descricao_pt": "IDE à meia-noite com pontuação verde-fósforo: tela quase preta, superfícies monocromáticas e um só verde vivo."
- },
- {
-  "numero": "0058",
-  "slug": "0058-pa-lais-5ef5e1ff",
-  "nome": "Pa'lais",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Livro de receitas artesanal ilustrado à mão dentro de um layout de revista de gastronomia. Papel creme quente."
- },
- {
-  "numero": "0059",
-  "slug": "0059-air-d3289fe7",
-  "nome": "Air",
-  "categoria": "saas",
-  "tema": "escuro",
-  "descricao_pt": "Tela escura e atmosférica com fotografia de nuvens em tela cheia e formas 3D de vidro como modo visual."
- },
- {
-  "numero": "0060",
-  "slug": "0060-relate-337ade6a",
-  "nome": "Relate",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Superfície SaaS branca e fria com tinta quase preta nos títulos e um só azul-royal vivo fazendo a marca."
- },
- {
-  "numero": "0061",
-  "slug": "0061-chatgpt-52a007ed",
-  "nome": "ChatGPT",
-  "categoria": "ai",
-  "tema": "claro",
-  "descricao_pt": "Linguagem grafite sobre papel: tela quase branca, tinta quase preta em texto e ícones, e zero cor cromática."
- },
- {
-  "numero": "0062",
-  "slug": "0062-pravah-30a8b128",
-  "nome": "Pravah",
-  "categoria": "ai",
-  "tema": "claro",
-  "descricao_pt": "Paleta quente quase monocromática: tela pergaminho creme pontuada por seções profundas cor de berinjela."
- },
- {
-  "numero": "0064",
-  "slug": "0064-factory-13d6fc89",
-  "nome": "Factory",
-  "categoria": "ai",
-  "tema": "escuro",
-  "descricao_pt": "Sala de guerra de terminal: tela preta profunda, tipo Geist justo e dois acentos funcionais, um laranja sinal."
- },
- {
-  "numero": "0065",
-  "slug": "0065-ventriloc-f99aca3e",
-  "nome": "Ventriloc",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Voz editorial quieta: tela branca de papel, cartões de dados de precisão monoespaçada e uma só brasa laranja."
- },
- {
-  "numero": "0066",
-  "slug": "0066-ameba-371df039",
-  "nome": "Ameba",
-  "categoria": "saas",
-  "tema": "escuro",
-  "descricao_pt": "Centro de comando noturno para inteligência de cadeia de suprimentos: azul-marinho profundo e visualizações brilhantes."
- },
- {
-  "numero": "0067",
-  "slug": "0067-authkit-e80231a2",
-  "nome": "Authkit",
-  "categoria": "devtools",
-  "tema": "escuro",
-  "descricao_pt": "Estética de lançamento à meia-noite: tela quase preta, superfícies de vidro fosco e grade de linhas de planta."
- },
- {
-  "numero": "0068",
-  "slug": "0068-miranda-3f6e3076",
-  "nome": "Miranda",
-  "categoria": "design",
-  "tema": "claro",
-  "descricao_pt": "Portfólio de jornal antigo em papel pergaminho quente. Tinta quase preta domina texto e faixas editoriais."
- },
- {
-  "numero": "0069",
-  "slug": "0069-resend-0d914ef0",
-  "nome": "Resend",
-  "categoria": "devtools",
-  "tema": "escuro",
-  "descricao_pt": "Quase escuridão total: tela preta pura, bordas grafite finas e tipo branco sobre preto como texto em vidro fosco."
- },
- {
-  "numero": "0070",
-  "slug": "0070-hungry-tiger-47f15da7",
-  "nome": "Hungry Tiger",
-  "categoria": "ecommerce",
-  "tema": "escuro",
-  "descricao_pt": "Marca de condimento assada no fogo como pôster tipográfico maximalista: marrom ferrugem e dourado tigre."
- },
- {
-  "numero": "0071",
-  "slug": "0071-bevel-c0717d1a",
-  "nome": "Bevel",
-  "categoria": "productivity",
-  "tema": "claro",
-  "descricao_pt": "Dados de saúde como experiência de aparelho ao sol: tela editorial branca, títulos escuros e superfícies azul-névoa."
- },
- {
-  "numero": "0072",
-  "slug": "0072-mindmarket-9130ad37",
-  "nome": "MindMarket",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Sistema editorial ilustrado e quente sobre papel creme, com tipo Inter gigante e um só verde vivo de destaque."
- },
- {
-  "numero": "0073",
-  "slug": "0073-column-a76ec6ba",
-  "nome": "Column",
-  "categoria": "fintech",
-  "tema": "claro",
-  "descricao_pt": "Linguagem institucional azul-marinho sobre tela quase branca: produto bancário confiável antes de tudo."
- },
- {
-  "numero": "0074",
-  "slug": "0074-family-1bcae895",
-  "nome": "Family",
-  "categoria": "crypto",
-  "tema": "claro",
-  "descricao_pt": "Linguagem de pergaminho e marcador: tela creme com personagens desenhados à mão e confetes coloridos."
- },
- {
-  "numero": "0076",
-  "slug": "0076-partiful-6db1057d",
-  "nome": "Partiful",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Energia de festa: tela branca que vira herói fotográfico em gradiente violeta-rosa e volta ao branco."
- },
- {
-  "numero": "0077",
-  "slug": "0077-home-page-impossible-foods-04961c7d",
-  "nome": "Home page | Impossible Foods",
-  "categoria": "ecommerce",
-  "tema": "escuro",
-  "descricao_pt": "Tela escura cor de vinho inundada de vermelho sangue — manifesto punk-rock impresso em papel de açougue."
- },
- {
-  "numero": "0078",
-  "slug": "0078-lamborghini-com-c9c5be5a",
-  "nome": "Lamborghini.com",
-  "categoria": "ecommerce",
-  "tema": "misto",
-  "descricao_pt": "Teatro automotivo: palco escuro cinematográfico onde o amarelo Giallo pontua um mundo preto e branco."
- },
- {
-  "numero": "0079",
-  "slug": "0079-custo-3ad131ed",
-  "nome": "Custo",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Galeria industrial de produto: tela cinza-gunmetal quente com o produto físico e tipografia gigante de ornamento."
- },
- {
-  "numero": "0080",
-  "slug": "0080-ayocin-46d6be77",
-  "nome": "AYOCIN",
-  "categoria": "ecommerce",
-  "tema": "claro",
-  "descricao_pt": "Tecnologia de bem-estar como objeto escultórico sob luz natural suave. Superfícies creme e tipografia espresso."
- },
- {
-  "numero": "0081",
-  "slug": "0081-cosmos-eb804e3a",
-  "nome": "Cosmos",
-  "categoria": "design",
-  "tema": "claro",
-  "descricao_pt": "Tela de galeria para descoberta visual: creme quente como linho sem primer, tipo tinta preta e UI monocromática."
- },
- {
-  "numero": "0082",
-  "slug": "0082-modern-treasury-2e9b3dcb",
-  "nome": "Modern Treasury",
-  "categoria": "fintech",
-  "tema": "claro",
-  "descricao_pt": "Livro-razão de tesouraria em papel milimetrado: tela financeira branca com grades, réguas e tinta escura."
- },
- {
-  "numero": "0083",
-  "slug": "0083-basis-theory-a5c06875",
-  "nome": "Basis Theory",
-  "categoria": "fintech",
-  "tema": "claro",
-  "descricao_pt": "Trilhos de pagamento em estúdio de desenho: tela branca interrompida por painéis grafite e controles aqua e lima."
- },
- {
-  "numero": "0084",
-  "slug": "0084-calendly-com-9946887b",
-  "nome": "Calendly.com",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Espaço de agendamento quieto e confiante: tela quase branca com respiro, cartões brancos e tipografia nítida."
- },
- {
-  "numero": "0085",
-  "slug": "0085-monad-fc84e9f0",
-  "nome": "Monad",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Interface toda em pergaminho quente, longe do modelo SaaS branco puro. Títulos com peso editorial em serifada."
- },
- {
-  "numero": "0086",
-  "slug": "0086-discord-faec4b0c",
-  "nome": "Discord",
-  "categoria": "other",
-  "tema": "escuro",
-  "descricao_pt": "Azul cósmico profundo preenche tudo como céu estrelado às 2h — não um fundo, mas um ambiente total."
- },
- {
-  "numero": "0088",
-  "slug": "0088-zara-97823ba1",
-  "nome": "Zara",
-  "categoria": "ecommerce",
-  "tema": "claro",
-  "descricao_pt": "Minimalismo editorial ao extremo: tela plana e monocromática onde a interface some para a foto carregar a marca."
- },
- {
-  "numero": "0089",
-  "slug": "0089-duolingo-95b472c5",
-  "nome": "Duolingo",
-  "categoria": "saas",
-  "tema": "claro",
-  "descricao_pt": "Tela gamificada e lúdica: fundo branco dominado por um só verde saturado nas ações, com bordas grossas coloridas."
- },
- {
-  "numero": "0090",
-  "slug": "0090-seed-cd723d5a",
-  "nome": "Seed",
-  "categoria": "other",
-  "tema": "claro",
-  "descricao_pt": "Linguagem botânico-clínica: tela branca de neve quente, superfícies verde-floresta e títulos leves como revista científica."
- },
- {
-  "numero": "0091",
-  "slug": "0091-dope-security-e1f18a7e",
-  "nome": "dope.security",
-  "categoria": "devtools",
-  "tema": "escuro",
-  "descricao_pt": "Terminal à meia-noite: tela quase preta, um só clarão violeta e tipografia de editorial de viagem de luxo."
- },
- {
-  "numero": "0092",
-  "slug": "0092-flying-papers-7d254296",
-  "nome": "Flying Papers",
-  "categoria": "media",
-  "tema": "claro",
-  "descricao_pt": "Desenho de sábado de manhã em cartolina riso: palco violeta fosco, confetes saturados e tipo gigante."
- },
- {
-  "numero": "0093",
-  "slug": "0093-max-yinger-a7891223",
-  "nome": "Max Yinger",
-  "categoria": "design",
-  "tema": "escuro",
-  "descricao_pt": "Terminal de engenheiro à meia-noite: tela quase preta, tipo branco-osso quente e um artefato 3D flutuando."
- },
- {
-  "numero": "0094",
-  "slug": "0094-fey-a0630421",
-  "nome": "Fey",
-  "categoria": "fintech",
-  "tema": "escuro",
-  "descricao_pt": "Terminal financeiro noturno: tela preta fosca, uma só voz tipográfica e cor usada como sinal, não decoração."
- },
- {
-  "numero": "0095",
-  "slug": "0095-tracky-34788d94",
-  "nome": "Tracky",
-  "categoria": "productivity",
-  "tema": "claro",
-  "descricao_pt": "Diário de criativo que virou produto: tela clara quente, azul-marinho quase preto e coral como acento."
- },
- {
-  "numero": "0096",
-  "slug": "0096-oakame-a6791bc8",
-  "nome": "Oakâme",
-  "categoria": "ecommerce",
-  "tema": "claro",
-  "descricao_pt": "Ateliê provençal banhado de sol: tela de pedra quente com tinta marrom-noz e tipografia display monumental."
- },
- {
-  "numero": "0097",
-  "slug": "0097-mollie-73ec75d6",
-  "nome": "Mollie",
-  "categoria": "fintech",
-  "tema": "claro",
-  "descricao_pt": "Site de pagamentos em tela branca com tipografia preta gigante e fotos como prova. Espaço quieto e seções contidas."
- },
- {
-  "numero": "0098",
-  "slug": "0098-branding-4d4772a3",
-  "nome": "Branding",
-  "categoria": "agency",
-  "tema": "escuro",
-  "descricao_pt": "Editorial de alta moda: tela preta total, tipografia display gigante e um só vermelho arterial como ferida."
- }
+  {
+    "numero": "012",
+    "slug": "0012-teenage-engineering-aecf9dda",
+    "nome": "teenage engineering",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Grade de produtos em 3 colunas, regras hairline e faixa escura de vitrine."
+  },
+  {
+    "numero": "017",
+    "slug": "0017-agence-foudre-c1534c74",
+    "nome": "Agence Foudre",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Tipografia display massiva, dois círculos rosa e uma ideia por tela."
+  },
+  {
+    "numero": "005",
+    "slug": "0005-oryzo-ai-1f204e95",
+    "nome": "ORYZO AI",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Tela cheia, divisores tracejados e o produto como peça de museu."
+  },
+  {
+    "numero": "003",
+    "slug": "0003-seline-analytics-7967c6d9",
+    "nome": "Seline Analytics",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Papel quente, botões em pílula e prévia flutuante em largura total."
+  },
+  {
+    "numero": "019",
+    "slug": "0019-wise-367c0c6e",
+    "nome": "Wise",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Título gigante, botão lima em pílula e cartão escuro de pedido."
+  },
+  {
+    "numero": "006",
+    "slug": "0006-raycast-3b6a17f0",
+    "nome": "Raycast",
+    "categoria": "productivity",
+    "tema": "escuro",
+    "descricao_pt": "Herói em tela cheia, barra flutuante e cartões táteis."
+  },
+  {
+    "numero": "022",
+    "slug": "0022-linear-90ce5883",
+    "nome": "Linear",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Herói à esquerda, botão lima ácido e moldura de vitrine."
+  },
+  {
+    "numero": "009",
+    "slug": "0009-structured-6c0b77d3",
+    "nome": "Structured",
+    "categoria": "crypto",
+    "tema": "misto",
+    "descricao_pt": "Palavra gigante em serif, seções claras e escuras em cortes duros."
+  },
+  {
+    "numero": "020",
+    "slug": "0020-hyer-aviation-f61cf515",
+    "nome": "Hyer Aviation",
+    "categoria": "other",
+    "tema": "misto",
+    "descricao_pt": "Herói assimétrico, palavra gigante e um cartão de argila."
+  },
+  {
+    "numero": "013",
+    "slug": "0013-dimension-fbcf9cbb",
+    "nome": "Dimension",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Herói em gradiente, vidro fosco e lista numerada 01 a 04."
+  },
+  {
+    "numero": "0002",
+    "slug": "0002-openai-dc541737",
+    "nome": "OpenAI",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Tela editorial tipográfica: branco puro, texto quase preto e quase nenhuma cor. O sistema é definido pela contenção."
+  },
+  {
+    "numero": "0004",
+    "slug": "0004-perplexity-ai-81afaa5c",
+    "nome": "Perplexity AI",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Mesa de pesquisa em papel quente: pergaminho off-white, texto escuro, divisórias finas e um só verde-azulado contido."
+  },
+  {
+    "numero": "0007",
+    "slug": "0007-superhuman-418b374a",
+    "nome": "Superhuman",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Fotografia editorial com cara de software: pergaminho quente, vinho profundo e violeta vivo. Títulos sussurrados."
+  },
+  {
+    "numero": "0008",
+    "slug": "0008-figma-5fd3b3b4",
+    "nome": "Figma",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Tela branca pura para criar: texto preto, superfícies brancas e um só índigo elétrico fazendo todo o trabalho."
+  },
+  {
+    "numero": "0010",
+    "slug": "0010-cursor-4e3b4717",
+    "nome": "Cursor",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Linguagem editorial em pergaminho quente: creme, tinta preta e um só laranja brasa que acende links e destaques."
+  },
+  {
+    "numero": "0011",
+    "slug": "0011-your-workplace-has-the-answer-just-ask-dala-for-e5f5f8cf",
+    "nome": "Dala",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Palco escuro onde vazios pretos encontram um só violeta vivo, com faíscas âmbar. Tipografia monolítica e leve."
+  },
+  {
+    "numero": "0014",
+    "slug": "0014-intercom-12255b63",
+    "nome": "Intercom",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Revista editorial impressa em papel creme quente: tela off-white no lugar do cinza frio de software."
+  },
+  {
+    "numero": "0016",
+    "slug": "0016-vercel-f24daf3a",
+    "nome": "Vercel",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Monocromo disciplinado: tela quase branca, tipografia preta, bordas finas e nenhuma cor decorativa."
+  },
+  {
+    "numero": "0018",
+    "slug": "0018-steep-75fdb89f",
+    "nome": "Steep",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Análise como editorial: títulos serifados sobre tela branca quase monocromática e um só pêssego quente."
+  },
+  {
+    "numero": "0021",
+    "slug": "0021-craft-docs-9f228e72",
+    "nome": "Craft Docs",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Estética suave, criativa e tátil, como um diário pessoal ou álbum de recortes. Tela quente off-white."
+  },
+  {
+    "numero": "0023",
+    "slug": "0023-brex-b58d92f6",
+    "nome": "Brex",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Bancada financeira de concreto branco acesa por uma só brasa laranja. Tipo Inter justo e rosto display próprio."
+  },
+  {
+    "numero": "0024",
+    "slug": "0024-elevenlabs-031056ff",
+    "nome": "ElevenLabs",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Minimalismo branco quente: tela casca de ovo, texto preto e uma só camada de superfícies taupe. Voz quieta e segura."
+  },
+  {
+    "numero": "0025",
+    "slug": "0025-mercury-3172cd4d",
+    "nome": "Mercury",
+    "categoria": "fintech",
+    "tema": "escuro",
+    "descricao_pt": "Banco alpino: tela quase preta que cria clima de observatório, com cartões grafite flutuando mais claros."
+  },
+  {
+    "numero": "0026",
+    "slug": "0026-ramp-b38702a0",
+    "nome": "Ramp",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Sistema editorial preto e branco com um só amarelo marca-texto — um diário financeiro com caneta neon."
+  },
+  {
+    "numero": "0028",
+    "slug": "0028-auros-21cfe0c1",
+    "nome": "Auros",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Terminal fintech abissal: tela verde-azulada quase preta, orbes de dados bioluminescentes e gradientes de profundidade."
+  },
+  {
+    "numero": "0029",
+    "slug": "0029-notion-2bf4c61f",
+    "nome": "Notion",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Caderno de papel bem usado sob a luz da tarde: tela off-white quente e tátil, tipografia generosa com peso editorial."
+  },
+  {
+    "numero": "0030",
+    "slug": "0030-ui-0fd67ec5",
+    "nome": "Ui",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Oficina monocromática de design system: tela branca pura, superfícies cinza quente e cartões de cantos grandes."
+  },
+  {
+    "numero": "0031",
+    "slug": "0031-officevibe-ced1c98f",
+    "nome": "Officevibe",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Tom editorial calmo: tela creme quente, bastante respiro e tipo serifado que dá autoridade quase manuscrita."
+  },
+  {
+    "numero": "0032",
+    "slug": "0032-duolingo-7088d695",
+    "nome": "Duolingo",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Livro de histórias infantil: papel branco, tipo display arredondado e um só verde saturado de resposta certa."
+  },
+  {
+    "numero": "0033",
+    "slug": "0033-clickup-efcb73cb",
+    "nome": "ClickUp",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Produtividade nítida e de alto contraste: tela branca, títulos enormes em negrito e botões compactos."
+  },
+  {
+    "numero": "0034",
+    "slug": "0034-dub-b0d80806",
+    "nome": "Dub",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Estética SaaS quieta e editorial: tela quase branca unida por bordas finas, com tipografia monocromática densa."
+  },
+  {
+    "numero": "0035",
+    "slug": "0035-amrit-palace-b753dfda",
+    "nome": "Amrit Palace",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Sala de jantar curada: pergaminho bege quente com um só momento laranja açafrão e o resto em silêncio."
+  },
+  {
+    "numero": "0036",
+    "slug": "0036-stripe-48e5de76",
+    "nome": "Stripe",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Instrumento financeiro quase monocromático: branco frio, títulos azul-marinho e um só índigo vivo."
+  },
+  {
+    "numero": "0037",
+    "slug": "0037-shop-4fa67bd1",
+    "nome": "Shop",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Descoberta em tela branca: produtos flutuam como cartões de imagem grandes e arredondados, tudo macio."
+  },
+  {
+    "numero": "0038",
+    "slug": "0038-slush-8b6b547f",
+    "nome": "Slush",
+    "categoria": "crypto",
+    "tema": "claro",
+    "descricao_pt": "Lógica de álbum de adesivos: papel pastel, fitas 3D infladas em azul elétrico e adesivos vivos como confete."
+  },
+  {
+    "numero": "0040",
+    "slug": "0040-ai-for-business-ee403055",
+    "nome": "AI for Business",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Lógica brutalista editorial: tela quase monocromática, tipo display gigante em caixa alta e zero sombras."
+  },
+  {
+    "numero": "0041",
+    "slug": "0041-off-brand-6b667ffc",
+    "nome": "OFF+BRAND.",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Arquitetura tipográfica em pergaminho quente: tela quase monocromática onde um só sans geométrico carrega tudo."
+  },
+  {
+    "numero": "0042",
+    "slug": "0042-quizlet-528eb1d4",
+    "nome": "Quizlet",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Espaço de estudo calmo em tela azul-branca e suave, com quatro cartões vivos de recursos dando cor ao conjunto."
+  },
+  {
+    "numero": "0043",
+    "slug": "0043-anthropic-d469cba4",
+    "nome": "Anthropic",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Publicação de pesquisa em papel pergaminho quente. Neutros marfim e aveia dão qualidade de papel a tudo."
+  },
+  {
+    "numero": "0044",
+    "slug": "0044-airbnb-c2325884",
+    "nome": "Airbnb",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Vocabulário branco e fotográfico: molduras monocromáticas quietas deixam a foto do imóvel carregar tudo."
+  },
+  {
+    "numero": "0045",
+    "slug": "0045-webflow-31471407",
+    "nome": "Webflow",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Plataforma de design nível estúdio: tela branca stark, tipo quase preto e um só azul saturado com autoridade."
+  },
+  {
+    "numero": "0046",
+    "slug": "0046-lusion-1b44386e",
+    "nome": "Lusion",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Galeria de esculturas digitais: off-white lavanda frio que faz o preto puro e o tipo gigante respirarem."
+  },
+  {
+    "numero": "0047",
+    "slug": "0047-supahub-a6d39bad",
+    "nome": "Supahub",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Plataforma de feedback ensolarada: espaço branco suave pontuado por confiança violeta e um só violeta vivo."
+  },
+  {
+    "numero": "0048",
+    "slug": "0048-sweetgreen-d91841cf",
+    "nome": "sweetgreen",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Estética de feira com tipografia moderna: tela creme, verde-floresta estrutural e verde elétrico de destaque."
+  },
+  {
+    "numero": "0049",
+    "slug": "0049-slash-7c38e84b",
+    "nome": "Slash",
+    "categoria": "fintech",
+    "tema": "escuro",
+    "descricao_pt": "Galeria à meia-noite: tela quase preta, tipo branco e um só cobre quente como pontuação editorial."
+  },
+  {
+    "numero": "0050",
+    "slug": "0050-aker-4aa6d64c",
+    "nome": "Aker",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Vocabulário de incorporadora premium: fotografia em tela cheia e um só terracota quente no quase monocromo."
+  },
+  {
+    "numero": "0052",
+    "slug": "0052-awesomic-8512e28d",
+    "nome": "Awesomic",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Registro neutro e contido: escala cinza zinco em quase tudo, com um só selo laranja vivo de destaque."
+  },
+  {
+    "numero": "0053",
+    "slug": "0053-gsap-00537a20",
+    "nome": "Gsap",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Linguagem de tela escura para biblioteca de movimento: palco quase preto, tipo creme gigante e botões pílula."
+  },
+  {
+    "numero": "0054",
+    "slug": "0054-monopo-saigon-3e52dd36",
+    "nome": "monopo saigon",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Disciplina monocromática radical: preto e branco puros com cinzas sussurrados e tipografia Roobert gigante."
+  },
+  {
+    "numero": "0055",
+    "slug": "0055-origin-financial-c60f05ff",
+    "nome": "Origin Financial",
+    "categoria": "fintech",
+    "tema": "escuro",
+    "descricao_pt": "Finanças como galeria noturna: telas quase pretas, títulos serifados leves e cartões coloridos flutuantes."
+  },
+  {
+    "numero": "0056",
+    "slug": "0056-superr-cfd0fec1",
+    "nome": "Superr",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Estética calorosa de pátio de escola: papel creme, laranja de marcador como único acento e tipo display robusto."
+  },
+  {
+    "numero": "0057",
+    "slug": "0057-supabase-632249f1",
+    "nome": "Supabase",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "IDE à meia-noite com pontuação verde-fósforo: tela quase preta, superfícies monocromáticas e um só verde vivo."
+  },
+  {
+    "numero": "0058",
+    "slug": "0058-pa-lais-5ef5e1ff",
+    "nome": "Pa'lais",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Livro de receitas artesanal ilustrado à mão dentro de um layout de revista de gastronomia. Papel creme quente."
+  },
+  {
+    "numero": "0059",
+    "slug": "0059-air-d3289fe7",
+    "nome": "Air",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Tela escura e atmosférica com fotografia de nuvens em tela cheia e formas 3D de vidro como modo visual."
+  },
+  {
+    "numero": "0060",
+    "slug": "0060-relate-337ade6a",
+    "nome": "Relate",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Superfície SaaS branca e fria com tinta quase preta nos títulos e um só azul-royal vivo fazendo a marca."
+  },
+  {
+    "numero": "0061",
+    "slug": "0061-chatgpt-52a007ed",
+    "nome": "ChatGPT",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Linguagem grafite sobre papel: tela quase branca, tinta quase preta em texto e ícones, e zero cor cromática."
+  },
+  {
+    "numero": "0062",
+    "slug": "0062-pravah-30a8b128",
+    "nome": "Pravah",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Paleta quente quase monocromática: tela pergaminho creme pontuada por seções profundas cor de berinjela."
+  },
+  {
+    "numero": "0064",
+    "slug": "0064-factory-13d6fc89",
+    "nome": "Factory",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Sala de guerra de terminal: tela preta profunda, tipo Geist justo e dois acentos funcionais, um laranja sinal."
+  },
+  {
+    "numero": "0065",
+    "slug": "0065-ventriloc-f99aca3e",
+    "nome": "Ventriloc",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Voz editorial quieta: tela branca de papel, cartões de dados de precisão monoespaçada e uma só brasa laranja."
+  },
+  {
+    "numero": "0066",
+    "slug": "0066-ameba-371df039",
+    "nome": "Ameba",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Centro de comando noturno para inteligência de cadeia de suprimentos: azul-marinho profundo e visualizações brilhantes."
+  },
+  {
+    "numero": "0067",
+    "slug": "0067-authkit-e80231a2",
+    "nome": "Authkit",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Estética de lançamento à meia-noite: tela quase preta, superfícies de vidro fosco e grade de linhas de planta."
+  },
+  {
+    "numero": "0068",
+    "slug": "0068-miranda-3f6e3076",
+    "nome": "Miranda",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Portfólio de jornal antigo em papel pergaminho quente. Tinta quase preta domina texto e faixas editoriais."
+  },
+  {
+    "numero": "0069",
+    "slug": "0069-resend-0d914ef0",
+    "nome": "Resend",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Quase escuridão total: tela preta pura, bordas grafite finas e tipo branco sobre preto como texto em vidro fosco."
+  },
+  {
+    "numero": "0070",
+    "slug": "0070-hungry-tiger-47f15da7",
+    "nome": "Hungry Tiger",
+    "categoria": "ecommerce",
+    "tema": "escuro",
+    "descricao_pt": "Marca de condimento assada no fogo como pôster tipográfico maximalista: marrom ferrugem e dourado tigre."
+  },
+  {
+    "numero": "0071",
+    "slug": "0071-bevel-c0717d1a",
+    "nome": "Bevel",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Dados de saúde como experiência de aparelho ao sol: tela editorial branca, títulos escuros e superfícies azul-névoa."
+  },
+  {
+    "numero": "0072",
+    "slug": "0072-mindmarket-9130ad37",
+    "nome": "MindMarket",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Sistema editorial ilustrado e quente sobre papel creme, com tipo Inter gigante e um só verde vivo de destaque."
+  },
+  {
+    "numero": "0073",
+    "slug": "0073-column-a76ec6ba",
+    "nome": "Column",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Linguagem institucional azul-marinho sobre tela quase branca: produto bancário confiável antes de tudo."
+  },
+  {
+    "numero": "0074",
+    "slug": "0074-family-1bcae895",
+    "nome": "Family",
+    "categoria": "crypto",
+    "tema": "claro",
+    "descricao_pt": "Linguagem de pergaminho e marcador: tela creme com personagens desenhados à mão e confetes coloridos."
+  },
+  {
+    "numero": "0076",
+    "slug": "0076-partiful-6db1057d",
+    "nome": "Partiful",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Energia de festa: tela branca que vira herói fotográfico em gradiente violeta-rosa e volta ao branco."
+  },
+  {
+    "numero": "0077",
+    "slug": "0077-home-page-impossible-foods-04961c7d",
+    "nome": "Home page | Impossible Foods",
+    "categoria": "ecommerce",
+    "tema": "escuro",
+    "descricao_pt": "Tela escura cor de vinho inundada de vermelho sangue — manifesto punk-rock impresso em papel de açougue."
+  },
+  {
+    "numero": "0078",
+    "slug": "0078-lamborghini-com-c9c5be5a",
+    "nome": "Lamborghini.com",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Teatro automotivo: palco escuro cinematográfico onde o amarelo Giallo pontua um mundo preto e branco."
+  },
+  {
+    "numero": "0079",
+    "slug": "0079-custo-3ad131ed",
+    "nome": "Custo",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Galeria industrial de produto: tela cinza-gunmetal quente com o produto físico e tipografia gigante de ornamento."
+  },
+  {
+    "numero": "0080",
+    "slug": "0080-ayocin-46d6be77",
+    "nome": "AYOCIN",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Tecnologia de bem-estar como objeto escultórico sob luz natural suave. Superfícies creme e tipografia espresso."
+  },
+  {
+    "numero": "0081",
+    "slug": "0081-cosmos-eb804e3a",
+    "nome": "Cosmos",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Tela de galeria para descoberta visual: creme quente como linho sem primer, tipo tinta preta e UI monocromática."
+  },
+  {
+    "numero": "0082",
+    "slug": "0082-modern-treasury-2e9b3dcb",
+    "nome": "Modern Treasury",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Livro-razão de tesouraria em papel milimetrado: tela financeira branca com grades, réguas e tinta escura."
+  },
+  {
+    "numero": "0083",
+    "slug": "0083-basis-theory-a5c06875",
+    "nome": "Basis Theory",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Trilhos de pagamento em estúdio de desenho: tela branca interrompida por painéis grafite e controles aqua e lima."
+  },
+  {
+    "numero": "0084",
+    "slug": "0084-calendly-com-9946887b",
+    "nome": "Calendly.com",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Espaço de agendamento quieto e confiante: tela quase branca com respiro, cartões brancos e tipografia nítida."
+  },
+  {
+    "numero": "0085",
+    "slug": "0085-monad-fc84e9f0",
+    "nome": "Monad",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Interface toda em pergaminho quente, longe do modelo SaaS branco puro. Títulos com peso editorial em serifada."
+  },
+  {
+    "numero": "0086",
+    "slug": "0086-discord-faec4b0c",
+    "nome": "Discord",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Azul cósmico profundo preenche tudo como céu estrelado às 2h — não um fundo, mas um ambiente total."
+  },
+  {
+    "numero": "0088",
+    "slug": "0088-zara-97823ba1",
+    "nome": "Zara",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Minimalismo editorial ao extremo: tela plana e monocromática onde a interface some para a foto carregar a marca."
+  },
+  {
+    "numero": "0089",
+    "slug": "0089-duolingo-95b472c5",
+    "nome": "Duolingo",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Tela gamificada e lúdica: fundo branco dominado por um só verde saturado nas ações, com bordas grossas coloridas."
+  },
+  {
+    "numero": "0090",
+    "slug": "0090-seed-cd723d5a",
+    "nome": "Seed",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Linguagem botânico-clínica: tela branca de neve quente, superfícies verde-floresta e títulos leves como revista científica."
+  },
+  {
+    "numero": "0091",
+    "slug": "0091-dope-security-e1f18a7e",
+    "nome": "dope.security",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Terminal à meia-noite: tela quase preta, um só clarão violeta e tipografia de editorial de viagem de luxo."
+  },
+  {
+    "numero": "0092",
+    "slug": "0092-flying-papers-7d254296",
+    "nome": "Flying Papers",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Desenho de sábado de manhã em cartolina riso: palco violeta fosco, confetes saturados e tipo gigante."
+  },
+  {
+    "numero": "0093",
+    "slug": "0093-max-yinger-a7891223",
+    "nome": "Max Yinger",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Terminal de engenheiro à meia-noite: tela quase preta, tipo branco-osso quente e um artefato 3D flutuando."
+  },
+  {
+    "numero": "0094",
+    "slug": "0094-fey-a0630421",
+    "nome": "Fey",
+    "categoria": "fintech",
+    "tema": "escuro",
+    "descricao_pt": "Terminal financeiro noturno: tela preta fosca, uma só voz tipográfica e cor usada como sinal, não decoração."
+  },
+  {
+    "numero": "0095",
+    "slug": "0095-tracky-34788d94",
+    "nome": "Tracky",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Diário de criativo que virou produto: tela clara quente, azul-marinho quase preto e coral como acento."
+  },
+  {
+    "numero": "0096",
+    "slug": "0096-oakame-a6791bc8",
+    "nome": "Oakâme",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Ateliê provençal banhado de sol: tela de pedra quente com tinta marrom-noz e tipografia display monumental."
+  },
+  {
+    "numero": "0097",
+    "slug": "0097-mollie-73ec75d6",
+    "nome": "Mollie",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Site de pagamentos em tela branca com tipografia preta gigante e fotos como prova. Espaço quieto e seções contidas."
+  },
+  {
+    "numero": "0098",
+    "slug": "0098-branding-4d4772a3",
+    "nome": "Branding",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Editorial de alta moda: tela preta total, tipografia display gigante e um só vermelho arterial como ferida."
+  },
+  {
+    "numero": "0100",
+    "slug": "0100-monday-com-77ee57e9",
+    "nome": "monday.com",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Linguagem de produtividade em tela branca: o violeta como única voz da marca, cartões em tons pastéis e botões em pílula."
+  },
+  {
+    "numero": "0101",
+    "slug": "0101-graza-f2a84e0f",
+    "nome": "GRAZA",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Balcão de delicatessen mediterrânea sob o sol: creme quente, tinta verde-oliva como madeira envelhecida e estouros de verde ácido."
+  },
+  {
+    "numero": "0102",
+    "slug": "0102-frame-io-30c3aa18",
+    "nome": "Frame.io",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Sala de projeção à meia-noite: tela quase preta, um único holofote azul e tipo display grande flutuando como título de filme."
+  },
+  {
+    "numero": "0103",
+    "slug": "0103-studio-design-bb2e29c9",
+    "nome": "Studio.Design",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Parede de galeria em movimento: cinza pálido, tipografia gigante e uma pilha irregular de prévias que quebra a grade."
+  },
+  {
+    "numero": "0104",
+    "slug": "0104-chat-for-impact-18975f37",
+    "nome": "Chat for impact",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Verde-floresta como tela principal e lavagens pastéis: otimismo de saúde, com menta, lavanda e pêssego."
+  },
+  {
+    "numero": "0105",
+    "slug": "0105-figure-03-2997507c",
+    "nome": "Figure 03",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Dossiê técnico em branco: tipo preto exato, campos brancos expansivos e fotografia em tela cheia."
+  },
+  {
+    "numero": "0106",
+    "slug": "0106-unicorn-studio-6bd8007f",
+    "nome": "Unicorn Studio",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Vazio quase preto onde a luz vira produto: carvão fosco, tipo pérola sussurrando e um único violeta prismático."
+  },
+  {
+    "numero": "0107",
+    "slug": "0107-graphite-fd36bae9",
+    "nome": "Graphite",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Terminal luminoso: espaço de trabalho quase preto, tipo branca precisa, bordas finas e luz espectral."
+  },
+  {
+    "numero": "0108",
+    "slug": "0108-phantom-6144c3ae",
+    "nome": "Phantom",
+    "categoria": "crypto",
+    "tema": "misto",
+    "descricao_pt": "Mundo violeta suave: tela quase branca que sangra para seções violeta profundo, tudo em pílulas macias."
+  },
+  {
+    "numero": "0109",
+    "slug": "0109-ease-health-e9f5e976",
+    "nome": "Ease Health",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Estufa botânica sobre papel creme: sálvia, verde-limão e painéis azul-ardósia que parecem uma estufa desenhada."
+  },
+  {
+    "numero": "0110",
+    "slug": "0110-ori-4ef4a6dc",
+    "nome": "Ori",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Infraestrutura à noite: tela preta pura, tipo branca leve e um único laranja saturado que acende a ação."
+  },
+  {
+    "numero": "0111",
+    "slug": "0111-freshman-a6284fcd",
+    "nome": "Freshman",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Cartão de título de cinema sobre veludo preto: quase nada de cor, tipo branca e um único vermelho fazendo todo o trabalho."
+  },
+  {
+    "numero": "0112",
+    "slug": "0112-adanola-a54e5114",
+    "nome": "Adanola",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Lookbook editorial sobre papel branco: a fotografia do produto é toda a linguagem, com tinta preta e quase nada de interface."
+  },
+  {
+    "numero": "0113",
+    "slug": "0113-hopper-e2125e17",
+    "nome": "Hopper",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Janela de destino em panorama: foto de viagem em tela cheia com a navegação e a busca suspensas sobre ela."
+  },
+  {
+    "numero": "0114",
+    "slug": "0114-flighty-0d0de64c",
+    "nome": "Flighty",
+    "categoria": "saas",
+    "tema": "misto",
+    "descricao_pt": "Painel de aeroporto que vira torre de controle: branco nítido em cima, violeta da meia-noite com telas brilhando embaixo."
+  },
+  {
+    "numero": "0115",
+    "slug": "0115-gleap-2eab438d",
+    "nome": "Gleap",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Papel creme quente com acentos de grafite: superfícies planas em pedra sálvia e um único ponto verde vivo."
+  },
+  {
+    "numero": "0116",
+    "slug": "0116-1x-neo-7aa1dbff",
+    "nome": "1X NEO",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Cinema doméstico silencioso: página editorial pálida que abre para cenas de filme, com rótulos minúsculos e pílulas monocromáticas."
+  },
+  {
+    "numero": "0117",
+    "slug": "0117-limon-f1b6a7d6",
+    "nome": "Limón",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Brasserie sob a luz de velas: telas verde-oliva escuras, comida como natureza-morta editorial e um clarão de amarelo-limão."
+  },
+  {
+    "numero": "0118",
+    "slug": "0118-superpower-5d34568d",
+    "nome": "Superpower",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Promessa clínica em cinema: heróis de fotografia escura que viram superfícies brancas, com um laranja de nascer do sol."
+  },
+  {
+    "numero": "0119",
+    "slug": "0119-huly-d018e81d",
+    "nome": "Huly",
+    "categoria": "productivity",
+    "tema": "misto",
+    "descricao_pt": "Espaço de trabalho cósmico: tela quase preta com uma aurora violeta-âmbar cortando o herói e uma grade quieta embaixo."
+  },
+  {
+    "numero": "0120",
+    "slug": "0120-redbrick-coffee-9307193e",
+    "nome": "Redbrick Coffee",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Cafeteria editorial impressa em tinta escarlate sobre papel de açougue: um único vermelho agressivo em cada superfície."
+  },
+  {
+    "numero": "0121",
+    "slug": "0121-general-intelligence-company-34baa524",
+    "nome": "General Intelligence Company",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Revista literária ao lado da fogueira: tela bege quente com ilustrações pintadas à mão e tipo editorial."
+  },
+  {
+    "numero": "0122",
+    "slug": "0122-wiza-3720657f",
+    "nome": "Wiza",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Observatório ao entardecer em névoa lavanda: tinta violeta profunda comandando sobre uma atmosfera lilás."
+  },
+  {
+    "numero": "0123",
+    "slug": "0123-user-interviews-376baf20",
+    "nome": "User Interviews",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Plataforma de pesquisa sob o sol: tela bege quente com superfícies menta e blush, e serifada literária."
+  },
+  {
+    "numero": "0124",
+    "slug": "0124-claude-47cb86b6",
+    "nome": "Claude",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Pergaminho quente impresso: tinta sobre papel osso, com o barro como único respiro de cor."
+  },
+  {
+    "numero": "0125",
+    "slug": "0125-grafbase-1c1d3939",
+    "nome": "Grafbase",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Ferramenta de desenvolvedor quase monocromática: tela branca, texto carvão e zero ruído de cor."
+  },
+  {
+    "numero": "0126",
+    "slug": "0126-outsource-consultants-16be276a",
+    "nome": "Outsource Consultants",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Jornal de arquitetura sobre papel osso: grade tipográfica maximalista interrompida por uma seção índigo violenta."
+  },
+  {
+    "numero": "0127",
+    "slug": "0127-timescale-ae175f23",
+    "nome": "Timescale",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Diagramas de infraestrutura: papel milimetrado quente, tipo laranja em destaque e numerais monoespaçados."
+  },
+  {
+    "numero": "0128",
+    "slug": "0128-tomorro-bc7458ba",
+    "nome": "Tomorro",
+    "categoria": "saas",
+    "tema": "misto",
+    "descricao_pt": "Estufa neobotânica de claro e escuro: seções verde-floresta profundo alternando com painéis branco-osso e neon verde."
+  },
+  {
+    "numero": "0129",
+    "slug": "0129-dennis-snellenberg-28e8e762",
+    "nome": "Dennis Snellenberg",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Portfólio editorial escuro: tela quase preta com manchetes gigantes e quietas e um único violeta vivo."
+  },
+  {
+    "numero": "0130",
+    "slug": "0130-portrait-6b51388b",
+    "nome": "Portrait",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Mural de polaroids sobre papel creme: tinta azul-marinho profunda em todo o texto e superfícies pastéis quentes."
+  },
+  {
+    "numero": "0131",
+    "slug": "0131-sequel-1bd3b2ba",
+    "nome": "Sequel",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Sessão privada depois do escuro: tela preta total com retratos quentes de cinema e uma única lâmpada quente."
+  },
+  {
+    "numero": "0132",
+    "slug": "0132-visual-d2c0ed7b",
+    "nome": "Visual",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Zine editorial quente: papel creme, pôsteres em serifada gigante, notas em mono e um marca-texto amarelo."
+  },
+  {
+    "numero": "0133",
+    "slug": "0133-cal-com-5d7aa503",
+    "nome": "Cal.com",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Utilidade monocromática com toque humano: preto e branco precisos, tipografia amigável e formas arredondadas."
+  },
+  {
+    "numero": "0134",
+    "slug": "0134-raus-d28732de",
+    "nome": "Raus",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Diário de cabana sobre papel creme: cada página um postal da mata, com foto ao lado do texto."
+  },
+  {
+    "numero": "0135",
+    "slug": "0135-runway-874aaea0",
+    "nome": "Runway",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Caderno de contas em papel kraft sob lâmpada âmbar: papel creme, tinta espresso e um destaque quente."
+  },
+  {
+    "numero": "0136",
+    "slug": "0136-function-21b71be3",
+    "nome": "Function",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Diário de boticário sobre pergaminho: serifada de autoridade quieta e papel creme quente."
+  },
+  {
+    "numero": "0137",
+    "slug": "0137-revolut-a3161c3c",
+    "nome": "Revolut",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Banco editorial monocromático: superfícies brancas, tinta grafite, divisórias finas e uma única fita azul."
+  },
+  {
+    "numero": "0138",
+    "slug": "0138-samara-934a61aa",
+    "nome": "Samara",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Maquete arquitetônica sob o sol: precisão de planta com o calor da luz natural e muito espaço vazio."
+  },
+  {
+    "numero": "0139",
+    "slug": "0139-grove-ai-7f7d3ff7",
+    "nome": "Grove AI",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Jornal clínico na luz da manhã: tela branca, verde-floresta contido e uma palavra verde ancorando a página."
+  }
 ]

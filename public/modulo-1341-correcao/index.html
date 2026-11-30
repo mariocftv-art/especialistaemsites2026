@@ -63,6 +63,13 @@ main{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
 .ficha #ficha-logo-remover{grid-column:auto;background:var(--superficie);color:var(--texto);border:1px solid var(--borda);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;width:auto;margin-top:8px;cursor:pointer}
 .busca{margin-bottom:14px}
 .busca input{width:100%;padding:13px 14px;border:1px solid var(--borda);border-radius:999px;font:inherit;background:var(--entrada);color:var(--texto)}
+.nav-flutuante{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--fundo);border-bottom:1px solid var(--borda);transform:translateY(-120%);transition:transform .25s ease;overflow-x:auto}
+.nav-flutuante.visivel{transform:translateY(0)}
+.nav-flutuante #nav-topo{flex:none;border:1px solid var(--borda);background:var(--dourado);color:#141210;font:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.nav-flutuante #nav-busca{flex:1;min-width:120px;padding:9px 12px;border:1px solid var(--borda);border-radius:999px;font:inherit;background:var(--entrada);color:var(--texto)}
+.nav-flutuante .nav-cats{display:flex;gap:6px;flex:none}
+.nav-flutuante .nav-cats button{border:1px solid var(--borda);background:var(--superficie);color:var(--texto);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.nav-flutuante .nav-cats button.ativo{background:var(--dourado);color:#141210;border-color:var(--dourado);font-weight:700}
 .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .filtros button{border:1px solid var(--borda);background:var(--superficie);color:var(--texto);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
 .filtros button.ativo{background:var(--escuro);color:#fff;border-color:var(--escuro)}
@@ -156,10 +163,11 @@ html[data-theme="claro"] .vagalumes i{background:radial-gradient(circle,#a8842f 
 <div class="brilho-mouse" id="brilho-mouse" aria-hidden="true"></div>
 <header class="topo">
 <div class="topo-marca"><img class="logo-mr" src="assets/img/logo-link-mr-store.png" alt="Link MR Store"><div class="marca">Link <span>MR Store</span> · Especialista em Sites<small>Seu site pronto, com a sua cara</small></div></div>
-<div class="topo-direita"><div class="selo-modulo">Módulo 1341 · 90 estilos</div>
+<div class="topo-direita"><div class="selo-modulo">Módulo 1341 · 130 estilos</div>
 <button type="button" id="botao-tema" aria-label="Alternar entre tema escuro e tema claro"><svg id="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg id="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="rotulo-tema">Tema claro</span></button></div>
 </header>
 <main>
+<nav class="nav-flutuante" id="nav-flutuante" aria-label="Navegação rápida"><button type="button" id="nav-topo">↑ Topo</button><input id="nav-busca" type="search" placeholder="Buscar…" aria-label="Buscar estilo"><div class="nav-cats" id="nav-cats"><button data-filtro-cat="todas" class="ativo">Todas</button><button data-filtro-cat="ecommerce">Loja virtual</button><button data-filtro-cat="agency">Agência</button><button data-filtro-cat="design">Design</button><button data-filtro-cat="saas">Software</button><button data-filtro-cat="fintech">Finanças</button><button data-filtro-cat="productivity">Produtividade</button><button data-filtro-cat="devtools">Ferramentas</button><button data-filtro-cat="crypto">Cripto</button><button data-filtro-cat="other">Outros</button><button data-filtro-cat="ai">Inteligência artificial</button><button data-filtro-cat="media">Mídia</button></div></nav>
 <section class="heroi" aria-label="Apresentação">
 <p class="kicker">Especialista em Sites · Módulo 1341</p>
 <h1>Seu site pronto amanhã, <span>no estilo que combina com você.</span></h1>
@@ -167,7 +175,7 @@ html[data-theme="claro"] .vagalumes i{background:radial-gradient(circle,#a8842f 
 <p class="sub">Escolha um dos 1.341 estilos do catálogo, veja o site funcionando com os dados da sua empresa na hora e receba tudo pronto para publicar. Toque num estilo para ver o site funcionando com os dados da sua empresa. Trocar de estilo não apaga a ficha.</p>
 <div class="numeros">
 <div class="numero"><b>1.341</b><span>estilos no catálogo</span></div>
-<div class="numero"><b>90</b><span>estilos na vitrine</span></div>
+<div class="numero"><b>130</b><span>estilos na vitrine</span></div>
 <div class="numero"><b>11</b><span>categorias para escolher</span></div>
 <div class="numero"><b>1 dia</b><span>da escolha à entrega</span></div>
 </div>
@@ -258,11 +266,11 @@ html[data-theme="claro"] .vagalumes i{background:radial-gradient(circle,#a8842f 
 </section>
 
 <div class="busca"><input id="busca" type="search" placeholder="Buscar em tudo — nome, categoria ou estilo…" aria-label="Buscar em tudo — nome, categoria ou estilo"></div>
-<div class="filtros" id="filtros-cat"><button data-filtro-cat="todas" class="ativo">Todas 90</button><button data-filtro-cat="ecommerce">Loja virtual 10</button><button data-filtro-cat="agency">Agência 5</button><button data-filtro-cat="design">Design 6</button><button data-filtro-cat="saas">Software 16</button><button data-filtro-cat="fintech">Finanças 11</button><button data-filtro-cat="productivity">Produtividade 6</button><button data-filtro-cat="devtools">Ferramentas 9</button><button data-filtro-cat="crypto">Cripto 4</button><button data-filtro-cat="other">Outros 12</button><button data-filtro-cat="ai">Inteligência artificial 10</button><button data-filtro-cat="media">Mídia 1</button></div>
+<div class="filtros" id="filtros-cat"><button data-filtro-cat="todas" class="ativo">Todas 130</button><button data-filtro-cat="ecommerce">Loja virtual 14</button><button data-filtro-cat="agency">Agência 7</button><button data-filtro-cat="design">Design 9</button><button data-filtro-cat="saas">Software 23</button><button data-filtro-cat="fintech">Finanças 13</button><button data-filtro-cat="productivity">Produtividade 7</button><button data-filtro-cat="devtools">Ferramentas 12</button><button data-filtro-cat="crypto">Cripto 5</button><button data-filtro-cat="other">Outros 21</button><button data-filtro-cat="ai">Inteligência artificial 17</button><button data-filtro-cat="media">Mídia 2</button></div>
 <div class="filtros" id="filtros-tema"><button data-filtro-tema="claro">Claro</button><button data-filtro-tema="escuro">Escuro</button></div>
-<p class="contagem" id="contagem">Mostrando 90 de 90 estilos.</p>
+<p class="contagem" id="contagem">Mostrando 130 de 130 estilos.</p>
 
-<div class="pastas reveal" id="pastas"><button class="pasta" data-pasta-categoria="ecommerce" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Loja virtual (10)</b><span>Claro 7 · Escuro 2 · Misto 1</span></span></button><button class="pasta" data-pasta-categoria="agency" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Agência (5)</b><span>Claro 4 · Escuro 1</span></span></button><button class="pasta" data-pasta-categoria="design" data-pasta-tema="escuro"><span class="icone">📁</span><span><b>Design (6)</b><span>Claro 4 · Escuro 2</span></span></button><button class="pasta" data-pasta-categoria="saas" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Software (16)</b><span>Claro 14 · Escuro 2</span></span></button><button class="pasta" data-pasta-categoria="fintech" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Finanças (11)</b><span>Claro 7 · Escuro 4</span></span></button><button class="pasta" data-pasta-categoria="productivity" data-pasta-tema="escuro"><span class="icone">📁</span><span><b>Produtividade (6)</b><span>Claro 5 · Escuro 1</span></span></button><button class="pasta" data-pasta-categoria="devtools" data-pasta-tema="escuro"><span class="icone">📁</span><span><b>Ferramentas (9)</b><span>Claro 3 · Escuro 6</span></span></button><button class="pasta" data-pasta-categoria="crypto" data-pasta-tema="misto"><span class="icone">📁</span><span><b>Cripto (4)</b><span>Claro 2 · Escuro 1 · Misto 1</span></span></button><button class="pasta" data-pasta-categoria="other" data-pasta-tema="misto"><span class="icone">📁</span><span><b>Outros (12)</b><span>Claro 10 · Escuro 1 · Misto 1</span></span></button><button class="pasta" data-pasta-categoria="ai" data-pasta-tema="escuro"><span class="icone">📁</span><span><b>Inteligência artificial (10)</b><span>Claro 7 · Escuro 3</span></span></button><button class="pasta" data-pasta-categoria="media" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Mídia (1)</b><span>Claro 1</span></span></button></div>
+<div class="pastas reveal" id="pastas"><button class="pasta" data-pasta-categoria="ecommerce" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Loja virtual (14)</b><span>Claro 11 · Escuro 2 · Misto 1</span></span></button><button class="pasta" data-pasta-categoria="agency" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Agência (7)</b><span>Claro 5 · Escuro 2</span></span></button><button class="pasta" data-pasta-categoria="design" data-pasta-tema="escuro"><span class="icone">📁</span><span><b>Design (9)</b><span>Claro 5 · Escuro 4</span></span></button><button class="pasta" data-pasta-categoria="saas" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Software (23)</b><span>Claro 19 · Escuro 2 · Misto 2</span></span></button><button class="pasta" data-pasta-categoria="fintech" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Finanças (13)</b><span>Claro 9 · Escuro 4</span></span></button><button class="pasta" data-pasta-categoria="productivity" data-pasta-tema="escuro"><span class="icone">📁</span><span><b>Produtividade (7)</b><span>Claro 5 · Escuro 1 · Misto 1</span></span></button><button class="pasta" data-pasta-categoria="devtools" data-pasta-tema="escuro"><span class="icone">📁</span><span><b>Ferramentas (12)</b><span>Claro 5 · Escuro 7</span></span></button><button class="pasta" data-pasta-categoria="crypto" data-pasta-tema="misto"><span class="icone">📁</span><span><b>Cripto (5)</b><span>Claro 2 · Escuro 1 · Misto 2</span></span></button><button class="pasta" data-pasta-categoria="other" data-pasta-tema="misto"><span class="icone">📁</span><span><b>Outros (21)</b><span>Claro 17 · Escuro 3 · Misto 1</span></span></button><button class="pasta" data-pasta-categoria="ai" data-pasta-tema="escuro"><span class="icone">📁</span><span><b>Inteligência artificial (17)</b><span>Claro 13 · Escuro 4</span></span></button><button class="pasta" data-pasta-categoria="media" data-pasta-tema="claro"><span class="icone">📁</span><span><b>Mídia (2)</b><span>Claro 1 · Escuro 1</span></span></button></div>
 <div class="grade" id="grade"><article class="cartao reveal" data-numero="012" data-nome="teenage engineering" data-categoria="ecommerce" data-tema="claro" data-busca="teenage engineering 012 Loja virtual Claro Grade de produtos em 3 colunas, regras hairline e faixa escura de vitrine.">
   <a class="cartao-link" href="estilos/0012-teenage-engineering-aecf9dda.html">
     <div class="capa"><img src="assets/img/capas/0012-teenage-engineering-aecf9dda.jpg" alt="Prévia do estilo teenage engineering" loading="lazy">
@@ -1522,11 +1530,571 @@ html[data-theme="claro"] .vagalumes i{background:radial-gradient(circle,#a8842f 
     <p class="cartao-desc">Editorial de alta moda: tela preta total, tipografia display gigante e um só vermelho arterial como ferida.</p>
     <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0098-branding-4d4772a3.html" alt="QR code para abrir o estilo branding" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0098-branding-4d4772a3.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0098" data-slug="0098-branding-4d4772a3" data-nome="Branding" data-categoria="agency" data-categoria-rotulo="Agência" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230098%20Branding.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0098-branding-4d4772a3.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0098-branding-4d4772a3.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
   </div>
+</article>
+<article class="cartao reveal" data-numero="0100" data-nome="monday.com" data-categoria="saas" data-tema="claro" data-busca="monday.com 0100 Software Claro Linguagem de produtividade em tela branca: o violeta como única voz da marca, cartões em tons pastéis e botões em pílula.">
+  <a class="cartao-link" href="estilos/0100-monday-com-77ee57e9.html">
+    <div class="capa"><img src="assets/img/capas/0100-monday-com-77ee57e9.jpg" alt="Prévia do estilo monday.com" loading="lazy">
+    <span class="selo-categoria">Software</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0100</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0100-monday-com-77ee57e9.html">monday.com</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#6161ff" title="Azul #6161ff"></span><span class="bolinha" style="background:#333333" title="Grafite #333333"></span><span class="bolinha" style="background:#535768" title="Cinza #535768"></span><span class="bolinha" style="background:#808080" title="Cinza #808080"></span><span class="bolinha" style="background:#cacbcd" title="Cinza #cacbcd"></span></div>
+    <p class="cartao-desc">Linguagem de produtividade em tela branca: o violeta como única voz da marca, cartões em tons pastéis e botões em pílula.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0100-monday-com-77ee57e9.html" alt="QR code para abrir o estilo monday.com" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0100-monday-com-77ee57e9.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0100" data-slug="0100-monday-com-77ee57e9" data-nome="monday.com" data-categoria="saas" data-categoria-rotulo="Software" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230100%20monday.com.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0100-monday-com-77ee57e9.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0100-monday-com-77ee57e9.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0101" data-nome="graza" data-categoria="ecommerce" data-tema="claro" data-busca="graza 0101 Loja virtual Claro Balcão de delicatessen mediterrânea sob o sol: creme quente, tinta verde-oliva como madeira envelhecida e estouros de verde ácido.">
+  <a class="cartao-link" href="estilos/0101-graza-f2a84e0f.html">
+    <div class="capa"><img src="assets/img/capas/0101-graza-f2a84e0f.jpg" alt="Prévia do estilo GRAZA" loading="lazy">
+    <span class="selo-categoria">Loja virtual</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0101</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0101-graza-f2a84e0f.html">GRAZA</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#3c422e" title="Lima #3c422e"></span><span class="bolinha" style="background:#fff4ec" title="Laranja claro #fff4ec"></span><span class="bolinha" style="background:#f6e6d9" title="Laranja claro #f6e6d9"></span><span class="bolinha" style="background:#9eef80" title="Verde #9eef80"></span><span class="bolinha" style="background:#d1e030" title="Amarelo #d1e030"></span></div>
+    <p class="cartao-desc">Balcão de delicatessen mediterrânea sob o sol: creme quente, tinta verde-oliva como madeira envelhecida e estouros de verde ácido.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0101-graza-f2a84e0f.html" alt="QR code para abrir o estilo graza" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0101-graza-f2a84e0f.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0101" data-slug="0101-graza-f2a84e0f" data-nome="GRAZA" data-categoria="ecommerce" data-categoria-rotulo="Loja virtual" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230101%20GRAZA.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0101-graza-f2a84e0f.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0101-graza-f2a84e0f.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0102" data-nome="frame.io" data-categoria="design" data-tema="escuro" data-busca="frame.io 0102 Design Escuro Sala de projeção à meia-noite: tela quase preta, um único holofote azul e tipo display grande flutuando como título de filme.">
+  <a class="cartao-link" href="estilos/0102-frame-io-30c3aa18.html">
+    <div class="capa"><img src="assets/img/capas/0102-frame-io-30c3aa18.jpg" alt="Prévia do estilo Frame.io" loading="lazy">
+    <span class="selo-categoria">Design</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0102</span><span class="cartao-tema">Escuro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0102-frame-io-30c3aa18.html">Frame.io</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#fcfcfc" title="Branco #fcfcfc"></span><span class="bolinha" style="background:#0a0a13" title="Preto #0a0a13"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#040407" title="Preto #040407"></span><span class="bolinha" style="background:#08080c" title="Preto #08080c"></span></div>
+    <p class="cartao-desc">Sala de projeção à meia-noite: tela quase preta, um único holofote azul e tipo display grande flutuando como título de filme.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0102-frame-io-30c3aa18.html" alt="QR code para abrir o estilo frame.io" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0102-frame-io-30c3aa18.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0102" data-slug="0102-frame-io-30c3aa18" data-nome="Frame.io" data-categoria="design" data-categoria-rotulo="Design" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230102%20Frame.io.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0102-frame-io-30c3aa18.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0102-frame-io-30c3aa18.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0103" data-nome="studio.design" data-categoria="design" data-tema="claro" data-busca="studio.design 0103 Design Claro Parede de galeria em movimento: cinza pálido, tipografia gigante e uma pilha irregular de prévias que quebra a grade.">
+  <a class="cartao-link" href="estilos/0103-studio-design-bb2e29c9.html">
+    <div class="capa"><img src="assets/img/capas/0103-studio-design-bb2e29c9.jpg" alt="Prévia do estilo Studio.Design" loading="lazy">
+    <span class="selo-categoria">Design</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0103</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0103-studio-design-bb2e29c9.html">Studio.Design</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#eeeeee" title="Branco #eeeeee"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#222222" title="Grafite #222222"></span><span class="bolinha" style="background:#333333" title="Grafite #333333"></span><span class="bolinha" style="background:#555555" title="Cinza #555555"></span></div>
+    <p class="cartao-desc">Parede de galeria em movimento: cinza pálido, tipografia gigante e uma pilha irregular de prévias que quebra a grade.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0103-studio-design-bb2e29c9.html" alt="QR code para abrir o estilo studio.design" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0103-studio-design-bb2e29c9.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0103" data-slug="0103-studio-design-bb2e29c9" data-nome="Studio.Design" data-categoria="design" data-categoria-rotulo="Design" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230103%20Studio.Design.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0103-studio-design-bb2e29c9.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0103-studio-design-bb2e29c9.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0104" data-nome="chat for impact" data-categoria="saas" data-tema="claro" data-busca="chat for impact 0104 Software Claro Verde-floresta como tela principal e lavagens pastéis: otimismo de saúde, com menta, lavanda e pêssego.">
+  <a class="cartao-link" href="estilos/0104-chat-for-impact-18975f37.html">
+    <div class="capa"><img src="assets/img/capas/0104-chat-for-impact-18975f37.jpg" alt="Prévia do estilo Chat for impact" loading="lazy">
+    <span class="selo-categoria">Software</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0104</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0104-chat-for-impact-18975f37.html">Chat for impact</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#0a3922" title="Turquesa escuro #0a3922"></span><span class="bolinha" style="background:#ff643b" title="Coral #ff643b"></span><span class="bolinha" style="background:#460095" title="Violeta #460095"></span><span class="bolinha" style="background:#1dbf73" title="Turquesa #1dbf73"></span><span class="bolinha" style="background:#003642" title="Ciano escuro #003642"></span></div>
+    <p class="cartao-desc">Verde-floresta como tela principal e lavagens pastéis: otimismo de saúde, com menta, lavanda e pêssego.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0104-chat-for-impact-18975f37.html" alt="QR code para abrir o estilo chat for impact" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0104-chat-for-impact-18975f37.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0104" data-slug="0104-chat-for-impact-18975f37" data-nome="Chat for impact" data-categoria="saas" data-categoria-rotulo="Software" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230104%20Chat%20for%20impact.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0104-chat-for-impact-18975f37.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0104-chat-for-impact-18975f37.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0105" data-nome="figure 03" data-categoria="ai" data-tema="claro" data-busca="figure 03 0105 Inteligência artificial Claro Dossiê técnico em branco: tipo preto exato, campos brancos expansivos e fotografia em tela cheia.">
+  <a class="cartao-link" href="estilos/0105-figure-03-2997507c.html">
+    <div class="capa"><img src="assets/img/capas/0105-figure-03-2997507c.jpg" alt="Prévia do estilo Figure 03" loading="lazy">
+    <span class="selo-categoria">Inteligência artificial</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0105</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0105-figure-03-2997507c.html">Figure 03</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#0c0c0c" title="Preto #0c0c0c"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#6d6d6d" title="Cinza #6d6d6d"></span><span class="bolinha" style="background:#cecece" title="Cinza #cecece"></span></div>
+    <p class="cartao-desc">Dossiê técnico em branco: tipo preto exato, campos brancos expansivos e fotografia em tela cheia.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0105-figure-03-2997507c.html" alt="QR code para abrir o estilo figure 03" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0105-figure-03-2997507c.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0105" data-slug="0105-figure-03-2997507c" data-nome="Figure 03" data-categoria="ai" data-categoria-rotulo="Inteligência artificial" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230105%20Figure%2003.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0105-figure-03-2997507c.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0105-figure-03-2997507c.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0106" data-nome="unicorn studio" data-categoria="design" data-tema="escuro" data-busca="unicorn studio 0106 Design Escuro Vazio quase preto onde a luz vira produto: carvão fosco, tipo pérola sussurrando e um único violeta prismático.">
+  <a class="cartao-link" href="estilos/0106-unicorn-studio-6bd8007f.html">
+    <div class="capa"><img src="assets/img/capas/0106-unicorn-studio-6bd8007f.jpg" alt="Prévia do estilo Unicorn Studio" loading="lazy">
+    <span class="selo-categoria">Design</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0106</span><span class="cartao-tema">Escuro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0106-unicorn-studio-6bd8007f.html">Unicorn Studio</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#08080a" title="Preto #08080a"></span><span class="bolinha" style="background:#0d0d12" title="Azul escuro #0d0d12"></span><span class="bolinha" style="background:#17171c" title="Preto #17171c"></span><span class="bolinha" style="background:#25252d" title="Grafite #25252d"></span><span class="bolinha" style="background:#31313a" title="Grafite #31313a"></span></div>
+    <p class="cartao-desc">Vazio quase preto onde a luz vira produto: carvão fosco, tipo pérola sussurrando e um único violeta prismático.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0106-unicorn-studio-6bd8007f.html" alt="QR code para abrir o estilo unicorn studio" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0106-unicorn-studio-6bd8007f.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0106" data-slug="0106-unicorn-studio-6bd8007f" data-nome="Unicorn Studio" data-categoria="design" data-categoria-rotulo="Design" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230106%20Unicorn%20Studio.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0106-unicorn-studio-6bd8007f.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0106-unicorn-studio-6bd8007f.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0107" data-nome="graphite" data-categoria="devtools" data-tema="escuro" data-busca="graphite 0107 Ferramentas Escuro Terminal luminoso: espaço de trabalho quase preto, tipo branca precisa, bordas finas e luz espectral.">
+  <a class="cartao-link" href="estilos/0107-graphite-fd36bae9.html">
+    <div class="capa"><img src="assets/img/capas/0107-graphite-fd36bae9.jpg" alt="Prévia do estilo Graphite" loading="lazy">
+    <span class="selo-categoria">Ferramentas</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0107</span><span class="cartao-tema">Escuro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0107-graphite-fd36bae9.html">Graphite</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#0a0a0a" title="Preto #0a0a0a"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#171717" title="Preto #171717"></span><span class="bolinha" style="background:#262626" title="Grafite #262626"></span><span class="bolinha" style="background:#464646" title="Cinza #464646"></span></div>
+    <p class="cartao-desc">Terminal luminoso: espaço de trabalho quase preto, tipo branca precisa, bordas finas e luz espectral.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0107-graphite-fd36bae9.html" alt="QR code para abrir o estilo graphite" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0107-graphite-fd36bae9.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0107" data-slug="0107-graphite-fd36bae9" data-nome="Graphite" data-categoria="devtools" data-categoria-rotulo="Ferramentas" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230107%20Graphite.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0107-graphite-fd36bae9.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0107-graphite-fd36bae9.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0108" data-nome="phantom" data-categoria="crypto" data-tema="misto" data-busca="phantom 0108 Cripto Misto Mundo violeta suave: tela quase branca que sangra para seções violeta profundo, tudo em pílulas macias.">
+  <a class="cartao-link" href="estilos/0108-phantom-6144c3ae.html">
+    <div class="capa"><img src="assets/img/capas/0108-phantom-6144c3ae.jpg" alt="Prévia do estilo Phantom" loading="lazy">
+    <span class="selo-categoria">Cripto</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0108</span><span class="cartao-tema">Misto</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0108-phantom-6144c3ae.html">Phantom</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#3c315b" title="Violeta #3c315b"></span><span class="bolinha" style="background:#e2dffe" title="Azul claro #e2dffe"></span><span class="bolinha" style="background:#ab9ff2" title="Azul #ab9ff2"></span><span class="bolinha" style="background:#4a87f2" title="Azul #4a87f2"></span><span class="bolinha" style="background:#ffffc4" title="Amarelo claro #ffffc4"></span></div>
+    <p class="cartao-desc">Mundo violeta suave: tela quase branca que sangra para seções violeta profundo, tudo em pílulas macias.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0108-phantom-6144c3ae.html" alt="QR code para abrir o estilo phantom" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0108-phantom-6144c3ae.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0108" data-slug="0108-phantom-6144c3ae" data-nome="Phantom" data-categoria="crypto" data-categoria-rotulo="Cripto" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230108%20Phantom.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0108-phantom-6144c3ae.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0108-phantom-6144c3ae.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0109" data-nome="ease health" data-categoria="other" data-tema="claro" data-busca="ease health 0109 Outros Claro Estufa botânica sobre papel creme: sálvia, verde-limão e painéis azul-ardósia que parecem uma estufa desenhada.">
+  <a class="cartao-link" href="estilos/0109-ease-health-e9f5e976.html">
+    <div class="capa"><img src="assets/img/capas/0109-ease-health-e9f5e976.jpg" alt="Prévia do estilo Ease Health" loading="lazy">
+    <span class="selo-categoria">Outros</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0109</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0109-ease-health-e9f5e976.html">Ease Health</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#0f3e17" title="Verde escuro #0f3e17"></span><span class="bolinha" style="background:#b1dbb8" title="Verde #b1dbb8"></span><span class="bolinha" style="background:#e1f4df" title="Verde claro #e1f4df"></span><span class="bolinha" style="background:#cfe7d3" title="Verde claro #cfe7d3"></span><span class="bolinha" style="background:#b6ced5" title="Ciano #b6ced5"></span></div>
+    <p class="cartao-desc">Estufa botânica sobre papel creme: sálvia, verde-limão e painéis azul-ardósia que parecem uma estufa desenhada.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0109-ease-health-e9f5e976.html" alt="QR code para abrir o estilo ease health" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0109-ease-health-e9f5e976.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0109" data-slug="0109-ease-health-e9f5e976" data-nome="Ease Health" data-categoria="other" data-categoria-rotulo="Outros" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230109%20Ease%20Health.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0109-ease-health-e9f5e976.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0109-ease-health-e9f5e976.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0110" data-nome="ori" data-categoria="ai" data-tema="escuro" data-busca="ori 0110 Inteligência artificial Escuro Infraestrutura à noite: tela preta pura, tipo branca leve e um único laranja saturado que acende a ação.">
+  <a class="cartao-link" href="estilos/0110-ori-4ef4a6dc.html">
+    <div class="capa"><img src="assets/img/capas/0110-ori-4ef4a6dc.jpg" alt="Prévia do estilo Ori" loading="lazy">
+    <span class="selo-categoria">Inteligência artificial</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0110</span><span class="cartao-tema">Escuro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0110-ori-4ef4a6dc.html">Ori</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#ff4f2b" title="Coral #ff4f2b"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#1a1a1a" title="Grafite #1a1a1a"></span><span class="bolinha" style="background:#3c3c3c" title="Grafite #3c3c3c"></span><span class="bolinha" style="background:#737373" title="Cinza #737373"></span></div>
+    <p class="cartao-desc">Infraestrutura à noite: tela preta pura, tipo branca leve e um único laranja saturado que acende a ação.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0110-ori-4ef4a6dc.html" alt="QR code para abrir o estilo ori" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0110-ori-4ef4a6dc.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0110" data-slug="0110-ori-4ef4a6dc" data-nome="Ori" data-categoria="ai" data-categoria-rotulo="Inteligência artificial" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230110%20Ori.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0110-ori-4ef4a6dc.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0110-ori-4ef4a6dc.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0111" data-nome="freshman" data-categoria="media" data-tema="escuro" data-busca="freshman 0111 Mídia Escuro Cartão de título de cinema sobre veludo preto: quase nada de cor, tipo branca e um único vermelho fazendo todo o trabalho.">
+  <a class="cartao-link" href="estilos/0111-freshman-a6284fcd.html">
+    <div class="capa"><img src="assets/img/capas/0111-freshman-a6284fcd.jpg" alt="Prévia do estilo Freshman" loading="lazy">
+    <span class="selo-categoria">Mídia</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0111</span><span class="cartao-tema">Escuro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0111-freshman-a6284fcd.html">Freshman</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#101010" title="Preto #101010"></span><span class="bolinha" style="background:#ff2936" title="Vermelho #ff2936"></span></div>
+    <p class="cartao-desc">Cartão de título de cinema sobre veludo preto: quase nada de cor, tipo branca e um único vermelho fazendo todo o trabalho.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0111-freshman-a6284fcd.html" alt="QR code para abrir o estilo freshman" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0111-freshman-a6284fcd.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0111" data-slug="0111-freshman-a6284fcd" data-nome="Freshman" data-categoria="media" data-categoria-rotulo="Mídia" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230111%20Freshman.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0111-freshman-a6284fcd.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0111-freshman-a6284fcd.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0112" data-nome="adanola" data-categoria="ecommerce" data-tema="claro" data-busca="adanola 0112 Loja virtual Claro Lookbook editorial sobre papel branco: a fotografia do produto é toda a linguagem, com tinta preta e quase nada de interface.">
+  <a class="cartao-link" href="estilos/0112-adanola-a54e5114.html">
+    <div class="capa"><img src="assets/img/capas/0112-adanola-a54e5114.jpg" alt="Prévia do estilo Adanola" loading="lazy">
+    <span class="selo-categoria">Loja virtual</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0112</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0112-adanola-a54e5114.html">Adanola</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#e5e7eb" title="Azul #e5e7eb"></span><span class="bolinha" style="background:#f0efe7" title="Creme #f0efe7"></span><span class="bolinha" style="background:#f5ebd5" title="Amarelo claro #f5ebd5"></span></div>
+    <p class="cartao-desc">Lookbook editorial sobre papel branco: a fotografia do produto é toda a linguagem, com tinta preta e quase nada de interface.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0112-adanola-a54e5114.html" alt="QR code para abrir o estilo adanola" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0112-adanola-a54e5114.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0112" data-slug="0112-adanola-a54e5114" data-nome="Adanola" data-categoria="ecommerce" data-categoria-rotulo="Loja virtual" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230112%20Adanola.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0112-adanola-a54e5114.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0112-adanola-a54e5114.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0113" data-nome="hopper" data-categoria="ecommerce" data-tema="claro" data-busca="hopper 0113 Loja virtual Claro Janela de destino em panorama: foto de viagem em tela cheia com a navegação e a busca suspensas sobre ela.">
+  <a class="cartao-link" href="estilos/0113-hopper-e2125e17.html">
+    <div class="capa"><img src="assets/img/capas/0113-hopper-e2125e17.jpg" alt="Prévia do estilo Hopper" loading="lazy">
+    <span class="selo-categoria">Loja virtual</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0113</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0113-hopper-e2125e17.html">Hopper</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#1878ec" title="Azul #1878ec"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#f6f6f6" title="Branco #f6f6f6"></span><span class="bolinha" style="background:#ededed" title="Branco #ededed"></span><span class="bolinha" style="background:#d9d9d9" title="Cinza #d9d9d9"></span></div>
+    <p class="cartao-desc">Janela de destino em panorama: foto de viagem em tela cheia com a navegação e a busca suspensas sobre ela.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0113-hopper-e2125e17.html" alt="QR code para abrir o estilo hopper" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0113-hopper-e2125e17.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0113" data-slug="0113-hopper-e2125e17" data-nome="Hopper" data-categoria="ecommerce" data-categoria-rotulo="Loja virtual" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230113%20Hopper.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0113-hopper-e2125e17.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0113-hopper-e2125e17.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0114" data-nome="flighty" data-categoria="saas" data-tema="misto" data-busca="flighty 0114 Software Misto Painel de aeroporto que vira torre de controle: branco nítido em cima, violeta da meia-noite com telas brilhando embaixo.">
+  <a class="cartao-link" href="estilos/0114-flighty-0d0de64c.html">
+    <div class="capa"><img src="assets/img/capas/0114-flighty-0d0de64c.jpg" alt="Prévia do estilo Flighty" loading="lazy">
+    <span class="selo-categoria">Software</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0114</span><span class="cartao-tema">Misto</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0114-flighty-0d0de64c.html">Flighty</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#007bff" title="Azul #007bff"></span><span class="bolinha" style="background:#f7be00" title="Amarelo #f7be00"></span><span class="bolinha" style="background:#0d0021" title="Violeta escuro #0d0021"></span><span class="bolinha" style="background:#05010d" title="Preto #05010d"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span></div>
+    <p class="cartao-desc">Painel de aeroporto que vira torre de controle: branco nítido em cima, violeta da meia-noite com telas brilhando embaixo.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0114-flighty-0d0de64c.html" alt="QR code para abrir o estilo flighty" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0114-flighty-0d0de64c.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0114" data-slug="0114-flighty-0d0de64c" data-nome="Flighty" data-categoria="saas" data-categoria-rotulo="Software" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230114%20Flighty.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0114-flighty-0d0de64c.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0114-flighty-0d0de64c.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0115" data-nome="gleap" data-categoria="saas" data-tema="claro" data-busca="gleap 0115 Software Claro Papel creme quente com acentos de grafite: superfícies planas em pedra sálvia e um único ponto verde vivo.">
+  <a class="cartao-link" href="estilos/0115-gleap-2eab438d.html">
+    <div class="capa"><img src="assets/img/capas/0115-gleap-2eab438d.jpg" alt="Prévia do estilo Gleap" loading="lazy">
+    <span class="selo-categoria">Software</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0115</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0115-gleap-2eab438d.html">Gleap</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#edede8" title="Creme #edede8"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#dbdbd2" title="Bege #dbdbd2"></span><span class="bolinha" style="background:#c0c0c0" title="Cinza #c0c0c0"></span><span class="bolinha" style="background:#141414" title="Preto #141414"></span></div>
+    <p class="cartao-desc">Papel creme quente com acentos de grafite: superfícies planas em pedra sálvia e um único ponto verde vivo.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0115-gleap-2eab438d.html" alt="QR code para abrir o estilo gleap" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0115-gleap-2eab438d.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0115" data-slug="0115-gleap-2eab438d" data-nome="Gleap" data-categoria="saas" data-categoria-rotulo="Software" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230115%20Gleap.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0115-gleap-2eab438d.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0115-gleap-2eab438d.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0116" data-nome="1x neo" data-categoria="ai" data-tema="claro" data-busca="1x neo 0116 Inteligência artificial Claro Cinema doméstico silencioso: página editorial pálida que abre para cenas de filme, com rótulos minúsculos e pílulas monocromáticas.">
+  <a class="cartao-link" href="estilos/0116-1x-neo-7aa1dbff.html">
+    <div class="capa"><img src="assets/img/capas/0116-1x-neo-7aa1dbff.jpg" alt="Prévia do estilo 1X NEO" loading="lazy">
+    <span class="selo-categoria">Inteligência artificial</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0116</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0116-1x-neo-7aa1dbff.html">1X NEO</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#f7f7f7" title="Branco #f7f7f7"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#222222" title="Grafite #222222"></span><span class="bolinha" style="background:#474747" title="Cinza #474747"></span><span class="bolinha" style="background:#8f8f8f" title="Cinza #8f8f8f"></span></div>
+    <p class="cartao-desc">Cinema doméstico silencioso: página editorial pálida que abre para cenas de filme, com rótulos minúsculos e pílulas monocromáticas.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0116-1x-neo-7aa1dbff.html" alt="QR code para abrir o estilo 1x neo" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0116-1x-neo-7aa1dbff.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0116" data-slug="0116-1x-neo-7aa1dbff" data-nome="1X NEO" data-categoria="ai" data-categoria-rotulo="Inteligência artificial" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230116%201X%20NEO.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0116-1x-neo-7aa1dbff.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0116-1x-neo-7aa1dbff.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0117" data-nome="limón" data-categoria="other" data-tema="escuro" data-busca="limón 0117 Outros Escuro Brasserie sob a luz de velas: telas verde-oliva escuras, comida como natureza-morta editorial e um clarão de amarelo-limão.">
+  <a class="cartao-link" href="estilos/0117-limon-f1b6a7d6.html">
+    <div class="capa"><img src="assets/img/capas/0117-limon-f1b6a7d6.jpg" alt="Prévia do estilo Limón" loading="lazy">
+    <span class="selo-categoria">Outros</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0117</span><span class="cartao-tema">Escuro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0117-limon-f1b6a7d6.html">Limón</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#1d0b0d" title="Vermelho escuro #1d0b0d"></span><span class="bolinha" style="background:#103b15" title="Verde escuro #103b15"></span><span class="bolinha" style="background:#f7ea48" title="Amarelo #f7ea48"></span><span class="bolinha" style="background:#fcf9f0" title="Creme #fcf9f0"></span><span class="bolinha" style="background:#dbe2dc" title="Cinza #dbe2dc"></span></div>
+    <p class="cartao-desc">Brasserie sob a luz de velas: telas verde-oliva escuras, comida como natureza-morta editorial e um clarão de amarelo-limão.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0117-limon-f1b6a7d6.html" alt="QR code para abrir o estilo limón" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0117-limon-f1b6a7d6.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0117" data-slug="0117-limon-f1b6a7d6" data-nome="Limón" data-categoria="other" data-categoria-rotulo="Outros" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230117%20Lim%C3%B3n.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0117-limon-f1b6a7d6.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0117-limon-f1b6a7d6.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0118" data-nome="superpower" data-categoria="other" data-tema="claro" data-busca="superpower 0118 Outros Claro Promessa clínica em cinema: heróis de fotografia escura que viram superfícies brancas, com um laranja de nascer do sol.">
+  <a class="cartao-link" href="estilos/0118-superpower-5d34568d.html">
+    <div class="capa"><img src="assets/img/capas/0118-superpower-5d34568d.jpg" alt="Prévia do estilo Superpower" loading="lazy">
+    <span class="selo-categoria">Outros</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0118</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0118-superpower-5d34568d.html">Superpower</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#fc5f2b" title="Coral #fc5f2b"></span><span class="bolinha" style="background:#ff8b64" title="Coral #ff8b64"></span><span class="bolinha" style="background:#18181b" title="Preto #18181b"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#71717a" title="Cinza #71717a"></span></div>
+    <p class="cartao-desc">Promessa clínica em cinema: heróis de fotografia escura que viram superfícies brancas, com um laranja de nascer do sol.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0118-superpower-5d34568d.html" alt="QR code para abrir o estilo superpower" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0118-superpower-5d34568d.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0118" data-slug="0118-superpower-5d34568d" data-nome="Superpower" data-categoria="other" data-categoria-rotulo="Outros" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230118%20Superpower.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0118-superpower-5d34568d.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0118-superpower-5d34568d.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0119" data-nome="huly" data-categoria="productivity" data-tema="misto" data-busca="huly 0119 Produtividade Misto Espaço de trabalho cósmico: tela quase preta com uma aurora violeta-âmbar cortando o herói e uma grade quieta embaixo.">
+  <a class="cartao-link" href="estilos/0119-huly-d018e81d.html">
+    <div class="capa"><img src="assets/img/capas/0119-huly-d018e81d.jpg" alt="Prévia do estilo Huly" loading="lazy">
+    <span class="selo-categoria">Produtividade</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0119</span><span class="cartao-tema">Misto</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0119-huly-d018e81d.html">Huly</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#303236" title="Grafite #303236"></span><span class="bolinha" style="background:#090a0c" title="Preto #090a0c"></span><span class="bolinha" style="background:#111111" title="Preto #111111"></span><span class="bolinha" style="background:#4a4b50" title="Cinza #4a4b50"></span><span class="bolinha" style="background:#6b6c6d" title="Cinza #6b6c6d"></span></div>
+    <p class="cartao-desc">Espaço de trabalho cósmico: tela quase preta com uma aurora violeta-âmbar cortando o herói e uma grade quieta embaixo.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0119-huly-d018e81d.html" alt="QR code para abrir o estilo huly" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0119-huly-d018e81d.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0119" data-slug="0119-huly-d018e81d" data-nome="Huly" data-categoria="productivity" data-categoria-rotulo="Produtividade" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230119%20Huly.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0119-huly-d018e81d.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0119-huly-d018e81d.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0120" data-nome="redbrick coffee" data-categoria="ecommerce" data-tema="claro" data-busca="redbrick coffee 0120 Loja virtual Claro Cafeteria editorial impressa em tinta escarlate sobre papel de açougue: um único vermelho agressivo em cada superfície.">
+  <a class="cartao-link" href="estilos/0120-redbrick-coffee-9307193e.html">
+    <div class="capa"><img src="assets/img/capas/0120-redbrick-coffee-9307193e.jpg" alt="Prévia do estilo Redbrick Coffee" loading="lazy">
+    <span class="selo-categoria">Loja virtual</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0120</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0120-redbrick-coffee-9307193e.html">Redbrick Coffee</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#e82c2a" title="Vermelho #e82c2a"></span><span class="bolinha" style="background:#212529" title="Grafite #212529"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#f2f2f2" title="Branco #f2f2f2"></span><span class="bolinha" style="background:#121212" title="Preto #121212"></span></div>
+    <p class="cartao-desc">Cafeteria editorial impressa em tinta escarlate sobre papel de açougue: um único vermelho agressivo em cada superfície.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0120-redbrick-coffee-9307193e.html" alt="QR code para abrir o estilo redbrick coffee" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0120-redbrick-coffee-9307193e.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0120" data-slug="0120-redbrick-coffee-9307193e" data-nome="Redbrick Coffee" data-categoria="ecommerce" data-categoria-rotulo="Loja virtual" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230120%20Redbrick%20Coffee.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0120-redbrick-coffee-9307193e.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0120-redbrick-coffee-9307193e.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0121" data-nome="general intelligence company" data-categoria="ai" data-tema="claro" data-busca="general intelligence company 0121 Inteligência artificial Claro Revista literária ao lado da fogueira: tela bege quente com ilustrações pintadas à mão e tipo editorial.">
+  <a class="cartao-link" href="estilos/0121-general-intelligence-company-34baa524.html">
+    <div class="capa"><img src="assets/img/capas/0121-general-intelligence-company-34baa524.jpg" alt="Prévia do estilo General Intelligence Company" loading="lazy">
+    <span class="selo-categoria">Inteligência artificial</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0121</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0121-general-intelligence-company-34baa524.html">General Intelligence Company</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#fefffc" title="Lima claro #fefffc"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#f9faf7" title="Lima #f9faf7"></span><span class="bolinha" style="background:#171717" title="Preto #171717"></span><span class="bolinha" style="background:#2c2c2c" title="Grafite #2c2c2c"></span></div>
+    <p class="cartao-desc">Revista literária ao lado da fogueira: tela bege quente com ilustrações pintadas à mão e tipo editorial.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0121-general-intelligence-company-34baa524.html" alt="QR code para abrir o estilo general intelligence company" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0121-general-intelligence-company-34baa524.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0121" data-slug="0121-general-intelligence-company-34baa524" data-nome="General Intelligence Company" data-categoria="ai" data-categoria-rotulo="Inteligência artificial" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230121%20General%20Intelligence%20Company.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0121-general-intelligence-company-34baa524.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0121-general-intelligence-company-34baa524.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0122" data-nome="wiza" data-categoria="saas" data-tema="claro" data-busca="wiza 0122 Software Claro Observatório ao entardecer em névoa lavanda: tinta violeta profunda comandando sobre uma atmosfera lilás.">
+  <a class="cartao-link" href="estilos/0122-wiza-3720657f.html">
+    <div class="capa"><img src="assets/img/capas/0122-wiza-3720657f.jpg" alt="Prévia do estilo Wiza" loading="lazy">
+    <span class="selo-categoria">Software</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0122</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0122-wiza-3720657f.html">Wiza</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#26114a" title="Violeta escuro #26114a"></span><span class="bolinha" style="background:#312749" title="Violeta #312749"></span><span class="bolinha" style="background:#3e0079" title="Violeta #3e0079"></span><span class="bolinha" style="background:#edecff" title="Azul claro #edecff"></span><span class="bolinha" style="background:#b99aff" title="Violeta claro #b99aff"></span></div>
+    <p class="cartao-desc">Observatório ao entardecer em névoa lavanda: tinta violeta profunda comandando sobre uma atmosfera lilás.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0122-wiza-3720657f.html" alt="QR code para abrir o estilo wiza" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0122-wiza-3720657f.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0122" data-slug="0122-wiza-3720657f" data-nome="Wiza" data-categoria="saas" data-categoria-rotulo="Software" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230122%20Wiza.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0122-wiza-3720657f.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0122-wiza-3720657f.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0123" data-nome="user interviews" data-categoria="saas" data-tema="claro" data-busca="user interviews 0123 Software Claro Plataforma de pesquisa sob o sol: tela bege quente com superfícies menta e blush, e serifada literária.">
+  <a class="cartao-link" href="estilos/0123-user-interviews-376baf20.html">
+    <div class="capa"><img src="assets/img/capas/0123-user-interviews-376baf20.jpg" alt="Prévia do estilo User Interviews" loading="lazy">
+    <span class="selo-categoria">Software</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0123</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0123-user-interviews-376baf20.html">User Interviews</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#1c5d5f" title="Ciano #1c5d5f"></span><span class="bolinha" style="background:#0e4749" title="Ciano escuro #0e4749"></span><span class="bolinha" style="background:#65b8a2" title="Turquesa #65b8a2"></span><span class="bolinha" style="background:#2a7779" title="Ciano #2a7779"></span><span class="bolinha" style="background:#156152" title="Turquesa #156152"></span></div>
+    <p class="cartao-desc">Plataforma de pesquisa sob o sol: tela bege quente com superfícies menta e blush, e serifada literária.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0123-user-interviews-376baf20.html" alt="QR code para abrir o estilo user interviews" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0123-user-interviews-376baf20.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0123" data-slug="0123-user-interviews-376baf20" data-nome="User Interviews" data-categoria="saas" data-categoria-rotulo="Software" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230123%20User%20Interviews.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0123-user-interviews-376baf20.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0123-user-interviews-376baf20.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0124" data-nome="claude" data-categoria="ai" data-tema="claro" data-busca="claude 0124 Inteligência artificial Claro Pergaminho quente impresso: tinta sobre papel osso, com o barro como único respiro de cor.">
+  <a class="cartao-link" href="estilos/0124-claude-47cb86b6.html">
+    <div class="capa"><img src="assets/img/capas/0124-claude-47cb86b6.jpg" alt="Prévia do estilo Claude" loading="lazy">
+    <span class="selo-categoria">Inteligência artificial</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0124</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0124-claude-47cb86b6.html">Claude</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#f8f8f6" title="Creme #f8f8f6"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#efeeeb" title="Creme #efeeeb"></span><span class="bolinha" style="background:#121212" title="Preto #121212"></span><span class="bolinha" style="background:#373734" title="Grafite #373734"></span></div>
+    <p class="cartao-desc">Pergaminho quente impresso: tinta sobre papel osso, com o barro como único respiro de cor.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0124-claude-47cb86b6.html" alt="QR code para abrir o estilo claude" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0124-claude-47cb86b6.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0124" data-slug="0124-claude-47cb86b6" data-nome="Claude" data-categoria="ai" data-categoria-rotulo="Inteligência artificial" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230124%20Claude.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0124-claude-47cb86b6.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0124-claude-47cb86b6.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0125" data-nome="grafbase" data-categoria="devtools" data-tema="claro" data-busca="grafbase 0125 Ferramentas Claro Ferramenta de desenvolvedor quase monocromática: tela branca, texto carvão e zero ruído de cor.">
+  <a class="cartao-link" href="estilos/0125-grafbase-1c1d3939.html">
+    <div class="capa"><img src="assets/img/capas/0125-grafbase-1c1d3939.jpg" alt="Prévia do estilo Grafbase" loading="lazy">
+    <span class="selo-categoria">Ferramentas</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0125</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0125-grafbase-1c1d3939.html">Grafbase</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#1b1b1b" title="Grafite #1b1b1b"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#eaeaea" title="Branco #eaeaea"></span><span class="bolinha" style="background:#60646c" title="Cinza #60646c"></span><span class="bolinha" style="background:#7c7c7c" title="Cinza #7c7c7c"></span></div>
+    <p class="cartao-desc">Ferramenta de desenvolvedor quase monocromática: tela branca, texto carvão e zero ruído de cor.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0125-grafbase-1c1d3939.html" alt="QR code para abrir o estilo grafbase" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0125-grafbase-1c1d3939.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0125" data-slug="0125-grafbase-1c1d3939" data-nome="Grafbase" data-categoria="devtools" data-categoria-rotulo="Ferramentas" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230125%20Grafbase.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0125-grafbase-1c1d3939.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0125-grafbase-1c1d3939.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0126" data-nome="outsource consultants" data-categoria="agency" data-tema="claro" data-busca="outsource consultants 0126 Agência Claro Jornal de arquitetura sobre papel osso: grade tipográfica maximalista interrompida por uma seção índigo violenta.">
+  <a class="cartao-link" href="estilos/0126-outsource-consultants-16be276a.html">
+    <div class="capa"><img src="assets/img/capas/0126-outsource-consultants-16be276a.jpg" alt="Prévia do estilo Outsource Consultants" loading="lazy">
+    <span class="selo-categoria">Agência</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0126</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0126-outsource-consultants-16be276a.html">Outsource Consultants</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#1925aa" title="Azul #1925aa"></span><span class="bolinha" style="background:#e8e6e0" title="Bege #e8e6e0"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#0d1355" title="Azul escuro #0d1355"></span></div>
+    <p class="cartao-desc">Jornal de arquitetura sobre papel osso: grade tipográfica maximalista interrompida por uma seção índigo violenta.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0126-outsource-consultants-16be276a.html" alt="QR code para abrir o estilo outsource consultants" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0126-outsource-consultants-16be276a.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0126" data-slug="0126-outsource-consultants-16be276a" data-nome="Outsource Consultants" data-categoria="agency" data-categoria-rotulo="Agência" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230126%20Outsource%20Consultants.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0126-outsource-consultants-16be276a.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0126-outsource-consultants-16be276a.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0127" data-nome="timescale" data-categoria="devtools" data-tema="claro" data-busca="timescale 0127 Ferramentas Claro Diagramas de infraestrutura: papel milimetrado quente, tipo laranja em destaque e numerais monoespaçados.">
+  <a class="cartao-link" href="estilos/0127-timescale-ae175f23.html">
+    <div class="capa"><img src="assets/img/capas/0127-timescale-ae175f23.jpg" alt="Prévia do estilo Timescale" loading="lazy">
+    <span class="selo-categoria">Ferramentas</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0127</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0127-timescale-ae175f23.html">Timescale</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#ff5b29" title="Coral #ff5b29"></span><span class="bolinha" style="background:#f5ff80" title="Amarelo #f5ff80"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#fafafa" title="Branco #fafafa"></span><span class="bolinha" style="background:#242424" title="Grafite #242424"></span></div>
+    <p class="cartao-desc">Diagramas de infraestrutura: papel milimetrado quente, tipo laranja em destaque e numerais monoespaçados.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0127-timescale-ae175f23.html" alt="QR code para abrir o estilo timescale" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0127-timescale-ae175f23.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0127" data-slug="0127-timescale-ae175f23" data-nome="Timescale" data-categoria="devtools" data-categoria-rotulo="Ferramentas" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230127%20Timescale.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0127-timescale-ae175f23.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0127-timescale-ae175f23.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0128" data-nome="tomorro" data-categoria="saas" data-tema="misto" data-busca="tomorro 0128 Software Misto Estufa neobotânica de claro e escuro: seções verde-floresta profundo alternando com painéis branco-osso e neon verde.">
+  <a class="cartao-link" href="estilos/0128-tomorro-bc7458ba.html">
+    <div class="capa"><img src="assets/img/capas/0128-tomorro-bc7458ba.jpg" alt="Prévia do estilo Tomorro" loading="lazy">
+    <span class="selo-categoria">Software</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0128</span><span class="cartao-tema">Misto</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0128-tomorro-bc7458ba.html">Tomorro</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#122314" title="Verde escuro #122314"></span><span class="bolinha" style="background:#273f2b" title="Verde #273f2b"></span><span class="bolinha" style="background:#7e8371" title="Cinza #7e8371"></span><span class="bolinha" style="background:#b7bda5" title="Lima #b7bda5"></span><span class="bolinha" style="background:#68ef3f" title="Verde #68ef3f"></span></div>
+    <p class="cartao-desc">Estufa neobotânica de claro e escuro: seções verde-floresta profundo alternando com painéis branco-osso e neon verde.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0128-tomorro-bc7458ba.html" alt="QR code para abrir o estilo tomorro" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0128-tomorro-bc7458ba.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0128" data-slug="0128-tomorro-bc7458ba" data-nome="Tomorro" data-categoria="saas" data-categoria-rotulo="Software" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230128%20Tomorro.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0128-tomorro-bc7458ba.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0128-tomorro-bc7458ba.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0129" data-nome="dennis snellenberg" data-categoria="agency" data-tema="escuro" data-busca="dennis snellenberg 0129 Agência Escuro Portfólio editorial escuro: tela quase preta com manchetes gigantes e quietas e um único violeta vivo.">
+  <a class="cartao-link" href="estilos/0129-dennis-snellenberg-28e8e762.html">
+    <div class="capa"><img src="assets/img/capas/0129-dennis-snellenberg-28e8e762.jpg" alt="Prévia do estilo Dennis Snellenberg" loading="lazy">
+    <span class="selo-categoria">Agência</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0129</span><span class="cartao-tema">Escuro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0129-dennis-snellenberg-28e8e762.html">Dennis Snellenberg</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#1c1d20" title="Grafite #1c1d20"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#999d9e" title="Cinza #999d9e"></span><span class="bolinha" style="background:#494a4d" title="Cinza #494a4d"></span><span class="bolinha" style="background:#455ce9" title="Azul #455ce9"></span></div>
+    <p class="cartao-desc">Portfólio editorial escuro: tela quase preta com manchetes gigantes e quietas e um único violeta vivo.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0129-dennis-snellenberg-28e8e762.html" alt="QR code para abrir o estilo dennis snellenberg" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0129-dennis-snellenberg-28e8e762.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0129" data-slug="0129-dennis-snellenberg-28e8e762" data-nome="Dennis Snellenberg" data-categoria="agency" data-categoria-rotulo="Agência" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230129%20Dennis%20Snellenberg.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0129-dennis-snellenberg-28e8e762.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0129-dennis-snellenberg-28e8e762.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0130" data-nome="portrait" data-categoria="other" data-tema="claro" data-busca="portrait 0130 Outros Claro Mural de polaroids sobre papel creme: tinta azul-marinho profunda em todo o texto e superfícies pastéis quentes.">
+  <a class="cartao-link" href="estilos/0130-portrait-6b51388b.html">
+    <div class="capa"><img src="assets/img/capas/0130-portrait-6b51388b.jpg" alt="Prévia do estilo Portrait" loading="lazy">
+    <span class="selo-categoria">Outros</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0130</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0130-portrait-6b51388b.html">Portrait</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#08304c" title="Azul escuro #08304c"></span><span class="bolinha" style="background:#084e72" title="Azul #084e72"></span><span class="bolinha" style="background:#26c0ff" title="Azul #26c0ff"></span><span class="bolinha" style="background:#8e51ff" title="Violeta #8e51ff"></span><span class="bolinha" style="background:#3b82f6" title="Azul #3b82f6"></span></div>
+    <p class="cartao-desc">Mural de polaroids sobre papel creme: tinta azul-marinho profunda em todo o texto e superfícies pastéis quentes.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0130-portrait-6b51388b.html" alt="QR code para abrir o estilo portrait" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0130-portrait-6b51388b.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0130" data-slug="0130-portrait-6b51388b" data-nome="Portrait" data-categoria="other" data-categoria-rotulo="Outros" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230130%20Portrait.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0130-portrait-6b51388b.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0130-portrait-6b51388b.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0131" data-nome="sequel" data-categoria="other" data-tema="escuro" data-busca="sequel 0131 Outros Escuro Sessão privada depois do escuro: tela preta total com retratos quentes de cinema e uma única lâmpada quente.">
+  <a class="cartao-link" href="estilos/0131-sequel-1bd3b2ba.html">
+    <div class="capa"><img src="assets/img/capas/0131-sequel-1bd3b2ba.jpg" alt="Prévia do estilo Sequel" loading="lazy">
+    <span class="selo-categoria">Outros</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0131</span><span class="cartao-tema">Escuro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0131-sequel-1bd3b2ba.html">Sequel</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#202020" title="Grafite #202020"></span><span class="bolinha" style="background:#333333" title="Grafite #333333"></span><span class="bolinha" style="background:#f5f5f0" title="Creme #f5f5f0"></span></div>
+    <p class="cartao-desc">Sessão privada depois do escuro: tela preta total com retratos quentes de cinema e uma única lâmpada quente.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0131-sequel-1bd3b2ba.html" alt="QR code para abrir o estilo sequel" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0131-sequel-1bd3b2ba.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0131" data-slug="0131-sequel-1bd3b2ba" data-nome="Sequel" data-categoria="other" data-categoria-rotulo="Outros" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230131%20Sequel.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0131-sequel-1bd3b2ba.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0131-sequel-1bd3b2ba.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0132" data-nome="visual" data-categoria="ai" data-tema="claro" data-busca="visual 0132 Inteligência artificial Claro Zine editorial quente: papel creme, pôsteres em serifada gigante, notas em mono e um marca-texto amarelo.">
+  <a class="cartao-link" href="estilos/0132-visual-d2c0ed7b.html">
+    <div class="capa"><img src="assets/img/capas/0132-visual-d2c0ed7b.jpg" alt="Prévia do estilo Visual" loading="lazy">
+    <span class="selo-categoria">Inteligência artificial</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0132</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0132-visual-d2c0ed7b.html">Visual</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#f6f6f4" title="Branco #f6f6f4"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#2c2c26" title="Grafite #2c2c26"></span><span class="bolinha" style="background:#d0d0c8" title="Bege #d0d0c8"></span></div>
+    <p class="cartao-desc">Zine editorial quente: papel creme, pôsteres em serifada gigante, notas em mono e um marca-texto amarelo.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0132-visual-d2c0ed7b.html" alt="QR code para abrir o estilo visual" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0132-visual-d2c0ed7b.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0132" data-slug="0132-visual-d2c0ed7b" data-nome="Visual" data-categoria="ai" data-categoria-rotulo="Inteligência artificial" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230132%20Visual.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0132-visual-d2c0ed7b.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0132-visual-d2c0ed7b.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0133" data-nome="cal.com" data-categoria="other" data-tema="claro" data-busca="cal.com 0133 Outros Claro Utilidade monocromática com toque humano: preto e branco precisos, tipografia amigável e formas arredondadas.">
+  <a class="cartao-link" href="estilos/0133-cal-com-5d7aa503.html">
+    <div class="capa"><img src="assets/img/capas/0133-cal-com-5d7aa503.jpg" alt="Prévia do estilo Cal.com" loading="lazy">
+    <span class="selo-categoria">Outros</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0133</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0133-cal-com-5d7aa503.html">Cal.com</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#101010" title="Preto #101010"></span><span class="bolinha" style="background:#0099ff" title="Azul #0099ff"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#f4f4f4" title="Branco #f4f4f4"></span><span class="bolinha" style="background:#242424" title="Grafite #242424"></span></div>
+    <p class="cartao-desc">Utilidade monocromática com toque humano: preto e branco precisos, tipografia amigável e formas arredondadas.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0133-cal-com-5d7aa503.html" alt="QR code para abrir o estilo cal.com" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0133-cal-com-5d7aa503.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0133" data-slug="0133-cal-com-5d7aa503" data-nome="Cal.com" data-categoria="other" data-categoria-rotulo="Outros" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230133%20Cal.com.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0133-cal-com-5d7aa503.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0133-cal-com-5d7aa503.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0134" data-nome="raus" data-categoria="other" data-tema="claro" data-busca="raus 0134 Outros Claro Diário de cabana sobre papel creme: cada página um postal da mata, com foto ao lado do texto.">
+  <a class="cartao-link" href="estilos/0134-raus-d28732de.html">
+    <div class="capa"><img src="assets/img/capas/0134-raus-d28732de.jpg" alt="Prévia do estilo Raus" loading="lazy">
+    <span class="selo-categoria">Outros</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0134</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0134-raus-d28732de.html">Raus</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#23212c" title="Violeta escuro #23212c"></span><span class="bolinha" style="background:#f7f0e1" title="Creme #f7f0e1"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#006434" title="Turquesa escuro #006434"></span><span class="bolinha" style="background:#fcbd1c" title="Amarelo #fcbd1c"></span></div>
+    <p class="cartao-desc">Diário de cabana sobre papel creme: cada página um postal da mata, com foto ao lado do texto.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0134-raus-d28732de.html" alt="QR code para abrir o estilo raus" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0134-raus-d28732de.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0134" data-slug="0134-raus-d28732de" data-nome="Raus" data-categoria="other" data-categoria-rotulo="Outros" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230134%20Raus.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0134-raus-d28732de.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0134-raus-d28732de.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0135" data-nome="runway" data-categoria="fintech" data-tema="claro" data-busca="runway 0135 Finanças Claro Caderno de contas em papel kraft sob lâmpada âmbar: papel creme, tinta espresso e um destaque quente.">
+  <a class="cartao-link" href="estilos/0135-runway-874aaea0.html">
+    <div class="capa"><img src="assets/img/capas/0135-runway-874aaea0.jpg" alt="Prévia do estilo Runway" loading="lazy">
+    <span class="selo-categoria">Finanças</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0135</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0135-runway-874aaea0.html">Runway</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#f8f7f5" title="Creme #f8f7f5"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#e3dfd5" title="Bege #e3dfd5"></span><span class="bolinha" style="background:#d5d2cd" title="Bege #d5d2cd"></span><span class="bolinha" style="background:#aca89f" title="Cinza #aca89f"></span></div>
+    <p class="cartao-desc">Caderno de contas em papel kraft sob lâmpada âmbar: papel creme, tinta espresso e um destaque quente.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0135-runway-874aaea0.html" alt="QR code para abrir o estilo runway" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0135-runway-874aaea0.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0135" data-slug="0135-runway-874aaea0" data-nome="Runway" data-categoria="fintech" data-categoria-rotulo="Finanças" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230135%20Runway.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0135-runway-874aaea0.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0135-runway-874aaea0.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0136" data-nome="function" data-categoria="other" data-tema="claro" data-busca="function 0136 Outros Claro Diário de boticário sobre pergaminho: serifada de autoridade quieta e papel creme quente.">
+  <a class="cartao-link" href="estilos/0136-function-21b71be3.html">
+    <div class="capa"><img src="assets/img/capas/0136-function-21b71be3.jpg" alt="Prévia do estilo Function" loading="lazy">
+    <span class="selo-categoria">Outros</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0136</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0136-function-21b71be3.html">Function</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#b05a36" title="Terracota #b05a36"></span><span class="bolinha" style="background:#fef9ef" title="Creme #fef9ef"></span><span class="bolinha" style="background:#f5eee1" title="Creme #f5eee1"></span><span class="bolinha" style="background:#d1c9bf" title="Areia #d1c9bf"></span><span class="bolinha" style="background:#2a2b2f" title="Grafite #2a2b2f"></span></div>
+    <p class="cartao-desc">Diário de boticário sobre pergaminho: serifada de autoridade quieta e papel creme quente.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0136-function-21b71be3.html" alt="QR code para abrir o estilo function" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0136-function-21b71be3.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0136" data-slug="0136-function-21b71be3" data-nome="Function" data-categoria="other" data-categoria-rotulo="Outros" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230136%20Function.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0136-function-21b71be3.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0136-function-21b71be3.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0137" data-nome="revolut" data-categoria="fintech" data-tema="claro" data-busca="revolut 0137 Finanças Claro Banco editorial monocromático: superfícies brancas, tinta grafite, divisórias finas e uma única fita azul.">
+  <a class="cartao-link" href="estilos/0137-revolut-a3161c3c.html">
+    <div class="capa"><img src="assets/img/capas/0137-revolut-a3161c3c.jpg" alt="Prévia do estilo Revolut" loading="lazy">
+    <span class="selo-categoria">Finanças</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0137</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0137-revolut-a3161c3c.html">Revolut</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#1f1f1f" title="Grafite #1f1f1f"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#c9c9cd" title="Cinza #c9c9cd"></span><span class="bolinha" style="background:#f7f7f7" title="Branco #f7f7f7"></span></div>
+    <p class="cartao-desc">Banco editorial monocromático: superfícies brancas, tinta grafite, divisórias finas e uma única fita azul.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0137-revolut-a3161c3c.html" alt="QR code para abrir o estilo revolut" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0137-revolut-a3161c3c.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0137" data-slug="0137-revolut-a3161c3c" data-nome="Revolut" data-categoria="fintech" data-categoria-rotulo="Finanças" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230137%20Revolut.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0137-revolut-a3161c3c.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0137-revolut-a3161c3c.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0138" data-nome="samara" data-categoria="other" data-tema="claro" data-busca="samara 0138 Outros Claro Maquete arquitetônica sob o sol: precisão de planta com o calor da luz natural e muito espaço vazio.">
+  <a class="cartao-link" href="estilos/0138-samara-934a61aa.html">
+    <div class="capa"><img src="assets/img/capas/0138-samara-934a61aa.jpg" alt="Prévia do estilo Samara" loading="lazy">
+    <span class="selo-categoria">Outros</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0138</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0138-samara-934a61aa.html">Samara</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#0096f7" title="Azul #0096f7"></span><span class="bolinha" style="background:#ff4000" title="Laranja #ff4000"></span><span class="bolinha" style="background:#000000" title="Preto #000000"></span><span class="bolinha" style="background:#ffffff" title="Branco #ffffff"></span><span class="bolinha" style="background:#fdfdf7" title="Creme #fdfdf7"></span></div>
+    <p class="cartao-desc">Maquete arquitetônica sob o sol: precisão de planta com o calor da luz natural e muito espaço vazio.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0138-samara-934a61aa.html" alt="QR code para abrir o estilo samara" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0138-samara-934a61aa.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0138" data-slug="0138-samara-934a61aa" data-nome="Samara" data-categoria="other" data-categoria-rotulo="Outros" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230138%20Samara.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0138-samara-934a61aa.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0138-samara-934a61aa.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
+</article>
+<article class="cartao reveal" data-numero="0139" data-nome="grove ai" data-categoria="ai" data-tema="claro" data-busca="grove ai 0139 Inteligência artificial Claro Jornal clínico na luz da manhã: tela branca, verde-floresta contido e uma palavra verde ancorando a página.">
+  <a class="cartao-link" href="estilos/0139-grove-ai-7f7d3ff7.html">
+    <div class="capa"><img src="assets/img/capas/0139-grove-ai-7f7d3ff7.jpg" alt="Prévia do estilo Grove AI" loading="lazy">
+    <span class="selo-categoria">Inteligência artificial</span>
+    <span class="selo">Screenshot · Codecrate</span></div>
+  </a>
+  <div class="cartao-corpo">
+    <div class="cartao-topo"><span class="cartao-numero">#0139</span><span class="cartao-tema">Claro</span></div>
+    <h3 class="cartao-nome"><a class="cartao-nome-link" href="estilos/0139-grove-ai-7f7d3ff7.html">Grove AI</a></h3>
+    <div class="cartao-cores"><span class="bolinha" style="background:#0b835c" title="Turquesa #0b835c"></span><span class="bolinha" style="background:#1c2b27" title="Verde escuro #1c2b27"></span><span class="bolinha" style="background:#1c1c1e" title="Grafite #1c1c1e"></span><span class="bolinha" style="background:#303033" title="Grafite #303033"></span><span class="bolinha" style="background:#676768" title="Cinza #676768"></span></div>
+    <p class="cartao-desc">Jornal clínico na luz da manhã: tela branca, verde-floresta contido e uma palavra verde ancorando a página.</p>
+    <div class="cartao-acoes"><div class="cartao-acoes-topo"><img class="cartao-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0139-grove-ai-7f7d3ff7.html" alt="QR code para abrir o estilo grove ai" loading="lazy" width="72" height="72"><div class="cartao-botoes-topo"><a class="cartao-ver" href="estilos/0139-grove-ai-7f7d3ff7.html">Ver site</a></div></div><a class="cartao-quero" data-quero data-numero="0139" data-slug="0139-grove-ai-7f7d3ff7" data-nome="Grove AI" data-categoria="ai" data-categoria-rotulo="Inteligência artificial" href="https://api.whatsapp.com/send?phone=5511956915920&text=Ol%C3%A1%21%20Quero%20este%20estilo%3A%20%230139%20Grove%20AI.%20Empresa%3A%20Minha%20empresa.">Quero este</a><button class="cartao-copiar" type="button" data-link="https://especialista-em-sites.vercel.app/estilos/0139-grove-ai-7f7d3ff7.html">Copiar link</button><a class="cartao-zap" href="https://wa.me/?text=Veja%20este%20estilo%20de%20site%3A%20https%3A%2F%2Fespecialista-em-sites.vercel.app%2Festilos%2F0139-grove-ai-7f7d3ff7.html" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  </div>
 </article></div>
-<p class="sem-resultado" id="sem-resultado">Nenhum estilo encontrado para essa busca. Toque em “Todas” para ver os 90 de novo.</p>
+<p class="sem-resultado" id="sem-resultado">Nenhum estilo encontrado para essa busca. Toque em “Todas” para ver os 130 de novo.</p>
 
 <footer class="rodape-vitrine">
-<div class="rodape-topo"><img class="logo-mr" src="assets/img/logo-link-mr-store.png" alt="Link MR Store"><div><b>Site criado por Link MR Store</b><br>Especialista em Sites · Módulo 1341 — vitrine com 90 estilos do Codecrate.</div></div>
+<div class="rodape-topo"><img class="logo-mr" src="assets/img/logo-link-mr-store.png" alt="Link MR Store"><div><b>Site criado por Link MR Store</b><br>Especialista em Sites · Módulo 1341 — vitrine com 130 estilos do Codecrate.</div></div>
 <p>As capturas são referências de design do Codecrate; o site do cliente é montado com os dados da ficha dele.</p>
 <p>Quer um site assim para a sua empresa? Fale com a gente no WhatsApp.</p>
 <a class="rodape-whats" href="https://api.whatsapp.com/send?phone=5511956915920&amp;text=Quero%20um%20site%20do%20Especialista%20em%20Sites">Chamar no WhatsApp · (11) 95691-5920</a>
@@ -1576,8 +2144,9 @@ html[data-theme="claro"] .vagalumes i{background:radial-gradient(circle,#a8842f 
       p.style.display=tem?'':'none';
       p.classList.toggle('vazia',!tem);
     });
-    document.getElementById('contagem').textContent='Mostrando '+visiveis+' de 90 estilos.';
+    document.getElementById('contagem').textContent='Mostrando '+visiveis+' de 130 estilos.';
     document.getElementById('sem-resultado').style.display=visiveis?'none':'block';
+    document.querySelectorAll('#nav-cats button').forEach(function(x){x.classList.toggle('ativo',x.dataset.filtroCat===cat);});
   }
   document.getElementById('busca').addEventListener('input',function(e){q=e.target.value.trim();aplicar();});
   document.getElementById('filtros-cat').addEventListener('click',function(e){
@@ -1599,6 +2168,27 @@ html[data-theme="claro"] .vagalumes i{background:radial-gradient(circle,#a8842f 
     document.getElementById('grade').scrollIntoView({behavior:'smooth'});
     aplicar();
   });
+  var nav=document.getElementById('nav-flutuante');
+  if(nav){
+    var navBusca=document.getElementById('nav-busca');
+    var buscaEl=document.getElementById('busca');
+    var ultimoY=window.scrollY||0, fundoY=0;
+    window.addEventListener('scroll',function(){
+      var y=window.scrollY||0;
+      if(y>fundoY)fundoY=y;
+      if(y>300&&(fundoY-y)>600){nav.classList.add('visivel');}
+      else if(y<300||y>ultimoY){nav.classList.remove('visivel');}
+      ultimoY=y;
+    },{passive:true});
+    document.getElementById('nav-topo').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+    navBusca.addEventListener('input',function(){buscaEl.value=navBusca.value;buscaEl.dispatchEvent(new Event('input',{bubbles:true}));});
+    document.getElementById('nav-cats').addEventListener('click',function(e){
+      var b=e.target.closest('[data-filtro-cat]');if(!b)return;
+      var principal=document.querySelector('#filtros-cat button[data-filtro-cat="'+b.dataset.filtroCat+'"]');
+      if(principal)principal.click();
+      document.getElementById('grade').scrollIntoView({behavior:'smooth'});
+    });
+  }
   aplicar();
 })();
 </script>

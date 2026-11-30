@@ -186,6 +186,13 @@ h1{font-size:30px;line-height:1.15;margin:8px 0 4px}
 #ficha-aviso{font-size:13px;color:#166534;margin-top:8px;min-height:18px}
 .busca{margin-bottom:14px}
 .busca input{width:100%;padding:13px 14px;border:1px solid var(--borda);border-radius:999px;font:inherit;background:#fff}
+.nav-flutuante{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--fundo);border-bottom:1px solid var(--borda);transform:translateY(-120%);transition:transform .25s ease;overflow-x:auto}
+.nav-flutuante.visivel{transform:translateY(0)}
+.nav-flutuante #nav-topo{flex:none;border:1px solid var(--borda);background:var(--dourado);color:#141210;font:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.nav-flutuante #nav-busca{flex:1;min-width:120px;padding:9px 12px;border:1px solid var(--borda);border-radius:999px;font:inherit;background:var(--entrada);color:var(--texto)}
+.nav-flutuante .nav-cats{display:flex;gap:6px;flex:none}
+.nav-flutuante .nav-cats button{border:1px solid var(--borda);background:var(--superficie);color:var(--texto);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.nav-flutuante .nav-cats button.ativo{background:var(--dourado);color:#141210;border-color:var(--dourado);font-weight:700}
 .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .filtros button{border:1px solid var(--borda);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
 .filtros button.ativo{background:var(--escuro);color:#fff;border-color:var(--escuro)}
@@ -279,6 +286,9 @@ def render_vitrine():
         for cat, rotulo in CATEGORIAS]
     botoes_tema = ['<button data-filtro-tema="claro">Claro</button>',
                    '<button data-filtro-tema="escuro">Escuro</button>']
+    botoes_nav = ['<button data-filtro-cat="todas" class="ativo">Todas</button>'] + [
+        '<button data-filtro-cat="%s">%s</button>' % (cat, rotulo)
+        for cat, rotulo in CATEGORIAS]
     cartoes = "\n".join(card(s) for s in STYLES)
     return """<!DOCTYPE html>
 <html lang="pt-BR">
@@ -294,6 +304,7 @@ def render_vitrine():
 <div class="brilho-mouse" id="brilho-mouse" aria-hidden="true"></div>
 <header class="topo"><div class="marca">Link <span>MR Store</span> · Especialista em Sites</div><div class="selo-modulo">Módulo 1341 · Piloto com 10 estilos</div></header>
 <main>
+<nav class="nav-flutuante" id="nav-flutuante" aria-label="Navegação rápida"><button type="button" id="nav-topo">↑ Topo</button><input id="nav-busca" type="search" placeholder="Buscar…" aria-label="Buscar estilo"><div class="nav-cats" id="nav-cats">%s</div></nav>
 <h1>Vitrine de estilos</h1>
 <p class="sub">Toque num estilo para ver o site funcionando com os dados da sua empresa. Trocar de estilo não apaga a ficha.</p>
 
@@ -395,6 +406,7 @@ def render_vitrine():
     });
     document.getElementById('contagem').textContent='Mostrando '+visiveis+' de 10 estilos.';
     document.getElementById('sem-resultado').style.display=visiveis?'none':'block';
+    document.querySelectorAll('#nav-cats button').forEach(function(x){x.classList.toggle('ativo',x.dataset.filtroCat===cat);});
   }
   document.getElementById('busca').addEventListener('input',function(e){q=e.target.value.trim();aplicar();});
   document.getElementById('filtros-cat').addEventListener('click',function(e){
@@ -416,6 +428,27 @@ def render_vitrine():
     document.getElementById('grade').scrollIntoView({behavior:'smooth'});
     aplicar();
   });
+  var nav=document.getElementById('nav-flutuante');
+  if(nav){
+    var navBusca=document.getElementById('nav-busca');
+    var buscaEl=document.getElementById('busca');
+    var ultimoY=window.scrollY||0, fundoY=0;
+    window.addEventListener('scroll',function(){
+      var y=window.scrollY||0;
+      if(y>fundoY)fundoY=y;
+      if(y>300&&(fundoY-y)>600){nav.classList.add('visivel');}
+      else if(y<300||y>ultimoY){nav.classList.remove('visivel');}
+      ultimoY=y;
+    },{passive:true});
+    document.getElementById('nav-topo').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+    navBusca.addEventListener('input',function(){buscaEl.value=navBusca.value;buscaEl.dispatchEvent(new Event('input',{bubbles:true}));});
+    document.getElementById('nav-cats').addEventListener('click',function(e){
+      var b=e.target.closest('[data-filtro-cat]');if(!b)return;
+      var principal=document.querySelector('#filtros-cat button[data-filtro-cat="'+b.dataset.filtroCat+'"]');
+      if(principal)principal.click();
+      document.getElementById('grade').scrollIntoView({behavior:'smooth'});
+    });
+  }
   aplicar();
 })();
 </script>
@@ -437,7 +470,7 @@ def render_vitrine():
 </script>
 </body>
 </html>
-""" % (VITRINE_CSS, "".join(botoes_cat), "".join(botoes_tema), "".join(pastas), cartoes)
+""" % (VITRINE_CSS, "".join(botoes_nav), "".join(botoes_cat), "".join(botoes_tema), "".join(pastas), cartoes)
 
 TOKENS = {
     "012": {"bg": "#f6f8f7", "bg2": "#0f0e12", "texto": "#000000", "texto2": "#555555",
@@ -1122,12 +1155,12 @@ document.addEventListener('DOMContentLoaded',function(){
 
 def carregar_estilos():
     """Todos os estilos publicados: 10 do piloto (STYLES) + 40 do lote 1
-    + 40 do lote 2. Os lotes vivem em lote1.json / lote2.json com tokens
-    e layout por estilo.
+    + 40 do lote 2 + 40 do lote 3. Os lotes vivem em lote1.json /
+    lote2.json / lote3.json com tokens e layout por estilo.
     ATENÇÃO: este gerador NÃO reescreve index.html — a vitrine é
     editada à mão (cards, datalist de nichos) e precisa ser preservada."""
     estilos = list(STYLES)
-    for arquivo in ("lote1.json", "lote2.json"):
+    for arquivo in ("lote1.json", "lote2.json", "lote3.json"):
         caminho = os.path.join(BASE, arquivo)
         with open(caminho, encoding="utf-8") as f:
             lote = json.load(f)
