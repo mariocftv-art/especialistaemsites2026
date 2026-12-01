@@ -1358,5 +1358,325 @@
     "categoria": "fintech",
     "tema": "claro",
     "descricao_pt": "Aquarela de pôr do sol sobre mármore quente: uma paisagem pintada sobre um documento editorial quieto."
+  },
+  {
+    "numero": "0181",
+    "slug": "0181-dji-f11750fc",
+    "nome": "DJI",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Vazio aeroespacial quase preto com um só azul elétrico: o produto emerge da sombra e o resto abre numa grade editorial cinza-clara."
+  },
+  {
+    "numero": "0182",
+    "slug": "0182-hyperstudio-8eb9c53e",
+    "nome": "Hyperstudio",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Planta riscada em obsidiana: tipo e fios finos esculpem o branco do preto puro, com um flash ocasional."
+  },
+  {
+    "numero": "0183",
+    "slug": "0183-miti-navi-887f0c74",
+    "nome": "Miti Navi",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Caderno toscano de vista para o mar sobre linho cru: papel quente, areia e sal."
+  },
+  {
+    "numero": "0184",
+    "slug": "0184-home-2230ba53",
+    "nome": "Home",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Ateliê editorial quente: papel creme, tinta carvão e um só ponto laranja-brasa de ênfase."
+  },
+  {
+    "numero": "0185",
+    "slug": "0185-slack-e26cb9b0",
+    "nome": "Slack",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Palco berinjela com holofotes brancos: roxo profundo em trechos escuros e um canvas quase branco."
+  },
+  {
+    "numero": "0186",
+    "slug": "0186-kagi-3a4d1008",
+    "nome": "Kagi",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Sala de leitura reservada: branco aberto ao redor de texto grafite decisivo, com pequenos sinais violeta."
+  },
+  {
+    "numero": "0187",
+    "slug": "0187-attio-08c8700c",
+    "nome": "Attio",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Editorial arquitetônico sobre mármore branco: quase branco, quase preto e um cobalto vivo só."
+  },
+  {
+    "numero": "0188",
+    "slug": "0188-dashlane-722f32e7",
+    "nome": "Dashlane",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Cofre da meia-noite com fechaduras de menta: cacau quase preto com um menta que perfura a superfície."
+  },
+  {
+    "numero": "0189",
+    "slug": "0189-copilot-money-91b110da",
+    "nome": "Copilot Money",
+    "categoria": "fintech",
+    "tema": "escuro",
+    "descricao_pt": "Etiquetas neon espalhadas sobre um cofre da meia-noite: preto quieto com etiquetas cor de doce."
+  },
+  {
+    "numero": "0190",
+    "slug": "0190-index-7f8c0c07",
+    "nome": "Index",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Planta sobre mesa de desenho iluminada: tudo é desenho de arame no negativo, com uma anotação pervinca só."
+  },
+  {
+    "numero": "0191",
+    "slug": "0191-busuu-72b85d0a",
+    "nome": "Busuu",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Passaporte brincalhão de conexão global: céus em gradiente vivo, saudações em bolha e bandeiras redondas."
+  },
+  {
+    "numero": "0192",
+    "slug": "0192-azione-01d00b5d",
+    "nome": "Azione",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Díptico editorial ao sol: fotografia de campanha quente com tipografia de galeria e ferrugem."
+  },
+  {
+    "numero": "0193",
+    "slug": "0193-karl-dd8b7191",
+    "nome": "Karl",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Diorama de livrinho de histórias numa tarde de sol: cenas desenhadas à mão, casas de canal e nuvens brancas."
+  },
+  {
+    "numero": "0194",
+    "slug": "0194-atlassian-c08ebca5",
+    "nome": "Atlassian",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Planta de engenharia com borda de confete: canvas branco limpo cortado por painéis editoriais azul-marinho."
+  },
+  {
+    "numero": "0195",
+    "slug": "0195-grafana-labs-03e0e30c",
+    "nome": "Grafana Labs",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Sala de controle de sinais ao nascer do sol: cinza-branco quieto com um horizonte de quatro cores."
+  },
+  {
+    "numero": "0196",
+    "slug": "0196-thoughtlab-82d52a5f",
+    "nome": "ThoughtLab",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Monumento de obsidiana com sinal carmesim: preto vazio onde um só comprimido vermelho é a única cor."
+  },
+  {
+    "numero": "0197",
+    "slug": "0197-baba-8acf6400",
+    "nome": "Baba",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Bilhetes de cuidado em sol vermelho: faixas vermelhas largas ao redor de branco, blush e creme."
+  },
+  {
+    "numero": "0198",
+    "slug": "0198-passionfroot-aaaa705d",
+    "nome": "Passionfroot",
+    "categoria": "saas",
+    "tema": "misto",
+    "descricao_pt": "Biblioteca de nuvens no crepúsculo sobre pergaminho quente: serifada flutuando sobre cartões creme."
+  },
+  {
+    "numero": "0199",
+    "slug": "0199-operate-f682f0ea",
+    "nome": "Operate",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Terminal de dados de botânico: canvas verde-cinza com gráficos, linhas pontilhadas e diagramas de herbário."
+  },
+  {
+    "numero": "0200",
+    "slug": "0200-amplemarket-db451eca",
+    "nome": "Amplemarket",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Espaço de trabalho ao sol com confetes espalhados: branco quente, respiro generoso e tinta quase preta."
+  },
+  {
+    "numero": "0201",
+    "slug": "0201-fabric-67cdbe0a",
+    "nome": "Fabric",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Manuscrito editorial sobre mesa de desenho: canvas branco, superfícies quase monocromáticas e uma serifada só."
+  },
+  {
+    "numero": "0202",
+    "slug": "0202-nike-com-d7ace114",
+    "nome": "Nike.com",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Galeria monocromática de performance: paredes brancas, produto como arte e cromo dissolvido no fundo."
+  },
+  {
+    "numero": "0203",
+    "slug": "0203-graphy-7f9eabb2",
+    "nome": "Graphy",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Planta sobre mármore branco: superfície técnica em tinta índigo com um só azul vivo."
+  },
+  {
+    "numero": "0204",
+    "slug": "0204-mintlify-80d7ef36",
+    "nome": "Mintlify",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Jardim de nuvens sobre mesa de vidro: céu desenhado à mão e um só verde vivo no branco total."
+  },
+  {
+    "numero": "0205",
+    "slug": "0205-bella-kitchen-appliances-e327d332",
+    "nome": "bella Kitchen Appliances",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Balcão de cozinha ao sol da hora dourada: superfícies creme quentes com um só estalo de coral."
+  },
+  {
+    "numero": "0206",
+    "slug": "0206-awe-2d78835a",
+    "nome": "AWE",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Observatório de robôs depois da meia-noite: telas pretas de galeria com tipo editorial pálida e ciano luminoso."
+  },
+  {
+    "numero": "0207",
+    "slug": "0207-bejamas-80a282fa",
+    "nome": "Bejamas",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Lima ácido através de vidro preto: páginas cinza quietas cortadas por faixas pretas e um lima de conversão."
+  },
+  {
+    "numero": "0208",
+    "slug": "0208-heptabase-7368cfab",
+    "nome": "Heptabase",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Mesa de pesquisa ao sol: superfícies de papel quente, controles carvão e janelas de pesquisa flutuando."
+  },
+  {
+    "numero": "0209",
+    "slug": "0209-micro-cc43cfe3",
+    "nome": "Micro",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Nascer do sol sobre prado digital: um céu em gradiente segurando um espaço quieto de tinta sobre papel."
+  },
+  {
+    "numero": "0210",
+    "slug": "0210-orderful-d95a35c2",
+    "nome": "Orderful",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Deck de comando industrial: folha de controle impressa em tinta preta e um vermelhão cirúrgico só."
+  },
+  {
+    "numero": "0211",
+    "slug": "0211-ditto-e9001d5a",
+    "nome": "Ditto",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Ateliê de conformidade em flor silvestre ao sol: creme quente, amarelo vivo, tinta azul-marinho e manchas orgânicas."
+  },
+  {
+    "numero": "0212",
+    "slug": "0212-cord-com-485ae5fb",
+    "nome": "cord.com",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Estação de sinal no fundo do oceano: deck azul-marinho profundo contra névoa branca, com um azul vivo só."
+  },
+  {
+    "numero": "0213",
+    "slug": "0213-dialog-c8c22958",
+    "nome": "Dialog",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Mostruário neutro com uma etiqueta de preço quente: cada superfície num tom de branco, com um laranja só."
+  },
+  {
+    "numero": "0214",
+    "slug": "0214-hyper-foundation-369ac603",
+    "nome": "Hyper Foundation",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Santuário esmeralda vivo: cofre de floresta profunda onde um brilho menta respira entre formas orgânicas."
+  },
+  {
+    "numero": "0215",
+    "slug": "0215-ysl-bb2a2b0b",
+    "nome": "Ysl",
+    "categoria": "ecommerce",
+    "tema": "escuro",
+    "descricao_pt": "Fotograma de cinema em preto e branco: um só modelo sob uma só marca, nada mais permitido."
+  },
+  {
+    "numero": "0216",
+    "slug": "0216-inversa-8a6dc9c8",
+    "nome": "INVERSA",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Terminal de campo topográfico à meia-noite: superfície escura com tipo editorial gigante e um lima neon só."
+  },
+  {
+    "numero": "0217",
+    "slug": "0217-hims-app-0a489bce",
+    "nome": "Hims App",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Folheto de spa sobre papel velino: interface calma e monocromática com um violeta fazendo todo o trabalho."
+  },
+  {
+    "numero": "0219",
+    "slug": "0219-whoop-05053a60",
+    "nome": "WHOOP",
+    "categoria": "saas",
+    "tema": "misto",
+    "descricao_pt": "Laboratório de performance à meia-noite: bancadas brancas de laboratório sob um vazio teatral preto, com violeta."
+  },
+  {
+    "numero": "0220",
+    "slug": "0220-agentql-d5307f56",
+    "nome": "AgentQL",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Brilho de aurora sobre terminal da meia-noite: canvas quase preto com dois brilhos de aurora violeta."
+  },
+  {
+    "numero": "0221",
+    "slug": "0221-arcadia-b52981ce",
+    "nome": "Arcadia",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Observatório de floresta ao amanhecer: verde-floresta profundo sobre papel creme, com um LED menta só."
   }
 ]
