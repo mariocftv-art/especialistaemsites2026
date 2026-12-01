@@ -1155,12 +1155,13 @@ document.addEventListener('DOMContentLoaded',function(){
 
 def carregar_estilos():
     """Todos os estilos publicados: 10 do piloto (STYLES) + 40 do lote 1
-    + 40 do lote 2 + 40 do lote 3. Os lotes vivem em lote1.json /
-    lote2.json / lote3.json com tokens e layout por estilo.
+    + 40 do lote 2 + 40 do lote 3 + 40 do lote 4. Os lotes vivem em
+    lote1.json / lote2.json / lote3.json / lote4.json com tokens e layout
+    por estilo.
     ATENÇÃO: este gerador NÃO reescreve index.html — a vitrine é
     editada à mão (cards, datalist de nichos) e precisa ser preservada."""
     estilos = list(STYLES)
-    for arquivo in ("lote1.json", "lote2.json", "lote3.json"):
+    for arquivo in ("lote1.json", "lote2.json", "lote3.json", "lote4.json"):
         caminho = os.path.join(BASE, arquivo)
         with open(caminho, encoding="utf-8") as f:
             lote = json.load(f)

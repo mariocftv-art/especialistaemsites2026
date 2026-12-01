@@ -1038,5 +1038,325 @@
     "categoria": "ai",
     "tema": "claro",
     "descricao_pt": "Jornal clínico na luz da manhã: tela branca, verde-floresta contido e uma palavra verde ancorando a página."
+  },
+  {
+    "numero": "0140",
+    "slug": "0140-augen-pro-0f7da1b2",
+    "nome": "Augen Pro",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Branco clínico com um só azul elétrico: tipo carvão precisa e o produto em destaque, sem ruído."
+  },
+  {
+    "numero": "0141",
+    "slug": "0141-podia-342f1c3b",
+    "nome": "Podia",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Tarde de papel quente: manchas orgânicas em terracota, lavanda e azul, com manchetes geométricas."
+  },
+  {
+    "numero": "0142",
+    "slug": "0142-home-1a519123",
+    "nome": "Home",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Jornal financeiro impresso em verde: serifada monumental, rótulos miúdos e uma só voz de marca."
+  },
+  {
+    "numero": "0143",
+    "slug": "0143-photographer-837ba115",
+    "nome": "Photographer",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Galeria branca com palavra gigante: a foto emoldurada em grade solta e o nome como arquitetura."
+  },
+  {
+    "numero": "0144",
+    "slug": "0144-reflect-notes-e7f92774",
+    "nome": "Reflect Notes",
+    "categoria": "productivity",
+    "tema": "escuro",
+    "descricao_pt": "Observatório violeta à meia-noite: notas flutuando como constelações sobre um índigo quase preto."
+  },
+  {
+    "numero": "0145",
+    "slug": "0145-opensea-61f1902f",
+    "nome": "OpenSea",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Terminal de negociação preto: tipo branca de papel e um só azul frio sinalizando tudo."
+  },
+  {
+    "numero": "0146",
+    "slug": "0146-active-theory-3416bd14",
+    "nome": "Active Theory",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Vazio cósmico com um portal luminoso: o cromo sussurra e a cena grita, em preto total."
+  },
+  {
+    "numero": "0147",
+    "slug": "0147-websmith-studio-11cfc460",
+    "nome": "Websmith Studio",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Luz da manhã sobre papel creme: uma frase de 96 pixels carrega a primeira tela inteira."
+  },
+  {
+    "numero": "0148",
+    "slug": "0148-basedash-77b723ca",
+    "nome": "Basedash",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Terminal de dados à meia-noite: preto puro, métricas em violeta e verde, botões brancos em pílula."
+  },
+  {
+    "numero": "0150",
+    "slug": "0150-monte-fb6ac216",
+    "nome": "Monte",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Manhã litorânea em ferrugem: um campo terracota inunda o herói e dissolve em creme quente."
+  },
+  {
+    "numero": "0151",
+    "slug": "0151-launchdarkly-18a75348",
+    "nome": "LaunchDarkly",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Sala de controle neon: carvão profundo, violeta pulsando nos painéis e tipo branca de console."
+  },
+  {
+    "numero": "0152",
+    "slug": "0152-beings-398a603a",
+    "nome": "Beings",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Galeria de retratos em papel quente: tipo monumental, foto cortada rente e pêssego pálido."
+  },
+  {
+    "numero": "0153",
+    "slug": "0153-letters-04109c48",
+    "nome": "Letters",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Clínica da manhã sob céu aberto: faixa azul suave sobre uma mesa branca e limpa."
+  },
+  {
+    "numero": "0154",
+    "slug": "0154-doppler-10654184",
+    "nome": "Doppler",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Cofre violeta à meia-noite: tela quase preta, um verde de \"vai\" e um lavanda de sinal."
+  },
+  {
+    "numero": "0155",
+    "slug": "0155-say-briefly-8b91f4c9",
+    "nome": "Say Briefly",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Caderno de esboços em papel creme: verde-floresta fazendo o trabalho e um amarelo de ônibus escolar."
+  },
+  {
+    "numero": "0156",
+    "slug": "0156-creative-giants-ff8f39ee",
+    "nome": "Creative Giants",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Pôster editorial gigante em papel creme: margens finas e tipo display que funciona como cartaz."
+  },
+  {
+    "numero": "0157",
+    "slug": "0157-dovetail-108e2695",
+    "nome": "Dovetail",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Grade de planta sob lua preta: linhas fracas de grafite, tipo branca e uma faísca violeta."
+  },
+  {
+    "numero": "0158",
+    "slug": "0158-arva-15846be3",
+    "nome": "Arva",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Revista pastoral em campo creme: verde-floresta ancorando e superfícies acolchoadas em pastel."
+  },
+  {
+    "numero": "0159",
+    "slug": "0159-dylanbrouwer-b1e82907",
+    "nome": "Dylanbrouwer",
+    "categoria": "agency",
+    "tema": "misto",
+    "descricao_pt": "Fundição brutalista ao entardecer: herói escuro de letras condensadas gigantes caindo em seções limpas."
+  },
+  {
+    "numero": "0160",
+    "slug": "0160-lamanna-057d7c66",
+    "nome": "Lamanna",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Circo neon na calçada de Nápoles: laranja-vermelho gritando, tipo amarelo-sol e rosa blush."
+  },
+  {
+    "numero": "0161",
+    "slug": "0161-geniestudio-2ffd50d4",
+    "nome": "Geniestudio",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Caderno de luz do dia: céu azul pálido, margens generosas e um só traço de caneta preta."
+  },
+  {
+    "numero": "0162",
+    "slug": "0162-caldera-fe8cdcf9",
+    "nome": "Caldera",
+    "categoria": "crypto",
+    "tema": "claro",
+    "descricao_pt": "Fogo de forja sobre calcário quente: laranja derretido e tipo comprimida em escala de arquitetura."
+  },
+  {
+    "numero": "0163",
+    "slug": "0163-adora-26a9840f",
+    "nome": "Adora",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Museu impressionista atrás de vidro fosco: cartões brancos sobre fundos de tinta a óleo girando."
+  },
+  {
+    "numero": "0164",
+    "slug": "0164-integrated-biosciences-80099f79",
+    "nome": "Integrated Biosciences",
+    "categoria": "ai",
+    "tema": "misto",
+    "descricao_pt": "Laboratório bioluminescente à meia-noite: tela quase preta de verde frio e um lima que brilha no escuro."
+  },
+  {
+    "numero": "0165",
+    "slug": "0165-dovetail-6f9452a4",
+    "nome": "Dovetail",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Sala de controle de planta à meia-noite: tela quase preta, fios de grade e um azul-centáurea vivo."
+  },
+  {
+    "numero": "0166",
+    "slug": "0166-trawelt-fade1fe1",
+    "nome": "Trawelt",
+    "categoria": "agency",
+    "tema": "misto",
+    "descricao_pt": "Cartão de embarque em mármore preto: pretos dramáticos alternando com creme quente e um verde-floresta só."
+  },
+  {
+    "numero": "0167",
+    "slug": "0167-todesktop-dd89ce6c",
+    "nome": "ToDesktop",
+    "categoria": "devtools",
+    "tema": "misto",
+    "descricao_pt": "Convés cósmico virando ficha técnica: herói escuro com gradiente e um botão azul elétrico, embaixo papel claro."
+  },
+  {
+    "numero": "0168",
+    "slug": "0168-tesla-7266b546",
+    "nome": "Tesla",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Vitrine de automóveis na tela: foto cinematográfica em tela cheia e interface mínima como placa."
+  },
+  {
+    "numero": "0169",
+    "slug": "0169-anuc-home-5e9409c4",
+    "nome": "Anuc Home",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Galeria editorial em branco quente: manchetes serifadas enormes e letras geométricas monumentais."
+  },
+  {
+    "numero": "0170",
+    "slug": "0170-hartzler-family-dairy-14efe0a8",
+    "nome": "Hartzler Family Dairy",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Letreiro de leiteria na hora dourada: a foto do produto é o herói e o tipo gigante faz a marca."
+  },
+  {
+    "numero": "0171",
+    "slug": "0171-customer-io-abbaa70a",
+    "nome": "Customer.io",
+    "categoria": "saas",
+    "tema": "misto",
+    "descricao_pt": "Floresta escura de abeto encontrando papel creme: verdes quase pretos sobre calor de papel."
+  },
+  {
+    "numero": "0172",
+    "slug": "0172-vivid-co-8875b14e",
+    "nome": "Vivid+Co",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Luz prismática através de obsidiana: vazio cinematográfico quase preto e tipo quase branca."
+  },
+  {
+    "numero": "0173",
+    "slug": "0173-sauce-labs-d271a6c4",
+    "nome": "Sauce Labs",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Central de comando em vidro obsidiana: tipo branca precisa e um verde vivo marcando cada sinal."
+  },
+  {
+    "numero": "0174",
+    "slug": "0174-apollo-5fbdad0a",
+    "nome": "Apollo",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Ateliê de tijolo quente na hora dourada: creme quente, réguas finas e serifada sussurrada."
+  },
+  {
+    "numero": "0175",
+    "slug": "0175-jeton-1f32d914",
+    "nome": "Jeton",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Fintech editorial sobre mármore quente: branco vasto, um laranja-vermelho cortante e tipo fazendo tudo."
+  },
+  {
+    "numero": "0176",
+    "slug": "0176-san-rita-f6b396e6",
+    "nome": "San Rita",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Guia de campo alpino em papel sálvia: foto de paisagem expansiva e um menta pálido de marca-texto."
+  },
+  {
+    "numero": "0177",
+    "slug": "0177-baselayer-0c55e725",
+    "nome": "Baselayer",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Razão elétrico à meia-noite: documento branco com mundos azul-marinho e azul elétrico como sinal."
+  },
+  {
+    "numero": "0178",
+    "slug": "0178-headspace-035a098b",
+    "nome": "Headspace",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Retiro de bem-estar ao sol em papel quente: creme que respira, superfícies redondas e calma confiante."
+  },
+  {
+    "numero": "0179",
+    "slug": "0179-together-ai-461da0f0",
+    "nome": "Together AI",
+    "categoria": "ai",
+    "tema": "misto",
+    "descricao_pt": "Console de pesquisa em papel glaciar: preto no branco, quase nada de cromo e cartões de dados em pastel."
+  },
+  {
+    "numero": "0180",
+    "slug": "0180-duna-8cf4a580",
+    "nome": "Duna",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Aquarela de pôr do sol sobre mármore quente: uma paisagem pintada sobre um documento editorial quieto."
   }
 ]
