@@ -191,6 +191,7 @@
       function normalizarRamo(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
       function desenharMenu(filtro) {
         var f = normalizarRamo(filtro);
+        menuTodo = !f;
         var lista = RAMOS_1341.filter(function (r) { return !f || normalizarRamo(r).indexOf(f) !== -1; });
         menuRamo.innerHTML = '';
         var cont = document.createElement('li');
