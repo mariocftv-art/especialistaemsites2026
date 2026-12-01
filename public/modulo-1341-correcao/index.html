@@ -58,6 +58,17 @@ main{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
 .ficha input{width:100%;padding:10px 12px;border:1px solid var(--borda);border-radius:8px;font:inherit;background:var(--entrada);color:var(--texto)}
 .ficha button{grid-column:1/-1;background:var(--dourado);color:#141210;border:0;border-radius:999px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
 .ficha button:hover{filter:brightness(1.08)}
+.campo-ramo{position:relative}
+.ficha .ramo-caixa{position:relative;display:flex}
+.ficha .ramo-caixa input{padding-right:38px}
+.ficha .ramo-seta{grid-column:auto;width:38px;padding:0;background:transparent;border:0;border-radius:0 8px 8px 0;color:var(--suave);font-size:18px;line-height:1;cursor:pointer;position:absolute;top:0;right:0;bottom:0}
+.ficha .ramo-seta:hover{color:var(--dourado);filter:none}
+.ficha .ramo-menu{position:absolute;top:100%;left:0;right:0;z-index:60;max-height:264px;overflow-y:auto;margin:4px 0 0;padding:4px 0;list-style:none;background:var(--superficie);border:1px solid var(--borda);border-radius:10px;box-shadow:var(--sombra)}
+.ficha .ramo-menu[hidden]{display:none}
+.ficha .ramo-menu li{padding:9px 12px;font-size:14px;color:var(--texto);cursor:pointer}
+.ficha .ramo-menu li:hover,.ficha .ramo-menu li.ativo{background:var(--superficie-2);color:var(--dourado)}
+.ficha .ramo-menu .ramo-contagem{padding:8px 12px;font-size:12px;font-weight:600;color:var(--suave);cursor:default}
+.ficha .ramo-menu .ramo-vazio{padding:9px 12px;font-size:14px;color:var(--suave);cursor:default}
 #ficha-aviso{font-size:13px;color:#4ade80;margin-top:8px;min-height:18px}
 #ficha-logo-mini{max-width:140px;max-height:70px;display:none;margin-top:8px;border:1px solid var(--borda);border-radius:8px}
 .ficha #ficha-logo-remover{grid-column:auto;background:var(--superficie);color:var(--texto);border:1px solid var(--borda);padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;width:auto;margin-top:8px;cursor:pointer}
@@ -208,54 +219,8 @@ html[data-theme="claro"] .vagalumes i{background:radial-gradient(circle,#a8842f 
 <p>Estes dados aparecem em todos os estilos, na hora. Nada é enviado para servidor nenhum.</p>
 <form id="form-ficha">
 <div><label for="ficha-nome">Nome da empresa</label><input id="ficha-nome" type="text"></div>
-<div><label for="ficha-ramo">Ramo / nicho</label><input id="ficha-ramo" type="text" list="lista-ramos" placeholder="Escolha ou digite o ramo"></div>
+<div class="campo-ramo"><label for="ficha-ramo">Ramo / nicho</label><div class="ramo-caixa"><input id="ficha-ramo" type="text" placeholder="Escolha ou digite o ramo" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lista-ramos-menu"><button type="button" class="ramo-seta" id="ramo-seta" aria-label="Mostrar todos os ramos">▾</button></div><ul id="lista-ramos-menu" class="ramo-menu" role="listbox" hidden></ul></div>
 <p id="ramo-aviso" role="status" style="display:none">Este ramo ainda não tem conteúdo próprio — mostrando a demonstração de padaria.</p>
-<datalist id="lista-ramos">
-<option value="Padaria"></option>
-<option value="Confeitaria"></option>
-<option value="Mercado"></option>
-<option value="Mercadinho"></option>
-<option value="Restaurante"></option>
-<option value="Lanchonete"></option>
-<option value="Pizzaria"></option>
-<option value="Açougue"></option>
-<option value="Hortifruti"></option>
-<option value="Sorveteria"></option>
-<option value="Marmitaria"></option>
-<option value="Doceria"></option>
-<option value="Café"></option>
-<option value="Eletrônicos"></option>
-<option value="Celulares"></option>
-<option value="Informática"></option>
-<option value="Loja de roupas"></option>
-<option value="Calçados"></option>
-<option value="Cosméticos"></option>
-<option value="Farmácia"></option>
-<option value="Papelaria"></option>
-<option value="Floricultura"></option>
-<option value="Pet shop"></option>
-<option value="Móveis"></option>
-<option value="Decoração"></option>
-<option value="Brinquedos"></option>
-<option value="Esporte"></option>
-<option value="Ótica"></option>
-<option value="Autopeças"></option>
-<option value="Eletricista"></option>
-<option value="Segurança"></option>
-<option value="Segurança eletrônica"></option>
-<option value="Técnico em segurança"></option>
-<option value="Oficina mecânica"></option>
-<option value="Salão de beleza"></option>
-<option value="Barbearia"></option>
-<option value="Academia"></option>
-<option value="Clínica"></option>
-<option value="Odontologia"></option>
-<option value="Advocacia"></option>
-<option value="Contabilidade"></option>
-<option value="Imobiliária"></option>
-<option value="Construção"></option>
-<option value="Marcenaria"></option>
-</datalist>
 <div><label for="ficha-logo">Logo da empresa</label><input id="ficha-logo" type="file" accept="image/*"><img id="ficha-logo-mini" alt="Logo da empresa"><button type="button" id="ficha-logo-remover">Remover logo</button></div>
 <div><label for="ficha-endereco">Endereço</label><input id="ficha-endereco" type="text" placeholder="Rua, número, bairro, cidade"></div>
 <div><label for="ficha-cnpj">CNPJ / CPF</label><input id="ficha-cnpj" type="text" placeholder="00.000.000/0001-00"></div>

@@ -30,6 +30,14 @@
   }
   window.FICHA_1341 = { ler: ler, salvar: salvar, padrao: PADRAO };
 
+  /* Todos os ramos da vitrine (82): os 44 antigos na ordem de sempre
+     + Marketing e Engenharia (pacote já existe) + 36 novos (digitais,
+     IA, beleza, comida e serviços). O menu do campo Ramo é montado
+     desta lista — nunca do datalist (removido: ele não mostra a lista
+     completa com texto digitado). */
+  var RAMOS_1341 = ['Padaria', 'Confeitaria', 'Mercado', 'Mercadinho', 'Restaurante', 'Lanchonete', 'Pizzaria', 'Açougue', 'Hortifruti', 'Sorveteria', 'Marmitaria', 'Doceria', 'Café', 'Eletrônicos', 'Celulares', 'Informática', 'Loja de roupas', 'Calçados', 'Cosméticos', 'Farmácia', 'Papelaria', 'Floricultura', 'Pet shop', 'Móveis', 'Decoração', 'Brinquedos', 'Esporte', 'Ótica', 'Autopeças', 'Eletricista', 'Segurança', 'Segurança eletrônica', 'Técnico em segurança', 'Oficina mecânica', 'Salão de beleza', 'Barbearia', 'Academia', 'Clínica', 'Odontologia', 'Advocacia', 'Contabilidade', 'Imobiliária', 'Construção', 'Marcenaria', 'Agência de IA', 'Cursos online', 'Social media', 'Designer gráfico', 'Desenvolvimento de software', 'Loja virtual', 'Fotografia', 'Videomaker', 'Consultoria', 'Marketing', 'Sobrancelha', 'Estética', 'Esmalteria', 'Massagem', 'Nutrição', 'Fisioterapia', 'Psicologia', 'Veterinário', 'Hamburgueria', 'Açaí', 'Churrascaria', 'Comida japonesa', 'Adega', 'Empório', 'Joalheria', 'Material de construção', 'Lavanderia', 'Chaveiro', 'Vidraçaria', 'Funilaria e pintura', 'Lava rápido', 'Serralheria', 'Limpeza', 'Gráfica', 'Autoescola', 'Escola de idiomas', 'Transporte', 'Engenharia'];
+  window.RAMOS_1341 = RAMOS_1341;
+
   /* Aplica a ficha em todos os elementos com data-ficha:
      nome/ramo/horários/WhatsApp/endereço/CNPJ como texto; a logo como
      imagem no cabeçalho (img data-ficha="logo"); quando há logo, o
@@ -169,6 +177,88 @@
     if (campoRamo) campoRamo.addEventListener('input', function () { ramoFoiEditado = true; atualizarAvisoRamo(); });
     if (campoNome) campoNome.addEventListener('input', atualizarAvisoRamo);
     atualizarAvisoRamo();
+
+    /* Menu do ramo: a setinha abre SEMPRE a lista completa (82 ramos),
+       mesmo com texto digitado — nada de apagar para trocar. Digitar
+       filtra a lista; tocar num ramo preenche o campo e dispara o
+       'input' (marca ramoFoiEditado e atualiza o aviso). Setas do
+       teclado movem, Enter escolhe, Esc fecha. */
+    var menuRamo = document.getElementById('lista-ramos-menu');
+    var btnSetaRamo = document.getElementById('ramo-seta');
+    if (campoRamo && menuRamo && btnSetaRamo) {
+      var menuTodo = false;
+      var itemAtivo = -1;
+      function normalizarRamo(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+      function desenharMenu(filtro) {
+        var f = normalizarRamo(filtro);
+        var lista = RAMOS_1341.filter(function (r) { return !f || normalizarRamo(r).indexOf(f) !== -1; });
+        menuRamo.innerHTML = '';
+        var cont = document.createElement('li');
+        cont.className = 'ramo-contagem';
+        cont.textContent = lista.length + (lista.length === 1 ? ' ramo' : ' ramos');
+        menuRamo.appendChild(cont);
+        if (!lista.length) {
+          var vazio = document.createElement('li');
+          vazio.className = 'ramo-vazio';
+          vazio.textContent = 'Nenhum ramo com esse nome — pode digitar livremente.';
+          menuRamo.appendChild(vazio);
+        }
+        lista.forEach(function (r) {
+          var li = document.createElement('li');
+          li.textContent = r;
+          li.setAttribute('role', 'option');
+          li.addEventListener('mousedown', function (ev) {
+            ev.preventDefault();
+            escolherRamo(r);
+          });
+          menuRamo.appendChild(li);
+        });
+        itemAtivo = -1;
+      }
+      function abrirMenu(tudo) {
+        menuTodo = !!tudo;
+        desenharMenu(tudo ? '' : campoRamo.value);
+        menuRamo.hidden = false;
+        campoRamo.setAttribute('aria-expanded', 'true');
+      }
+      function fecharMenu() {
+        menuRamo.hidden = true;
+        campoRamo.setAttribute('aria-expanded', 'false');
+        itemAtivo = -1;
+        menuTodo = false;
+      }
+      function escolherRamo(r) {
+        campoRamo.value = r;
+        fecharMenu();
+        campoRamo.dispatchEvent(new Event('input', { bubbles: true }));
+        campoRamo.focus();
+      }
+      btnSetaRamo.addEventListener('click', function () {
+        if (!menuRamo.hidden && menuTodo) { fecharMenu(); return; }
+        abrirMenu(true);
+        campoRamo.focus();
+      });
+      campoRamo.addEventListener('focus', function () { if (menuRamo.hidden) abrirMenu(false); });
+      campoRamo.addEventListener('input', function () { if (!menuRamo.hidden) desenharMenu(campoRamo.value); });
+      campoRamo.addEventListener('keydown', function (ev) {
+        if (menuRamo.hidden) return;
+        var itens = menuRamo.querySelectorAll('li[role="option"]');
+        if (ev.key === 'Escape') { fecharMenu(); }
+        else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+          ev.preventDefault();
+          if (!itens.length) return;
+          itemAtivo = ev.key === 'ArrowDown' ? (itemAtivo + 1) % itens.length : (itemAtivo - 1 + itens.length) % itens.length;
+          itens.forEach(function (li, i) { li.classList.toggle('ativo', i === itemAtivo); });
+        }
+        else if (ev.key === 'Enter' && itemAtivo >= 0 && itens[itemAtivo]) {
+          ev.preventDefault();
+          escolherRamo(itens[itemAtivo].textContent);
+        }
+      });
+      document.addEventListener('click', function (ev) {
+        if (!menuRamo.hidden && !ev.target.closest('.campo-ramo')) fecharMenu();
+      });
+    }
 
     /* Logo: ao escolher a imagem, redimensiona para no máximo 320px
        e guarda como data URL na ficha; mostra a miniatura. */
