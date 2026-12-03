@@ -1998,5 +1998,1205 @@
     "categoria": "ai",
     "tema": "misto",
     "descricao_pt": "Jornal de creme com câmaras de veludo escuro: serifada gigante em peso leve, verde-floresta profundo e um âmbar quente."
+  },
+  {
+    "numero": "0265",
+    "slug": "0265-silencio-e67ac20e",
+    "nome": "Silencio",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Sala branca de galeria com objetos flutuando no vazio: papel quente, tinta preta e silêncio como decoração."
+  },
+  {
+    "numero": "0266",
+    "slug": "0266-foodnoms-1e7dae3b",
+    "nome": "Foodnoms",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Manhã ensolarada de mercado sobre branco puro: telefones lado a lado com gráficos coloridos e um laranja vivo puxando o olhar."
+  },
+  {
+    "numero": "0267",
+    "slug": "0267-ciridae-a1b78a21",
+    "nome": "Ciridae",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Câmara escura quase preta com uma só linha de brasa terrosa: botões pílula vazados e tipo em caixa alta flutuando no vazio."
+  },
+  {
+    "numero": "0268",
+    "slug": "0268-featurebase-506f983d",
+    "nome": "Featurebase",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Palco de suporte à meia-noite: preto profundo, painéis de carvão e telas de atendimento brilhando na parte de baixo."
+  },
+  {
+    "numero": "0269",
+    "slug": "0269-kobu-355d4b38",
+    "nome": "Kobu",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Gazeta de viagem em papel quente: um letreiro gigante preto tomando a tela e uma foto de casa tropical embaixo."
+  },
+  {
+    "numero": "0270",
+    "slug": "0270-oura-ring-9decde51",
+    "nome": "Oura Ring",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Ateliê quente de aveia sob luz suave: foto do anel em tela cheia, creme, carvão e tipo elegante em itálico."
+  },
+  {
+    "numero": "0271",
+    "slug": "0271-pika-9fe9f106",
+    "nome": "Pika",
+    "categoria": "ai",
+    "tema": "misto",
+    "descricao_pt": "Díptico de creme e vazio preto: de um lado o vídeo com o cachorro no estúdio, do outro o acesso em botões claros."
+  },
+  {
+    "numero": "0272",
+    "slug": "0272-nile-postgres-7671d0fc",
+    "nome": "Nile Postgres",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Centro de comando em veludo preto: tipo branca gigante, um azul claro aceso no botão e três pastéis brilhando no escuro."
+  },
+  {
+    "numero": "0273",
+    "slug": "0273-honeybook-26dac924",
+    "nome": "HoneyBook",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Estúdio criativo ao sol: herói amarelo-sol com serifada escura e painéis brancos de trabalho embaixo."
+  },
+  {
+    "numero": "0274",
+    "slug": "0274-mapbox-be34bbe8",
+    "nome": "Mapbox",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Console de satélite à meia-noite: preto total com o mapa brilhando como instrumento aceso no meio da tela."
+  },
+  {
+    "numero": "0275",
+    "slug": "0275-sackville-and-co-8a3d3f72",
+    "nome": "Sackville & Co.",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Zine editorial em papel creme: ilustração azul-cobalto desenhada à mão de um lado e uma pergunta gigante em azul do outro."
+  },
+  {
+    "numero": "0276",
+    "slug": "0276-xai-3b83dfe4",
+    "nome": "xAI",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Laboratório em branco quente: manchetes enormes em preto, respiro generoso e uma pílula preta como único botão."
+  },
+  {
+    "numero": "0277",
+    "slug": "0277-alison-roman-b2ace2c1",
+    "nome": "Alison Roman",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Ateliê de livro de receitas em papel creme: serifada elegante, marrom quase preto e a capa verde do livro em destaque."
+  },
+  {
+    "numero": "0278",
+    "slug": "0278-udemy-c03afcbd",
+    "nome": "Udemy",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Quadro branco de sala de aula: branco calmo, cartões com objetos coloridos em três dimensões e um violeta com laranja só."
+  },
+  {
+    "numero": "0279",
+    "slug": "0279-nuxt-d9a19632",
+    "nome": "Nuxt",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Oficina de terminal em azul-noite: preto profundo, tipo branca gigante e um verde elétrico aceso no título e no código."
+  },
+  {
+    "numero": "0280",
+    "slug": "0280-beautiful-8e1c35bf",
+    "nome": "Beautiful™",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Cozinha quente de domingo de manhã: creme, batedeira bege, bolo de aniversário e serifada escura com um botão coral."
+  },
+  {
+    "numero": "0281",
+    "slug": "0281-things-ec0f5bca",
+    "nome": "Things",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Parede de galeria em branco silencioso: ícone azul flutuando no centro e um só azul vivo puxando o olhar."
+  },
+  {
+    "numero": "0282",
+    "slug": "0282-kindsight-f22f1195",
+    "nome": "Kindsight",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Diário de campo ao entardecer: painel verde-oliva com serifada itálica em verde-claro e cartões de painel em branco."
+  },
+  {
+    "numero": "0283",
+    "slug": "0283-august-health-ehr-81bd6ad6",
+    "nome": "August Health EHR",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Clínica quente em creme: círculos coloridos de rosa, verde e laranja, rostos sorrindo e serifada escura no centro."
+  },
+  {
+    "numero": "0284",
+    "slug": "0284-mishmash-ebac84e6",
+    "nome": "mishmash®",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Loja de papelaria em preto e branco: foto de agendas coloridas e anel em destaque, com a cor toda na fotografia."
+  },
+  {
+    "numero": "0285",
+    "slug": "0285-devin-e9a1c1e1",
+    "nome": "Devin",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Papel de desenho em branco quente: manchetes pretas enormes e centralizadas, com um só violeta elétrico aceso."
+  },
+  {
+    "numero": "0286",
+    "slug": "0286-bunny-net-5ac4d8c4",
+    "nome": "bunny.net",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Painel azul-marinho de lançamento: coelho astronauta em foguete, estrelas laranja e um botão laranja aceso."
+  },
+  {
+    "numero": "0287",
+    "slug": "0287-aspelin-reitan-3a331157",
+    "nome": "Aspelin Reitan",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Arquivo de arquitetura à luz de vela: foto escura de prédio em tela cheia sobre creme quente e uma linha branca de tipo flutuando."
+  },
+  {
+    "numero": "0288",
+    "slug": "0288-hey-eb5e696d",
+    "nome": "HEY",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Mesa ensolarada de cartas: painéis brancos arredondados, tipo gigante em violeta e salmão e um botão rosa de trinta dias."
+  },
+  {
+    "numero": "0289",
+    "slug": "0289-depot-f4636c5b",
+    "nome": "Depot",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Terminal de servidor no escuro: preto quase total, bordas finas esverdeadas e um só botão verde aceso."
+  },
+  {
+    "numero": "0290",
+    "slug": "0290-handshake-dba3eb4f",
+    "nome": "Handshake",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Marca-texto neon sobre verde-lima: tipo branca condensada gigante e uma barra de busca branca no meio do brilho."
+  },
+  {
+    "numero": "0291",
+    "slug": "0291-dash-digital-studio-6036b661",
+    "nome": "Dash Digital Studio",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Museu editorial em papel quente: tipo preta gigante em peso leve e fotos de produto em tela cheia fazendo todo o resto."
+  },
+  {
+    "numero": "0292",
+    "slug": "0292-portal-b9aeb945",
+    "nome": "Portal",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Pôr do sol editorial em gradiente: céu azul virando violeta e coral, serifada branca e uma janela de produto flutuando."
+  },
+  {
+    "numero": "0293",
+    "slug": "0293-touchy-coffee-6da76890",
+    "nome": "Touchy Coffee",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Zine de café em terracota: letreiro preto enorme e saltitante, selo branco de frete grátis e faixas de cor terrosa."
+  },
+  {
+    "numero": "0294",
+    "slug": "0294-n8n-8601c8ef",
+    "nome": "N8n",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Motor de automação à meia-noite: roxo-preto profundo, um raio de fogo laranja rasgando a tela e tipo branca calma."
+  },
+  {
+    "numero": "0295",
+    "slug": "0295-warp-d4c51049",
+    "nome": "Warp",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Centro de comando em obsidiana: preto fosco, tipo branca leve e um só sussurro de violeta nas telas de terminal."
+  },
+  {
+    "numero": "0296",
+    "slug": "0296-sanity-io-a3af7369",
+    "nome": "Sanity.io",
+    "categoria": "devtools",
+    "tema": "misto",
+    "descricao_pt": "Monólito geológico em ágata escura: foto circular em tela cheia, tipo branca gigante e um botão laranja brasa."
+  },
+  {
+    "numero": "0297",
+    "slug": "0297-fable-ab650279",
+    "nome": "Fable",
+    "categoria": "media",
+    "tema": "misto",
+    "descricao_pt": "Cantinho de leitura em verde-floresta: ilustração de leitora com livros, capas coloridas em fileira e serifada creme."
+  },
+  {
+    "numero": "0298",
+    "slug": "0298-dia-browser-b458ca1a",
+    "nome": "Dia Browser",
+    "categoria": "productivity",
+    "tema": "misto",
+    "descricao_pt": "Sala escura de cinema com um rosto gritando: preto total, letreiro branco gigante e um botão branco de baixar."
+  },
+  {
+    "numero": "0299",
+    "slug": "0299-leandra-isler-515da65c",
+    "nome": "Leandra-isler",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Folha de herbário em areia quente: tipo preta gigante sobre o fundo e o verde vivo de uma planta no centro."
+  },
+  {
+    "numero": "0300",
+    "slug": "0300-default-eeeb6ac9",
+    "nome": "Default",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Sala de controle atrás de vidro fosco: painéis pretos foscos, tipo leve em branco e telas de agentes em grade."
+  },
+  {
+    "numero": "0301",
+    "slug": "0301-twomuch-studio-12b3e1b6",
+    "nome": "TWOMUCH.STUDIO",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Museu flutuante de curiosidades: objetos em três dimensões e artefatos impressos flutuando sobre placa cinza."
+  },
+  {
+    "numero": "0302",
+    "slug": "0302-aplos-765e6ba8",
+    "nome": "Aplós",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Boticário antigo ao entardecer: lata verde-oliva gigante com taça de martini sobre preto e serifada dourada de letreiro."
+  },
+  {
+    "numero": "0303",
+    "slug": "0303-relief-e6b53c1e",
+    "nome": "Relief",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Porto de céu azul sobre papel creme: veleiro, nuvens e um telefone com moedas douradas, tudo em azul-céu e branco."
+  },
+  {
+    "numero": "0304",
+    "slug": "0304-ferrari-80164adf",
+    "nome": "Ferrari",
+    "categoria": "ecommerce",
+    "tema": "escuro",
+    "descricao_pt": "Mármore preto cinematográfico: carro desfocado em movimento, vermelho-sinal só no detalhe e data branca no rodapé."
+  },
+  {
+    "numero": "0305",
+    "slug": "0305-aaru-ad98aac8",
+    "nome": "Aaru",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Observatório de partículas à meia-noite: campo de pontos brancos sobre preto puro e uma faixa amarela fina no topo."
+  },
+  {
+    "numero": "0306",
+    "slug": "0306-avoice-e0afdaa3",
+    "nome": "Avoice",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Prancheta de arquitetura em preto e branco: painel escuro com manchete branca e um documento claro ao lado, com lima elétrico."
+  },
+  {
+    "numero": "0307",
+    "slug": "0307-2-ag-8b4a1a95",
+    "nome": "2.AG",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Boticário clínico sob luz verde-água: corpo humano em malha luminosa, frasco branco com tampa menta e bolhas de fundo."
+  },
+  {
+    "numero": "0308",
+    "slug": "0308-makr-f2bf6db7",
+    "nome": "MAKR",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Vitrine de museu para couro artesanal: fotos grandes de mãos com carteiras, papel branco e uma faixa cinza de liquidação."
+  },
+  {
+    "numero": "0309",
+    "slug": "0309-lattice-cbb335e5",
+    "nome": "Lattice",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Diário botânico em pergaminho quente: tinta verde-floresta, cartões pastel de espécime e um painel verde-lima embaixo."
+  },
+  {
+    "numero": "0310",
+    "slug": "0310-render-c14bfde7",
+    "nome": "Render",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Planta técnica em branco de papel: tipo preta grande, palavras em gradiente violeta e painéis de gráficos ao lado."
+  },
+  {
+    "numero": "0311",
+    "slug": "0311-axiom-c809190a",
+    "nome": "Axiom",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Janela de terminal à meia-noite: preto plano, texto em fonte de código e um botão laranja com gráfico azul embaixo."
+  },
+  {
+    "numero": "0312",
+    "slug": "0312-flim-94ed6ce8",
+    "nome": "Flim",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Mesa de desenho com grade cinza: letreiro preto gigante e cartões de foto espalhados como polaroides sobre o papel."
+  },
+  {
+    "numero": "0313",
+    "slug": "0313-visitors-e7876363",
+    "nome": "Visitors",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Planta de engenharia em branco: tipo preta confiante, lavanda suave no botão e painel de números embaixo."
+  },
+  {
+    "numero": "0314",
+    "slug": "0314-a24-6afa22a6",
+    "nome": "A24",
+    "categoria": "media",
+    "tema": "misto",
+    "descricao_pt": "Sequência de abertura em preto puro: títulos de filmes em branco empilhados e um letreiro pequeno no topo."
+  },
+  {
+    "numero": "0315",
+    "slug": "0315-framer-d417b42f",
+    "nome": "Framer",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Vazio preto total com tipo branca gigante flutuando: só um botão em pílula e o nome da marca no canto."
+  },
+  {
+    "numero": "0316",
+    "slug": "0316-twingate-0acef011",
+    "nome": "Twingate",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Sala de comando à meia-noite: preto quase total, violeta elétrico e um lima vivo piscando como luz de painel entre cadeados."
+  },
+  {
+    "numero": "0317",
+    "slug": "0317-feedhive-45080e55",
+    "nome": "FeedHive",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Manhã lavanda sobre branco quase puro: cartões brancos flutuando e um só azul-violeta segurando cada botão."
+  },
+  {
+    "numero": "0318",
+    "slug": "0318-superlative-10ab6120",
+    "nome": "Superlative",
+    "categoria": "design",
+    "tema": "misto",
+    "descricao_pt": "Monografia de instrumento em foto escura: teclado de sintetizador em tela cheia e um letreiro gigante em branco sobre o preto."
+  },
+  {
+    "numero": "0319",
+    "slug": "0319-superhi-90b8631c",
+    "nome": "SuperHi",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Sala de aula de papel recortado: formas planas em amarelo, vermelho e verde sobre azul bem claro e tipo preta redonda."
+  },
+  {
+    "numero": "0320",
+    "slug": "0320-ashleyandco-645d7583",
+    "nome": "Ashleyandco",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Editorial de perfumaria em creme quente: fotografia rosada em tela cheia, serifada leve e silêncio em volta de cada frasco."
+  },
+  {
+    "numero": "0321",
+    "slug": "0321-mr-pops-ab7996ed",
+    "nome": "Mr. Pops",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Sorveteria retrô em foto de tela cheia: letras brancas empilhadas gigantes sobre o picolé e um vermelho-cereja só no topo."
+  },
+  {
+    "numero": "0322",
+    "slug": "0322-rivian-a5dc5626",
+    "nome": "Rivian",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Galeria de concreto para o carro elétrico: foto cinematográfica em tela cheia, rua ao fundo e um só amarelo-sol no botão."
+  },
+  {
+    "numero": "0323",
+    "slug": "0323-handsome-frank-19d4103a",
+    "nome": "Handsome Frank",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Ateliê de ilustração em selva desenhada: folhas verdes em tela cheia, pássaros coloridos e tipo branca de letreiro no meio."
+  },
+  {
+    "numero": "0324",
+    "slug": "0324-subframe-c65db621",
+    "nome": "Subframe",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Prancheta de grafite sobre branco quente: só preto e branco, um letreiro preto gigante e uma janelinha escura de ferramenta no centro."
+  },
+  {
+    "numero": "0325",
+    "slug": "0325-pampam-city-001480cb",
+    "nome": "pampam.city",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Diário de viagem em céu verde-claro: serifada grande e calma sobre névoa esverdeada e um campo de busca branco no centro."
+  },
+  {
+    "numero": "0326",
+    "slug": "0326-airtable-f4ef80f4",
+    "nome": "Airtable",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Oficina quente em pergaminho creme: tipo preta serena e um painel escuro de fluxos de trabalho flutuando embaixo."
+  },
+  {
+    "numero": "0327",
+    "slug": "0327-dyotanya-1b13360a",
+    "nome": "Dyotanya",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Caderno de desenho sobre papel quente: serifada gigante misturando reto e itálico, rabiscos finos e uma moldura azul em volta."
+  },
+  {
+    "numero": "0328",
+    "slug": "0328-franky-s-7c84da5d",
+    "nome": "FRANKY'S",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Quiosque retrô de bonés sobre xadrez preto e branco: foto do boné em destaque, grade de produtos e um verde de botão no rodapé."
+  },
+  {
+    "numero": "0329",
+    "slug": "0329-grafik-0226e028",
+    "nome": "Grafik",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Anuário de criação em grade rígida: fotos em preto e branco lado a lado sobre papel quente, sem cor nenhuma entre as obras."
+  },
+  {
+    "numero": "0330",
+    "slug": "0330-wealthsimple-043341c3",
+    "nome": "Wealthsimple",
+    "categoria": "fintech",
+    "tema": "misto",
+    "descricao_pt": "Cofre em tons de azeitona escura: serifada clara e elegante ao lado de uma fita de papel enrolada como escultura."
+  },
+  {
+    "numero": "0331",
+    "slug": "0331-maciej-zadykowicz-f1b76a42",
+    "nome": "Maciej Zadykowicz",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Estúdio à meia-noite com mural caleidoscópico: letras gigantes em vermelho, amarelo, azul e rosa sobre o preto total."
+  },
+  {
+    "numero": "0332",
+    "slug": "0332-arcade-f65b0b91",
+    "nome": "Arcade",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Onda azul elétrica sobre papel branco: um gradiente líquido varrendo a tela de canto a canto e tipo preta flutuando no meio."
+  },
+  {
+    "numero": "0333",
+    "slug": "0333-bajgart-office-36de4683",
+    "nome": "Bajgart Office",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Parede de galeria branca em silêncio: serifada preta em peso leve, muito espaço vazio e um só sinal verde de disponibilidade."
+  },
+  {
+    "numero": "0334",
+    "slug": "0334-uy-studio-b376d42c",
+    "nome": "UY Studio",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Galeria monástica de perfume: frascos de vidro sobre pedestal branco, parede de pedra e uma só voz em peso leve."
+  },
+  {
+    "numero": "0335",
+    "slug": "0335-giga-607e0dbf",
+    "nome": "Giga",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Horizonte ao entardecer sobre preto fosco: montanhas em névoa azul, tipo fina e branca flutuando como anúncio de relógio de luxo."
+  },
+  {
+    "numero": "0336",
+    "slug": "0336-dot-connect-981d90e9",
+    "nome": "(dot)connect",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Prancheta suíça em branco quente: tipo preta gigante e seca, um só botão laranja e uma foto granulada embaixo."
+  },
+  {
+    "numero": "0337",
+    "slug": "0337-twotwo-170a690b",
+    "nome": "TWOTWO",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Catálogo esportivo em foto de raquete em tela cheia: cinza de concreto, tipo lima elétrico e um botão lima no centro."
+  },
+  {
+    "numero": "0338",
+    "slug": "0338-atlantic-vc-6f365ecd",
+    "nome": "Atlantic.vc",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Observatório à meia-noite em azul elétrico: tipo branca gelada sobre o preto com palavras azuis acendendo a frase."
+  },
+  {
+    "numero": "0339",
+    "slug": "0339-tomo-6f148ff6",
+    "nome": "TOMO",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Zine colado na geladeira: letreiro gigante em preto sobre linho quente, faixa vermelha-tomate e adesivos de papel rasgado."
+  },
+  {
+    "numero": "0340",
+    "slug": "0340-posthog-56cd3725",
+    "nome": "PostHog",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Mesa de trabalho bege com janela de sistema: ícones de arquivo nas laterais, uma janela branca no meio e desenho de ouriço colorido."
+  },
+  {
+    "numero": "0341",
+    "slug": "0341-delphi-43c1b150",
+    "nome": "Delphi",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Página de pergaminho quente com serifada morena: o título no centro e cartões de depoimento flutuando ao redor como papéis soltos."
+  },
+  {
+    "numero": "0342",
+    "slug": "0342-ghia-156462ab",
+    "nome": "Ghia",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Rótulo mediterrâneo em vinho e creme: garrafas de aperitivo em fila, tipo bordô gigante e botões coral de selo vintage."
+  },
+  {
+    "numero": "0343",
+    "slug": "0343-oxide-computer-company-b721fa94",
+    "nome": "Oxide Computer Company",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Rack de servidores à meia-noite: preto quase total, linhas finas de terminal e um só verde de LED aceso nos gabinetes."
+  },
+  {
+    "numero": "0344",
+    "slug": "0344-halfhelix-36fb90f7",
+    "nome": "Halfhelix",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Parede de galeria em mármore branco: foto de relógio em tela cheia, tipo branca pequena e nada mais competindo com a imagem."
+  },
+  {
+    "numero": "0345",
+    "slug": "0345-altitude-0e971626",
+    "nome": "Altitude",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Pregão editorial à meia-noite: serifada clara sobre preto profundo e uma linha fina de gráfico subindo no rodapé."
+  },
+  {
+    "numero": "0346",
+    "slug": "0346-zkpass-3a398f82",
+    "nome": "zkPass",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Terminal criptografado com mãos em pontilhado: preto total, serifada branca e um só verde-lima acendendo a palavra-chave."
+  },
+  {
+    "numero": "0347",
+    "slug": "0347-arsenijs-fabrica-eb3bf6c1",
+    "nome": "Arsenijs Fabrica",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Editorial de beleza sob luz de galeria: foto de rosto em tela cheia, tipo fina como vidro e um cartaz laranja no centro."
+  },
+  {
+    "numero": "0348",
+    "slug": "0348-wrike-e1c7cab3",
+    "nome": "Wrike",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Console limpo em branco com verde-lima: cartões de projetos e gráficos flutuando ao lado do título, com faixa verde no topo."
+  },
+  {
+    "numero": "0349",
+    "slug": "0349-masterclass-4367b4cd",
+    "nome": "MasterClass",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Palco escuro com holofote magenta: retratos de professores em grade, letreiro branco em caixa alta e um botão rosa-choque."
+  },
+  {
+    "numero": "0350",
+    "slug": "0350-getharvest-1eee9aa2",
+    "nome": "Getharvest",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Bancada ao sol em creme dourado: cartões brancos flutuando, relatórios com barras coloridas e uma só chama laranja."
+  },
+  {
+    "numero": "0351",
+    "slug": "0351-drive-capital-241ebab6",
+    "nome": "Drive Capital",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Cartaz retrô de viagem sobre papel creme: letreiro azul gigante, carro conversível desenhado e serifada fina de convite."
+  },
+  {
+    "numero": "0352",
+    "slug": "0352-ohzi-interactive-studio-dive-into-digital-magic-03e03554",
+    "nome": "OHZI Interactive Studio / Dive into digital magic.",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Galeria vazia no escuro com cubo luminoso: um só objeto brilhando no centro, reflexo no chão molhado e tipo branca em caixa alta."
+  },
+  {
+    "numero": "0353",
+    "slug": "0353-uber-caf8d2ef",
+    "nome": "Uber",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Quiosque de trânsito em preto e branco: formulário de viagem ao lado de uma mala ilustrada em laranja e azul."
+  },
+  {
+    "numero": "0354",
+    "slug": "0354-acne-studios-234e9a17",
+    "nome": "Acne Studios",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Revista de moda em foto de tela cheia: modelos em pé sobre listras, letreiro preto gigante atravessando a imagem e nada de moldura."
+  },
+  {
+    "numero": "0355",
+    "slug": "0355-studio-oker-e045b276",
+    "nome": "Studio Oker",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Galeria escura com grade de projetos: blocos de foto e cor lado a lado, tipo branca flutuando e um vermelho vivo dizendo o tamanho do pensamento."
+  },
+  {
+    "numero": "0356",
+    "slug": "0356-busy-bee-honey-9836e7c2",
+    "nome": "Busy Bee Honey",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Rótulo de beira de estrada em cacau e mel: letreiro gigante em creme, garrafa em forma de urso no centro e dourado de favo em volta."
+  },
+  {
+    "numero": "0357",
+    "slug": "0357-7shifts-736830b5",
+    "nome": "7shifts",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Balcão claro de restaurante com índigo: tipo preta serena, botão azul-índigo no centro e uma faixa escura de marcas embaixo."
+  },
+  {
+    "numero": "0358",
+    "slug": "0358-henry-a9941737",
+    "nome": "Henry",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Paisagem de montanha ao entardecer sobre preto: foto dramática em tela cheia, tipo branca no centro e cartões de conversa flutuando."
+  },
+  {
+    "numero": "0359",
+    "slug": "0359-acceptandproceed-f63b4703",
+    "nome": "Acceptandproceed",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Jornal de papel quente com foto de show em tela cheia: multidão sob luz âmbar e uma frase branca flutuando sobre o palco."
+  },
+  {
+    "numero": "0360",
+    "slug": "0360-hnst-studio-7de578bc",
+    "nome": "HNST Studio",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Ateliê terroso em foto de moda: duas modelos em tons de linho e caramelo, com um só vermelho-ferrugem no logotipo."
+  },
+  {
+    "numero": "0361",
+    "slug": "0361-metaview-f99856e1",
+    "nome": "Metaview",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Sala de controle escura com aurora verde: preto quase total, painel de agentes flutuando e um só botão menta aceso."
+  },
+  {
+    "numero": "0362",
+    "slug": "0362-trunk-48971df7",
+    "nome": "Trunk",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Prancheta de engenharia em preto e branco: desenho de tubulação à mão sobre branco, ponto verde de sinal e uma seção preta embaixo."
+  },
+  {
+    "numero": "0363",
+    "slug": "0363-captions-196dc658",
+    "nome": "Captions",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Mesa de edição ao sol sob vidro fosco: branco com névoa azul-clara, cartões de vídeo coloridos e tipo carvão de editorial."
+  },
+  {
+    "numero": "0364",
+    "slug": "0364-increase-1ad4f49f",
+    "nome": "Increase",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Planta de banco em papel branco: formas geométricas em azul e verde-lima, janela de código escura e um cartão de transferência ao lado."
+  },
+  {
+    "numero": "0365",
+    "slug": "0365-champions4good-e02671e1",
+    "nome": "Champions4good",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Cartaz esportivo de clube sobre ameixa escura: tipo lavanda ultracondensada gritando em letras gigantes, com dois botões pílula no meio da página."
+  },
+  {
+    "numero": "0366",
+    "slug": "0366-lovi-51a9246f",
+    "nome": "Lovi",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Página clara de beleza com ciência: porcelana quase branca, tinta índigo profunda e um violeta saturado marcando cada detalhe, com o celular fazendo a leitura do rosto."
+  },
+  {
+    "numero": "0367",
+    "slug": "0367-blok-7d10f1d6",
+    "nome": "Blok",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Vitrine de relógio sobre verde-azulado escuro: foto do relógio em tela cheia, tipo branca espaçada e a frase curta pedindo para retomar o tempo."
+  },
+  {
+    "numero": "0368",
+    "slug": "0368-campsite-e8589e7c",
+    "nome": "Campsite",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Mesa de trabalho editorial em creme quente: tinta quase preta, um laranja vivo marcando os momentos da marca e a tela do painel logo abaixo do título."
+  },
+  {
+    "numero": "0369",
+    "slug": "0369-spacex-13b74e34",
+    "nome": "SpaceX",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Cinema escuro de missão espacial: preto absoluto, foto de Marte em tela cheia e tipo técnica branca com o lema de tornar a vida multiplanetária."
+  },
+  {
+    "numero": "0370",
+    "slug": "0370-trigger-dev-86541d12",
+    "nome": "Trigger.dev",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Terminal escuro de desenvolvedor: ardósia fosca, texto técnico discreto e um verde-lima aceso no botão, com ícones coloridos de tarefas na base."
+  },
+  {
+    "numero": "0371",
+    "slug": "0371-moving-parts-fb459c9d",
+    "nome": "Moving Parts",
+    "categoria": "devtools",
+    "tema": "misto",
+    "descricao_pt": "Folha branca de alto contraste: tinta preta enorme, um azul elétrico fazendo todo o trabalho de cor e um botão azul chamando para a demonstração."
+  },
+  {
+    "numero": "0372",
+    "slug": "0372-era-715a3ad2",
+    "nome": "Era",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Livro-caixa silencioso sobre papel pergaminho: tinta preta, cartões em lavanda suave, verde-água e preto, e o celular mostrando a conversa com o dinheiro."
+  },
+  {
+    "numero": "0373",
+    "slug": "0373-the1-04d2e256",
+    "nome": "The1",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Tipografia em escala de prédio sobre concreto cinza: letras pretas gigantes ocupando a tela inteira e faixas coloridas de prédios na base."
+  },
+  {
+    "numero": "0374",
+    "slug": "0374-evervault-03dcd158",
+    "nome": "Evervault",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Cofre noturno sob luz ultravioleta: preto quase total, um cartão branco flutuando no escuro e um feixe violeta riscando a página."
+  },
+  {
+    "numero": "0375",
+    "slug": "0375-wizz-408d0b89",
+    "nome": "Wizz",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Revista social em preto e branco com rosa-choque: gradiente lilás e laranja no topo, título preto gigante e o celular com as conversas embaixo."
+  },
+  {
+    "numero": "0376",
+    "slug": "0376-wallpaper-projects-0a2bcda6",
+    "nome": "Wallpaper Projects",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Página de livro de arte sobre papel creme: serifada branca enorme sobre foto quente e uma linha fina descendo pelo meio da capa."
+  },
+  {
+    "numero": "0377",
+    "slug": "0377-basha-franklin-ffd5932b",
+    "nome": "Basha-Franklin",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Galeria de arquitetura em foto de tela cheia: saguão luminoso com escultura branca pendurada, madeira escura e sofás claros embaixo."
+  },
+  {
+    "numero": "0378",
+    "slug": "0378-zoox-e85a82b1",
+    "nome": "Zoox",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Mostruário sereno em verde-sálvia: tela clara e espaçosa, título preto centralizado e um cartão pedindo para aceitar os avisos de privacidade."
+  },
+  {
+    "numero": "0379",
+    "slug": "0379-arket-3c605c8e",
+    "nome": "ARKET",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Galeria branca escandinava: foto de moda em tela cheia com a modelo deitada, tipo preta pequena e um cartão preto de boas-vindas à direita."
+  },
+  {
+    "numero": "0380",
+    "slug": "0380-motherduck-2bd7363d",
+    "nome": "MotherDuck",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Terminal de giz de cera sobre papel creme: tipo de máquina em letras maiúsculas, botões azuis e um patinho desenhado perguntando pela demonstração ao vivo."
+  },
+  {
+    "numero": "0381",
+    "slug": "0381-cleanshot-x-679f08af",
+    "nome": "CleanShot X",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Estúdio claro de mesa de trabalho: branco espaçoso, tipo preta compacta e azul elétrico nos botões, com a tela do programa embaixo do título."
+  },
+  {
+    "numero": "0382",
+    "slug": "0382-aevi-wellness-c2fadeda",
+    "nome": "Aevi Wellness",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Editorial nórdico de bem-estar: foto de frascos dourados em tela cheia, nome gigante em serifada branca e a faixa azul com nomes de revistas embaixo."
+  },
+  {
+    "numero": "0383",
+    "slug": "0383-legora-f89bad29",
+    "nome": "Legora",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Revista jurídica editorial sobre foto escura: retrato de advogado em terno, serifada branca dizendo que o direito ficou mais atraente e botões discretos embaixo."
+  },
+  {
+    "numero": "0384",
+    "slug": "0384-henry-ff4b9eff",
+    "nome": "Henry",
+    "categoria": "agency",
+    "tema": "misto",
+    "descricao_pt": "Cartaz gótico em preto e branco: letreiro condensado gigante anunciando os terrores da rede escura, com listas pequenas e uma ave de rapina desenhada."
+  },
+  {
+    "numero": "0385",
+    "slug": "0385-fiverr-com-c3b34927",
+    "nome": "Fiverr.com",
+    "categoria": "saas",
+    "tema": "misto",
+    "descricao_pt": "Palco de mercado com foto em tela cheia: rapaz trabalhando no computador, barra de busca branca no meio e o verde vivo da marca no detalhe."
+  },
+  {
+    "numero": "0386",
+    "slug": "0386-beehiiv-350b1557",
+    "nome": "beehiiv",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Observatório da meia-noite com plasma neon: fundo quase preto com violeta, título branco com a palavra em rosa e painéis de dados flutuando à direita."
+  },
+  {
+    "numero": "0387",
+    "slug": "0387-farfetch-espana-600002c5",
+    "nome": "FARFETCH España",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Cubo branco de moda: página quase sem cor, fotos de modelos em grade e o nome da marca em letras pretas espaçadas no topo."
+  },
+  {
+    "numero": "0388",
+    "slug": "0388-checkly-78558b01",
+    "nome": "Checkly",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Controle de missão em azul-marinho profundo: tipo branca flutuando, um azul elétrico como sinal e linhas de luz convergindo para o mascote no centro."
+  },
+  {
+    "numero": "0389",
+    "slug": "0389-bang-and-olufsen-27a4a4fa",
+    "nome": "Bang & Olufsen",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Museu de porcelana azul: fone dourado flutuando como escultura sobre azul ultramarino escuro, com o nome da peça em tipo branca fina."
+  },
+  {
+    "numero": "0390",
+    "slug": "0390-shopify-f212ff99",
+    "nome": "Shopify",
+    "categoria": "ecommerce",
+    "tema": "escuro",
+    "descricao_pt": "Festa de comércio em foto de multidão: torcida comemorando em tela cheia, título branco gigante e botões brancos de começar grátis."
+  },
+  {
+    "numero": "0391",
+    "slug": "0391-streamtime-9be20798",
+    "nome": "Streamtime",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Álbum de recortes criativo sobre creme quente: nome gigante em preto com formas coloridas — sol amarelo, rosa-choque e azul — espalhadas embaixo."
+  },
+  {
+    "numero": "0392",
+    "slug": "0392-lightship-fdcd4cbb",
+    "nome": "Lightship",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Diorama cinematográfico de estrada aberta: foto de montanhas e campo em tela cheia, com duas frases brancas dividindo a paisagem."
+  },
+  {
+    "numero": "0393",
+    "slug": "0393-kippo-917048a3",
+    "nome": "Kippo",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Fliperama neon sobre preto total: tipo de máquina branca, rosa-choque elétrico e o celular com o jogo de cartas no meio da tela."
+  },
+  {
+    "numero": "0394",
+    "slug": "0394-fictional-af2e0bc4",
+    "nome": "Fictional",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Mesa de adesivos sobre creme: nome preto enorme e arredondado cercado de explosões coloridas, selos e balões de fala tortos."
+  },
+  {
+    "numero": "0395",
+    "slug": "0395-sequence-707a9081",
+    "nome": "Sequence",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Publicação editorial de finanças sobre branco quase puro: serifada leve no título, painéis de documento embaixo e um violeta preciso marcando cada ação."
+  },
+  {
+    "numero": "0396",
+    "slug": "0396-obsidian-e793a53c",
+    "nome": "Obsidian",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Cofre de conhecimento em preto profundo: título branco afiado, botão violeta e a tela do programa com notas e grafos embaixo."
+  },
+  {
+    "numero": "0397",
+    "slug": "0397-mekaverse-09e43758",
+    "nome": "MekaVerse",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Portal de jogo em mundo renderizado: mapa de fantasia em tela cheia com castelos e rios, título branco contornado e quase nenhuma cor na interface."
+  },
+  {
+    "numero": "0398",
+    "slug": "0398-neon-cc38369a",
+    "nome": "Neon",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Sala de servidores depois do escuro: preto total com barras de dados verdes brilhando como luz, título branco e botões claros embaixo."
+  },
+  {
+    "numero": "0399",
+    "slug": "0399-desktop-fm-cb266ff9",
+    "nome": "Desktop.fm",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Disco cromado flutuando sobre cinza frio: um só objeto no centro, linhas de laser verde cruzando a tela e um cartão branco de lista de espera embaixo."
+  },
+  {
+    "numero": "0400",
+    "slug": "0400-parloa-c90e63f8",
+    "nome": "Parloa",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Papel editorial quente com retrato sorrindo: foto de pessoas em luz dourada, serifada branca enorme e o nome da marca no topo escuro."
+  },
+  {
+    "numero": "0401",
+    "slug": "0401-ino-57388b47",
+    "nome": "INO",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Vitrine de museu em silêncio: caixa branca aberta com um anel sobre grama verde, tipo branca sussurrada e quase nenhuma cor."
+  },
+  {
+    "numero": "0402",
+    "slug": "0402-arte-2f94c1f0",
+    "nome": "arte*",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Hora dourada da colheita sob as árvores: foto de floresta com sol vazando entre as folhas e o nome amarelo gigante e arredondado no topo."
+  },
+  {
+    "numero": "0403",
+    "slug": "0403-finn-07546cf0",
+    "nome": "Finn",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Clínica de bairro cor-de-rosa: rosa claro, foto de moça brincando com o cachorro e botões pílula escuros chamando para comprar e para o teste."
+  },
+  {
+    "numero": "0404",
+    "slug": "0404-scale-e81d4724",
+    "nome": "Scale",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Galeria de câmara escura: foto escura em tela cheia, título branco leve e uma faixa preta profunda embaixo."
+  },
+  {
+    "numero": "0405",
+    "slug": "0405-navigate-045e9f2b",
+    "nome": "Navigate",
+    "categoria": "crypto",
+    "tema": "misto",
+    "descricao_pt": "Pacote de adesivos em volume máximo sobre preto: tipo grossa branca gigante e cinco peças coloridas de ícones repetidas como um emblema."
+  },
+  {
+    "numero": "0406",
+    "slug": "0406-sapgoodenergy-0cead5f0",
+    "nome": "SAPGOODENERGY",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Linha de chegada de maratona em foto de tela cheia: corredor correndo para o portal azul, com o nome gigante em cinza claro no topo."
+  },
+  {
+    "numero": "0407",
+    "slug": "0407-upstash-e050061c",
+    "nome": "Upstash",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Oficina iluminada de dados: branco arejado, título verde gigante em dois tons e cartões de produtos com um só verde-esmeralda aceso."
+  },
+  {
+    "numero": "0408",
+    "slug": "0408-mobbin-ef44a995",
+    "nome": "Mobbin",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Quadro de espécimes em cinza: branco total, título preto enorme, um logotipo verde pequeno e a lista de marcas embaixo."
+  },
+  {
+    "numero": "0409",
+    "slug": "0409-ashton-bespoke-34534515",
+    "nome": "Ashton Bespoke",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Catedral de pedra do artesanato: foto escura de oficina com as mãos trabalhando, serifada branca espaçada e quase nenhum cromo de interface."
+  },
+  {
+    "numero": "0410",
+    "slug": "0410-pop-site-e7d4a7de",
+    "nome": "Pop Site",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Galeria tipográfica branca: título preto enorme em duas linhas, campo azul de cadastro e celulares com perfis embaixo."
+  },
+  {
+    "numero": "0411",
+    "slug": "0411-fruitful-3634d5eb",
+    "nome": "Fruitful",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Cozinha ensolarada de finanças: creme quente, título preto grande e um verde-floresta profundo marcando o botão e os detalhes."
+  },
+  {
+    "numero": "0412",
+    "slug": "0412-going-3461e90e",
+    "nome": "Going™",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Diário de viagem em papel de sol: creme claro, título roxo com verde, botões pílula em azul e o celular com a foto da montanha à direita."
+  },
+  {
+    "numero": "0413",
+    "slug": "0413-manna-d83fd0b1",
+    "nome": "MANNA",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Monografia de arquitetura na hora dourada: fotos de árvores, capim e interiores em grade sobre creme, com o nome gigante em preto embaixo."
+  },
+  {
+    "numero": "0414",
+    "slug": "0414-basehub-2cfb738d",
+    "nome": "BaseHub",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Tela da meia-noite com filamento derretido: preto quase total, botão laranja vivo e a tela do programa com borda laranja embaixo do título."
   }
 ]
