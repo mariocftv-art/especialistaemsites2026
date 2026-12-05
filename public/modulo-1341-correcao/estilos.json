@@ -3198,5 +3198,1605 @@
     "categoria": "devtools",
     "tema": "escuro",
     "descricao_pt": "Tela da meia-noite com filamento derretido: preto quase total, botão laranja vivo e a tela do programa com borda laranja embaixo do título."
+  },
+  {
+    "numero": "0415",
+    "slug": "0415-stink-studios-e287e026",
+    "nome": "Stink Studios",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Estúdio escuro de cinema com tipografia branca gigante e foto azul de bastidor iluminado."
+  },
+  {
+    "numero": "0416",
+    "slug": "0416-uglycash-680cf16b",
+    "nome": "UGLYCASH",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Página branca de impacto com letras pretas enormes e o celular do banco no centro."
+  },
+  {
+    "numero": "0421",
+    "slug": "0421-impilo-b44b0bb2",
+    "nome": "Impilo",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Saúde em casa sobre roxo profundo: linhas finas desenhadas e painel de dados em azul claro."
+  },
+  {
+    "numero": "0422",
+    "slug": "0422-modern-business-intelligence-7479c233",
+    "nome": "Modern Business Intelligence",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Verde-escuro corporativo com destaques em verde-limão e foto de equipe de dados trabalhando."
+  },
+  {
+    "numero": "0425",
+    "slug": "0425-charlie-34aa811f",
+    "nome": "Charlie",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Preto chapado com nome branco gigante e um bloco vermelho de impacto no meio da página."
+  },
+  {
+    "numero": "0428",
+    "slug": "0428-idle-finance-11fed738",
+    "nome": "Idle Finance",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Azul-marinho financeiro com cartões de rendimento e números de taxa em verde e branco."
+  },
+  {
+    "numero": "0430",
+    "slug": "0430-obviously-c21fd0f0",
+    "nome": "Obviously",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Página branca e leve com bonequinhos coloridos e frase de trabalhadores de IA em cinza elegante."
+  },
+  {
+    "numero": "0433",
+    "slug": "0433-lovable-9ff62d34",
+    "nome": "Lovable",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Gradiente rosa e roxo de sonho com frase central e caixa de conversa flutuando sobre o brilho."
+  },
+  {
+    "numero": "0438",
+    "slug": "0438-superlist-13f27e7a",
+    "nome": "Superlist",
+    "categoria": "productivity",
+    "tema": "escuro",
+    "descricao_pt": "Escuro de aplicativo com frase em branco e vermelho e a tela de planejamento brilhando embaixo."
+  },
+  {
+    "numero": "0441",
+    "slug": "0441-flowers-for-society-e00519a1",
+    "nome": "Flowers For Society",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Tênis rosa sobre um mar de flores cor-de-rosa, com faixa azul e frase de marca com propósito."
+  },
+  {
+    "numero": "0449",
+    "slug": "0449-spotify-1514a95f",
+    "nome": "Spotify",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Biblioteca de música escura com capas coloridas em grade, artistas redondos e barra roxa embaixo."
+  },
+  {
+    "numero": "0452",
+    "slug": "0452-playdate-2175034b",
+    "nome": "Playdate",
+    "categoria": "other",
+    "tema": "misto",
+    "descricao_pt": "Cinza sóbrio de vitrine com o console amarelo em destaque dizendo olá na tela."
+  },
+  {
+    "numero": "0455",
+    "slug": "0455-leonardo-ai-8c3f2805",
+    "nome": "Leonardo.ai",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Roxo e azul elétrico com letras gigantes distorcidas ocupando a tela inteira como pôster."
+  },
+  {
+    "numero": "0456",
+    "slug": "0456-dice-f4af4c42",
+    "nome": "DICE",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Branco limpo com frase preta de boas-vindas em letras grossas e celular verde-menta ao lado."
+  },
+  {
+    "numero": "0459",
+    "slug": "0459-cassette-fb4cfe58",
+    "nome": "Cassette",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Preto de fita cassete com a palavra gigante em amarelo e barras de equalizador vibrando embaixo."
+  },
+  {
+    "numero": "0464",
+    "slug": "0464-navan-a5089389",
+    "nome": "Navan",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Página clara de viagem corporativa com foto de executivos e cartões de gestão em lilás."
+  },
+  {
+    "numero": "0470",
+    "slug": "0470-monocle-9165ecb1",
+    "nome": "Monocle",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Jornal clássico de papel com masthead serifado, colunas de texto e fotos em preto e branco."
+  },
+  {
+    "numero": "0476",
+    "slug": "0476-spotify-cc59e195",
+    "nome": "Spotify",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Tela escura de streaming com fileiras de capas coloridas, rostos de artistas e destaques da semana."
+  },
+  {
+    "numero": "0484",
+    "slug": "0484-hubspot-3e100552",
+    "nome": "HubSpot",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Foto grande de equipe sorrindo no escritório com frase branca de retenção por cima do calor humano."
+  },
+  {
+    "numero": "0488",
+    "slug": "0488-outseta-859d51e6",
+    "nome": "Outseta",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Amarelo-creme de assinatura com título roxo escuro e cartões de planos empilhados embaixo."
+  },
+  {
+    "numero": "0492",
+    "slug": "0492-browserbase-34d438ad",
+    "nome": "Browserbase",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Página clara de céu azul com destaque laranja e foto de montanhas pixeladas em tons de outono."
+  },
+  {
+    "numero": "0503",
+    "slug": "0503-astro-e8c604cc",
+    "nome": "Astro",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Roxo profundo de tecnologia com frase branca central e fileira de logos de empresas famosas."
+  },
+  {
+    "numero": "0509",
+    "slug": "0509-wise-design-c5326639",
+    "nome": "Wise Design",
+    "categoria": "other",
+    "tema": "misto",
+    "descricao_pt": "Verde-limão elétrico com as palavras gigantes em verde-escuro tomando a tela inteira."
+  },
+  {
+    "numero": "0511",
+    "slug": "0511-joby-aviation-c1052d8d",
+    "nome": "Joby Aviation",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Foto escura de pôr do sol na janela do avião com frase branca curta e botão azul no canto."
+  },
+  {
+    "numero": "0524",
+    "slug": "0524-shopify-1a8ba699",
+    "nome": "Shopify",
+    "categoria": "ecommerce",
+    "tema": "escuro",
+    "descricao_pt": "Foto de multidão celebrando na bolsa de valores com frase grande e logo da marca em destaque."
+  },
+  {
+    "numero": "0532",
+    "slug": "0532-jetbrains-bc4fb98b",
+    "nome": "JetBrains",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Azul profundo de desenvolvedor com frase branca e a tela do editor de código brilhando no centro."
+  },
+  {
+    "numero": "0538",
+    "slug": "0538-uniswap-e5b95270",
+    "nome": "Uniswap",
+    "categoria": "crypto",
+    "tema": "claro",
+    "descricao_pt": "Branco de câmbio com cartão de troca no centro e bolinhas coloridas flutuando ao redor."
+  },
+  {
+    "numero": "0539",
+    "slug": "0539-fallen-grape-17ce9ad2",
+    "nome": "Fallen Grape",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Ilustração pastel de vinhedo ao entardecer com garrafa laranja, borboleta e colinas suaves."
+  },
+  {
+    "numero": "0542",
+    "slug": "0542-school-a521abb9",
+    "nome": "School",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Quadro branco de estúdio criativo com widgets, roda de cores e cartões de tarefas organizados."
+  },
+  {
+    "numero": "0543",
+    "slug": "0543-rains-int-38c8a8c9",
+    "nome": "Rains INT",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Foto de verão com dois modelos e a frase gigante em amarelo-limão atravessando a imagem."
+  },
+  {
+    "numero": "0550",
+    "slug": "0550-paste-742b500d",
+    "nome": "Paste",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Branco de produtividade com laptop, tablet e celular laranja em fila e frase de área de transferência."
+  },
+  {
+    "numero": "0552",
+    "slug": "0552-wix-com-a31f5b99",
+    "nome": "wix.com",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Lilás claro de construtor de sites com telas de exemplo, cadeira azul e nome vermelho em destaque."
+  },
+  {
+    "numero": "0562",
+    "slug": "0562-letterboxd-d98dea0b",
+    "nome": "Letterboxd",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Cinema escuro com foto de casal na tela e fileira de pôsteres de filmes embaixo do texto branco."
+  },
+  {
+    "numero": "0564",
+    "slug": "0564-nornorm-0769ff4c",
+    "nome": "Nornorm",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Couro marrom em close com frase branca de assinatura de móveis e logos de empresas embaixo."
+  },
+  {
+    "numero": "0569",
+    "slug": "0569-superlocal-a865ac1d",
+    "nome": "Superlocal",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Azul vivo com uma flor gigante branca e laranja no centro, como cartaz de festival."
+  },
+  {
+    "numero": "0571",
+    "slug": "0571-mews-6b2777fd",
+    "nome": "Mews",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Painel preto de hotelaria com título branco em caixa alta e tela de gestão ao lado em rosa."
+  },
+  {
+    "numero": "0575",
+    "slug": "0575-netflix-32959012",
+    "nome": "Netflix",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Preto de cinema em casa com frase branca de filmes ilimitados e mosaico de capas ao fundo."
+  },
+  {
+    "numero": "0580",
+    "slug": "0580-nathan-riley-1c516bc6",
+    "nome": "Nathan Riley",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Grade editorial de fotos de jardim, piscina e arquitetura com cartão rosa de nome serifado."
+  },
+  {
+    "numero": "0581",
+    "slug": "0581-houseplant-7fdd9506",
+    "nome": "HOUSEPLANT",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Laranja de coleção italiana com letras cursivas, pratos de cerâmica e mesa de verão."
+  },
+  {
+    "numero": "0583",
+    "slug": "0583-zipline-4a248569",
+    "nome": "Zipline",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Colina verde em movimento com céu azul e a frase branca gigante olhando para cima."
+  },
+  {
+    "numero": "0592",
+    "slug": "0592-cluely-72da35d5",
+    "nome": "Cluely",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Céu azul de montanhas com janela colorida de aplicativo e frase de IA invisível em reuniões."
+  },
+  {
+    "numero": "0593",
+    "slug": "0593-vapi-bab34295",
+    "nome": "Vapi",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Preto de voz com barras de áudio coloridas e botões laranja e verde para falar com a IA."
+  },
+  {
+    "numero": "0594",
+    "slug": "0594-notion-f58e99d1",
+    "nome": "Notion",
+    "categoria": "productivity",
+    "tema": "misto",
+    "descricao_pt": "Azul-noite de turno com painel de tarefas iluminado e ícones roxos flutuando ao redor."
+  },
+  {
+    "numero": "0602",
+    "slug": "0602-prisma-8e9e585f",
+    "nome": "Prisma",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Branco de banco de dados com título preto em destaque e painéis de fluxo de trabalho embaixo."
+  },
+  {
+    "numero": "0603",
+    "slug": "0603-shares-cd293b92",
+    "nome": "Shares",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Branco de investimentos com gráficos verdes subindo e telas de aplicativo de ações em fileira."
+  },
+  {
+    "numero": "0607",
+    "slug": "0607-join-parker-f08f9870",
+    "nome": "Join Parker",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Página clara de cartão com gradiente azul e rosa no plástico e frase de crescimento em serifada."
+  },
+  {
+    "numero": "0608",
+    "slug": "0608-cora-1ab3cde9",
+    "nome": "Cora",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Céu azul com nuvens brancas e janela de e-mail flutuando sobre a frase de retomar a vida."
+  },
+  {
+    "numero": "0610",
+    "slug": "0610-milanote-bea59438",
+    "nome": "Milanote",
+    "categoria": "productivity",
+    "tema": "misto",
+    "descricao_pt": "Azul-marinho de organização com colagem de quadros, fotos e blocos coloridos de ideias."
+  },
+  {
+    "numero": "0613",
+    "slug": "0613-galileo-ft-10a77cbd",
+    "nome": "Galileo-ft",
+    "categoria": "fintech",
+    "tema": "escuro",
+    "descricao_pt": "Azul profundo financeiro com formas de vidro azul brilhando e frase branca de fronteira."
+  },
+  {
+    "numero": "0615",
+    "slug": "0615-ssense-fa157687",
+    "nome": "Ssense",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Editorial branco de moda com título serifado, foto de modelo de couro e grade de looks."
+  },
+  {
+    "numero": "0625",
+    "slug": "0625-suno-3b5ff57f",
+    "nome": "Suno",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Noite quente em gradiente de laranja e vinho: título branco gigante sobre música e faixa de logos embaixo."
+  },
+  {
+    "numero": "0626",
+    "slug": "0626-cowboy-00ce9181",
+    "nome": "Cowboy",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Foto de ciclista pedalando na rua de pedra: título branco enorme sobre a foto, claro e direto."
+  },
+  {
+    "numero": "0628",
+    "slug": "0628-kraken-14389660",
+    "nome": "Kraken",
+    "categoria": "crypto",
+    "tema": "claro",
+    "descricao_pt": "Página clara e limpa: celular com grafico de cripto ao lado do título, estatísticas grandes e código quadrado embaixo."
+  },
+  {
+    "numero": "0630",
+    "slug": "0630-how-many-plants-4e616d96",
+    "nome": "How Many Plants",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Tipografia ilustrada verde-oliva sobre creme: letras gigantes entrelacadas com plantas e vasos, página lúdica e cheia de vida."
+  },
+  {
+    "numero": "0634",
+    "slug": "0634-forner-2a830d03",
+    "nome": "Forner",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Laranja queimado dominando tudo: nome gigante em branco com o livro inclinado no meio, impacto de cartaz."
+  },
+  {
+    "numero": "0638",
+    "slug": "0638-dribbble-b8ce0a90",
+    "nome": "Dribbble",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Grade densa de trabalhos de designers: herói branco com busca no topo e fileiras de projetos coloridos embaixo."
+  },
+  {
+    "numero": "0644",
+    "slug": "0644-textla-fb812ddb",
+    "nome": "Textla",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Amarelo-sol vibrante com ilustração de paraquedas: numeros grandes de entregas e faixa amarela de estatísticas embaixo."
+  },
+  {
+    "numero": "0646",
+    "slug": "0646-morphic-1d4cbd69",
+    "nome": "Morphic",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Noite escura de cinema: título branco sobre contar historias com uma grade rica de videos e cenas coloridas."
+  },
+  {
+    "numero": "0647",
+    "slug": "0647-codex-io-c55d2f24",
+    "nome": "Codex.io",
+    "categoria": "crypto",
+    "tema": "misto",
+    "descricao_pt": "Preto profundo com tipografia branca forte: promessa de dados de blockchain em letras grandes e acento verde-limao nos logos."
+  },
+  {
+    "numero": "0651",
+    "slug": "0651-cron-calendar-476184db",
+    "nome": "Cron Calendar",
+    "categoria": "productivity",
+    "tema": "escuro",
+    "descricao_pt": "Escuro elegante de calendário: frase branca gigante sobre o tempo com a agenda aberta e o aplicativo ao lado."
+  },
+  {
+    "numero": "0655",
+    "slug": "0655-redis-agency-4406799b",
+    "nome": "Redis Agency",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Tipografia gigantesca branca sobre preto: formas verdes derretidas e um tomate vermelho no meio do nome da agência."
+  },
+  {
+    "numero": "0668",
+    "slug": "0668-railway-5c32375f",
+    "nome": "Railway",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Montanha escura sob ceu nublado: título branco sereno no alto e painel de código do produto embaixo."
+  },
+  {
+    "numero": "0669",
+    "slug": "0669-lottiefiles-a80507cb",
+    "nome": "LottieFiles",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Branco limpo com personagens coloridos e redondos: título preto grande sobre movimento e recursos em fileira embaixo."
+  },
+  {
+    "numero": "0674",
+    "slug": "0674-veed-fff821ec",
+    "nome": "VEED",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Herói claro e arejado: título preto de criação de video com grade de criadores sorrindo e videos embaixo."
+  },
+  {
+    "numero": "0677",
+    "slug": "0677-lego-7e21f6e1",
+    "nome": "Lego",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Amarelo vibrante de blocos de montar: aviao no ceu azul, boneco de capacete e fileira de produtos coloridos embaixo."
+  },
+  {
+    "numero": "0682",
+    "slug": "0682-surfshark-4fc7a535",
+    "nome": "Surfshark",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Cartão preto central com bolo de aniversário azul e rosa: oferta doce de aniversário em letras brancas grandes."
+  },
+  {
+    "numero": "0686",
+    "slug": "0686-genway-a81607e2",
+    "nome": "Genway",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Gradiente roxo suave sobre branco: título azul de pesquisa com inteligência artificial e faixa de logos de empresas embaixo."
+  },
+  {
+    "numero": "0689",
+    "slug": "0689-somos-incansaveis-pra-voce-nao-precisar-ser-nuba-f1a2100a",
+    "nome": "Somos incansáveis pra você não precisar ser | Nubank",
+    "categoria": "fintech",
+    "tema": "misto",
+    "descricao_pt": "Estadio a noite visto de cima: cartão roxo em destaque e convite branco gigante para votar no nome da arena."
+  },
+  {
+    "numero": "0690",
+    "slug": "0690-felt-127a4efb",
+    "nome": "Felt",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Verde-oliva profundo com mapas: título branco sereno no alto e painel escuro de mapas e dados embaixo."
+  },
+  {
+    "numero": "0695",
+    "slug": "0695-locomotive-131d07b0",
+    "nome": "Locomotive",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Vermelho intenso tomando a tela: rosto em sombra no fundo e nome da agência em branco, marca forte de estúdio."
+  },
+  {
+    "numero": "0699",
+    "slug": "0699-axelar-109e52eb",
+    "nome": "Axelar",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Preto com grade geométrica em laranja e roxo: título branco de finanças em cadeia no alto, clima de console."
+  },
+  {
+    "numero": "0702",
+    "slug": "0702-enviar-dinero-46c16139",
+    "nome": "Enviar Dinero",
+    "categoria": "other",
+    "tema": "misto",
+    "descricao_pt": "Azul vibrante de pagamento: título preto gigante, foto de mulher com chapéu e código quadrado no canto."
+  },
+  {
+    "numero": "0706",
+    "slug": "0706-earlydog-707a1648",
+    "nome": "Earlydog",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Creme claro com arte geométrica Bauhaus: circulo laranja, xadrez preto e branco e olho colorido ao lado do título azul."
+  },
+  {
+    "numero": "0715",
+    "slug": "0715-front-3281b445",
+    "nome": "Front",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Roxo profundo de suporte: título branco sobre inteligência artificial com painel de chat e conversas a direita."
+  },
+  {
+    "numero": "0721",
+    "slug": "0721-descript-fe955d4a",
+    "nome": "Descript",
+    "categoria": "other",
+    "tema": "misto",
+    "descricao_pt": "Vinho escuro de edicao: título branco de edicao de video por inteligência artificial com o editor aberto embaixo."
+  },
+  {
+    "numero": "0725",
+    "slug": "0725-framer-242db326",
+    "nome": "Framer",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Preto de construtor de sites: título branco gigante no centro com miniaturas coloridas de sites embaixo."
+  },
+  {
+    "numero": "0726",
+    "slug": "0726-stryds-6b4e6620",
+    "nome": "Stryds",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Circulo arco-íris vibrante sobre preto: nome branco no centro do anel colorido, marca redonda e inesquecivel."
+  },
+  {
+    "numero": "0731",
+    "slug": "0731-spring-summer-d56508d7",
+    "nome": "Spring/Summer",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Editorial de agência em creme: título preto gigantesco com foto de paisagem no canto, respiro de revista de design."
+  },
+  {
+    "numero": "0736",
+    "slug": "0736-vsco-759c0588",
+    "nome": "VSCO®",
+    "categoria": "design",
+    "tema": "misto",
+    "descricao_pt": "Editorial de fotografia em branco: título preto gigante de fotografos profissionais com foto forte de camera embaixo."
+  },
+  {
+    "numero": "0737",
+    "slug": "0737-eclipse-fd2e0187",
+    "nome": "Eclipse",
+    "categoria": "crypto",
+    "tema": "misto",
+    "descricao_pt": "Preto cósmico com circulo verde brilhante: nome gigante em branco sobre nuvens verdes, clima de eclipse."
+  },
+  {
+    "numero": "0741",
+    "slug": "0741-tinyfaces-nft-2112d018",
+    "nome": "TinyFaces NFT",
+    "categoria": "crypto",
+    "tema": "claro",
+    "descricao_pt": "Grade alegre de avatares tridimensionais coloridos: bonequinhos de chapéu e roupa em fileiras, clima de coleção divertida."
+  },
+  {
+    "numero": "0743",
+    "slug": "0743-generative-ai-14cc44e6",
+    "nome": "Generative AI",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Ciano elétrico com arte em pixels: título preto forte de mídia generativa e formas geométricas amarelas e roxas."
+  },
+  {
+    "numero": "0744",
+    "slug": "0744-patch-7af0134b",
+    "nome": "Patch",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Azul-roxo vibrante com título branco gigantesco: promessa de mais pacientes em letras enormes e desenho simples no meio."
+  },
+  {
+    "numero": "0745",
+    "slug": "0745-nuri-a0cb71ee",
+    "nome": "Nuri",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Lilás ousado com título preto riscado e refeito: cacto verde em primeiro plano e mao segurando o celular com o banco."
+  },
+  {
+    "numero": "0748",
+    "slug": "0748-capacities-586b97ac",
+    "nome": "Capacities",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Creme suave de caderno digital: título preto sereno no centro com painel de notas e cartões ao redor."
+  },
+  {
+    "numero": "0751",
+    "slug": "0751-literal-7e698bf6",
+    "nome": "Literal",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Branco leve com livros flutuando: capas coloridas espalhadas em volta do título de descobrir e organizar leituras."
+  },
+  {
+    "numero": "0753",
+    "slug": "0753-watch-new-originals-e586b296",
+    "nome": "Watch new Originals",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Noite de streaming com grade de pôsteres: preço em destaque em ciano sobre os cartazes coloridos dos filmes."
+  },
+  {
+    "numero": "0761",
+    "slug": "0761-clay-b5ca4e9a",
+    "nome": "Clay",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Branco limpo de dados: título preto de ir ao mercado com brinquedos coloridos de montar e faixa de logos embaixo."
+  },
+  {
+    "numero": "0769",
+    "slug": "0769-windsurf-cfab7b43",
+    "nome": "Windsurf",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Azul-marinho profundo de desenvolvedores: título branco sereno com botoes verdes e ondas de luz azul embaixo."
+  },
+  {
+    "numero": "0774",
+    "slug": "0774-xbox-com-3792d0ca",
+    "nome": "Xbox.com",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Ação escura de jogo: soldado em destaque com título de lançamento e fileira de jogos com icones verdes embaixo."
+  },
+  {
+    "numero": "0782",
+    "slug": "0782-glossier-efd8dda0",
+    "nome": "Glossier",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Amarelo gigante sobre pôr do sol: nome enorme em amarelo com frasco de perfume erguido contra o sol."
+  },
+  {
+    "numero": "0789",
+    "slug": "0789-fluz-7ce6bd42",
+    "nome": "Fluz",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Gradiente verde-azulado com borboletas: título branco gigante de dinheiro no máximo flutuando sobre o degradê colorido."
+  },
+  {
+    "numero": "0798",
+    "slug": "0798-canva-62f89392",
+    "nome": "Canva",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Roxo vibrante de criação: pergunta branca no topo com icones coloridos flutuando e faixa de ferramentas embaixo."
+  },
+  {
+    "numero": "0800",
+    "slug": "0800-github-c3ceca5c",
+    "nome": "GitHub",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Escuro de código com planetas coloridos: título branco de construir juntos com cadastro de e-mail e painel embaixo."
+  },
+  {
+    "numero": "0807",
+    "slug": "0807-sleeve-2b49d4b2",
+    "nome": "Sleeve",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Aplicativo colorido de música: cartão azul e verde com capa de disco e controles, nome grande em preto embaixo."
+  },
+  {
+    "numero": "0809",
+    "slug": "0809-contra-1608cf19",
+    "nome": "Contra",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Branco de mercado criativo: título de ficar mais criativo com busca e fileira de cartões de projetos embaixo."
+  },
+  {
+    "numero": "0810",
+    "slug": "0810-varo-bank-2c05cf8d",
+    "nome": "Varo Bank",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Roxo de banco sem taxas: título preto de conta grátis com mulher segurando o celular e cartões coloridos de beneficios embaixo."
+  },
+  {
+    "numero": "0822",
+    "slug": "0822-figma-60793669",
+    "nome": "Figma",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Colagem clara e colorida: título preto de fazer tudo possivel com recortes de telas e faixas amarelas em volta."
+  },
+  {
+    "numero": "0827",
+    "slug": "0827-liquid-death-b6f2b036",
+    "nome": "Liquid Death",
+    "categoria": "other",
+    "tema": "misto",
+    "descricao_pt": "Provocação em amarelo e preto: casa de concurso e homem bebendo agua direto na torneira, humor ousado em letras grossas."
+  },
+  {
+    "numero": "0833",
+    "slug": "0833-tailscale-5b679fb6",
+    "nome": "Tailscale",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Branco limpo de conexao segura: título preto de plataforma para a era da inteligência artificial com cartões de recursos e produto embaixo."
+  },
+  {
+    "numero": "0837",
+    "slug": "0837-bitcoinos-bfd97dc2",
+    "nome": "BitcoinOS",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Montanha escura ao fundo com tipografia branca gigante sobre ela: verde de floresta, branco de impacto e ar de manifesto."
+  },
+  {
+    "numero": "0838",
+    "slug": "0838-the-verge-e8c4206d",
+    "nome": "The Verge",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Home de notícias densa e escura: logo vertical gigante, foto de foguete e uma coluna de manchetes lado a lado."
+  },
+  {
+    "numero": "0840",
+    "slug": "0840-zed-a541789c",
+    "nome": "Zed",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Editor claro e limpo: herói branco com frase azul serena e a tela do editor embaixo, tudo respirando."
+  },
+  {
+    "numero": "0848",
+    "slug": "0848-employment-hero-f4ebfdf4",
+    "nome": "Employment Hero",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Título preto forte sobre branco, com uma colagem colorida de rostos e ícones de trabalho logo abaixo."
+  },
+  {
+    "numero": "0853",
+    "slug": "0853-cake-equity-4c33d8fe",
+    "nome": "Cake Equity",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "SaaS claro e completo: herói com título em itálico roxo, painel de dados ao lado e fileira de selos embaixo."
+  },
+  {
+    "numero": "0861",
+    "slug": "0861-zapier-63295283",
+    "nome": "Zapier",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Herói branco com ilustração laranja de robô e engrenagens, título escuro e fileira de logos de empresas embaixo."
+  },
+  {
+    "numero": "0863",
+    "slug": "0863-stark-ea9c37e8",
+    "nome": "Stark",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Roxo elétrico com herói branco gigante, painel de acessibilidade embaixo e selo de preço em destaque."
+  },
+  {
+    "numero": "0867",
+    "slug": "0867-composer-1e675740",
+    "nome": "Composer",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Blocos coloridos de verde, rosa e amarelo em grade, com o nome gigante em preto e branco no meio."
+  },
+  {
+    "numero": "0870",
+    "slug": "0870-bumble-f32595cf",
+    "nome": "Bumble",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Amarelo-sol tomando a tela com o nome gigante em preto e fotos de pessoas recortadas por cima."
+  },
+  {
+    "numero": "0873",
+    "slug": "0873-savvycal-83b71dd8",
+    "nome": "Savvycal",
+    "categoria": "saas",
+    "tema": "misto",
+    "descricao_pt": "Verde-escuro profundo com frase grande em verde-claro e botão amarelo-limão no centro."
+  },
+  {
+    "numero": "0875",
+    "slug": "0875-frontier-ai-llms-d3caa7bf",
+    "nome": "Frontier AI LLMs",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Pôr do sol laranja sobre montanhas com frase branca curta e fileira de logos de empresas embaixo."
+  },
+  {
+    "numero": "0886",
+    "slug": "0886-buymeacoffee-1b2aaf14",
+    "nome": "Buymeacoffee",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Herói claro com título preto centrado, cards de apoio ao redor e botão amarelo de ação em destaque."
+  },
+  {
+    "numero": "0891",
+    "slug": "0891-toggl-track-813be405",
+    "nome": "Toggl Track",
+    "categoria": "productivity",
+    "tema": "misto",
+    "descricao_pt": "Roxo profundo com frase branca e rosa, gráficos de horas embaixo e ilustrações de time ao lado."
+  },
+  {
+    "numero": "0894",
+    "slug": "0894-home-ad529e8a",
+    "nome": "Home",
+    "categoria": "saas",
+    "tema": "misto",
+    "descricao_pt": "Azul-marinho com ilustração colorida de mãos e formas, frase branca grande e botão coral em destaque."
+  },
+  {
+    "numero": "0907",
+    "slug": "0907-hbo-max-898f0127",
+    "nome": "HBO Max",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Preto de cinema com grade de pôsteres coloridos, logo branco no centro e seção de planos embaixo."
+  },
+  {
+    "numero": "0912",
+    "slug": "0912-warp-79714b4e",
+    "nome": "Warp",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Terminal escuro com janela de código aberta, frase branca curta e fundo de montanha ao entardecer."
+  },
+  {
+    "numero": "0916",
+    "slug": "0916-altitude-beverages-243a3dde",
+    "nome": "Altitude Beverages",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Latas laranja vibrantes em close, com folhas e luz quente: página de produto que parece anúncio de revista."
+  },
+  {
+    "numero": "0918",
+    "slug": "0918-cards-against-humanity-cef9a300",
+    "nome": "Cards Against Humanity",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Preto absoluto com tipografia branca gigante e anéis vermelhos em órbita ao redor do nome do pacote."
+  },
+  {
+    "numero": "0919",
+    "slug": "0919-endlesstools-667c59e3",
+    "nome": "Endlesstools",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Fundo preto com grade de miniaturas coloridas e neon, cada uma uma ferramenta diferente, como uma parede de pôsteres."
+  },
+  {
+    "numero": "0927",
+    "slug": "0927-yellowbird-22cc86bc",
+    "nome": "Yellowbird®",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Amarelo vibrante com o nome em preto gigante, personagem de sol desenhado e tipografia torta e divertida."
+  },
+  {
+    "numero": "0929",
+    "slug": "0929-safepal-a74d60e1",
+    "nome": "Safepal",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Roxo espacial com ilustração de carteira flutuando, frase branca grande e estrelas ao fundo."
+  },
+  {
+    "numero": "0931",
+    "slug": "0931-recess-2c7a280c",
+    "nome": "Recess",
+    "categoria": "ecommerce",
+    "tema": "misto",
+    "descricao_pt": "Azul-céu vibrante com latas coloridas sobre uma mesa amarela e frase azul grande e relaxada."
+  },
+  {
+    "numero": "0937",
+    "slug": "0937-evoke-a69de146",
+    "nome": "EVOKE",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Colagem colorida de fotos, ilustrações e formas com o nome gigante em preto cortando a tela ao meio."
+  },
+  {
+    "numero": "0944",
+    "slug": "0944-infringe-36e7c3f9",
+    "nome": "INFRINGE",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Colagem editorial ousada com foto de flor seca, retrato e o nome gigante em preto e branco no topo."
+  },
+  {
+    "numero": "0949",
+    "slug": "0949-bun-408a149c",
+    "nome": "Bun",
+    "categoria": "devtools",
+    "tema": "escuro",
+    "descricao_pt": "Console escuro com terminal aberto, frase branca com palavra rosa em destaque e fileira de logos embaixo."
+  },
+  {
+    "numero": "0960",
+    "slug": "0960-pitch-da332394",
+    "nome": "Pitch",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Roxo vibrante com frase branca grande, janela do produto embaixo e faixa de logos de clientes."
+  },
+  {
+    "numero": "0969",
+    "slug": "0969-metamask-6248749d",
+    "nome": "Metamask",
+    "categoria": "crypto",
+    "tema": "claro",
+    "descricao_pt": "Fundo creme com frase roxa gigante empilhada, letra por letra, e um botão preto pequeno no centro."
+  },
+  {
+    "numero": "0972",
+    "slug": "0972-gumroad-d67e1407",
+    "nome": "Gumroad",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Rosa claro com moedas rosa flutuando, título preto grande e cards de produtos em fileira embaixo."
+  },
+  {
+    "numero": "0973",
+    "slug": "0973-diabla-5528d10f",
+    "nome": "Diabla",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Pôster de feira de design com piscina, palmeiras e o nome do salão em branco elegante sobre a foto."
+  },
+  {
+    "numero": "0974",
+    "slug": "0974-designmodo-c60a19c1",
+    "nome": "Designmodo",
+    "categoria": "other",
+    "tema": "misto",
+    "descricao_pt": "Verde-escuro de floresta com frase branca grande, janela do produto ao lado e fileira de logos embaixo."
+  },
+  {
+    "numero": "0976",
+    "slug": "0976-sociotype-973332dc",
+    "nome": "Sociotype",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Explosão de cores com foto amarela e verde, tipografia branca gigante e clima de pôster psicodélico."
+  },
+  {
+    "numero": "0978",
+    "slug": "0978-dollar-shave-club-6d72f05e",
+    "nome": "Dollar Shave Club",
+    "categoria": "ecommerce",
+    "tema": "escuro",
+    "descricao_pt": "Foto grande de banho com azulejo vinho, selo rosa de desconto e título vermelho em destaque."
+  },
+  {
+    "numero": "0982",
+    "slug": "0982-luro-4e10797e",
+    "nome": "Luro",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Roxo quase preto com frase branca grande, linha de luz magenta ondulando e gráfico de adoção em destaque."
+  },
+  {
+    "numero": "0984",
+    "slug": "0984-design-full-time-80b2cc74",
+    "nome": "Design Full-Time",
+    "categoria": "other",
+    "tema": "escuro",
+    "descricao_pt": "Fundo preto com logo branco estilizado, faixa laranja de oferta e grade de vídeos de aula embaixo."
+  },
+  {
+    "numero": "0989",
+    "slug": "0989-honk-ca4708f7",
+    "nome": "Honk",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Azul vibrante com telefone verde de jogo da velha, frase amarela curta e corações flutuando ao redor."
+  },
+  {
+    "numero": "0994",
+    "slug": "0994-marylou-faure-6b2e2cb8",
+    "nome": "Marylou Faure",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Ilustrações fortes e coloridas em grade, com retratos, flores e pôsteres vermelhos de marcas famosas."
+  },
+  {
+    "numero": "0995",
+    "slug": "0995-symbol-audio-3b742f76",
+    "nome": "Symbol Audio",
+    "categoria": "ecommerce",
+    "tema": "escuro",
+    "descricao_pt": "Verde-escuro com o nome gigante em branco, foto de equipamento de som em madeira e clima de estúdio analógico."
+  },
+  {
+    "numero": "1001",
+    "slug": "1001-andre-candido-b3fb8359",
+    "nome": "André Cândido",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Tipografia serifada forte em preto sobre branco, com grade de cartões coloridos de projetos embaixo."
+  },
+  {
+    "numero": "1004",
+    "slug": "1004-circle-ab8450d9",
+    "nome": "Circle",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Azul-marinho profundo com frase branca centrada, campo de e-mail e fileira de logos de clientes embaixo."
+  },
+  {
+    "numero": "1005",
+    "slug": "1005-the-online-bank-e9f07a27",
+    "nome": "The online bank",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Verde-teal marcante com frase branca grande, painel de conta ao lado e selo de QR no canto."
+  },
+  {
+    "numero": "1010",
+    "slug": "1010-klarna-es-49dba9e1",
+    "nome": "Klarna ES",
+    "categoria": "fintech",
+    "tema": "claro",
+    "descricao_pt": "Preto elegante com mão segurando o telefone, frase branca grande em espanhol e botão rosa em destaque."
+  },
+  {
+    "numero": "1011",
+    "slug": "1011-ethereum-org-f53b2759",
+    "nome": "ethereum.org",
+    "categoria": "crypto",
+    "tema": "claro",
+    "descricao_pt": "Ilustração roxa e azul de cidade futurista com palmeiras, diamante flutuando e boas-vindas em preto embaixo."
+  },
+  {
+    "numero": "1017",
+    "slug": "1017-thomas-hedger-9fe18d8b",
+    "nome": "Thomas Hedger",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Grade viva de projetos com amarelo, rosa e verde, ilustrações, livros e latas lado a lado sem hierarquia rígida."
+  },
+  {
+    "numero": "1018",
+    "slug": "1018-squadeasy-3e5c272b",
+    "nome": "SquadEasy",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Rosa pêssego com fotos de pessoas sorrindo recortadas, frase preta e rosa grande e botão amarelo-limão."
+  },
+  {
+    "numero": "1019",
+    "slug": "1019-peppermint-c03d3f6f",
+    "nome": "Peppermint",
+    "categoria": "fintech",
+    "tema": "escuro",
+    "descricao_pt": "Roxo vibrante com frase branca gigante, cartão verde flutuando e fitas coloridas ondulando ao redor."
+  },
+  {
+    "numero": "1021",
+    "slug": "1021-payments-123a15b8",
+    "nome": "Payments",
+    "categoria": "fintech",
+    "tema": "misto",
+    "descricao_pt": "Roxo profundo com tablet mostrando o painel, frase branca grande e faixa amarela de aviso no topo."
+  },
+  {
+    "numero": "1023",
+    "slug": "1023-tapbots-8ce08850",
+    "nome": "Tapbots",
+    "categoria": "saas",
+    "tema": "escuro",
+    "descricao_pt": "Espaço escuro com foguete colorido, elefante azul flutuando e planeta laranja ao fundo, tudo divertido."
+  },
+  {
+    "numero": "1026",
+    "slug": "1026-rootly-a037c352",
+    "nome": "Rootly",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Céu roxo e laranja com montanhas ao fundo, frase branca de agentes de IA e painel colorido embaixo."
+  },
+  {
+    "numero": "1029",
+    "slug": "1029-artboard-989d8d71",
+    "nome": "Artboard",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Fundo creme com frase preta grande e grade de mockups coloridos de telas, pôsteres e embalagens embaixo."
+  },
+  {
+    "numero": "1032",
+    "slug": "1032-statamic-1efb4cc9",
+    "nome": "Statamic",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Rosa claro com tucano em voo, frase serifada preta e captura do painel embaixo, clima leve e tropical."
+  },
+  {
+    "numero": "1036",
+    "slug": "1036-porto-rocha-701c8312",
+    "nome": "PORTO ROCHA",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Colagem colorida de projetos e blog: cartões vibrantes, tipografia editorial e clima de estúdio criativo em festa."
+  },
+  {
+    "numero": "1037",
+    "slug": "1037-hugging-face-4363070d",
+    "nome": "Hugging Face",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Comunidade de IA em painel escuro: amarelo sorridente, código e dados lado a lado no clima de console."
+  },
+  {
+    "numero": "1039",
+    "slug": "1039-revenuecat-b5fdba21",
+    "nome": "Revenuecat",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Página clara de crescimento de aplicativo: título direto, números de receita e telas de celular em fileira."
+  },
+  {
+    "numero": "1040",
+    "slug": "1040-affinity-6fd5c4e6",
+    "nome": "Affinity",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Herói preto de aplicativo criativo: letras brancas gigantes e miniaturas coloridas de arte ao redor."
+  },
+  {
+    "numero": "1043",
+    "slug": "1043-bear-markdown-notes-4afe77ff",
+    "nome": "Bear Markdown Notes",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Notas minimalistas em branco: título sereno, selo da loja de aplicativos e fotos de ursos polares embaixo."
+  },
+  {
+    "numero": "1048",
+    "slug": "1048-fly-io-0c77bb2a",
+    "nome": "Fly.io",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Ilustração colorida e lúdica: herói lilás com desenho de criaturas e frase de código sem medo."
+  },
+  {
+    "numero": "1049",
+    "slug": "1049-moonli-74be1036",
+    "nome": "Moonli",
+    "categoria": "crypto",
+    "tema": "claro",
+    "descricao_pt": "Cartão verde-limão gigante sobre branco: frase de staking independente com desenhos de linha e selo escuro."
+  },
+  {
+    "numero": "1051",
+    "slug": "1051-voiceflow-03b3d707",
+    "nome": "Voiceflow",
+    "categoria": "ai",
+    "tema": "claro",
+    "descricao_pt": "Sistema de atendimento em branco e verde: título limpo sobre foto de campo verde e cartões de conversa."
+  },
+  {
+    "numero": "1056",
+    "slug": "1056-allbirds-79d83fce",
+    "nome": "Allbirds",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Grade de produto em cinza de estúdio: tênis coloridos em fileira com selo Pantone e clima de catálogo."
+  },
+  {
+    "numero": "1059",
+    "slug": "1059-clau-as-kee-9aad4722",
+    "nome": "clau.as.kee",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Nome gigante em lilás: tipografia preta enorme sobre lilás com pôsteres editoriais embaixo."
+  },
+  {
+    "numero": "1060",
+    "slug": "1060-stability-ai-f532c703",
+    "nome": "Stability AI",
+    "categoria": "ai",
+    "tema": "escuro",
+    "descricao_pt": "Plataforma criativa com foto grande: mulher de fones dourados, título branco forte e clima de estúdio de produção."
+  },
+  {
+    "numero": "1062",
+    "slug": "1062-mymind-5bfe6c1d",
+    "nome": "mymind",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Página creme e pêssego com serifada elegante: frase sobre lembrar tudo e organizar nada, com selo laranja."
+  },
+  {
+    "numero": "1068",
+    "slug": "1068-specht-studio-dd646da4",
+    "nome": "Specht Studio",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Colagem de arte em grade branca: rabiscos verdes, pôsteres e retratos com clima de arquivo de estúdio."
+  },
+  {
+    "numero": "1070",
+    "slug": "1070-itsnicethat-3e70af05",
+    "nome": "Itsnicethat",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Revista criativa colorida: grade de capas vibrantes com ilustrações e fotos, título delicado no topo."
+  },
+  {
+    "numero": "1075",
+    "slug": "1075-ortto-45c4f990",
+    "nome": "Ortto",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Jornadas de marketing em painel escuro: título branco forte e painel de gráficos coloridos ao lado."
+  },
+  {
+    "numero": "1076",
+    "slug": "1076-signal-messenger-41c479a9",
+    "nome": "Signal Messenger",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Mensageiro em azul claro: celulares flutuando com conversas e título direto de fala livre."
+  },
+  {
+    "numero": "1079",
+    "slug": "1079-alt-border-5fd2cdc0",
+    "nome": "Alt–Border",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Estúdio parisiense em serifada gigante: frase de direção de arte sobre fotos de moda e beleza."
+  },
+  {
+    "numero": "1084",
+    "slug": "1084-allfeat-2f9bf724",
+    "nome": "Allfeat",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Dados de música em verde escuro: cubo tridimensional e rede de nós brilhando no clima de laboratório."
+  },
+  {
+    "numero": "1086",
+    "slug": "1086-prismic-cc20715c",
+    "nome": "Prismic",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "Blocos tridimensionais em branco: peças isométricas coloridas e título limpo com clima de construção."
+  },
+  {
+    "numero": "1087",
+    "slug": "1087-herokit-b3f7b44d",
+    "nome": "HeroKit",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Amarelo vivo com bolhas laranja: título preto gigante e esferas flutuando no clima de energia."
+  },
+  {
+    "numero": "1094",
+    "slug": "1094-glyphy-6ec18fa7",
+    "nome": "Glyphy",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Gerador de fontes em preto e arco-íris: nome gigante e barras degradê amarelo, laranja e vermelho."
+  },
+  {
+    "numero": "1097",
+    "slug": "1097-free-podcast-hosting-b409c050",
+    "nome": "Free Podcast Hosting",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Podcast em branco com verde gigante: título enorme em verde-escuro e cartões de plataformas embaixo."
+  },
+  {
+    "numero": "1098",
+    "slug": "1098-deel-5ec4eb4f",
+    "nome": "Deel",
+    "categoria": "other",
+    "tema": "misto",
+    "descricao_pt": "Contratação global em roxo dividido: frase de contratar em qualquer lugar e celular com aplicativo ao lado."
+  },
+  {
+    "numero": "1099",
+    "slug": "1099-solana-f493133e",
+    "nome": "Solana",
+    "categoria": "crypto",
+    "tema": "escuro",
+    "descricao_pt": "Mercado de capitais em escuro profundo: título branco sobre fundo azul-violeta com gráfico subindo."
+  },
+  {
+    "numero": "1104",
+    "slug": "1104-deno-973dcf14",
+    "nome": "Deno",
+    "categoria": "devtools",
+    "tema": "claro",
+    "descricao_pt": "JavaScript descomplicado em branco: título simples, botões verdes e ilustração fofa de cachorro à mesa."
+  },
+  {
+    "numero": "1117",
+    "slug": "1117-off-white-cf49b88a",
+    "nome": "OFF WHITE",
+    "categoria": "agency",
+    "tema": "escuro",
+    "descricao_pt": "Moda urbana em preto com verde neon: letras pixeladas gigantes sobre colagem de rostos."
+  },
+  {
+    "numero": "1118",
+    "slug": "1118-sick-agency-9ff03bd9",
+    "nome": "SICK AGENCY",
+    "categoria": "agency",
+    "tema": "misto",
+    "descricao_pt": "Agência em laranja e vermelho: tipografia itálica enorme em cartaz de design de comunicação."
+  },
+  {
+    "numero": "1122",
+    "slug": "1122-martin-laxenaire-0e8db8d0",
+    "nome": "Martin Laxenaire",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Sites lúdicos em explosão de cor: leque roxo, rosa e azul com frase de criação desde 2012."
+  },
+  {
+    "numero": "1124",
+    "slug": "1124-behave-candy-5cc6e3be",
+    "nome": "BEHAVE Candy",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Doces em laranja vibrante: rapaz comendo bala, frase de menos açúcar e botão verde de compra."
+  },
+  {
+    "numero": "1130",
+    "slug": "1130-backlight-ca9bff3b",
+    "nome": "Backlight",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Ferramenta criativa em laranja e vermelho: herói de impulso criativo com painel e depoimentos embaixo."
+  },
+  {
+    "numero": "1135",
+    "slug": "1135-daniellelevitt-1a8d2d66",
+    "nome": "Daniellelevitt",
+    "categoria": "agency",
+    "tema": "misto",
+    "descricao_pt": "Portfólio fotográfico em branco: nome gigante em laranja com colagem de retratos e cenas."
+  },
+  {
+    "numero": "1137",
+    "slug": "1137-sublime-80392d80",
+    "nome": "Sublime",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Ferramenta de conhecimento em branco: título serifado elegante sobre escultura verde de musgo."
+  },
+  {
+    "numero": "1141",
+    "slug": "1141-sprout-social-da7c4464",
+    "nome": "Sprout Social",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Gestão de redes sociais em preto: título branco forte e foto de mulher trabalhando com painéis."
+  },
+  {
+    "numero": "1142",
+    "slug": "1142-tilda-6d8dc9bb",
+    "nome": "Tilda",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Criador de sites em branco com traço fino: ilustrações de pessoas em linha e frase de site sem código."
+  },
+  {
+    "numero": "1143",
+    "slug": "1143-slab-f240ed7d",
+    "nome": "Slab",
+    "categoria": "productivity",
+    "tema": "misto",
+    "descricao_pt": "Cultura de conhecimento em roxo escuro: título branco e painel de documentos com selos de empresas."
+  },
+  {
+    "numero": "1154",
+    "slug": "1154-good-glyphs-41220ec0",
+    "nome": "Good Glyphs",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Fonte solidária em verde-menta: letras gigantes com fantasma e castelo, texto de doação embaixo."
+  },
+  {
+    "numero": "1160",
+    "slug": "1160-intra-16a8de02",
+    "nome": "Intra",
+    "categoria": "other",
+    "tema": "claro",
+    "descricao_pt": "Café editorial em preto e branco: olho gigante, nome enorme e grade de cartazes de café."
+  },
+  {
+    "numero": "1165",
+    "slug": "1165-quicken-75eb47d6",
+    "nome": "Quicken",
+    "categoria": "fintech",
+    "tema": "misto",
+    "descricao_pt": "Finanças em roxo vibrante: título branco sobre futuro do dinheiro e celular com saldo em destaque."
+  },
+  {
+    "numero": "1175",
+    "slug": "1175-canva-17d0a00e",
+    "nome": "Canva",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Design em degradê roxo e azul: pergunta criativa gigante e janela de criação em lilás claro."
+  },
+  {
+    "numero": "1224",
+    "slug": "1224-yinka-ilori-studio-deccaba1",
+    "nome": "Yinka Ilori Studio",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Estúdio de padrões em rosa e laranja: ondas listradas com bolas verdes e nome branco gigante."
+  },
+  {
+    "numero": "1245",
+    "slug": "1245-ma-quilts-6d4ef8f4",
+    "nome": "MA Quilts",
+    "categoria": "ecommerce",
+    "tema": "claro",
+    "descricao_pt": "Arte têxtil em amarelo pálido: título laranja gigante e casaco de retalhos coloridos ao lado."
+  },
+  {
+    "numero": "1262",
+    "slug": "1262-netflix-spain-0e4d933c",
+    "nome": "Netflix Spain",
+    "categoria": "media",
+    "tema": "escuro",
+    "descricao_pt": "Streaming em preto cinematográfico: título branco de filmes ilimitados sobre colagem de cartazes."
+  },
+  {
+    "numero": "1265",
+    "slug": "1265-michael-wandelmaier-5b405eec",
+    "nome": "Michael Wandelmaier",
+    "categoria": "design",
+    "tema": "escuro",
+    "descricao_pt": "Portfólio em preto com pílulas pastéis: frase de ideias cotidianas com botões rosa, laranja e verde."
+  },
+  {
+    "numero": "1278",
+    "slug": "1278-prevalent-b1e0a894",
+    "nome": "Prevalent",
+    "categoria": "saas",
+    "tema": "misto",
+    "descricao_pt": "Gestão de riscos em azul-marinho: título branco sobre cidade isométrica com torres e astronautas."
+  },
+  {
+    "numero": "1280",
+    "slug": "1280-gt-america-abdac0a6",
+    "nome": "Gt-america",
+    "categoria": "design",
+    "tema": "claro",
+    "descricao_pt": "Embalagens em explosão de cor: montanha de pacotes coloridos de doces e salgados sobre branco."
+  },
+  {
+    "numero": "1285",
+    "slug": "1285-daniel-triendl-14f10100",
+    "nome": "Daniel Triendl",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Ilustrador em grade colorida: retratos e cenas desenhadas com frase de não fazer coisas normais."
+  },
+  {
+    "numero": "1291",
+    "slug": "1291-the-pop-manifesto-80913fb2",
+    "nome": "The Pop Manifesto",
+    "categoria": "media",
+    "tema": "claro",
+    "descricao_pt": "Manifesto pop em laranja forte: título preto gigante com fotos sobre azul e clima de revista."
+  },
+  {
+    "numero": "1301",
+    "slug": "1301-elva-9568198a",
+    "nome": "Elva",
+    "categoria": "agency",
+    "tema": "claro",
+    "descricao_pt": "Experiências de marca em branco: tipografia preta gigante com símbolos e coração no meio das palavras."
+  },
+  {
+    "numero": "1334",
+    "slug": "1334-carrot-a7a69d27",
+    "nome": "Carrot",
+    "categoria": "saas",
+    "tema": "claro",
+    "descricao_pt": "Sustentabilidade em amarelo pálido: frase de circularidade com garrafa preta gigante em silhueta."
+  },
+  {
+    "numero": "1336",
+    "slug": "1336-dropmark-5618f26a",
+    "nome": "Dropmark",
+    "categoria": "productivity",
+    "tema": "claro",
+    "descricao_pt": "Organização visual em branco: título de coisas para fazer com formas tridimensionais coloridas."
   }
 ]
