@@ -41,17 +41,17 @@ html.modo-invertido img{filter:invert(1) hue-rotate(180deg)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .grade-produtos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media(min-width:760px){.grade-produtos{grid-template-columns:repeat(4,1fr)}}
-.produto{background:#e5e7eb;border:1px solid #d3d5d8;border-radius:16px;overflow:hidden;padding:20px;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.produto{background:#e5e7eb;border:1px solid #d3d5d8;border-radius:16px;overflow:hidden;padding:20px;display:flex;flex-direction:column;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
 .produto:hover{border-color:#e42b0c;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px #e42b0c;transform:translateY(-4px)}
-.produto-foto{aspect-ratio:2/1;overflow:hidden;background:#fff;border-radius:12px}
+.produto-foto{aspect-ratio:4/3;overflow:hidden;background:#fff;border-radius:12px}
 .produto-foto img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
 .produto:hover .produto-foto img{transform:scale(1.03)}
 .produto h3{font-size:16px;font-weight:700;padding:14px 0 0}
 .produto p{font-size:14px;color:#99a1af;padding:6px 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .produto.categoria h3{padding-bottom:0}
-.produto-rodape{display:flex;justify-content:space-between;align-items:center}
-.preco{font-weight:700;font-size:14px}
-.ver{font-size:13px;font-weight:600}
+.produto-rodape{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:auto;padding-top:12px}
+.preco{font-weight:700;font-size:15px}
+.ver{display:block;text-align:center;background:#e42b0c;color:#ffffff;font-size:14px;font-weight:700;padding:10px;border-radius:999px;text-decoration:none}
 .passos{list-style:none;display:grid;gap:14px;margin-top:18px}
 @media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
 .passos li{border:1px solid #d3d5d8;border-radius:16px;padding:20px;background:#e5e7eb;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
@@ -103,9 +103,11 @@ html.modo-invertido img{filter:invert(1) hue-rotate(180deg)}
 .nav *{color:#000000}
 .nav-cta{background:#e6e6e6;color:#454647;border-radius:8px}
 .hero{text-align:center;padding-top:80px}
-.diamante{color:#e42b0c;font-size:28px}
+.diamante{color:#e42b0c;line-height:0}
+.diamante svg{display:block;margin:0 auto}
 .hero h1{font-size:56px;font-weight:400;letter-spacing:.01em}
 .paleta{max-width:520px;margin:26px auto;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid #d3d5d8;border-radius:8px;padding:10px 14px}
+.paleta svg{flex:none}
 .paleta input{flex:1;background:transparent;border:0;color:#fff;font:inherit;outline:none}
 .recursos{display:grid;gap:14px;margin-top:44px;text-align:left}
 @media(min-width:760px){.recursos{grid-template-columns:repeat(3,1fr)}}
@@ -113,6 +115,21 @@ html.modo-invertido img{filter:invert(1) hue-rotate(180deg)}
 .recurso b{display:block;margin-bottom:6px;color:#000000}
 .recurso span{color:#99a1af;font-size:14px}
 .produto .botao-pedido,.botao-pedido{background:#e6e6e6;color:#454647;border-radius:8px}
+
+@media(max-width:759px){
+.nav{padding:10px 14px;gap:8px 10px}
+.nav-marca{font-size:14px}
+.nav-links{flex-wrap:nowrap;overflow-x:auto;flex-basis:100%;order:3;gap:12px;padding-bottom:2px;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;font-size:13px}
+.lampada{padding:6px 9px;font-size:12px}
+.nav-cta{padding:7px 12px;font-size:13px}
+.hero{padding:24px 16px}
+.hero h1{font-size:32px}
+.secao{padding:36px 16px}
+.secao h2{font-size:24px}
+.produto{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -124,10 +141,10 @@ html.modo-invertido img{filter:invert(1) hue-rotate(180deg)}
 </header>
 <p class="aviso-nicho" data-aviso-nicho style="display:none">Este ramo ainda não tem conteúdo próprio — mostrando a demonstração de padaria.</p>
 <section class="hero">
-  <p class="diamante" aria-hidden="true">◆</p>
+  <p class="diamante" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)"/></svg></p>
   <h1 data-nicho="hero-titulo"></h1>
   <p class="hero-sub" data-nicho="hero-sub"></p>
-  <div class="paleta"><span>⌘</span><input type="text" placeholder="Buscar produto..." aria-label="Buscar produto"></div>
+  <div class="paleta"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" placeholder="Buscar produto..." aria-label="Buscar produto"></div>
   <div class="recursos">
     <div class="recurso"><b data-nicho="passo-1-titulo"></b><span data-nicho="passo-1-texto"></span></div>
     <div class="recurso"><b data-nicho="passo-2-titulo"></b><span data-nicho="passo-2-texto"></span></div>

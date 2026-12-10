@@ -41,17 +41,17 @@ html.modo-invertido img{filter:invert(1) hue-rotate(180deg)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .grade-produtos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media(min-width:760px){.grade-produtos{grid-template-columns:repeat(4,1fr)}}
-.produto{background:#000814;border:1px solid #141c27;border-radius:16px;overflow:hidden;padding:20px;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
+.produto{background:#000814;border:1px solid #141c27;border-radius:16px;overflow:hidden;padding:20px;display:flex;flex-direction:column;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
 .produto:hover{border-color:#1c6cff;box-shadow:0 10px 28px rgba(0,0,0,.12),0 0 0 1px #1c6cff;transform:translateY(-4px)}
-.produto-foto{aspect-ratio:2/1;overflow:hidden;background:#fff;border-radius:12px}
+.produto-foto{aspect-ratio:4/3;overflow:hidden;background:#fff;border-radius:12px}
 .produto-foto img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
 .produto:hover .produto-foto img{transform:scale(1.03)}
 .produto h3{font-size:16px;font-weight:700;padding:14px 0 0}
 .produto p{font-size:14px;color:#ccced0;padding:6px 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .produto.categoria h3{padding-bottom:0}
-.produto-rodape{display:flex;justify-content:space-between;align-items:center}
-.preco{font-weight:700;font-size:14px}
-.ver{font-size:13px;font-weight:600}
+.produto-rodape{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:auto;padding-top:12px}
+.preco{font-weight:700;font-size:15px}
+.ver{display:block;text-align:center;background:#1c6cff;color:#ffffff;font-size:14px;font-weight:700;padding:10px;border-radius:999px;text-decoration:none}
 .passos{list-style:none;display:grid;gap:14px;margin-top:18px}
 @media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
 .passos li{border:1px solid #141c27;border-radius:16px;padding:20px;background:#000814;transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease,opacity .6s ease}
@@ -110,6 +110,21 @@ html.modo-invertido img{filter:invert(1) hue-rotate(180deg)}
 .linha-pedido{display:flex;justify-content:space-between;gap:12px;background:#fff;color:#163300;border-radius:10px;padding:14px 16px;margin:10px 0}
 .cartao-pedido .botao-pedido{margin-top:14px}
 .secao h2{font-weight:900;letter-spacing:-.02em}
+
+@media(max-width:759px){
+.nav{padding:10px 14px;gap:8px 10px}
+.nav-marca{font-size:14px}
+.nav-links{flex-wrap:nowrap;overflow-x:auto;flex-basis:100%;order:3;gap:12px;padding-bottom:2px;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;font-size:13px}
+.lampada{padding:6px 9px;font-size:12px}
+.nav-cta{padding:7px 12px;font-size:13px}
+.hero{padding:24px 16px}
+.hero h1{font-size:32px}
+.secao{padding:36px 16px}
+.secao h2{font-size:24px}
+.produto{padding:14px}
+}
 </style>
 </head>
 <body>
