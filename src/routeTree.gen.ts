@@ -34,6 +34,7 @@ import { Route as AuthenticatedPainelSiteIdRouteImport } from './routes/_authent
 import { Route as ApiPublicIconeSlugRouteImport } from './routes/api/public/icone.$slug'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as ApiPublicManifestSlugRouteImport } from './routes/api/public/manifest.$slug'
+import { Route as ApiPublicPreviaAtendenteRouteImport } from './routes/api/public/previa-atendente'
 import { Route as SSlugOrcamentoIndexRouteImport } from './routes/s.$slug.orcamento.index'
 import { Route as SSlugOrcamentoIdRouteImport } from './routes/s.$slug.orcamento.$id'
 
@@ -163,6 +164,11 @@ const ApiPublicManifestSlugRoute = ApiPublicManifestSlugRouteImport.update({
   path: '/api/public/manifest/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPreviaAtendenteRoute = ApiPublicPreviaAtendenteRouteImport.update({
+  id: '/api/public/previa-atendente',
+  path: '/api/public/previa-atendente',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SSlugOrcamentoIndexRoute = SSlugOrcamentoIndexRouteImport.update({
   id: '/orcamento/',
   path: '/orcamento/',
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/api/public/icone/$slug': typeof ApiPublicIconeSlugRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
+  '/api/public/previa-atendente': typeof ApiPublicPreviaAtendenteRoute
   '/s/$slug/orcamento/$id': typeof SSlugOrcamentoIdRoute
   '/s/$slug/orcamento/': typeof SSlugOrcamentoIndexRoute
 }
@@ -226,6 +233,7 @@ export interface FileRoutesByTo {
   '/api/public/icone/$slug': typeof ApiPublicIconeSlugRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
+  '/api/public/previa-atendente': typeof ApiPublicPreviaAtendenteRoute
   '/s/$slug/orcamento/$id': typeof SSlugOrcamentoIdRoute
   '/s/$slug/orcamento': typeof SSlugOrcamentoIndexRoute
 }
@@ -256,6 +264,7 @@ export interface FileRoutesById {
   '/api/public/icone/$slug': typeof ApiPublicIconeSlugRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/api/public/manifest/$slug': typeof ApiPublicManifestSlugRoute
+  '/api/public/previa-atendente': typeof ApiPublicPreviaAtendenteRoute
   '/s/$slug/orcamento/$id': typeof SSlugOrcamentoIdRoute
   '/s/$slug/orcamento/': typeof SSlugOrcamentoIndexRoute
 }
@@ -286,6 +295,7 @@ export interface FileRouteTypes {
     | '/api/public/icone/$slug'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
+    | '/api/public/previa-atendente'
     | '/s/$slug/orcamento/$id'
     | '/s/$slug/orcamento/'
   fileRoutesByTo: FileRoutesByTo
@@ -313,6 +323,7 @@ export interface FileRouteTypes {
     | '/api/public/icone/$slug'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
+    | '/api/public/previa-atendente'
     | '/s/$slug/orcamento/$id'
     | '/s/$slug/orcamento'
   id:
@@ -342,6 +353,7 @@ export interface FileRouteTypes {
     | '/api/public/icone/$slug'
     | '/api/public/img/$'
     | '/api/public/manifest/$slug'
+    | '/api/public/previa-atendente'
     | '/s/$slug/orcamento/$id'
     | '/s/$slug/orcamento/'
   fileRoutesById: FileRoutesById
@@ -363,6 +375,7 @@ export interface RootRouteChildren {
   ApiPublicIconeSlugRoute: typeof ApiPublicIconeSlugRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
   ApiPublicManifestSlugRoute: typeof ApiPublicManifestSlugRoute
+  ApiPublicPreviaAtendenteRoute: typeof ApiPublicPreviaAtendenteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -542,6 +555,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicManifestSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/previa-atendente': {
+      id: '/api/public/previa-atendente'
+      path: '/api/public/previa-atendente'
+      fullPath: '/api/public/previa-atendente'
+      preLoaderRoute: typeof ApiPublicPreviaAtendenteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/s/$slug/orcamento/': {
       id: '/s/$slug/orcamento/'
       path: '/orcamento'
@@ -615,6 +635,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicIconeSlugRoute: ApiPublicIconeSlugRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
   ApiPublicManifestSlugRoute: ApiPublicManifestSlugRoute,
+  ApiPublicPreviaAtendenteRoute: ApiPublicPreviaAtendenteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
