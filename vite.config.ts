@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Produção roda na Vercel: sem o preset vercel o Nitro gera saída Cloudflare
+  // e a Vercel serve só os arquivos estáticos (rotas de servidor dão 404).
+  nitro: {
+    preset: "vercel",
+  },
 });
