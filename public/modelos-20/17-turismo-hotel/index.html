@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maré Alta Resort & Hotel — Reserve sua estadia (modelo demonstrativo)</title>
+<meta name="description" content="Modelo demonstrativo de hotel e turismo: quartos com busca e filtros, reserva com total por noites, experiências e fechamento pelo WhatsApp. Criado pelo Especialista em Sites.">
+<script>
+(function(){try{var t=localStorage.getItem('marealta-tema');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4faf9;--bg2:#e2f2ef;--surface:#ffffff;--surface2:#eaf6f3;--text:#07332e;--muted:#4c6f6a;--border:#c8e4de;--primary:#0f766e;--accent:#f97316;--accent-hero:#fdba74;--ok:#15803d;--bad:#b91c1c;--chip:#d9f0ea;--input:#ffffff;--shadow:0 22px 50px rgba(6,78,70,.20);--shadow-sm:0 8px 24px rgba(6,78,70,.12);--grad:linear-gradient(115deg,#134e4a,#0f766e 45%,#0891b2 78%,#f97316);--hero-shade:linear-gradient(100deg,rgba(3,40,38,.88) 6%,rgba(6,78,70,.58) 48%,rgba(8,145,178,.16) 82%),linear-gradient(0deg,rgba(3,34,32,.70),transparent 46%);--footer-bg:#042f2b;--footer-text:#e6f6f2;--font-display:'Marcellus',serif;--font-body:'Manrope',system-ui,sans-serif;--radius-card:20px;--radius-mark:50%}
+[data-theme="dark"]{--bg:#03211e;--bg2:#06302b;--surface:#0a3a35;--surface2:#0e4741;--text:#eafffa;--muted:#a7cdc6;--border:#17554e;--primary:#5eead4;--accent:#fb923c;--accent-hero:#fdba74;--ok:#4ade80;--bad:#f87171;--chip:#0e4741;--input:#06302b;--shadow:0 22px 50px rgba(0,0,0,.55);--shadow-sm:0 8px 24px rgba(0,0,0,.45);--grad:linear-gradient(115deg,#0f766e,#14b8a6 45%,#06b6d4 78%,#f97316);--hero-shade:linear-gradient(100deg,rgba(2,28,26,.92) 6%,rgba(5,56,50,.66) 48%,rgba(8,145,178,.20) 82%),linear-gradient(0deg,rgba(2,24,22,.78),transparent 46%);--footer-bg:#021714;--footer-text:#e6f6f2;--font-display:'Marcellus',serif;--font-body:'Manrope',system-ui,sans-serif;--radius-card:20px;--radius-mark:50%}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;transition:background .3s,color .3s;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.mr-logo{display:inline-block;height:38px;width:auto;vertical-align:middle;background:#fff;border-radius:8px;padding:2px;margin-right:10px}
+.mr-logo-foot{height:64px;width:auto;background:#fff;border-radius:14px;padding:4px}
+.announce{background:var(--grad);background-size:220% 100%;animation:fluxo 9s linear infinite alternate;color:#fff;text-align:center;font-size:.87rem;padding:9px 16px;font-weight:700}
+@keyframes fluxo{from{background-position:0 0}to{background-position:100% 0}}
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:20px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:800;font-size:1.28rem;line-height:1.05}
+.logo-mark{width:46px;height:46px;border-radius:var(--radius-mark);background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm);flex:none}
+.logo-mark svg{width:26px;height:26px}
+.logo small{display:block;font-family:var(--font-body);font-size:.62rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.menu{display:flex;gap:22px;margin-left:auto;font-weight:700;font-size:.95rem}
+.menu a{padding:6px 2px;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--primary);border-color:var(--accent)}
+.theme-toggle{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;flex:none}
+.theme-toggle button{border:0;background:transparent;font-size:1rem;padding:5px 11px;border-radius:999px;color:var(--muted);line-height:1}
+.theme-toggle button[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow-sm);color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:.98rem;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.35) 50%,transparent 68%);transform:translateX(-120%);transition:transform .55s}
+.btn:hover::after{transform:translateX(120%)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--primary) 40%,transparent)}
+.btn-ghost{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-wa{background:#1faa55;color:#fff}
+.btn-sm{padding:9px 17px;font-size:.9rem}
+.cart-btn{position:relative;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:11px 19px;font-weight:800;box-shadow:var(--shadow-sm);flex:none}
+.cart-count{position:absolute;top:-7px;right:-5px;background:var(--text);color:var(--bg);min-width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font-size:.76rem;padding:0 5px}
+.burger{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:1.1rem;color:var(--text)}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);animation:zoomLento 18s ease-in-out infinite alternate}
+@keyframes zoomLento{from{transform:scale(1.03)}to{transform:scale(1.12)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:var(--hero-shade)}
+.hero-inner{position:relative;z-index:1;padding:84px 0 70px}
+.hero.center .hero-inner{text-align:center;max-width:860px;margin:0 auto}
+.hero.center .hero-ctas,.hero.center .hero-stats{justify-content:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);padding:8px 16px;border-radius:999px;font-weight:700;font-size:.87rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.3);flex:none}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800;max-width:14ch;margin:22px 0 16px;text-wrap:balance}
+.hero.center h1{margin-inline:auto}
+.hero h1 em{font-style:normal;color:var(--accent-hero)}
+.hero .lead{font-size:clamp(1.05rem,2vw,1.25rem);max-width:56ch;color:rgba(255,255,255,.93)}
+.hero.center .lead{margin-inline:auto}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);border-radius:18px;padding:14px 20px;min-width:140px}
+.stat b{font-family:var(--font-display);font-size:1.55rem;display:block;line-height:1.1}
+.stat span{font-size:.83rem;color:rgba(255,255,255,.88)}
+/* booking bar (hotel) / barra rapida */
+.quickbar{position:relative;z-index:2;margin-top:-34px}
+.quickbar-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:18px;display:grid;grid-template-columns:repeat(var(--qb-cols,4),1fr) auto;gap:14px;align-items:end}
+.field label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:var(--input);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text)}
+.field textarea{resize:vertical;min-height:96px}
+section{padding:78px 0}
+section.alt{background:var(--bg2)}
+.sec-head{max-width:760px;margin-bottom:38px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--primary);background:var(--chip);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;text-wrap:balance}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+/* catalogo */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.search{flex:1;min-width:240px;position:relative}
+.search input{width:100%;background:var(--input);border:1px solid var(--border);border-radius:999px;padding:13px 18px 13px 46px;color:var(--text)}
+.search::before{content:"⌕";position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:1.25rem;color:var(--muted)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 17px;font-weight:700;font-size:.92rem;transition:.15s}
+.chip:hover{border-color:var(--primary)}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.07)}
+.badge{position:absolute;top:12px;left:12px;background:var(--grad);color:#fff;font-size:.74rem;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.03em}
+.badge-demo{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.62);color:#fff;font-size:.7rem;font-weight:700;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-body h3{font-size:1.22rem}
+.card-meta{font-size:.87rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.card-body p{color:var(--muted);font-size:.95rem;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.price b{font-family:var(--font-display);font-size:1.4rem;color:var(--primary)}
+.price small{display:block;color:var(--muted);font-size:.76rem}
+.price s{color:var(--muted);font-size:.88rem}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-card)}
+/* diferenciais / passos / depoimentos */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:26px;box-shadow:var(--shadow-sm)}
+.feat .ico{width:52px;height:52px;border-radius:16px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.45rem;margin-bottom:15px}
+.feat h3{font-size:1.14rem;margin-bottom:7px}
+.feat p{color:var(--muted);font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:passo}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:26px;position:relative;overflow:hidden}
+.step::before{counter-increment:passo;content:counter(passo);font-family:var(--font-display);font-size:4.6rem;font-weight:800;color:var(--chip);position:absolute;top:-12px;right:12px;line-height:1}
+.step h3{position:relative;margin-bottom:7px}
+.step p{position:relative;color:var(--muted);font-size:.95rem}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:26px;box-shadow:var(--shadow-sm)}
+.quote .stars{color:var(--accent);letter-spacing:3px;margin-bottom:11px}
+.quote p{font-size:1rem}
+.quote footer{margin-top:16px;display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.quote footer b{display:block;line-height:1.2}
+.quote footer span{color:var(--muted);font-size:.85rem}
+/* calculadora / simulador */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
+.calc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:30px}
+.calc-result{background:var(--grad);color:#fff;border-radius:var(--radius-card);padding:30px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.calc-result .big{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.9rem);font-weight:800;line-height:1.05}
+.calc-lines{display:grid;gap:9px;font-size:.97rem}
+.calc-lines div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(255,255,255,.35);padding-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--primary);height:34px}
+.range-val{font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--primary)}
+/* painel demonstrativo */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.panel-top{display:flex;align-items:center;gap:10px;padding:15px 22px;border-bottom:1px solid var(--border);background:var(--surface2);flex-wrap:wrap}
+.panel-top b{font-family:var(--font-display)}
+.pill{font-size:.74rem;font-weight:800;background:var(--chip);border:1px solid var(--border);padding:4px 11px;border-radius:999px;color:var(--primary)}
+.panel-body{padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:18px}
+.kpi span{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi b{font-family:var(--font-display);font-size:1.7rem;display:block;margin:4px 0}
+.kpi small{color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:12px}
+.bars i{flex:1;background:var(--grad);border-radius:7px 7px 3px 3px;min-height:8px;transition:height 1s ease}
+.panel table{width:100%;border-collapse:collapse;font-size:.93rem}
+.panel th,.panel td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--border)}
+.panel th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.status{font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--primary)}
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:4px 22px}
+.faq summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.3rem;color:var(--primary);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);padding:0 0 18px}
+/* formulario + mapa */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:30px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-grid .full{grid-column:1/-1}
+.map-frame{width:100%;height:100%;min-height:380px;border:0;border-radius:var(--radius-card);box-shadow:var(--shadow-sm)}
+.contact-list{display:grid;gap:13px;margin-top:18px}
+.contact-list div{display:flex;gap:12px;align-items:flex-start}
+.contact-list .ico{width:40px;height:40px;border-radius:12px;background:var(--chip);display:grid;place-items:center;flex:none}
+/* rodape */
+footer.site{background:var(--footer-bg);color:var(--footer-text);padding:56px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:36px}
+footer.site h3{margin-bottom:13px;font-size:1.05rem}
+footer.site a{display:block;padding:4px 0;opacity:.88}
+footer.site a:hover{opacity:1;color:var(--accent-hero)}
+.foot-base{border-top:1px solid rgba(255,255,255,.18);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem;opacity:.9}
+/* gaveta do fluxo */
+.overlay{position:fixed;inset:0;background:rgba(10,6,20,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(460px,94vw);background:var(--surface);z-index:90;transform:translateX(105%);transition:transform .32s ease;display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.3)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--border)}
+.drawer-head h2{font-size:1.35rem}
+.drawer-close{background:var(--surface2);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;font-size:1.05rem;color:var(--text)}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 22px;display:grid;gap:16px;align-content:start}
+.cart-item{display:grid;grid-template-columns:74px 1fr;gap:14px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:12px}
+.cart-item img{width:74px;height:74px;object-fit:cover;border-radius:11px}
+.cart-item h4{font-size:.98rem;line-height:1.25}
+.cart-item .unit{color:var(--muted);font-size:.84rem}
+.qty{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px;margin-top:8px}
+.qty button{width:29px;height:29px;border-radius:50%;border:0;background:var(--surface2);color:var(--text);font-weight:800;font-size:1rem}
+.qty b{min-width:30px;text-align:center}
+.qty-label{font-size:.78rem;color:var(--muted);margin-left:8px}
+.remove{background:none;border:0;color:var(--bad,#b91c1c);font-weight:700;font-size:.84rem;margin-top:8px;padding:0}
+.extras{display:grid;gap:10px}
+.extras h3{font-size:1.02rem}
+.extra{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:13px 15px;cursor:pointer}
+.extra input{width:20px;height:20px;accent-color:var(--primary);margin-top:2px;flex:none}
+.extra b{display:block;font-size:.95rem}
+.extra span{color:var(--muted);font-size:.86rem}
+.extra .ex-price{margin-left:auto;font-weight:800;color:var(--primary);white-space:nowrap}
+.drawer-foot{border-top:1px solid var(--border);padding:20px 22px;display:grid;gap:13px;background:var(--surface)}
+.totals{display:grid;gap:6px;font-size:.95rem}
+.totals div{display:flex;justify-content:space-between;gap:16px}
+.totals .grand{font-family:var(--font-display);font-size:1.3rem;font-weight:800;border-top:1px dashed var(--border);padding-top:10px;margin-top:4px}
+.totals .grand b{color:var(--primary)}
+.drawer-empty{text-align:center;color:var(--muted);padding:36px 10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--text);color:var(--bg);padding:14px 24px;border-radius:999px;font-weight:700;z-index:120;transition:transform .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;width:60px;height:60px;border-radius:50%;background:#1faa55;color:#fff;display:grid;place-items:center;box-shadow:0 16px 34px rgba(31,170,85,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:960px){
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;padding:18px 22px;border-bottom:1px solid var(--border);gap:6px}
+  .menu.open{display:flex}
+  .burger{display:block;margin-left:auto}
+  .calc,.split{grid-template-columns:1fr}
+  .quickbar-card{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .hero-inner{padding:60px 0 54px}
+}
+@media (max-width:560px){
+  .form-grid{grid-template-columns:1fr}
+  .quickbar-card{grid-template-columns:1fr}
+  .cart-btn{padding:10px 14px}
+  .logo{font-size:1.08rem}
+  .logo-mark{width:40px;height:40px}
+  .hero-stats .stat{min-width:calc(50% - 7px);flex:1}
+  .theme-toggle button{padding:5px 8px}
+}
+
+
+</style>
+</head>
+<body>
+<div class="announce"><img class="mr-logo" src="../../assets/logo-link-mr-store.png" alt="Link MR Store"><span>Especialista em Sites · Baixa temporada com até 30% off reservando direto no site — café da manhã incluso</span></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 16c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 20c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><circle cx="17" cy="7" r="3.2"/></svg></span><span>Maré Alta<small>Resort & Hotel</small></span></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="menu" id="menu"><a href="#catalogo">Quartos</a><a href="#diferenciais">O resort</a><a href="#simulador">Simule a estadia</a><a href="#como-funciona">Reserva</a><a href="#painel">Recepção</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></nav>
+    <div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+      <button data-theme="light" aria-pressed="true" title="Tema claro">☀️</button>
+      <button data-theme="dark" aria-pressed="false" title="Tema escuro">🌙</button>
+    </div>
+    <button class="cart-btn" id="open-cart">🌊 Minha reserva<span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<section class="hero " style="padding:0">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=80" alt="Piscina de resort à beira-mar ao entardecer, com palmeiras e espreguiçadeiras"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow"><span class="dot"></span>Pé na areia · café da manhã incluso · cancele grátis</span>
+    <h1>O mar chamando, e você <em>já de férias</em></h1>
+    <p class="lead">Quartos de frente para o oceano, piscina com borda infinita e aquele café da manhã sem pressa. Reserve direto aqui e pague menos que nos sites de reserva.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#catalogo">Ver quartos e diárias</a>
+      <a class="btn btn-wa" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20site%20modelo%20Mar%C3%A9%20Alta%20e%20quero%20reservar%20uma%20estadia." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+    <div class="hero-stats reveal"><div class="stat"><b data-count="120" data-suffix="">0</b><span>quartos e suítes</span></div><div class="stat"><b data-count="48" data-suffix=" mil">0</b><span>hóspedes por ano</span></div><div class="stat"><b data-count="98" data-suffix="%">0</b><span>de hóspedes que indicam</span></div><div class="stat"><b data-count="300" data-suffix=" m">0</b><span>de frente para a praia</span></div></div>
+  </div>
+</section>
+<div class="wrap quickbar"><div class="quickbar-card" style="--qb-cols:4"><div class="field"><label>Check-in</label><input type="date" data-field="Data de chegada"></div><div class="field"><label>Check-out</label><input type="date" data-field="Data de saída"></div><div class="field"><label>Hóspedes</label><input type="number" data-field="Hóspedes" min="1"></div><div class="field"><label>Crianças</label><input type="number" data-field="Crianças" min="1"></div>
+          <button class="btn btn-primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Buscar quartos</button></div></div>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Acomodações</span><h2>Escolha seu quarto e monte a reserva</h2><p>Filtre pelo tipo de vista e adicione as noites na quantidade: o total da estadia aparece na hora. Diárias de demonstração, já com café da manhã.</p></div>
+    <div class="toolbar">
+      <div class="search"><input id="search" type="search" placeholder="Buscar: suíte, vista mar, família, bangalô…" aria-label="Buscar"></div>
+      <div class="field" style="min-width:190px"><label for="sort">Ordenar por</label>
+        <select id="sort"><option value="relevancia">Mais procurados</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option></select></div>
+    </div>
+    <div class="chips"><button class="chip" data-cat="todos" aria-pressed="true">Tudo</button><button class="chip" data-cat="vista-mar" aria-pressed="false">Vista mar</button><button class="chip" data-cat="familia" aria-pressed="false">Família</button><button class="chip" data-cat="casal" aria-pressed="false">Casal</button><button class="chip" data-cat="premium" aria-pressed="false">Premium</button></div>
+    <p class="muted" id="count" style="margin-bottom:16px;font-weight:700"></p>
+    <div class="grid" id="grid"></div>
+    <p class="muted" style="margin-top:20px;font-size:.9rem">⚠️ Modelo demonstrativo criado pelo <strong>Especialista em Sites</strong>: nomes, fotos e preços são exemplos para mostrar como o seu site pode funcionar. Os valores finais são confirmados no atendimento pelo WhatsApp.</p>
+  </div>
+</section>
+
+<section class="alt" id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Por que aqui</span><h2>Muito além do quarto</h2><p>Lazer, gastronomia e descanso sem precisar sair do resort — e a praia logo ali.</p></div>
+    <div class="feat-grid"><div class="feat reveal"><div class="ico">🏊</div><h3>Piscina de borda infinita</h3><p>Aquecida no inverno, com bar molhado, espreguiçadeiras e toalhas à vontade.</p></div><div class="feat reveal"><div class="ico">🍳</div><h3>Café da manhã regional</h3><p>Tapioca feita na hora, frutas da estação, bolos caseiros e sucos naturais, até às 10h30.</p></div><div class="feat reveal"><div class="ico">🧸</div><h3>Recreação infantil</h3><p>Equipe todos os dias, clube kids, piscina infantil e cinema ao ar livre à noite.</p></div><div class="feat reveal"><div class="ico">💆</div><h3>Spa e academia</h3><p>Massagens, sauna e academia completa com vista para o jardim.</p></div><div class="feat reveal"><div class="ico">🚗</div><h3>Estacionamento grátis</h3><p>Vagas cobertas com carregador para carro elétrico e manobrista na alta temporada.</p></div><div class="feat reveal"><div class="ico">🐶</div><h3>Pet friendly</h3><p>Seu cachorro de até 10 kg é bem-vindo, com kit pet e área de passeio exclusiva.</p></div></div>
+  </div>
+</section>
+
+<section id="simulador">
+ <div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Simule a estadia</span><h2>Quanto custa suas férias?</h2>
+  <p>Escolha noites e hóspedes e veja o valor estimado com o desconto de reserva direta. Simulação de demonstração.</p></div>
+  <div class="calc">
+   <div class="calc-card reveal">
+     <div class="field"><label>Diária do quarto escolhido</label>
+       <input type="range" id="calc-diaria" min="200" max="1200" step="10" value="429">
+       <div class="range-val" id="calc-diaria-val"></div></div>
+     <div class="field" style="margin-top:18px"><label>Quantas noites?</label>
+       <input type="range" id="calc-noites" min="1" max="15" step="1" value="4">
+       <div class="range-val" id="calc-noites-val"></div></div>
+     <div class="field" style="margin-top:18px"><label>Forma de pagamento</label>
+       <select id="calc-pag"><option value="pix">Pix à vista (10% off)</option><option value="cartao">Cartão em até 6× sem juros</option><option value="hotel">Pagar no hotel</option></select></div>
+   </div>
+   <div class="calc-result reveal">
+     <span style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem">Total estimado da estadia</span>
+     <div class="big" id="calc-total">—</div>
+     <div class="calc-lines">
+       <div><span>Valor por noite</span><b id="calc-por-noite">—</b></div>
+       <div><span>Economia vs. sites de reserva</span><b id="calc-economia">—</b></div>
+       <div><span>Cancelamento grátis até</span><b>7 dias antes</b></div>
+     </div>
+     <p style="opacity:.92;font-size:.93rem">A simulação entra automaticamente na mensagem quando você enviar a reserva pelo WhatsApp.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Passo a passo</span><h2>Reserve em quatro passos, sem intermediário</h2></div>
+    <div class="steps"><div class="step reveal"><h3>Escolha quarto e noites</h3><p>Monte a reserva aqui e veja o total com desconto de reserva direta.</p></div><div class="step reveal"><h3>Envie pelo WhatsApp</h3><p>Datas, hóspedes e valores chegam prontos para a nossa recepção.</p></div><div class="step reveal"><h3>Confirme com sinal</h3><p>A recepção confirma disponibilidade e você garante com 30% de sinal no Pix.</p></div><div class="step reveal"><h3>É só chegar</h3><p>Check-in a partir das 14h, com drink de boas-vindas e mapa de passeios da região.</p></div></div>
+  </div>
+</section>
+
+<section class="alt" id="painel">
+ <div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Painel da recepção</span><h2>Reservas diretas, sem pagar comissão</h2>
+  <p>Prévia demonstrativa do painel que acompanha o site: ocupação, chegadas do dia e reservas que vieram direto do site.</p></div>
+  <div class="panel reveal">
+    <div class="panel-top"><b>Recepção Maré Alta</b><span class="pill">Demonstração</span><span class="pill">Hoje</span></div>
+    <div class="panel-body">
+      <div class="kpi"><span>Ocupação da semana</span><b>87%</b><small>fim de semana lotado</small></div>
+      <div class="kpi"><span>Chegadas hoje</span><b data-count="34">0</b><small>12 já fizeram check-in online</small></div>
+      <div class="kpi"><span>Reservas pelo site no mês</span><b data-count="412">0</b><small>sem comissão de plataforma</small></div>
+      <div class="kpi"><span>Ocupação por dia</span><div class="bars"><i data-h="58"></i><i data-h="64"></i><i data-h="71"></i><i data-h="79"></i><i data-h="96"></i><i data-h="100"></i><i data-h="84"></i></div><small>segunda a domingo</small></div>
+    </div>
+    <div style="overflow-x:auto;padding:0 24px 24px"><table>
+      <tr><th>Hóspede</th><th>Quarto</th><th>Noites</th><th>Origem</th><th>Situação</th></tr>
+      <tr><td>Família Ribeiro</td><td>Família Conectado</td><td>5</td><td>Site direto</td><td><span class="status">Confirmada</span></td></tr>
+      <tr><td>Casal Mendes</td><td>Suíte Luxo</td><td>3</td><td>WhatsApp</td><td><span class="status">Sinal recebido</span></td></tr>
+      <tr><td>Grupo Surf Trip</td><td>Triplo × 4</td><td>7</td><td>Site direto</td><td><span class="status">Check-in online</span></td></tr>
+      <tr><td>Ana Paula S.</td><td>Superior Vista Mar</td><td>2</td><td>Instagram</td><td><span class="status">Aguardando sinal</span></td></tr>
+    </table></div>
+  </div>
+ </div>
+</section>
+<section class="alt" id="depoimentos">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Quem já viveu</span><h2>Quem já descansou aqui</h2><p>Depoimentos de demonstração, no formato que os comentários reais dos seus clientes terão aqui.</p></div>
+    <div class="quotes"><div class="quote reveal"><div class="stars">★★★★★</div><p>“Reservamos direto pelo site, pagamos menos que na plataforma e ainda ganhamos late check-out. O café da manhã é um capítulo à parte.”</p><footer><div class="avatar">F</div><div><b>Família Ribeiro</b><span>5 noites no Quarto Família</span></div></footer></div><div class="quote reveal"><div class="stars">★★★★★</div><p>“A suíte com hidromassagem de frente para o mar foi o cenário perfeito da nossa lua de mel. Equipe impecável do início ao fim.”</p><footer><div class="avatar">C</div><div><b>Casal Mendes</b><span>Suíte Luxo · lua de mel</span></div></footer></div><div class="quote reveal"><div class="stars">★★★★★</div><p>“Viajo a trabalho toda semana e nunca vi Wi-Fi tão rápido em hotel de praia. Virou meu escritório com vista para o mar.”</p><footer><div class="avatar">A</div><div><b>Ana Paula Santos</b><span>Superior Vista Mar · trabalho remoto</span></div></footer></div></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal"><span class="kicker">Tire suas dúvidas</span><h2>Perguntas e respostas</h2></div>
+    <div class="faq"><details><summary>Qual o horário de check-in e check-out?</summary><p>Check-in a partir das 14h e check-out até às 12h. Chegando mais cedo, guardamos suas malas e você já usa piscina e praia. Late check-out até às 16h pode ser contratado na recepção, conforme disponibilidade.</p></details><details><summary>Posso cancelar sem custo?</summary><p>Sim: cancelamento gratuito até 7 dias antes da chegada, com devolução integral do sinal. Entre 7 e 2 dias, o sinal vira crédito para outra data em até 12 meses.</p></details><details><summary>Crianças pagam?</summary><p>Até 10 anos, acompanhadas de dois adultos pagantes, não pagam a diária e têm café da manhã incluso. Berço e cadeirinha são cortesia, é só pedir na reserva.</p></details><details><summary>O café da manhã está incluso em todas as diárias?</summary><p>Está, em todos os quartos, servido das 6h30 às 10h30 no restaurante principal. Para saídas de passeio antes das 6h30, preparamos lanche para levar.</p></details><details><summary>Vocês buscam no aeroporto?</summary><p>Buscamos: o transfer privativo pode ser adicionado na reserva aqui do site e o motorista espera você no desembarque com plaquinha.</p></details><details><summary>Aceitam animais de estimação?</summary><p>Aceitamos cães de até 10 kg nos quartos do térreo, com taxa única de limpeza por estadia e kit pet de boas-vindas.</p></details></div>
+  </div>
+</section>
+
+<section class="alt" id="contato">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Fale com a gente</span><h2>Fale com a recepção</h2><p>Conte suas datas e quantas pessoas vêm: respondemos com disponibilidade e o melhor valor direto, sem intermediário.</p></div>
+    <div class="split">
+      <form class="form-card reveal" id="lead-form">
+        <div class="form-grid"><div class="field"><label>Nome *</label><input type="text" data-field="Nome" placeholder="Seu nome completo" required></div><div class="field"><label>WhatsApp *</label><input type="tel" data-field="WhatsApp" placeholder="(11) 99999-9999" required></div><div class="field"><label>Data de chegada</label><input type="date" data-field="Data de chegada" placeholder=""></div><div class="field"><label>Data de saída</label><input type="date" data-field="Data de saída" placeholder=""></div><div class="field"><label>Hóspedes</label><input type="number" data-field="Hóspedes" placeholder="Ex.: 2 adultos e 1 criança"></div><div class="field"><label>Quarto de interesse</label><select data-field="Quarto de interesse"><option value="">Selecione…</option><option>Standard Jardim</option><option>Superior Vista Mar</option><option>Suíte Luxo com hidromassagem</option><option>Família Conectado</option><option>Bangalô Pé na Areia</option><option>Triplo Amigos & Família</option><option>Suíte Master</option><option>Quarto Essencial</option><option>Ainda não sei</option></select></div><div class="field full"><label>Mensagem</label><textarea data-field="Mensagem" placeholder="Pedidos especiais: berço, andar alto, aniversário, lua de mel…"></textarea></div></div>
+        <button class="btn btn-wa" type="submit" style="width:100%;margin-top:20px">Pedir disponibilidade no WhatsApp</button>
+        <p class="muted" style="font-size:.86rem;margin-top:12px;text-align:center">Ao enviar, abrimos o WhatsApp com tudo preenchido. Nada é cobrado aqui no site.</p>
+      </form>
+      <div class="reveal">
+        <iframe class="map-frame" title="Mapa de localização (demonstração)" loading="lazy" src="https://www.google.com/maps?q=Praia+Grande,+Ubatuba,+SP&output=embed"></iframe>
+        <div class="contact-list">
+          <div><span class="ico">📍</span><div><b>Av. Beira-Mar, 850 — Praia das Conchas (endereço de demonstração)</b><br><span class="muted">A 40 minutos do aeroporto regional, com transfer próprio.</span></div></div>
+          <div><span class="ico">🕐</span><div><b>Recepção 24 horas, todos os dias</b><br><span class="muted">Reservas pelo WhatsApp das 7h às 23h.</span></div></div>
+          <div><span class="ico">📱</span><div><b>WhatsApp (11) 95691-5920</b><br><span class="muted">Alternativo: (11) 96257-9428 — atendimento em português, resposta rápida em horário comercial.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="#" style="color:inherit"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 16c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 20c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><circle cx="17" cy="7" r="3.2"/></svg></span><span>Maré Alta<small style="color:inherit;opacity:.75">Resort & Hotel</small></span></a>
+      <p style="margin-top:15px;opacity:.88;max-width:42ch">Resort pé na areia com reserva direta pelo site: menos taxa, mais férias.</p></div>
+      <div><h3>Navegue</h3><a href="#catalogo">Quartos</a><a href="#diferenciais">O resort</a><a href="#simulador">Simule a estadia</a><a href="#como-funciona">Reserva</a><a href="#painel">Recepção</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></div>
+      <div><h3>Atendimento</h3>
+        <a href="https://wa.me/5511956915920" target="_blank" rel="noopener">WhatsApp (11) 95691-5920</a>
+        <a href="https://wa.me/5511962579428" target="_blank" rel="noopener">WhatsApp (11) 96257-9428</a>
+        <a href="#faq">Perguntas e respostas</a>
+        <a href="#contato">Como chegar</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Maré Alta — modelo demonstrativo.</span>
+      <span style="display:inline-flex;align-items:center;gap:12px"><img class="mr-logo-foot" src="../../assets/logo-link-mr-store.png" alt="Link MR Store"><span>Site criado pelo <strong>Especialista em Sites</strong><br>Link MR Store · Preços de demonstração</span></span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Minha reserva">
+  <div class="drawer-head"><div><h2>Minha reserva</h2><span class="muted" style="font-size:.87rem">Confira as noites e feche pelo WhatsApp</span></div>
+  <button class="drawer-close" id="close-cart" aria-label="Fechar">✕</button></div>
+  <div class="drawer-body">
+    <div id="cart-items" style="display:grid;gap:14px"></div>
+    <div class="extras"><h3>Deixe a estadia ainda melhor</h3><label class="extra"><input type="checkbox" value="jantar"><span><b>Jantar romântico à beira da piscina</b><span>Menu em 3 tempos para duas pessoas, com espumante.</span></span><span class="ex-price">+ R$ 289</span></label><label class="extra"><input type="checkbox" value="passeio"><span><b>Passeio de barco ao pôr do sol</b><span>2 horas com parada para mergulho, por pessoa.</span></span><span class="ex-price">+ R$ 159</span></label><label class="extra"><input type="checkbox" value="spa"><span><b>Massagem relaxante no spa (60 min)</b><span>Por pessoa, com agendamento na recepção.</span></span><span class="ex-price">+ R$ 189</span></label><label class="extra"><input type="checkbox" value="transfer"><span><b>Transfer aeroporto ↔ hotel</b><span>Carro privativo com cadeirinha, se precisar.</span></span><span class="ex-price">+ R$ 220</span></label></div>
+    <div class="field"><label>Seu nome</label><input data-field="Nome" placeholder="Como podemos te chamar?"></div>
+    <div class="field"><label>Observações</label><textarea data-field="Observações" placeholder="Ex.: chegamos sexta à noite, precisamos de berço…"></textarea></div>
+  </div>
+  <div class="drawer-foot">
+    <div class="totals">
+      <div><span>Subtotal</span><span id="t-sub">R$ 0</span></div>
+      <div id="t-extras-row" style="display:none"><span>Adicionais</span><span id="t-extras">R$ 0</span></div>
+      <div id="t-disc-row" style="display:none;color:var(--ok,#15803d);font-weight:700"><span>Desconto reserva direta (10% acima de R$ 1.500)</span><span id="t-disc">R$ 0</span></div>
+      <div class="grand"><span>Total estimado</span><b id="t-total">R$ 0</b></div>
+      <span class="muted" id="t-total-note" style="font-size:.83rem"></span>
+    </div>
+    <button class="btn btn-wa" id="wa-send" style="width:100%">Enviar reserva pelo WhatsApp</button>
+    <button class="btn btn-ghost btn-sm" id="wa-send-2" style="width:100%">Enviar para o WhatsApp alternativo (11) 96257-9428</button>
+  </div>
+</aside>
+
+<a class="wa-float" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20site%20modelo%20Mar%C3%A9%20Alta%20e%20quero%20reservar%20uma%20estadia." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 29l7.3-1.9c1.3.7 2.7 1 4.1 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.3-4.3-.9-3.6-1.5-5.9-5.2-6.1-5.4-.2-.2-1.4-1.9-1.4-3.7s.9-2.6 1.2-3c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.4.4-.1.8.2.4 1 1.7 2.2 2.8 1.5 1.3 2.8 1.8 3.2 2 .4.2.6.2.8-.1l1-1.2c.2-.3.5-.2.8-.1l2.7 1.3c.3.2.6.3.7.4 0 .2 0 .9-.3 1.6z"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.__CFG__ = {"slug": "marealta", "brand": "Maré Alta", "addLabel": "Reservar", "flowName": "reserva", "flowTitle": "Minha reserva", "qtyLabel": "noite(s)", "totalNote": "Total estimado da estadia, sem taxas escondidas. Pagamento só na confirmação.", "waVerb": "reservar minha estadia", "items": [{"id": "std-jardim", "cat": "casal", "catLabel": "Casal", "name": "Quarto Standard Jardim", "price": 289, "old": 389, "unit": "por noite", "badge": "Melhor custo", "img": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80", "meta": ["🛏️ Casal", "👥 2 hóspedes", "🌿 Vista jardim"], "desc": "Cama queen, varanda para o jardim tropical, ar-condicionado e café da manhã incluso. Perfeito para escapadas."}, {"id": "sup-mar", "cat": "vista-mar", "catLabel": "Vista mar", "name": "Superior Vista Mar", "price": 429, "old": 559, "unit": "por noite", "badge": "Mais reservado", "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80", "meta": ["🛏️ Casal", "👥 2 hóspedes", "🌊 Frente mar"], "desc": "Acorde com o som das ondas: varanda ampla, rede, frigobar abastecido e pôr do sol de camarote."}, {"id": "suite-luxo", "cat": "premium", "catLabel": "Premium", "name": "Suíte Luxo com hidromassagem", "price": 749, "old": 949, "unit": "por noite", "badge": "Lua de mel", "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80", "meta": ["🛏️ King", "👥 2 hóspedes", "🛁 Hidromassagem"], "desc": "Sala de estar, banheira de hidromassagem voltada para o mar, espumante na chegada e late check-out cortesia."}, {"id": "familia", "cat": "familia", "catLabel": "Família", "name": "Quarto Família Conectado", "price": 519, "old": 669, "unit": "por noite", "badge": "Crianças grátis", "img": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80", "meta": ["🛏️ Casal + 2 solteiro", "👥 4 hóspedes", "🧸 Kids club"], "desc": "Dois ambientes ligados, crianças até 10 anos não pagam e recreação infantil todos os dias das 9h às 17h."}, {"id": "bangalo", "cat": "premium", "catLabel": "Premium", "name": "Bangalô Privativo Pé na Areia", "price": 989, "old": 1290, "unit": "por noite", "badge": "Exclusivo", "img": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80", "meta": ["🛏️ King", "👥 3 hóspedes", "🏖️ Saída p/ praia"], "desc": "Casinha só sua a 20 passos do mar, deck com piscina privativa, churrasqueira e café servido no bangalô."}, {"id": "triplo", "cat": "familia", "catLabel": "Família", "name": "Triplo Amigos & Família", "price": 399, "old": 499, "unit": "por noite", "badge": "", "img": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=80", "meta": ["🛏️ 3 camas", "👥 3 hóspedes", "🌿 Vista jardim"], "desc": "Espaço de sobra para três, com mesa de trabalho, smart TV e acesso a todas as áreas de lazer."}, {"id": "suite-master", "cat": "vista-mar", "catLabel": "Vista mar", "name": "Suíte Master Maré Alta", "price": 1190, "old": 1490, "unit": "por noite", "badge": "Cobertura", "img": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80", "meta": ["🛏️ King + sala", "👥 4 hóspedes", "🌅 Terraço privativo"], "desc": "A cobertura do resort: terraço com ofurô, vista de 180° do oceano e mordomo em horário comercial."}, {"id": "economico", "cat": "casal", "catLabel": "Casal", "name": "Quarto Essencial", "price": 219, "old": 299, "unit": "por noite", "badge": "Promo", "img": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80", "meta": ["🛏️ Casal", "👥 2 hóspedes", "☕ Café incluso"], "desc": "Tudo que importa, sem pagar pelo que não usa: cama confortável, banho quente, Wi-Fi rápido e café da manhã."}, {"id": "vista-piscina", "cat": "vista-mar", "catLabel": "Vista mar", "name": "Superior Vista Piscina", "price": 379, "old": 479, "unit": "por noite", "badge": "", "img": "https://images.unsplash.com/photo-1517840901100-8179e982acb7?auto=format&fit=crop&w=900&q=80", "meta": ["🛏️ Casal", "👥 2 hóspedes", "🏊 Vista piscina"], "desc": "Varanda sobre a piscina de borda infinita, a poucos passos do bar molhado e do restaurante."}], "extras": [{"id": "jantar", "name": "Jantar romântico à beira da piscina", "desc": "Menu em 3 tempos para duas pessoas, com espumante.", "price": 289, "priceLabel": "R$ 289"}, {"id": "passeio", "name": "Passeio de barco ao pôr do sol", "desc": "2 horas com parada para mergulho, por pessoa.", "price": 159, "priceLabel": "R$ 159"}, {"id": "spa", "name": "Massagem relaxante no spa (60 min)", "desc": "Por pessoa, com agendamento na recepção.", "price": 189, "priceLabel": "R$ 189"}, {"id": "transfer", "name": "Transfer aeroporto ↔ hotel", "desc": "Carro privativo com cadeirinha, se precisar.", "price": 220, "priceLabel": "R$ 220"}], "discountRate": 0.1, "discountMin": 1500};</script>
+<script>
+window.__calcInit=function(h){
+  var diaria=h.$("#calc-diaria"),noites=h.$("#calc-noites"),pag=h.$("#calc-pag");
+  function run(){
+    var d=+diaria.value,n=+noites.value;
+    h.$("#calc-diaria-val").textContent=h.brl(d)+" por noite";
+    h.$("#calc-noites-val").textContent=n+(n===1?" noite":" noites");
+    var bruto=d*n, desconto = pag.value==="pix"?0.10:0;
+    var total=bruto*(1-desconto);
+    h.$("#calc-total").textContent=h.brl(Math.round(total));
+    h.$("#calc-por-noite").textContent=h.brl(Math.round(total/n));
+    h.$("#calc-economia").textContent=h.brl(Math.round(bruto*0.18+bruto*desconto));
+    window.__calcSummary=n+" noite(s), diária de "+h.brl(d)+", pagamento "+(pag.value==="pix"?"no Pix com 10% off":pag.value==="cartao"?"no cartão em até 6×":"no hotel")+", total estimado de "+h.brl(Math.round(total))+".";
+  }
+  [diaria,noites,pag].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run)});
+  run();
+};</script>
+<script>
+(function(){
+"use strict";
+var CFG = window.__CFG__;
+var WA1 = "5511956915920", WA2 = "5511962579428";
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function brl(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:(v%1===0?0:2)})}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3200)}
+
+/* tema claro/escuro persistente */
+var KEY = CFG.slug + "-tema";
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  $$(".theme-toggle button").forEach(function(b){b.setAttribute("aria-pressed", b.dataset.theme===t ? "true":"false")});
+  try{localStorage.setItem(KEY,t)}catch(e){}
+}
+$$(".theme-toggle button").forEach(function(b){b.addEventListener("click",function(){applyTheme(b.dataset.theme)})});
+applyTheme(document.documentElement.getAttribute("data-theme")||"light");
+
+/* menu celular */
+var burger=$("#burger"),menu=$("#menu");
+if(burger){burger.addEventListener("click",function(){var open=menu.classList.toggle("open");burger.setAttribute("aria-expanded",open)});}
+$$("#menu a").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open")})});
+
+/* catalogo: busca + filtros */
+var state={q:"",cat:"todos",sort:"relevancia"};
+var grid=$("#grid"), countEl=$("#count");
+function itemHTML(it){
+  var old = it.old ? "<s>"+brl(it.old)+"</s> " : "";
+  return '<article class="card reveal in">'
+    +'<div class="card-media"><img src="'+it.img+'" alt="'+it.name+'" loading="lazy">'
+    +(it.badge?'<span class="badge">'+it.badge+'</span>':"")
+    +'<span class="badge-demo">Preço de demonstração</span></div>'
+    +'<div class="card-body"><h3>'+it.name+'</h3>'
+    +'<div class="card-meta">'+it.meta.map(function(m){return "<span>"+m+"</span>"}).join("")+'</div>'
+    +'<p>'+it.desc+'</p>'
+    +'<div class="card-foot"><div class="price">'+old+'<b>'+brl(it.price)+'</b><small>'+it.unit+'</small></div>'
+    +'<button class="btn btn-primary btn-sm" data-add="'+it.id+'">'+CFG.addLabel+'</button></div>'
+    +'</div></article>';
+}
+function renderGrid(){
+  var list = CFG.items.filter(function(it){
+    var okCat = state.cat==="todos" || it.cat===state.cat;
+    var hay = (it.name+" "+it.desc+" "+it.catLabel+" "+it.meta.join(" ")).toLowerCase();
+    return okCat && hay.indexOf(state.q.toLowerCase())>-1;
+  });
+  if(state.sort==="menor") list.sort(function(a,b){return a.price-b.price});
+  if(state.sort==="maior") list.sort(function(a,b){return b.price-a.price});
+  if(state.sort==="nome") list.sort(function(a,b){return a.name.localeCompare(b.name,"pt-BR")});
+  grid.innerHTML = list.length ? list.map(itemHTML).join("")
+    : '<div class="empty"><h3>Nada encontrado por aqui</h3><p>Tente outra palavra ou limpe os filtros para ver tudo de novo.</p></div>';
+  if(countEl) countEl.textContent = list.length + (list.length===1 ? " opção encontrada" : " opções encontradas");
+  $$("[data-add]",grid).forEach(function(b){b.addEventListener("click",function(){addToCart(b.dataset.add)})});
+}
+var search=$("#search");
+if(search) search.addEventListener("input",function(){state.q=search.value.trim();renderGrid()});
+$$(".chip[data-cat]").forEach(function(ch){
+  ch.addEventListener("click",function(){
+    $$(".chip[data-cat]").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    ch.setAttribute("aria-pressed","true"); state.cat=ch.dataset.cat; renderGrid();
+  });
+});
+var sort=$("#sort");
+if(sort) sort.addEventListener("change",function(){state.sort=sort.value;renderGrid()});
+renderGrid();
+
+/* fluxo: selecao com total */
+var cart={}; /* id -> qtd */
+var drawer=$("#drawer"),overlay=$("#overlay");
+function openDrawer(){drawer.classList.add("open");overlay.classList.add("open");document.body.style.overflow="hidden"}
+function closeDrawer(){drawer.classList.remove("open");overlay.classList.remove("open");document.body.style.overflow=""}
+$("#open-cart").addEventListener("click",openDrawer);
+$("#close-cart").addEventListener("click",closeDrawer);
+overlay.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer()});
+
+function byId(id){return CFG.items.filter(function(i){return i.id===id})[0]}
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;
+  renderCart();
+  toast(byId(id).name+" entrou no seu "+CFG.flowName+".");
+  openDrawer();
+}
+function totals(){
+  var sub=0,lines=[];
+  Object.keys(cart).forEach(function(id){
+    var it=byId(id),q=cart[id];
+    sub+=it.price*q;
+    lines.push({it:it,q:q,total:it.price*q});
+  });
+  var extrasTotal=0,extras=[];
+  $$(".extra input:checked").forEach(function(inp){
+    var ex=CFG.extras.filter(function(e){return e.id===inp.value})[0];
+    if(ex){extrasTotal+=ex.price;extras.push(ex)}
+  });
+  var discount = CFG.discountRate && sub>=CFG.discountMin ? sub*CFG.discountRate : 0;
+  return {lines:lines,sub:sub,extras:extras,extrasTotal:extrasTotal,discount:discount,total:sub+extrasTotal-discount,
+          count:lines.reduce(function(a,l){return a+l.q},0)};
+}
+function renderCart(){
+  var t=totals();
+  $("#cart-count").textContent=t.count;
+  var body=$("#cart-items");
+  if(!t.lines.length){
+    body.innerHTML='<div class="drawer-empty"><p style="font-size:2.2rem">🧺</p><h3>Seu '+CFG.flowName+' está vazio</h3><p>Escolha uma opção no catálogo para começar. Sem compromisso: você só confirma pelo WhatsApp.</p></div>';
+  }else{
+    body.innerHTML=t.lines.map(function(l){
+      return '<div class="cart-item"><img src="'+l.it.img+'" alt="">'
+      +'<div><h4>'+l.it.name+'</h4><div class="unit">'+brl(l.it.price)+' '+l.it.unit+'</div>'
+      +'<span class="qty"><button data-dec="'+l.it.id+'" aria-label="Diminuir">−</button><b>'+l.q+'</b><button data-inc="'+l.it.id+'" aria-label="Aumentar">+</button></span>'
+      +'<span class="qty-label">'+CFG.qtyLabel+'</span>'
+      +'<div><button class="remove" data-remove="'+l.it.id+'">Remover</button>'
+      +'<strong style="float:right">'+brl(l.total)+'</strong></div></div></div>';
+    }).join("");
+    $$("[data-inc]",body).forEach(function(b){b.addEventListener("click",function(){cart[b.dataset.inc]++;renderCart()})});
+    $$("[data-dec]",body).forEach(function(b){b.addEventListener("click",function(){var id=b.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id];renderCart()})});
+    $$("[data-remove]",body).forEach(function(b){b.addEventListener("click",function(){delete cart[b.dataset.remove];renderCart()})});
+  }
+  $("#t-sub").textContent=brl(t.sub);
+  $("#t-extras-row").style.display=t.extrasTotal?"flex":"none";
+  $("#t-extras").textContent=brl(t.extrasTotal);
+  $("#t-disc-row").style.display=t.discount?"flex":"none";
+  $("#t-disc").textContent="− "+brl(t.discount);
+  $("#t-total").textContent=brl(t.total);
+  $("#t-total-note").textContent=CFG.totalNote;
+}
+$$(".extra input").forEach(function(inp){inp.addEventListener("change",renderCart)});
+renderCart();
+
+/* dados do formulario (compartilhados entre gaveta e secao) */
+function formData(){
+  var d={};
+  $$("[data-field]").forEach(function(el){ if(el.value && el.value.trim()) d[el.dataset.field]=el.value.trim(); });
+  return d;
+}
+function buildMessage(origem){
+  var t=totals(),d=formData(),L=[];
+  L.push("Olá! Vim pelo site modelo *"+CFG.brand+"* (Especialista em Sites) e quero "+CFG.waVerb+".");
+  if(t.lines.length){
+    L.push("");L.push("*"+CFG.flowTitle+":*");
+    t.lines.forEach(function(l){L.push("• "+l.q+"× "+l.it.name+" — "+brl(l.total)+" ("+brl(l.it.price)+" "+l.it.unit+")")});
+    if(t.extras.length){L.push("");L.push("*Adicionais:*");t.extras.forEach(function(e){L.push("• "+e.name+" — "+brl(e.price))})}
+    L.push("");
+    L.push("Subtotal: "+brl(t.sub));
+    if(t.extrasTotal) L.push("Adicionais: "+brl(t.extrasTotal));
+    if(t.discount) L.push("Desconto aplicado: − "+brl(t.discount));
+    L.push("*Total estimado: "+brl(t.total)+"* ("+CFG.totalNote+")");
+    L.push("Valores de demonstração do modelo, a confirmar.");
+  }
+  if(window.__calcSummary){L.push("");L.push("*Simulação feita no site:*");L.push(window.__calcSummary)}
+  var keys=Object.keys(d);
+  if(keys.length){L.push("");L.push("*Meus dados:*");keys.forEach(function(k){L.push(k+": "+d[k])})}
+  if(origem) L.push(""); 
+  return L.join("\n");
+}
+function sendWA(numero){
+  var t=totals();
+  if(!t.lines.length && !window.__calcSummary){toast("Escolha pelo menos uma opção no catálogo para montar seu "+CFG.flowName+".");return}
+  var url="https://wa.me/"+numero+"?text="+encodeURIComponent(buildMessage());
+  window.open(url,"_blank");
+  toast("Abrindo o WhatsApp com seu "+CFG.flowName+" montado. É só enviar!");
+}
+$("#wa-send").addEventListener("click",function(){sendWA(WA1)});
+var wa2=$("#wa-send-2"); if(wa2) wa2.addEventListener("click",function(){sendWA(WA2)});
+
+/* formulario da secao */
+var form=$("#lead-form");
+if(form){
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nome=$("[data-field='Nome']",form);
+    if(nome && !nome.value.trim()){toast("Conta pra gente seu nome para continuarmos.");nome.focus();return}
+    var tel=$("[data-field='WhatsApp']",form);
+    if(tel && tel.value.replace(/\D/g,"").length<10){toast("Confira seu WhatsApp com DDD, por favor.");tel.focus();return}
+    sendWA(WA1);
+  });
+}
+
+/* calculadora do segmento */
+if(window.__calcInit) window.__calcInit({brl:brl,$:$,$$:$$,toast:toast});
+
+/* animacao de entrada + contadores + barras */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){
+    if(!en.isIntersecting) return;
+    en.target.classList.add("in");
+    $$("[data-count]",en.target).forEach(function(el){
+      var end=parseFloat(el.dataset.count),suf=el.dataset.suffix||"",t0=null;
+      function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);
+        el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString("pt-BR")+suf;
+        if(p<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    });
+    $$(".bars i",en.target).forEach(function(b){b.style.height=b.dataset.h+"%"});
+    io.unobserve(en.target);
+  });
+},{threshold:.15});
+$$(".reveal").forEach(function(el){io.observe(el)});
+})();
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
