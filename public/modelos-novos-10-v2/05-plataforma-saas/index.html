@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluxoGestão — Plataforma SaaS para empresas | Modelo demonstrativo</title>
+<meta name="description" content="Modelo demonstrativo de plataforma SaaS: dashboard, módulos, planos, assinatura e contratação pelo WhatsApp. Criado pelo Especialista em Sites.">
+<script>
+(function(){try{var t=localStorage.getItem('fluxogestao-tema');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb;--bg2:#eaf0fb;--surface:#ffffff;--surface2:#eef2fb;--text:#101828;--muted:#55627a;
+  --border:#dbe3f2;--primary:#4f46e5;--primary2:#7c3aed;--accent:#06b6d4;--ok:#059669;--warn:#d97706;--bad:#dc2626;
+  --shadow:0 18px 45px rgba(31,45,110,.13);--shadow-sm:0 6px 20px rgba(31,45,110,.09);
+  --grad:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#06b6d4);--input:#ffffff;--chip:#eef2ff;
+}
+[data-theme="dark"]{
+  --bg:#070b18;--bg2:#0b1226;--surface:#0e1730;--surface2:#13203f;--text:#eef2ff;--muted:#a5b3d1;
+  --border:#22315c;--primary:#818cf8;--primary2:#a78bfa;--accent:#22d3ee;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;
+  --shadow:0 18px 45px rgba(0,0,0,.5);--shadow-sm:0 6px 20px rgba(0,0,0,.4);
+  --grad:linear-gradient(120deg,#6366f1,#8b5cf6 55%,#0891b2);--input:#0b142c;--chip:#16224a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;transition:background .3s,color .3s}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block;color:transparent}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+/* topo */
+.announce{background:var(--grad);color:#fff;text-align:center;font-size:.86rem;padding:8px 16px;font-weight:600}
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Sora';font-weight:800;font-size:1.22rem}
+.logo-mark{width:40px;height:40px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm)}
+.logo small{display:block;font-family:'Inter';font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.menu{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:.95rem}
+.menu a:hover{color:var(--primary)}
+.theme-toggle{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+.theme-toggle button{border:0;background:transparent;font-size:1rem;padding:5px 11px;border-radius:999px;color:var(--muted);line-height:1}
+.theme-toggle button[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow-sm);color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;font-weight:700;font-size:.98rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-ghost{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-wa{background:#1faa55;color:#fff}
+.btn-sm{padding:9px 16px;font-size:.9rem;border-radius:10px}
+.burger{display:none;margin-left:auto;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:1.1rem;color:var(--text)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,color-mix(in srgb,var(--primary2) 26%,transparent),transparent 60%),radial-gradient(700px 420px at -10% 20%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;padding:64px 0 70px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--chip);border:1px solid var(--border);color:var(--primary);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem);margin:18px 0 16px}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.13rem;color:var(--muted);max-width:520px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.hero-proof{display:flex;gap:26px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.hero-proof b{color:var(--text);font-family:'Sora'}
+/* dashboard capa */
+.dash{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.dash-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dash-url{margin-left:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:3px 12px;font-size:.78rem;color:var(--muted);flex:1;max-width:300px}
+.dash-body{display:grid;grid-template-columns:148px 1fr;min-height:430px}
+.dash-side{border-right:1px solid var(--border);padding:16px 12px;background:var(--surface2);font-size:.86rem}
+.dash-side .empresa{display:flex;gap:9px;align-items:center;font-weight:700;margin-bottom:16px;font-size:.88rem}
+.avatar{width:32px;height:32px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:none}
+.dash-side a{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.dash-side a.on{background:var(--chip);color:var(--primary)}
+.dash-main{padding:18px}
+.dash-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dash-head h3{font-size:1.02rem}
+.seg{margin-left:auto;display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:5px 12px;border-radius:8px;font-weight:700;font-size:.8rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:15px 0}
+.kpi{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 13px}
+.kpi small{color:var(--muted);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.kpi b{display:block;font-family:'Sora';font-size:1.18rem;margin:2px 0}
+.delta{font-size:.76rem;font-weight:700}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.chart-box{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:13px 15px}
+.chart-box h4{font-size:.86rem;display:flex;justify-content:space-between}
+.chart-box h4 span{color:var(--muted);font-family:'Inter';font-weight:600;font-size:.78rem}
+.dash-rows{margin-top:12px;display:grid;gap:8px}
+.dash-row{display:flex;align-items:center;gap:11px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:9px 13px;font-size:.86rem}
+.dash-row b{font-size:.88rem}
+.pill{margin-left:auto;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.pill.info{background:var(--chip);color:var(--primary)}
+/* seções */
+section{padding:72px 0}
+.sec-head{max-width:720px;margin-bottom:36px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin:12px 0 10px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.alt{background:var(--bg2)}
+.logos{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.logo-chip{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 24px;font-family:'Sora';font-weight:700;color:var(--muted);display:flex;gap:9px;align-items:center}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;text-align:center;box-shadow:var(--shadow-sm)}
+.metric b{font-family:'Sora';font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric p{color:var(--muted);font-size:.92rem}
+/* módulos */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.search{flex:1;min-width:230px;display:flex;align-items:center;gap:9px;background:var(--input);border:1px solid var(--border);border-radius:12px;padding:0 15px}
+.search input{flex:1;border:0;background:transparent;padding:13px 0;color:var(--text);font-size:.98rem;outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--muted);font-weight:700;font-size:.86rem;padding:9px 16px;border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.mod-layout{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:start}
+.mod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mod{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.mod:hover{transform:translateY(-3px)}
+.mod.sel{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 45%,transparent)}
+.mod img{height:128px;width:100%;object-fit:cover}
+.mod-body{padding:17px;display:flex;flex-direction:column;gap:7px;flex:1}
+.mod-top{display:flex;align-items:center;gap:9px}
+.mod-ico{width:36px;height:36px;border-radius:10px;background:var(--chip);display:grid;place-items:center;color:var(--primary);flex:none}
+.mod h3{font-size:1.04rem}
+.mod .cat{margin-left:auto;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.mod p{color:var(--muted);font-size:.92rem;flex:1}
+.mod-foot{display:flex;align-items:center;gap:10px;margin-top:6px}
+.price{font-family:'Sora';font-weight:800}
+.price small{color:var(--muted);font-family:'Inter';font-weight:600}
+.add-btn{margin-left:auto;border:1px solid var(--primary);background:transparent;color:var(--primary);font-weight:800;border-radius:10px;padding:9px 16px;font-size:.88rem}
+.mod.sel .add-btn{background:var(--grad);color:#fff;border-color:transparent}
+.summary{position:sticky;top:92px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.summary h3{margin-bottom:4px}
+.sum-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:.93rem}
+.sum-line button{background:none;border:0;color:var(--bad);font-weight:800}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0;font-family:'Sora'}
+.sum-total b{font-size:1.65rem}
+.users-row{display:flex;align-items:center;gap:12px;margin:12px 0}
+.users-row input[type=range]{flex:1;accent-color:var(--primary)}
+.cycle{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:3px;margin:10px 0}
+.cycle button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-weight:700;color:var(--muted);font-size:.88rem}
+.cycle button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.empty-note{color:var(--muted);font-size:.92rem;padding:10px 0}
+/* fluxo */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;position:relative}
+.step .num{width:42px;height:42px;border-radius:13px;background:var(--grad);color:#fff;font-family:'Sora';font-weight:800;display:grid;place-items:center;margin-bottom:14px}
+.step p{color:var(--muted);font-size:.94rem;margin-top:6px}
+/* planos */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:30px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+.plan.hot{border:2px solid var(--primary);position:relative;transform:scale(1.02)}
+.plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 15px;border-radius:999px;white-space:nowrap}
+.plan .valor{font-family:'Sora';font-size:2.3rem;font-weight:800;margin:10px 0 2px}
+.plan ul{list-style:none;margin:18px 0 24px;display:grid;gap:10px;color:var(--muted);font-size:.95rem;flex:1}
+.plan li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.plan.sel{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent)}
+table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--border);font-size:.95rem}
+th{background:var(--surface2);font-family:'Sora'}
+td:not(:first-child),th:not(:first-child){text-align:center}
+.table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:16px}
+/* painel demo */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.panel-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 16px 0}
+.panel-tabs button{border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-weight:700;padding:9px 17px;border-radius:11px 11px 0 0;border-bottom:0}
+.panel-tabs button[aria-selected="true"]{background:var(--surface);color:var(--primary)}
+.panel-body{border-top:1px solid var(--border);padding:20px}
+.panel-tools{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:15px}
+select,input[type=text],input[type=tel],input[type=email],textarea{background:var(--input);border:1px solid var(--border);border-radius:11px;padding:12px 14px;color:var(--text);font-size:.96rem;font-family:inherit;width:100%}
+.panel-tools select{width:auto}
+.panel-tools .search{max-width:340px}
+.mini-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:8px}
+.mini-btn:hover{border-color:var(--primary);color:var(--primary)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:16px}
+.bar{flex:1;background:var(--grad);border-radius:8px 8px 3px 3px;position:relative;min-height:8px;transition:height .5s}
+.bar span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:.74rem;color:var(--muted);font-weight:600}
+.bar em{position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-size:.72rem;font-style:normal;font-weight:700}
+/* depoimentos / faq / contato */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quote{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px}
+.quote img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.quote .who{display:flex;gap:12px;align-items:center;margin-top:16px}
+.quote p{color:var(--muted)}
+.stars{color:#f59e0b;letter-spacing:2px}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:11px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden}
+.faq-item button{width:100%;text-align:left;background:none;border:0;padding:18px 20px;font-weight:700;font-size:1rem;color:var(--text);display:flex;justify-content:space-between;gap:14px}
+.faq-item .ans{display:none;padding:0 20px 18px;color:var(--muted)}
+.faq-item.open .ans{display:block}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:var(--shadow-sm)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.88rem}
+.map-frame{width:100%;height:300px;border:0;border-radius:16px}
+.info-line{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--border)}
+.info-line:last-child{border-bottom:0}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:46px 0 110px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot-grid a{display:block;color:var(--muted);padding:4px 0}
+.selo{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px 16px;font-weight:700;font-size:.88rem;box-shadow:var(--shadow-sm)}
+.selo .seal-ico{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#b8860b,#f5c542);display:grid;place-items:center;color:#fff;font-weight:800}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:70;background:#1faa55;color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.3);display:flex;gap:9px;align-items:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--text);color:var(--bg);padding:13px 22px;border-radius:13px;font-weight:700;z-index:90;transition:transform .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.sticky-bar{display:none}
+.modal-back{position:fixed;inset:0;background:rgba(5,8,20,.62);backdrop-filter:blur(4px);z-index:100;display:none;place-items:center;padding:18px}
+.modal-back.open{display:grid}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);max-width:420px;width:100%;padding:30px}
+.modal h3{font-size:1.35rem;margin-bottom:6px}
+.switch{position:relative;width:46px;height:26px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;margin:0}
+.switch i{position:absolute;inset:0;background:var(--border);border-radius:999px;transition:.2s;pointer-events:none}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch input:checked+i{background:var(--ok)}
+.switch input:checked+i::after{left:23px}
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr}
+  .mod-layout{grid-template-columns:1fr}
+  .summary{position:static}
+  .steps,.metrics{grid-template-columns:repeat(2,1fr)}
+  .plans,.quotes{grid-template-columns:1fr}
+  .plan.hot{transform:none}
+  .contact-grid{grid-template-columns:1fr}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--border);gap:6px}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+@media(max-width:640px){
+  .dash-body{grid-template-columns:1fr}
+  .dash-side{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .mod-grid,.steps,.metrics,.form-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .sticky-bar{display:flex;position:fixed;left:12px;right:12px;bottom:76px;z-index:65;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:11px 15px;box-shadow:var(--shadow);align-items:center;gap:11px;font-size:.9rem}
+  .sticky-bar b{font-family:'Sora'}
+  .sticky-bar a{margin-left:auto}
+}
+
+/* ===== refino vibrante moderno ===== */
+:root{--grad:linear-gradient(115deg,#4338ca,#7c3aed 42%,#db2777 78%,#f59e0b);--grad2:linear-gradient(115deg,#06b6d4,#6366f1 55%,#a855f7)}
+[data-theme="dark"]{--grad:linear-gradient(115deg,#6366f1,#a855f7 42%,#ec4899 78%,#f59e0b);--bg:#05070f;--surface:#0c1330}
+.hero{background:radial-gradient(820px 460px at 88% -8%,rgba(219,39,119,.34),transparent 62%),radial-gradient(760px 460px at -8% 12%,rgba(6,182,212,.32),transparent 60%),radial-gradient(600px 380px at 55% 115%,rgba(124,58,237,.28),transparent 62%),var(--bg)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:46% 54% 62% 38%/48% 42% 58% 52%;filter:blur(2px);opacity:.5;pointer-events:none;animation:flutuar 11s ease-in-out infinite alternate}
+.hero::before{width:340px;height:340px;right:-90px;top:40px;background:linear-gradient(140deg,rgba(236,72,153,.5),rgba(245,158,11,.35))}
+.hero::after{width:250px;height:250px;left:-80px;bottom:-60px;background:linear-gradient(140deg,rgba(6,182,212,.5),rgba(99,102,241,.4));animation-delay:-5s}
+@keyframes flutuar{from{transform:translateY(0) rotate(0)}to{transform:translateY(-26px) rotate(9deg)}}
+.hero-grid{position:relative;z-index:1}
+.hero h1{letter-spacing:-.02em}
+.eyebrow{background:color-mix(in srgb,var(--surface) 72%,transparent);backdrop-filter:blur(8px);box-shadow:var(--shadow-sm)}
+.dash{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 30px 70px rgba(76,29,149,.30),0 0 0 1px color-mix(in srgb,var(--primary2) 22%,transparent);transform:perspective(1400px) rotateY(-2.5deg) rotateX(1deg);transition:transform .5s}
+.dash:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.btn-primary{box-shadow:0 12px 28px rgba(190,24,93,.32)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.35) 50%,transparent 68%);transform:translateX(-120%);transition:transform .55s}
+.btn:hover::after{transform:translateX(120%)}
+.metric,.step,.quote,.mod,.plan{transition:transform .25s,box-shadow .25s}
+.metric:hover,.step:hover,.quote:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.metrics .metric:nth-child(1){background:linear-gradient(140deg,color-mix(in srgb,#6366f1 16%,var(--surface)),var(--surface))}
+.metrics .metric:nth-child(2){background:linear-gradient(140deg,color-mix(in srgb,#ec4899 15%,var(--surface)),var(--surface))}
+.metrics .metric:nth-child(3){background:linear-gradient(140deg,color-mix(in srgb,#06b6d4 16%,var(--surface)),var(--surface))}
+.metrics .metric:nth-child(4){background:linear-gradient(140deg,color-mix(in srgb,#f59e0b 17%,var(--surface)),var(--surface))}
+.plan.hot{box-shadow:0 26px 55px rgba(190,24,93,.24)}
+.mod img{transition:transform .5s}
+.mod:hover img{transform:scale(1.06)}
+.mod{overflow:hidden}
+.sec-head h2{letter-spacing:-.015em}
+.announce{background:linear-gradient(90deg,#4338ca,#db2777,#f59e0b,#06b6d4);background-size:220% 100%;animation:fluxo 9s linear infinite alternate}
+@keyframes fluxo{from{background-position:0 0}to{background-position:100% 0}}
+@media(max-width:1020px){.dash{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after,.announce{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="announce">Modelo demonstrativo de plataforma SaaS — monte sua assinatura e peça pelo WhatsApp</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio"><span class="logo-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><span>FluxoGestão<small>Plataforma SaaS</small></span></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="menu" id="menu" aria-label="Navegação principal">
+      <a href="#modulos">Módulos</a><a href="#planos">Planos</a><a href="#painel">Painel demonstrativo</a><a href="#faq">Perguntas</a><a href="#contratar">Contratar</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+      <button type="button" id="btn-sol" aria-pressed="true" aria-label="Tema claro (sol)" title="Tema claro">☀️</button>
+      <button type="button" id="btn-lua" aria-pressed="false" aria-label="Tema escuro (lua)" title="Tema escuro">🌙</button>
+    </div>
+    <button class="btn btn-ghost btn-sm" type="button" id="btn-login">Entrar (demonstração)</button>
+    <a class="btn btn-primary btn-sm" href="#contratar">Começar agora</a>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- HERO + DASHBOARD CAPA -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">● Sistema em nuvem para empresas</span>
+      <h1>Sua empresa inteira em <span class="grad">um painel só</span>, sem planilha perdida.</h1>
+      <p class="lead">Vendas, financeiro, clientes, equipe e relatórios trabalhando juntos. Escolha os módulos, monte a assinatura do seu tamanho e comece pelo WhatsApp, com implantação guiada.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#modulos">Montar minha assinatura</a>
+        <a class="btn btn-ghost" href="#painel">Ver painel demonstrativo</a>
+      </div>
+      <div class="hero-proof">
+        <span><b>7 dias</b> de teste assistido</span>
+        <span><b>Sem fidelidade</b> no plano mensal</span>
+        <span><b>Suporte</b> em português</span>
+      </div>
+    </div>
+    <div class="dash" aria-label="Prévia do painel da plataforma">
+      <div class="dash-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="dash-url">app.fluxogestao.com.br/painel</span></div>
+      <div class="dash-body">
+        <aside class="dash-side">
+          <div class="empresa"><span class="avatar">MC</span> Comercial Exemplo</div>
+          <a class="on" href="#painel">▦ Visão geral</a>
+          <a href="#modulos">◈ Vendas</a>
+          <a href="#modulos">◉ Clientes</a>
+          <a href="#modulos">▤ Financeiro</a>
+          <a href="#modulos">▥ Estoque</a>
+          <a href="#painel">▧ Relatórios</a>
+          <a href="#contratar">⚙ Configurações</a>
+        </aside>
+        <div class="dash-main">
+          <div class="dash-head">
+            <div><h3>Visão geral da empresa</h3><small class="muted">Dados demonstrativos do modelo</small></div>
+            <div class="seg" role="group" aria-label="Período do gráfico">
+              <button type="button" data-periodo="7" aria-pressed="true">7 dias</button>
+              <button type="button" data-periodo="30" aria-pressed="false">30 dias</button>
+              <button type="button" data-periodo="90" aria-pressed="false">90 dias</button>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><small>Receita</small><b id="kpi-receita">R$ 48,2 mil</b><span class="delta up" id="kpi-receita-d">▲ 12,4%</span></div>
+            <div class="kpi"><small>Pedidos</small><b id="kpi-pedidos">1.284</b><span class="delta up" id="kpi-pedidos-d">▲ 8,1%</span></div>
+            <div class="kpi"><small>Novos clientes</small><b id="kpi-clientes">96</b><span class="delta up" id="kpi-clientes-d">▲ 5,6%</span></div>
+            <div class="kpi"><small>Inadimplência</small><b id="kpi-inad">1,8%</b><span class="delta down" id="kpi-inad-d">▼ 0,4 p.p.</span></div>
+          </div>
+          <div class="chart-box">
+            <h4>Receita por período <span id="chart-legenda">últimos 7 dias</span></h4>
+            <svg id="chart" viewBox="0 0 560 170" width="100%" height="150" role="img" aria-label="Gráfico de receita"></svg>
+          </div>
+          <div class="dash-rows">
+            <div class="dash-row"><span class="avatar">AP</span><div><b>Pedido #4821 — Ana Paula</b><br><small class="muted">R$ 1.240,00 · cartão</small></div><span class="pill ok">Pago</span></div>
+            <div class="dash-row"><span class="avatar">RS</span><div><b>Assinatura Pro — Rocha &amp; Silva</b><br><small class="muted">Renova em 3 dias</small></div><span class="pill info">Ativa</span></div>
+            <div class="dash-row"><span class="avatar">LM</span><div><b>Boleto #1190 — Lojas Martins</b><br><small class="muted">Vence amanhã</small></div><span class="pill warn">A vencer</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section style="padding:44px 0">
+  <div class="wrap">
+    <p class="muted" style="text-align:center;margin-bottom:18px;font-weight:600">Feito para comércios, prestadores de serviço, distribuidoras e equipes comerciais</p>
+    <div class="logos">
+      <span class="logo-chip">▦ Comercial Exemplo</span><span class="logo-chip">◈ Rocha &amp; Silva</span><span class="logo-chip">◉ Lojas Martins</span><span class="logo-chip">▤ Grupo Prisma</span><span class="logo-chip">▥ Distribuidora Vale</span>
+    </div>
+    <p class="muted" style="text-align:center;font-size:.82rem;margin-top:12px">Nomes ilustrativos deste modelo demonstrativo.</p>
+  </div>
+</section>
+
+<section class="alt" style="padding:56px 0">
+  <div class="wrap metrics">
+    <div class="metric"><b data-count="99.9" data-suffix="%">0%</b><p>de disponibilidade da plataforma</p></div>
+    <div class="metric"><b data-count="14" data-suffix=" módulos">0</b><p>para montar do seu jeito</p></div>
+    <div class="metric"><b data-count="24" data-suffix="h">0h</b><p>para implantação guiada inicial</p></div>
+    <div class="metric"><b data-count="7" data-suffix=" dias">0</b><p>de teste assistido sem cartão</p></div>
+  </div>
+</section>
+
+<!-- MÓDULOS + ASSINATURA -->
+<section id="modulos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Módulos da plataforma</span>
+      <h2>Escolha só o que sua empresa usa</h2>
+      <p>Busque, filtre por área e adicione módulos à sua assinatura. O resumo ao lado calcula o valor na hora, conforme o número de usuários e o ciclo de cobrança.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="busca-mod" placeholder="Buscar módulo: vendas, boleto, estoque…" aria-label="Buscar módulo"></label>
+      <div class="chips" id="chips-cat" role="group" aria-label="Filtrar por área"></div>
+    </div>
+    <div class="mod-layout">
+      <div>
+        <div class="mod-grid" id="mod-grid"></div>
+        <p class="empty-note" id="mod-vazio" hidden>Nenhum módulo encontrado para essa busca. Limpe o filtro para ver todos.</p>
+      </div>
+      <aside class="summary" aria-label="Resumo da assinatura">
+        <h3>Sua assinatura</h3>
+        <p class="muted" style="font-size:.9rem">Plano base <b id="sum-plano">Profissional</b> + módulos escolhidos</p>
+        <div class="cycle" role="group" aria-label="Ciclo de cobrança">
+          <button type="button" id="ciclo-mensal" aria-pressed="true">Mensal</button>
+          <button type="button" id="ciclo-anual" aria-pressed="false">Anual −17%</button>
+        </div>
+        <div class="users-row">
+          <label for="usuarios"><b>Usuários</b></label>
+          <input type="range" id="usuarios" min="1" max="50" value="5">
+          <b id="usuarios-num">5</b>
+        </div>
+        <div id="sum-itens"></div>
+        <div class="sum-total"><span>Total <small class="muted" id="sum-ciclo-label">/mês</small></span><b id="sum-total">R$ 0,00</b></div>
+        <p class="muted" style="font-size:.84rem" id="sum-nota">Valores demonstrativos deste modelo. A contratação é confirmada no WhatsApp.</p>
+        <a class="btn btn-wa" style="width:100%;justify-content:center;margin-top:14px" id="sum-wa" href="#" target="_blank" rel="noopener">Contratar pelo WhatsApp</a>
+        <a class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:9px" href="#contratar">Preencher formulário</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FLUXO -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Da escolha ao primeiro acesso em 4 passos</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Monte a assinatura</h3><p>Escolha plano, módulos e número de usuários aqui na página e veja o valor final sem surpresa.</p></div>
+      <div class="step"><div class="num">2</div><h3>Confirme no WhatsApp</h3><p>Envie o resumo pronto. Nossa equipe confirma dados da empresa e a forma de pagamento.</p></div>
+      <div class="step"><div class="num">3</div><h3>Implantação guiada</h3><p>Criamos sua empresa na plataforma, importamos cadastros e treinamos sua equipe por vídeo.</p></div>
+      <div class="step"><div class="num">4</div><h3>Use e acompanhe</h3><p>Acesse de qualquer lugar, receba relatórios automáticos e ajuste módulos quando quiser.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Planos e assinatura</span>
+      <h2>Um plano para cada tamanho de empresa</h2>
+      <p>Toque em “Escolher este plano” para atualizar o resumo da assinatura. Módulos extras entram por cima do plano base.</p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <div class="table-scroll" style="margin-top:34px">
+      <table aria-label="Comparativo de planos">
+        <thead><tr><th>Recurso</th><th>Essencial</th><th>Profissional</th><th>Empresarial</th></tr></thead>
+        <tbody>
+          <tr><td>Usuários inclusos</td><td>3</td><td>10</td><td>Ilimitados</td></tr>
+          <tr><td>Empresas (CNPJ)</td><td>1</td><td>2</td><td>Ilimitadas</td></tr>
+          <tr><td>Emissão de boletos e Pix</td><td>—</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Relatórios automáticos</td><td>Básicos</td><td>Avançados</td><td>Avançados + BI</td></tr>
+          <tr><td>Permissões por cargo</td><td>—</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Suporte</td><td>E-mail</td><td>WhatsApp</td><td>Gerente dedicado</td></tr>
+          <tr><td>Backup e auditoria</td><td>Diário</td><td>Diário</td><td>Tempo real</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PAINEL DEMONSTRATIVO -->
+<section class="alt" id="painel">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Painel demonstrativo</span>
+      <h2>Experimente a administração da plataforma</h2>
+      <p>Prévia interativa com dados de demonstração: alterne as abas, busque clientes, filtre assinaturas e avance cobranças. Nada aqui é dado real.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-tabs" role="tablist" aria-label="Abas do painel">
+        <button type="button" role="tab" data-tab="visao" aria-selected="true">Visão geral</button>
+        <button type="button" role="tab" data-tab="clientes" aria-selected="false">Clientes</button>
+        <button type="button" role="tab" data-tab="assinaturas" aria-selected="false">Assinaturas</button>
+        <button type="button" role="tab" data-tab="cobrancas" aria-selected="false">Cobranças</button>
+        <button type="button" role="tab" data-tab="usuarios" aria-selected="false">Usuários e permissões</button>
+      </div>
+      <div class="panel-body">
+        <div data-pane="visao">
+          <div class="kpis">
+            <div class="kpi"><small>Empresas ativas</small><b>248</b><span class="delta up">▲ 9 este mês</span></div>
+            <div class="kpi"><small>Receita recorrente</small><b>R$ 86,4 mil</b><span class="delta up">▲ 11,2%</span></div>
+            <div class="kpi"><small>Testes em andamento</small><b>17</b><span class="delta up">▲ 4 hoje</span></div>
+            <div class="kpi"><small>Cancelamentos</small><b>0,9%</b><span class="delta down">▼ 0,2 p.p.</span></div>
+          </div>
+          <h4 style="margin:8px 0 30px">Novas empresas por mês <span class="muted" style="font-weight:600;font-size:.85rem">(demonstração)</span></h4>
+          <div class="bars" id="bars" style="margin-bottom:34px"></div>
+        </div>
+        <div data-pane="clientes" hidden>
+          <div class="panel-tools">
+            <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="busca-cliente" placeholder="Buscar empresa ou responsável…" aria-label="Buscar cliente"></label>
+            <select id="filtro-cliente-status" aria-label="Filtrar por situação">
+              <option value="">Todas as situações</option><option>Ativo</option><option>Em teste</option><option>Inadimplente</option>
+            </select>
+          </div>
+          <div class="table-scroll"><table aria-label="Clientes demonstrativos">
+            <thead><tr><th>Empresa</th><th>Responsável</th><th>Plano</th><th>Usuários</th><th>Situação</th><th>Ação</th></tr></thead>
+            <tbody id="tbody-clientes"></tbody>
+          </table></div>
+          <p class="empty-note" id="clientes-vazio" hidden>Nenhum cliente encontrado com esses filtros.</p>
+        </div>
+        <div data-pane="assinaturas" hidden>
+          <div class="panel-tools">
+            <select id="filtro-ass-plano" aria-label="Filtrar por plano">
+              <option value="">Todos os planos</option><option>Essencial</option><option>Profissional</option><option>Empresarial</option>
+            </select>
+            <select id="filtro-ass-ciclo" aria-label="Filtrar por ciclo">
+              <option value="">Mensal e anual</option><option>Mensal</option><option>Anual</option>
+            </select>
+          </div>
+          <div class="table-scroll"><table aria-label="Assinaturas demonstrativas">
+            <thead><tr><th>Empresa</th><th>Plano</th><th>Ciclo</th><th>Valor</th><th>Renovação</th><th>Situação</th></tr></thead>
+            <tbody id="tbody-assinaturas"></tbody>
+          </table></div>
+        </div>
+        <div data-pane="cobrancas" hidden>
+          <div class="panel-tools">
+            <select id="filtro-cob-status" aria-label="Filtrar cobranças">
+              <option value="">Todas</option><option>Aguardando</option><option>Paga</option><option>Vencida</option>
+            </select>
+            <span class="muted" style="align-self:center;font-size:.92rem">Use “Marcar como paga” para simular a baixa.</span>
+          </div>
+          <div class="table-scroll"><table aria-label="Cobranças demonstrativas">
+            <thead><tr><th>Cobrança</th><th>Empresa</th><th>Forma</th><th>Vencimento</th><th>Valor</th><th>Situação</th><th>Ação</th></tr></thead>
+            <tbody id="tbody-cobrancas"></tbody>
+          </table></div>
+        </div>
+        <div data-pane="usuarios" hidden>
+          <div class="panel-tools"><span class="muted" style="align-self:center;font-size:.92rem">Altere o cargo ou desative o acesso — a mudança vale na hora nesta demonstração.</span></div>
+          <div class="table-scroll"><table aria-label="Usuários e permissões demonstrativos">
+            <thead><tr><th>Usuário</th><th>E-mail</th><th>Cargo / permissão</th><th>Acesso ativo</th></tr></thead>
+            <tbody id="tbody-usuarios"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Quem usa</span><h2>Empresas que saíram da planilha</h2><p>Depoimentos ilustrativos deste modelo — no site real entram avaliações autorizadas dos seus clientes.</p></div>
+    <div class="quotes">
+      <article class="quote"><div class="stars">★★★★★</div><p>“Fechamos o mês em um dia. Antes eram três planilhas e muita conferência manual no financeiro.”</p><div class="who"><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=160&q=80&auto=format&fit=crop" alt="Profissional trabalhando no computador" loading="lazy"><div><b>Marina Duarte</b><br><small class="muted">Gerente financeira · demonstração</small></div></div></article>
+      <article class="quote"><div class="stars">★★★★★</div><p>“A equipe de vendas lança o pedido no celular e o estoque baixa sozinho. Acabou a venda sem produto.”</p><div class="who"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=160&q=80&auto=format&fit=crop" alt="Dois profissionais conversando em escritório" loading="lazy"><div><b>Carlos Menezes</b><br><small class="muted">Diretor comercial · demonstração</small></div></div></article>
+      <article class="quote"><div class="stars">★★★★★</div><p>“Implantação rápida e suporte que responde em português, direto no WhatsApp. Virou o coração da operação.”</p><div class="who"><img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?w=160&q=80&auto=format&fit=crop" alt="Profissional sorrindo em ambiente de trabalho" loading="lazy"><div><b>Fernanda Rocha</b><br><small class="muted">Sócia-administradora · demonstração</small></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas antes de assinar</h2></div>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- CONTRATAR / CONTATO / MAPA -->
+<section id="contratar">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Contratação</span><h2>Peça sua implantação pelo WhatsApp</h2><p>Preencha o formulário: montamos a mensagem completa com plano, módulos e total para você enviar. Nenhum pagamento é feito nesta página.</p></div>
+    <div class="contact-grid">
+      <form class="card" id="form-contratar" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="f-nome">Seu nome *</label><input type="text" id="f-nome" placeholder="Ex.: Ana Paula Souza" autocomplete="name"></div>
+          <div class="field"><label for="f-empresa">Empresa *</label><input type="text" id="f-empresa" placeholder="Ex.: Comercial Exemplo LTDA"></div>
+          <div class="field"><label for="f-whats">Seu WhatsApp *</label><input type="tel" id="f-whats" placeholder="(11) 90000-0000" autocomplete="tel"></div>
+          <div class="field"><label for="f-email">E-mail</label><input type="email" id="f-email" placeholder="voce@empresa.com.br" autocomplete="email"></div>
+          <div class="field"><label for="f-plano">Plano escolhido</label>
+            <select id="f-plano"><option>Essencial</option><option selected>Profissional</option><option>Empresarial</option></select></div>
+          <div class="field"><label for="f-segmento">Segmento</label>
+            <select id="f-segmento"><option>Comércio / varejo</option><option>Prestação de serviços</option><option>Distribuição</option><option>Indústria</option><option>Outro</option></select></div>
+          <div class="field full"><label>Resumo que vai na mensagem</label>
+            <textarea id="f-resumo" rows="4" readonly></textarea></div>
+          <div class="field full"><label for="f-obs">Observação</label>
+            <textarea id="f-obs" rows="2" placeholder="Ex.: preciso migrar os cadastros de uma planilha"></textarea></div>
+        </div>
+        <button class="btn btn-wa" type="submit" style="width:100%;justify-content:center;margin-top:16px">Enviar pedido de contratação no WhatsApp</button>
+        <p class="muted" style="font-size:.85rem;margin-top:10px;text-align:center">Número principal: <b>(11) 95691-5920</b> · Alternativo: <a href="https://wa.me/5511962579428" target="_blank" rel="noopener" style="text-decoration:underline">(11) 96257-9428</a></p>
+      </form>
+      <div style="display:grid;gap:20px">
+        <div class="card">
+          <h3 style="margin-bottom:8px">Atendimento e implantação</h3>
+          <div class="info-line"><span>◷</span><div><b>Horário comercial</b><br><span class="muted">Segunda a sexta, das 8h às 18h</span></div></div>
+          <div class="info-line"><span>✉</span><div><b>Suporte em português</b><br><span class="muted">WhatsApp, e-mail e treinamento por vídeo</span></div></div>
+          <div class="info-line"><span>⌂</span><div><b>Escritório demonstrativo</b><br><span class="muted">Av. Paulista, São Paulo — SP (endereço de exemplo do modelo)</span></div></div>
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000&q=80&auto=format&fit=crop" alt="Escritório moderno com equipe trabalhando" loading="lazy" style="border-radius:14px;margin-top:14px;height:190px;width:100%;object-fit:cover">
+        </div>
+        <div class="card" style="padding:14px">
+          <iframe class="map-frame" title="Mapa — Av. Paulista, São Paulo" loading="lazy" src="https://www.google.com/maps?q=Av.+Paulista,+S%C3%A3o+Paulo,+SP&output=embed"></iframe>
+          <a class="btn btn-ghost btn-sm" style="margin-top:12px" href="https://www.google.com/maps/search/?api=1&query=Av.+Paulista,+S%C3%A3o+Paulo,+SP" target="_blank" rel="noopener">Abrir rota no mapa</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#inicio" style="margin-bottom:12px"><span class="logo-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><span>FluxoGestão<small>Plataforma SaaS</small></span></a>
+        <p class="muted" style="max-width:380px">Modelo demonstrativo 05 — Plataforma SaaS. Textos, valores e dados são exemplos para apresentação e serão trocados pelos dados reais da empresa.</p>
+        <p style="margin-top:16px"><span class="selo"><span class="seal-ico">✓</span> Site criado pelo <b>Especialista em Sites</b></span></p>
+      </div>
+      <div><h4 style="margin-bottom:10px">Plataforma</h4><a href="#modulos">Módulos</a><a href="#planos">Planos e assinatura</a><a href="#painel">Painel demonstrativo</a><a href="#faq">Perguntas frequentes</a></div>
+      <div><h4 style="margin-bottom:10px">Contato</h4>
+        <a href="https://wa.me/5511956915920" target="_blank" rel="noopener">WhatsApp principal: (11) 95691-5920</a>
+        <a href="https://wa.me/5511962579428" target="_blank" rel="noopener">WhatsApp alternativo: (11) 96257-9428</a>
+        <a href="#contratar">Pedir implantação</a>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:30px;font-size:.86rem">© 2026 FluxoGestão (modelo demonstrativo). Pagamentos e assinaturas reais só com provedor configurado e confirmação da equipe.</p>
+  </div>
+</footer>
+
+<div class="sticky-bar" id="sticky-bar"><span>Assinatura<br><b id="sticky-total">R$ 0,00/mês</b></span><a class="btn btn-wa btn-sm" id="sticky-wa" href="#" target="_blank" rel="noopener">Contratar</a></div>
+<a class="wa-float" id="wa-float" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Quero%20conhecer%20a%20plataforma%20FluxoGest%C3%A3o." target="_blank" rel="noopener" aria-label="Falar no WhatsApp principal">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+  WhatsApp
+</a>
+<div class="modal-back" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="login-titulo">
+  <div class="modal">
+    <h3 id="login-titulo">Entrar na plataforma</h3>
+    <p class="muted" style="font-size:.93rem;margin-bottom:16px">Acesso demonstrativo: qualquer e-mail e senha abrem o painel de exemplo. No sistema real há autenticação segura e recuperação de senha.</p>
+    <form id="form-login" style="display:grid;gap:12px">
+      <div class="field"><label for="login-email">E-mail</label><input type="email" id="login-email" placeholder="voce@empresa.com.br" value="demo@empresa.com.br"></div>
+      <div class="field"><label for="login-senha">Senha</label><input type="password" id="login-senha" placeholder="••••••••" value="demonstracao" style="background:var(--input);border:1px solid var(--border);border-radius:11px;padding:12px 14px;color:var(--text);font-size:.96rem;width:100%"></div>
+      <button class="btn btn-primary" type="submit" style="justify-content:center">Entrar e ver o painel</button>
+      <button class="btn btn-ghost" type="button" id="login-fechar" style="justify-content:center">Fechar</button>
+      <a href="#" id="login-recuperar" style="text-align:center;font-size:.9rem;text-decoration:underline">Esqueci minha senha</a>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const WA_PRINCIPAL='5511956915920';
+const BRL=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* tema sol/lua persistente */
+function aplicarTema(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('fluxogestao-tema',t);}catch(e){}
+  $('#btn-sol').setAttribute('aria-pressed',t==='light');
+  $('#btn-lua').setAttribute('aria-pressed',t==='dark');
+}
+aplicarTema(document.documentElement.getAttribute('data-theme')||'light');
+$('#btn-sol').onclick=()=>aplicarTema('light');
+$('#btn-lua').onclick=()=>aplicarTema('dark');
+
+/* menu mobile */
+const burger=$('#burger'),menu=$('#menu');
+burger.onclick=()=>{const open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',open);};
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200);}
+
+/* gráfico da capa por período */
+const PERIODOS={
+  '7':{legenda:'últimos 7 dias',receita:'R$ 48,2 mil',rd:'▲ 12,4%',pedidos:'1.284',pd:'▲ 8,1%',clientes:'96',cd:'▲ 5,6%',inad:'1,8%',id:'▼ 0,4 p.p.',pontos:[22,30,26,38,34,46,52]},
+  '30':{legenda:'últimos 30 dias',receita:'R$ 196,7 mil',rd:'▲ 15,9%',pedidos:'5.412',pd:'▲ 10,3%',clientes:'388',cd:'▲ 7,2%',inad:'1,6%',id:'▼ 0,6 p.p.',pontos:[18,24,21,30,27,36,33,42,47,55]},
+  '90':{legenda:'últimos 90 dias',receita:'R$ 542,9 mil',rd:'▲ 21,4%',pedidos:'15.930',pd:'▲ 13,8%',clientes:'1.104',cd:'▲ 9,5%',inad:'1,4%',id:'▼ 0,9 p.p.',pontos:[14,19,17,25,23,31,29,38,36,45,52,60]}
+};
+function desenharGrafico(pontos){
+  const W=560,H=170,P=16,max=Math.max(...pontos)*1.15;
+  const xs=i=>P+i*(W-2*P)/(pontos.length-1), ys=v=>H-14-(v/max)*(H-44);
+  const linha=pontos.map((v,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join(' ');
+  const area=linha+' L'+xs(pontos.length-1)+' '+(H-14)+' L'+P+' '+(H-14)+' Z';
+  const circulos=pontos.map((v,i)=>'<circle cx="'+xs(i)+'" cy="'+ys(v)+'" r="4" fill="var(--surface)" stroke="var(--primary)" stroke-width="2.5"/>').join('');
+  const grades=[0.25,0.5,0.75].map(f=>{const y=14+f*(H-44);return '<line x1="'+P+'" x2="'+(W-P)+'" y1="'+y+'" y2="'+y+'" stroke="var(--border)" stroke-dasharray="4 5"/>';}).join('');
+  $('#chart').innerHTML='<defs><linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".45"/><stop offset="1" stop-color="#06b6d4" stop-opacity=".04"/></linearGradient><linearGradient id="g-linha" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>'
+    +grades+'<path d="'+area+'" fill="url(#g-area)"/><path d="'+linha+'" fill="none" stroke="url(#g-linha)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'+circulos;
+}
+function aplicarPeriodo(p){
+  const d=PERIODOS[p];
+  $('#chart-legenda').textContent=d.legenda;
+  $('#kpi-receita').textContent=d.receita;$('#kpi-receita-d').textContent=d.rd;
+  $('#kpi-pedidos').textContent=d.pedidos;$('#kpi-pedidos-d').textContent=d.pd;
+  $('#kpi-clientes').textContent=d.clientes;$('#kpi-clientes-d').textContent=d.cd;
+  $('#kpi-inad').textContent=d.inad;$('#kpi-inad-d').textContent=d.id;
+  desenharGrafico(d.pontos);
+  $$('[data-periodo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.periodo===p));
+}
+$$('[data-periodo]').forEach(b=>b.onclick=()=>aplicarPeriodo(b.dataset.periodo));
+aplicarPeriodo('7');
+
+/* contadores */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  const alvo=parseFloat(e.target.dataset.count),suf=e.target.dataset.suffix||'',dec=String(e.target.dataset.count).includes('.')?1:0;
+  const ini=performance.now();
+  (function passo(t){const p=Math.min(1,(t-ini)/1200);e.target.textContent=(alvo*p).toFixed(dec).replace('.',',')+suf;if(p<1)requestAnimationFrame(passo);})(ini);
+}),{threshold:.4});
+$$('[data-count]').forEach(el=>io.observe(el));
+
+/* dados: planos e módulos */
+const PLANOS=[
+ {nome:'Essencial',preco:79,desc:'Para começar a organizar a empresa.',itens:['3 usuários inclusos','Vendas e clientes','Controle de estoque básico','Relatórios essenciais','Suporte por e-mail']},
+ {nome:'Profissional',preco:149,hot:true,desc:'Para empresas em crescimento.',itens:['10 usuários inclusos','Tudo do Essencial','Boletos, Pix e conciliação','Permissões por cargo','Relatórios avançados','Suporte no WhatsApp']},
+ {nome:'Empresarial',preco:299,desc:'Para operações maiores e filiais.',itens:['Usuários ilimitados','Tudo do Profissional','Várias empresas e filiais','BI e auditoria em tempo real','Gerente de conta dedicado']}
+];
+const MODULOS=[
+ {id:'vendas',nome:'Vendas e pedidos',cat:'Vendas',preco:39,desc:'Orçamentos, pedidos, comissões e funil comercial em tempo real.',img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80&auto=format&fit=crop',alt:'Pagamento sendo feito com cartão'},
+ {id:'crm',nome:'CRM e clientes',cat:'Vendas',preco:29,desc:'Histórico completo, tarefas de retorno e campanhas de recompra.',img:'https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80&auto=format&fit=crop',alt:'Equipe reunida planejando atendimento a clientes'},
+ {id:'financeiro',nome:'Financeiro completo',cat:'Financeiro',preco:49,desc:'Contas a pagar e receber, fluxo de caixa e DRE automático.',img:'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=80&auto=format&fit=crop',alt:'Calculadora e documentos financeiros sobre a mesa'},
+ {id:'cobranca',nome:'Boletos e Pix',cat:'Financeiro',preco:25,desc:'Emissão, lembretes automáticos e baixa sem conferência manual.',img:'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=700&q=80&auto=format&fit=crop',alt:'Celular com aplicativo financeiro'},
+ {id:'estoque',nome:'Estoque inteligente',cat:'Operação',preco:35,desc:'Saldo por filial, alerta de mínimo e inventário pelo celular.',img:'https://images.unsplash.com/photo-1553413077-190dd305871c?w=700&q=80&auto=format&fit=crop',alt:'Prateleiras de estoque organizadas'},
+ {id:'compras',nome:'Compras e fornecedores',cat:'Operação',preco:29,desc:'Cotações, pedidos de compra e entrada de notas sem digitação.',img:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80&auto=format&fit=crop',alt:'Caixas sendo movimentadas em centro de distribuição'},
+ {id:'equipe',nome:'Equipe e permissões',cat:'Pessoas',preco:19,desc:'Cargos, acessos por área e registro de quem fez o quê.',img:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80&auto=format&fit=crop',alt:'Equipe trabalhando junta em mesa compartilhada'},
+ {id:'ponto',nome:'Ponto e tarefas',cat:'Pessoas',preco:19,desc:'Registro de ponto, escalas e quadro de tarefas da equipe.',img:'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=700&q=80&auto=format&fit=crop',alt:'Agenda e planejamento da semana'},
+ {id:'relatorios',nome:'Relatórios e BI',cat:'Relatórios',preco:45,desc:'Painéis ao vivo, metas por vendedor e exportação em um clique.',img:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80&auto=format&fit=crop',alt:'Painel com gráficos e indicadores em tela'},
+ {id:'nfe',nome:'Notas fiscais',cat:'Financeiro',preco:39,desc:'Emissão de NF-e e NFS-e integrada ao pedido e ao financeiro.',img:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=700&q=80&auto=format&fit=crop',alt:'Documento sendo assinado'},
+ {id:'loja',nome:'Loja online integrada',cat:'Vendas',preco:59,desc:'Catálogo com checkout ligado ao estoque e ao financeiro.',img:'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=700&q=80&auto=format&fit=crop',alt:'Loja com produtos expostos'},
+ {id:'atendimento',nome:'Atendimento WhatsApp',cat:'Operação',preco:45,desc:'Fila de atendimento, respostas rápidas e histórico por cliente.',img:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80&auto=format&fit=crop',alt:'Pessoas trabalhando com notebooks'}
+];
+/* imagens extras verificadas substituem as não conferidas */
+const IMG_OK={vendas:'1553877522-43269d4ea984',financeiro:'1460925895917-afdab827c52f',estoque:'1497366811353-6870744d04b2',compras:'1551434678-e076c223a692',ponto:'1504868584819-f8e8b4b6d7e3',nfe:'1557804506-669a67965ba0',loja:'1497366216548-37526070297c'};
+MODULOS.forEach(m=>{if(IMG_OK[m.id])m.img='https://images.unsplash.com/photo-'+IMG_OK[m.id]+'?w=700&q=80&auto=format&fit=crop';});
+
+const estado={plano:'Profissional',ciclo:'mensal',usuarios:5,modulos:new Set(['financeiro','cobranca'])};
+let catAtiva='Todas';
+
+function renderChips(){
+  const cats=['Todas',...new Set(MODULOS.map(m=>m.cat))];
+  $('#chips-cat').innerHTML=cats.map(c=>'<button type="button" class="chip" data-cat="'+c+'" aria-pressed="'+(c===catAtiva)+'">'+c+'</button>').join('');
+  $$('#chips-cat .chip').forEach(b=>b.onclick=()=>{catAtiva=b.dataset.cat;renderChips();renderModulos();});
+}
+function renderModulos(){
+  const busca=$('#busca-mod').value.trim().toLowerCase();
+  const lista=MODULOS.filter(m=>(catAtiva==='Todas'||m.cat===catAtiva)&&(!busca||(m.nome+' '+m.desc+' '+m.cat).toLowerCase().includes(busca)));
+  $('#mod-grid').innerHTML=lista.map(m=>{
+    const sel=estado.modulos.has(m.id);
+    return '<article class="mod'+(sel?' sel':'')+'"><img src="'+m.img+'" alt="'+m.alt+'" loading="lazy"><div class="mod-body">'
+      +'<div class="mod-top"><span class="mod-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><h3>'+m.nome+'</h3><span class="cat">'+m.cat+'</span></div>'
+      +'<p>'+m.desc+'</p><div class="mod-foot"><span class="price">'+BRL(m.preco)+'<small>/mês</small></span>'
+      +'<button type="button" class="add-btn" data-mod="'+m.id+'" aria-pressed="'+sel+'">'+(sel?'✓ Na assinatura':'Adicionar')+'</button></div></div></article>';
+  }).join('');
+  $('#mod-vazio').hidden=lista.length>0;
+  $$('[data-mod]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.mod;
+    if(estado.modulos.has(id)){estado.modulos.delete(id);toast('Módulo removido da assinatura.');}
+    else{estado.modulos.add(id);toast('Módulo adicionado à assinatura.');}
+    renderModulos();atualizarResumo();
+  });
+}
+$('#busca-mod').addEventListener('input',renderModulos);
+
+function renderPlanos(){
+  $('#plans').innerHTML=PLANOS.map(p=>
+    '<article class="plan'+(p.hot?' hot':'')+(estado.plano===p.nome?' sel':'')+'">'
+    +(p.hot?'<span class="tag">Mais escolhido</span>':'')
+    +'<h3>'+p.nome+'</h3><p class="muted">'+p.desc+'</p>'
+    +'<div class="valor">'+BRL(p.preco)+'<small style="font-size:.95rem;color:var(--muted);font-family:Inter;font-weight:600">/mês</small></div>'
+    +'<ul>'+p.itens.map(i=>'<li>'+i+'</li>').join('')+'</ul>'
+    +'<button type="button" class="btn '+(estado.plano===p.nome?'btn-primary':'btn-ghost')+'" data-plano="'+p.nome+'" style="justify-content:center">'
+    +(estado.plano===p.nome?'✓ Plano selecionado':'Escolher este plano')+'</button></article>'
+  ).join('');
+  $$('[data-plano]').forEach(b=>b.onclick=()=>{
+    estado.plano=b.dataset.plano;$('#f-plano').value=estado.plano;
+    renderPlanos();atualizarResumo();toast('Plano '+estado.plano+' selecionado.');
+  });
+}
+$('#f-plano').addEventListener('change',e=>{estado.plano=e.target.value;renderPlanos();atualizarResumo();});
+
+function calculo(){
+  const plano=PLANOS.find(p=>p.nome===estado.plano);
+  const mods=[...estado.modulos].map(id=>MODULOS.find(m=>m.id===id));
+  const extraUsuarios=Math.max(0,estado.usuarios-(estado.plano==='Essencial'?3:estado.plano==='Profissional'?10:9999))*9;
+  const subtotal=plano.preco+mods.reduce((s,m)=>s+m.preco,0)+extraUsuarios;
+  const mensal=estado.ciclo==='anual'?subtotal*0.83:subtotal;
+  return{plano,mods,extraUsuarios,subtotal,mensal,totalCiclo:estado.ciclo==='anual'?mensal*12:mensal};
+}
+function textoResumo(){
+  const c=calculo();
+  const linhas=['Plano: '+c.plano.nome+' ('+BRL(c.plano.preco)+'/mês)'];
+  linhas.push('Módulos: '+(c.mods.length?c.mods.map(m=>m.nome+' ('+BRL(m.preco)+'/mês)').join(', '):'nenhum módulo extra'));
+  linhas.push('Usuários: '+estado.usuarios+(c.extraUsuarios?' (extras: '+BRL(c.extraUsuarios)+'/mês)':''));
+  linhas.push('Ciclo: '+(estado.ciclo==='anual'?'anual com 17% de desconto':'mensal'));
+  linhas.push('Total: '+BRL(c.mensal)+'/mês'+(estado.ciclo==='anual'?' · '+BRL(c.totalCiclo)+' no ano':''));
+  return linhas.join('\n');
+}
+function atualizarResumo(){
+  const c=calculo();
+  $('#sum-plano').textContent=c.plano.nome;
+  $('#usuarios-num').textContent=estado.usuarios;
+  let html='<div class="sum-line"><span>Plano '+c.plano.nome+'</span><b>'+BRL(c.plano.preco)+'</b></div>';
+  html+=c.mods.map(m=>'<div class="sum-line"><span>'+m.nome+'</span><span><b>'+BRL(m.preco)+'</b> <button type="button" data-remove="'+m.id+'" aria-label="Remover '+m.nome+'">×</button></span></div>').join('');
+  if(!c.mods.length)html+='<p class="empty-note">Nenhum módulo extra — só o plano base.</p>';
+  if(c.extraUsuarios)html+='<div class="sum-line"><span>Usuários extras</span><b>'+BRL(c.extraUsuarios)+'</b></div>';
+  if(estado.ciclo==='anual')html+='<div class="sum-line"><span>Desconto anual (17%)</span><b style="color:var(--ok)">− '+BRL(c.subtotal-c.mensal)+'</b></div>';
+  $('#sum-itens').innerHTML=html;
+  $$('[data-remove]').forEach(b=>b.onclick=()=>{estado.modulos.delete(b.dataset.remove);renderModulos();atualizarResumo();});
+  $('#sum-total').textContent=BRL(c.mensal);
+  $('#sum-ciclo-label').textContent=estado.ciclo==='anual'?'/mês no plano anual':'/mês';
+  $('#sum-nota').textContent=estado.ciclo==='anual'
+    ?'Total do ano: '+BRL(c.totalCiclo)+'. Valores demonstrativos; contratação confirmada no WhatsApp.'
+    :'Valores demonstrativos deste modelo. A contratação é confirmada no WhatsApp.';
+  const msg='Olá! Quero contratar a plataforma FluxoGestão.\n\n'+textoResumo()+'\n\nPode me passar os próximos passos da implantação?';
+  const link='https://wa.me/'+WA_PRINCIPAL+'?text='+encodeURIComponent(msg);
+  $('#sum-wa').href=link;$('#sticky-wa').href=link;
+  $('#sticky-total').textContent=BRL(c.mensal)+'/mês';
+  $('#f-resumo').value=textoResumo();
+}
+$('#usuarios').addEventListener('input',e=>{estado.usuarios=+e.target.value;atualizarResumo();});
+function setCiclo(ciclo){
+  estado.ciclo=ciclo;
+  $('#ciclo-mensal').setAttribute('aria-pressed',ciclo==='mensal');
+  $('#ciclo-anual').setAttribute('aria-pressed',ciclo==='anual');
+  atualizarResumo();
+}
+$('#ciclo-mensal').onclick=()=>setCiclo('mensal');
+$('#ciclo-anual').onclick=()=>setCiclo('anual');
+
+/* painel demonstrativo */
+$$('.panel-tabs button').forEach(b=>b.onclick=()=>{
+  $$('.panel-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab);
+});
+const MESES=[['Jan',12],['Fev',15],['Mar',14],['Abr',19],['Mai',23],['Jun',21],['Jul',27],['Ago',31]];
+$('#bars').innerHTML=MESES.map(([m,v])=>'<div class="bar" style="height:'+(v/31*100)+'%"><em>'+v+'</em><span>'+m+'</span></div>').join('');
+
+const CLIENTES=[
+ {empresa:'Comercial Exemplo',resp:'Ana Paula Souza',plano:'Profissional',usuarios:8,status:'Ativo'},
+ {empresa:'Rocha & Silva',resp:'Fernanda Rocha',plano:'Empresarial',usuarios:24,status:'Ativo'},
+ {empresa:'Lojas Martins',resp:'Paulo Martins',plano:'Essencial',usuarios:3,status:'Inadimplente'},
+ {empresa:'Grupo Prisma',resp:'Juliana Prado',plano:'Profissional',usuarios:10,status:'Em teste'},
+ {empresa:'Distribuidora Vale',resp:'Roberto Vale',plano:'Empresarial',usuarios:31,status:'Ativo'},
+ {empresa:'Papelaria Central',resp:'Luciana Melo',plano:'Essencial',usuarios:2,status:'Em teste'}
+];
+function pillStatus(s){return s==='Ativo'||s==='Paga'?'ok':s==='Inadimplente'||s==='Vencida'?'warn':'info';}
+function renderClientes(){
+  const busca=$('#busca-cliente').value.trim().toLowerCase(),st=$('#filtro-cliente-status').value;
+  const lista=CLIENTES.filter(c=>(!st||c.status===st)&&(!busca||(c.empresa+' '+c.resp).toLowerCase().includes(busca)));
+  $('#tbody-clientes').innerHTML=lista.map(c=>'<tr><td><b>'+c.empresa+'</b></td><td>'+c.resp+'</td><td>'+c.plano+'</td><td>'+c.usuarios+'</td><td><span class="pill '+pillStatus(c.status)+'" style="margin:0">'+c.status+'</span></td><td><button type="button" class="mini-btn" data-cliente="'+c.empresa+'">Ver ficha</button></td></tr>').join('');
+  $('#clientes-vazio').hidden=lista.length>0;
+  $$('[data-cliente]').forEach(b=>b.onclick=()=>toast('Ficha demonstrativa de '+b.dataset.cliente+': no sistema real abre o cadastro completo.'));
+}
+$('#busca-cliente').addEventListener('input',renderClientes);
+$('#filtro-cliente-status').addEventListener('change',renderClientes);
+
+const ASSINATURAS=[
+ {empresa:'Comercial Exemplo',plano:'Profissional',ciclo:'Mensal',valor:237,renova:'05/01/2027',status:'Ativo'},
+ {empresa:'Rocha & Silva',plano:'Empresarial',ciclo:'Anual',valor:3564,renova:'18/06/2027',status:'Ativo'},
+ {empresa:'Lojas Martins',plano:'Essencial',ciclo:'Mensal',valor:79,renova:'02/01/2027',status:'Inadimplente'},
+ {empresa:'Grupo Prisma',plano:'Profissional',ciclo:'Mensal',valor:149,renova:'12/01/2027',status:'Em teste'},
+ {empresa:'Distribuidora Vale',plano:'Empresarial',ciclo:'Anual',valor:4020,renova:'30/09/2027',status:'Ativo'}
+];
+function renderAssinaturas(){
+  const p=$('#filtro-ass-plano').value,c=$('#filtro-ass-ciclo').value;
+  const lista=ASSINATURAS.filter(a=>(!p||a.plano===p)&&(!c||a.ciclo===c));
+  $('#tbody-assinaturas').innerHTML=lista.length?lista.map(a=>'<tr><td><b>'+a.empresa+'</b></td><td>'+a.plano+'</td><td>'+a.ciclo+'</td><td>'+BRL(a.valor)+'</td><td>'+a.renova+'</td><td><span class="pill '+pillStatus(a.status)+'" style="margin:0">'+a.status+'</span></td></tr>').join('')
+    :'<tr><td colspan="6" class="muted">Nenhuma assinatura com esses filtros.</td></tr>';
+}
+$('#filtro-ass-plano').addEventListener('change',renderAssinaturas);
+$('#filtro-ass-ciclo').addEventListener('change',renderAssinaturas);
+
+let COBRANCAS=[
+ {id:'#9041',empresa:'Comercial Exemplo',forma:'Pix',venc:'05/01/2027',valor:237,status:'Aguardando'},
+ {id:'#9040',empresa:'Rocha & Silva',forma:'Cartão',venc:'28/12/2026',valor:297,status:'Paga'},
+ {id:'#9039',empresa:'Lojas Martins',forma:'Boleto',venc:'20/12/2026',valor:79,status:'Vencida'},
+ {id:'#9038',empresa:'Distribuidora Vale',forma:'Pix',venc:'30/12/2026',valor:335,status:'Aguardando'}
+];
+function renderCobrancas(){
+  const st=$('#filtro-cob-status').value;
+  const lista=COBRANCAS.filter(c=>!st||c.status===st);
+  $('#tbody-cobrancas').innerHTML=lista.length?lista.map(c=>'<tr><td><b>'+c.id+'</b></td><td>'+c.empresa+'</td><td>'+c.forma+'</td><td>'+c.venc+'</td><td>'+BRL(c.valor)+'</td><td><span class="pill '+pillStatus(c.status)+'" style="margin:0">'+c.status+'</span></td><td>'
+    +(c.status==='Paga'?'<span class="muted">—</span>':'<button type="button" class="mini-btn" data-baixa="'+c.id+'">Marcar como paga</button>')+'</td></tr>').join('')
+    :'<tr><td colspan="7" class="muted">Nenhuma cobrança nessa situação.</td></tr>';
+  $$('[data-baixa]').forEach(b=>b.onclick=()=>{
+    const c=COBRANCAS.find(x=>x.id===b.dataset.baixa);c.status='Paga';
+    renderCobrancas();toast('Cobrança '+c.id+' marcada como paga (demonstração).');
+  });
+}
+$('#filtro-cob-status').addEventListener('change',renderCobrancas);
+
+/* FAQ */
+const FAQ=[
+ ['Preciso instalar algum programa?','Não. A plataforma roda no navegador do computador e do celular, com acesso por login e senha. Seus dados ficam em nuvem com backup diário.'],
+ ['Como funciona o teste de 7 dias?','Você pede pelo WhatsApp, criamos sua empresa de teste com os módulos escolhidos e acompanhamos a implantação. Sem cartão e sem compromisso: se não fizer sentido, é só não continuar.'],
+ ['Posso mudar de plano ou de módulos depois?','Pode. Upgrade, downgrade e troca de módulos são feitos no painel e o valor é recalculado proporcionalmente no próximo ciclo.'],
+ ['Quais formas de pagamento são aceitas?','Pix, boleto e cartão de crédito, conforme o ciclo escolhido. O pagamento real é processado por provedor configurado — esta página apenas monta o pedido de contratação.'],
+ ['Meus dados ficam seguros e separados de outras empresas?','Sim. Cada empresa tem seu espaço isolado, permissões por cargo e registro de auditoria. No sistema real, o isolamento é aplicado também no banco de dados.'],
+ ['Vocês migram meus cadastros atuais?','Na implantação guiada importamos clientes, produtos e saldos a partir de planilhas, e treinamos sua equipe por vídeo.']
+];
+$('#faq-list').innerHTML=FAQ.map(([q,a])=>'<div class="faq-item"><button type="button" aria-expanded="false">'+q+'<span aria-hidden="true">▾</span></button><div class="ans">'+a+'</div></div>').join('');
+$$('.faq-item button').forEach(b=>b.onclick=()=>{
+  const item=b.parentElement,abrir=!item.classList.contains('open');
+  $$('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('button').setAttribute('aria-expanded','false');});
+  if(abrir){item.classList.add('open');b.setAttribute('aria-expanded','true');}
+});
+
+/* formulário -> WhatsApp */
+$('#form-contratar').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=$('#f-nome').value.trim(),empresa=$('#f-empresa').value.trim(),whats=$('#f-whats').value.trim();
+  if(!nome||!empresa||whats.replace(/\D/g,'').length<10){
+    toast('Preencha nome, empresa e um WhatsApp válido para montar a mensagem.');return;
+  }
+  const linhas=['Olá! Quero contratar a plataforma FluxoGestão.','',
+    'Nome: '+nome,'Empresa: '+empresa,'Meu WhatsApp: '+whats];
+  const email=$('#f-email').value.trim();if(email)linhas.push('E-mail: '+email);
+  linhas.push('Segmento: '+$('#f-segmento').value,'',textoResumo());
+  const obs=$('#f-obs').value.trim();if(obs)linhas.push('','Observação: '+obs);
+  linhas.push('','Pode me passar os próximos passos da implantação?');
+  window.open('https://wa.me/'+WA_PRINCIPAL+'?text='+encodeURIComponent(linhas.join('\n')),'_blank');
+  toast('Mensagem montada! Confira e toque em enviar no WhatsApp.');
+});
+
+/* início */
+renderChips();renderModulos();renderPlanos();atualizarResumo();
+
+/* usuários e permissões (demonstração) */
+let USUARIOS=[
+ {nome:'Ana Paula Souza',email:'ana@comercialexemplo.com.br',cargo:'Administradora',ativo:true},
+ {nome:'Carlos Menezes',email:'carlos@comercialexemplo.com.br',cargo:'Vendas',ativo:true},
+ {nome:'Marina Duarte',email:'marina@comercialexemplo.com.br',cargo:'Financeiro',ativo:true},
+ {nome:'Rafael Lima',email:'rafael@comercialexemplo.com.br',cargo:'Estoque',ativo:false}
+];
+function renderUsuarios(){
+  $('#tbody-usuarios').innerHTML=USUARIOS.map((u,i)=>'<tr><td><b>'+u.nome+'</b></td><td>'+u.email+'</td><td>'
+    +'<select data-cargo="'+i+'" aria-label="Cargo de '+u.nome+'" style="width:auto;padding:8px 11px">'
+    +['Administradora','Gerente','Vendas','Financeiro','Estoque','Somente leitura'].map(c=>'<option'+(c===u.cargo?' selected':'')+'>'+c+'</option>').join('')
+    +'</select></td><td><label class="switch"><input type="checkbox" data-ativo="'+i+'" '+(u.ativo?'checked':'')+' aria-label="Acesso ativo de '+u.nome+'"><i></i></label></td></tr>').join('');
+  $$('[data-cargo]').forEach(sel=>sel.onchange=()=>{USUARIOS[+sel.dataset.cargo].cargo=sel.value;toast('Permissão atualizada (demonstração).');});
+  $$('[data-ativo]').forEach(chk=>chk.onchange=()=>{const u=USUARIOS[+chk.dataset.ativo];u.ativo=chk.checked;toast(u.nome+(u.ativo?' com acesso reativado.':' com acesso desativado.')+' (demonstração)');});
+}
+
+/* login demonstrativo */
+const modalLogin=$('#modal-login');
+$('#btn-login').onclick=()=>{modalLogin.classList.add('open');$('#login-email').focus();};
+$('#login-fechar').onclick=()=>modalLogin.classList.remove('open');
+modalLogin.addEventListener('click',e=>{if(e.target===modalLogin)modalLogin.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modalLogin.classList.remove('open');});
+$('#login-recuperar').onclick=e=>{e.preventDefault();toast('Na demonstração não há senha real. No sistema real, enviamos o link de recuperação por e-mail.');};
+$('#form-login').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!$('#login-email').value.includes('@')){toast('Informe um e-mail válido para a demonstração.');return;}
+  modalLogin.classList.remove('open');
+  document.getElementById('painel').scrollIntoView({behavior:'smooth'});
+  toast('Bem-vindo(a) ao painel demonstrativo! Nenhum dado real foi acessado.');
+});
+
+renderClientes();renderAssinaturas();renderCobrancas();renderUsuarios();
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
