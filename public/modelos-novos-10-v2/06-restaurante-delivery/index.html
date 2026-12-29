@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabor &amp; Brasa — Restaurante e Delivery | Modelo demonstrativo</title>
+<meta name="description" content="Modelo demonstrativo de restaurante e delivery: cardápio com fotos, combos, adicionais, carrinho, entrega ou retirada e pedido pelo WhatsApp. Criado pelo Especialista em Sites.">
+<script>
+(function(){try{var t=localStorage.getItem('saborebrasa-tema');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8f0;--bg2:#ffefdd;--surface:#ffffff;--surface2:#fff1e2;--text:#2b1608;--muted:#7a5a44;
+  --border:#f0dcc6;--primary:#c2410c;--primary2:#dc2626;--accent:#f59e0b;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;
+  --shadow:0 22px 50px rgba(154,52,18,.18);--shadow-sm:0 8px 24px rgba(154,52,18,.12);
+  --grad:linear-gradient(115deg,#9a3412,#dc2626 45%,#ea580c 75%,#f59e0b);--input:#ffffff;--chip:#ffedd5;
+}
+[data-theme="dark"]{
+  --bg:#170b06;--bg2:#221009;--surface:#2a140a;--surface2:#381c0f;--text:#fff3e6;--muted:#d8b294;
+  --border:#552c17;--primary:#fb923c;--primary2:#f87171;--accent:#fbbf24;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;
+  --shadow:0 22px 50px rgba(0,0,0,.55);--shadow-sm:0 8px 24px rgba(0,0,0,.45);
+  --grad:linear-gradient(115deg,#c2410c,#dc2626 45%,#f97316 75%,#fbbf24);--input:#221009;--chip:#42200f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;transition:background .3s,color .3s}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block;color:transparent}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.announce{background:linear-gradient(90deg,#9a3412,#dc2626,#f59e0b,#dc2626);background-size:220% 100%;animation:fluxo 9s linear infinite alternate;color:#fff;text-align:center;font-size:.87rem;padding:8px 16px;font-weight:700}
+@keyframes fluxo{from{background-position:0 0}to{background-position:100% 0}}
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:24px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Fraunces';font-weight:900;font-size:1.35rem}
+.logo-mark{width:44px;height:44px;border-radius:50% 50% 50% 12px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm);transform:rotate(-6deg)}
+.logo small{display:block;font-family:'Inter';font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.menu{display:flex;gap:22px;margin-left:auto;font-weight:700;font-size:.95rem}
+.menu a:hover{color:var(--primary)}
+.theme-toggle{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+.theme-toggle button{border:0;background:transparent;font-size:1rem;padding:5px 11px;border-radius:999px;color:var(--muted);line-height:1}
+.theme-toggle button[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow-sm);color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:.98rem;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.35) 50%,transparent 68%);transform:translateX(-120%);transition:transform .55s}
+.btn:hover::after{transform:translateX(120%)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 14px 30px rgba(194,65,12,.35)}
+.btn-ghost{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-wa{background:#1faa55;color:#fff}
+.btn-sm{padding:9px 17px;font-size:.9rem}
+.cart-btn{position:relative;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:11px 19px;font-weight:800;box-shadow:var(--shadow-sm)}
+.cart-count{position:absolute;top:-7px;right:-5px;background:var(--text);color:var(--bg);min-width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font-size:.76rem;padding:0 5px}
+.burger{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:1.1rem;color:var(--text)}
+/* hero fotográfico */
+.hero{position:relative;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(30,10,2,.88) 8%,rgba(80,22,4,.62) 46%,rgba(120,30,4,.18) 78%),linear-gradient(0deg,rgba(23,11,6,.75),transparent 45%)}
+.hero-inner{position:relative;z-index:1;padding:78px 0 64px;max-width:1240px;margin:0 auto}
+.status-chip{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);padding:8px 16px;border-radius:999px;font-weight:700;font-size:.88rem}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.3)}
+.status-dot.fechado{background:#f87171;box-shadow:0 0 0 4px rgba(248,113,113,.3)}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);font-weight:900;max-width:680px;margin:20px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.hero h1 em{font-style:italic;background:linear-gradient(100deg,#fde68a,#f59e0b,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.16rem;max-width:560px;color:#ffe9d6}
+.hero-search{margin-top:28px;max-width:620px;display:flex;gap:8px;background:rgba(255,255,255,.96);border-radius:999px;padding:6px;box-shadow:0 20px 45px rgba(0,0,0,.35)}
+.hero-search input{flex:1;border:0;background:transparent;padding:11px 18px;font-size:1rem;color:#2b1608;outline:none;min-width:0}
+.hero-info{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.info-glass{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px);border-radius:16px;padding:12px 18px;font-size:.92rem}
+.info-glass b{display:block;font-size:1.05rem}
+/* categorias */
+.cat-bar{position:sticky;top:71px;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 0}
+.cat-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.cat-card{flex:none;display:flex;align-items:center;gap:11px;background:var(--surface);border:2px solid var(--border);border-radius:999px;padding:6px 19px 6px 6px;font-weight:800;color:var(--muted);transition:.2s}
+.cat-card img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.cat-card[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+section{padding:66px 0}
+.sec-head{max-width:720px;margin-bottom:32px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.eyebrow{display:inline-block;background:var(--chip);border:1px solid var(--border);color:var(--primary);font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 15px;border-radius:999px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:900;margin:13px 0 10px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.alt{background:var(--bg2)}
+.toolbar{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.search{flex:1;min-width:230px;display:flex;align-items:center;gap:9px;background:var(--input);border:1px solid var(--border);border-radius:999px;padding:0 18px}
+.search input{flex:1;border:0;background:transparent;padding:13px 0;color:var(--text);font-size:.98rem;outline:none}
+select,input[type=text],input[type=tel],textarea{background:var(--input);border:1px solid var(--border);border-radius:13px;padding:12px 14px;color:var(--text);font-size:.96rem;font-family:inherit;width:100%}
+.toolbar select{width:auto;border-radius:999px;font-weight:700}
+.check-chip{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:11px 17px;font-weight:700;font-size:.9rem;cursor:pointer}
+.check-chip input{accent-color:var(--primary);width:17px;height:17px}
+/* cardápio */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dish{background:var(--surface);border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.dish:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.dish-photo{position:relative;overflow:hidden}
+.dish-photo img{height:205px;width:100%;object-fit:cover;transition:transform .55s}
+.dish:hover .dish-photo img{transform:scale(1.08)}
+.badge{position:absolute;top:13px;left:13px;background:var(--grad);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.badge.veg{background:linear-gradient(115deg,#15803d,#65a30d)}
+.badge.promo{background:linear-gradient(115deg,#be123c,#f43f5e)}
+.dish-time{position:absolute;bottom:13px;right:13px;background:rgba(20,8,2,.72);color:#fff;backdrop-filter:blur(6px);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px}
+.dish-body{padding:19px;display:flex;flex-direction:column;gap:7px;flex:1}
+.dish-body h3{font-size:1.28rem}
+.dish-body p{color:var(--muted);font-size:.93rem;flex:1}
+.dish-tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:.74rem;font-weight:700;background:var(--chip);color:var(--primary);padding:3px 11px;border-radius:999px}
+.dish-foot{display:flex;align-items:center;gap:11px;margin-top:8px}
+.price{font-family:'Fraunces';font-size:1.42rem;font-weight:900;color:var(--primary)}
+.price-old{color:var(--muted);text-decoration:line-through;font-size:.92rem}
+.add-btn{margin-left:auto;border:0;background:var(--grad);color:#fff;font-weight:800;border-radius:999px;padding:11px 20px;box-shadow:var(--shadow-sm)}
+.empty-note{color:var(--muted);padding:14px 0}
+/* combos bento */
+.combo-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px}
+.combo{position:relative;border-radius:26px;overflow:hidden;min-height:300px;color:#fff;box-shadow:var(--shadow);display:flex;align-items:flex-end}
+.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.combo:hover img{transform:scale(1.07)}
+.combo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,10,2,.9) 6%,rgba(28,10,2,.25) 55%,transparent)}
+.combo-body{position:relative;z-index:1;padding:24px}
+.combo h3{font-size:1.7rem}
+.combo .price{color:#fde68a}
+.combo p{color:#ffe9d6;font-size:.94rem;margin:5px 0 13px}
+/* galeria bento + sobre */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:165px;gap:14px}
+.bento figure{border-radius:22px;overflow:hidden;position:relative}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.bento figure:hover img{transform:scale(1.08)}
+.bento .big{grid-column:span 2;grid-row:span 2}
+.bento .wide{grid-column:span 2}
+.bento figcaption{position:absolute;left:14px;bottom:12px;background:rgba(20,8,2,.68);color:#fff;backdrop-filter:blur(6px);padding:5px 13px;border-radius:999px;font-size:.82rem;font-weight:700}
+/* painel cozinha */
+.kitchen{background:var(--surface);border:1px solid var(--border);border-radius:26px;box-shadow:var(--shadow);padding:24px}
+.k-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}
+.k-stat{border-radius:18px;padding:17px;text-align:center;border:1px solid var(--border)}
+.k-stat b{font-family:'Fraunces';font-size:1.7rem;display:block}
+.k-stat:nth-child(1){background:linear-gradient(140deg,color-mix(in srgb,#dc2626 15%,var(--surface)),var(--surface))}
+.k-stat:nth-child(2){background:linear-gradient(140deg,color-mix(in srgb,#f59e0b 18%,var(--surface)),var(--surface))}
+.k-stat:nth-child(3){background:linear-gradient(140deg,color-mix(in srgb,#16a34a 15%,var(--surface)),var(--surface))}
+.k-stat:nth-child(4){background:linear-gradient(140deg,color-mix(in srgb,#7c3aed 14%,var(--surface)),var(--surface))}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;align-items:start}
+.k-col{background:var(--surface2);border:1px solid var(--border);border-radius:19px;padding:14px;min-height:180px}
+.k-col h4{font-family:'Inter';font-size:.86rem;letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:12px}
+.k-col h4 span{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:1px 10px}
+.order{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:14px;margin-bottom:11px;box-shadow:var(--shadow-sm)}
+.order b{font-size:.96rem}
+.order ul{list-style:none;color:var(--muted);font-size:.87rem;margin:7px 0}
+.order .meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.mini-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:800;font-size:.8rem;padding:7px 13px;border-radius:999px}
+.mini-btn.main{background:var(--grad);color:#fff;border:0}
+.k-empty{color:var(--muted);font-size:.88rem;text-align:center;padding:18px 4px}
+/* faq contato */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:11px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:17px;overflow:hidden}
+.faq-item button{width:100%;text-align:left;background:none;border:0;padding:18px 20px;font-weight:800;font-size:1rem;color:var(--text);display:flex;justify-content:space-between;gap:14px}
+.faq-item .ans{display:none;padding:0 20px 18px;color:var(--muted)}
+.faq-item.open .ans{display:block}
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:26px;box-shadow:var(--shadow-sm)}
+.info-line{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--border)}
+.info-line:last-child{border-bottom:0}
+.map-frame{width:100%;height:320px;border:0;border-radius:18px}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:48px 0 120px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot-grid a{display:block;color:var(--muted);padding:4px 0}
+.selo{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px 16px;font-weight:700;font-size:.88rem;box-shadow:var(--shadow-sm)}
+.seal-ico{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#b8860b,#f5c542);display:grid;place-items:center;color:#fff;font-weight:800}
+/* carrinho gaveta */
+.overlay{position:fixed;inset:0;background:rgba(24,9,2,.6);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(450px,96vw);background:var(--surface);z-index:90;transform:translateX(105%);transition:transform .38s cubic-bezier(.3,.9,.3,1);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:19px 21px;border-bottom:1px solid var(--border)}
+.drawer-head h3{font-size:1.4rem}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 21px}
+.drawer-foot{border-top:1px solid var(--border);padding:18px 21px;background:var(--surface2)}
+.close-x{margin-left:auto;background:var(--surface2);border:1px solid var(--border);width:38px;height:38px;border-radius:50%;font-size:1rem;color:var(--text)}
+.cart-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--border)}
+.cart-item img{width:62px;height:62px;border-radius:14px;object-fit:cover;flex:none}
+.cart-item small{color:var(--muted);display:block}
+.qty{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px}
+.qty button{width:28px;height:28px;border-radius:50%;border:0;background:var(--surface);font-weight:900;color:var(--text);box-shadow:var(--shadow-sm)}
+.qty b{min-width:24px;text-align:center}
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.mode-toggle button{border:2px solid var(--border);background:var(--surface);border-radius:16px;padding:13px;font-weight:800;color:var(--muted)}
+.mode-toggle button[aria-pressed="true"]{border-color:transparent;background:var(--grad);color:#fff}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:800;font-size:.87rem}
+.sum-line{display:flex;justify-content:space-between;padding:6px 0;font-size:.95rem}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;font-family:'Fraunces';font-size:1.2rem;margin-top:8px}
+.sum-total b{font-size:1.8rem;color:var(--primary)}
+.coupon{display:flex;gap:8px;margin:12px 0}
+.coupon input{flex:1;text-transform:uppercase}
+/* modal item */
+.modal-back{position:fixed;inset:0;background:rgba(24,9,2,.64);backdrop-filter:blur(4px);z-index:95;display:none;place-items:center;padding:16px}
+.modal-back.open{display:grid}
+.modal{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);max-width:540px;width:100%;max-height:92vh;overflow-y:auto}
+.modal img.hero-img{height:235px;width:100%;object-fit:cover}
+.modal-body{padding:23px}
+.extra{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid var(--border);border-radius:14px;margin-bottom:9px;cursor:pointer;background:var(--surface)}
+.extra input{width:19px;height:19px;accent-color:var(--primary)}
+.extra b{margin-left:auto;color:var(--primary)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:70;background:#1faa55;color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.3);display:flex;gap:9px;align-items:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--text);color:var(--bg);padding:13px 22px;border-radius:14px;font-weight:700;z-index:110;transition:transform .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.sticky-cart{display:none}
+@media(max-width:1020px){
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .combo-grid{grid-template-columns:1fr}
+  .kanban{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--border);gap:6px}
+  .menu.open{display:flex}
+  .burger{display:block;margin-left:auto}
+  .nav .menu{margin-left:0}
+}
+@media(max-width:640px){
+  .nav{gap:9px}
+  .logo{font-size:1.08rem;gap:8px}
+  .logo small{display:none}
+  .logo-mark{width:36px;height:36px}
+  .theme-toggle button{padding:4px 8px;font-size:.92rem}
+  .cart-btn{padding:9px 13px;font-size:.85rem;margin-right:4px}
+  .cart-count{right:-2px}
+  .burger{padding:6px 10px}
+  .menu-grid,.kanban,.k-stats,.form-grid{grid-template-columns:1fr}
+  .bento{grid-auto-rows:140px}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:50px 0}
+  .hero-inner{padding:56px 0 48px}
+  .cat-bar{top:69px}
+  .sticky-cart{display:flex;position:fixed;left:12px;right:12px;bottom:78px;z-index:65;background:var(--grad);color:#fff;border:0;border-radius:18px;padding:15px 19px;font-weight:800;box-shadow:var(--shadow);align-items:center;gap:10px;font-size:.96rem}
+  .sticky-cart b{margin-left:auto;font-family:'Fraunces';font-size:1.15rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="announce">Modelo demonstrativo de restaurante e delivery — peça pelo cardápio e receba a comanda no WhatsApp</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio"><span class="logo-mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M12 2c1 4-4 5.5-4 9a4.5 4.5 0 0 0 9 0c0-1.5-.7-2.6-1.5-3.8C15 8.6 14 10 13 10c.8-2.6.2-5.6-1-8Z"/><path d="M12 22a6.5 6.5 0 0 1-6.5-6.5c0-2 1-3.6 2-5 .3 1.4 1 2.4 2 3-.3-2.6.7-5 2.5-6.5C13.6 9.6 18.5 11 18.5 15.5A6.5 6.5 0 0 1 12 22Z" opacity=".65"/></svg></span><span>Sabor &amp; Brasa<small>Restaurante e delivery</small></span></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="menu" id="menu" aria-label="Navegação principal">
+      <a href="#cardapio">Cardápio</a><a href="#combos">Combos</a><a href="#casa">A casa</a><a href="#cozinha">Painel da cozinha</a><a href="#faq">Perguntas</a>
+    </nav>
+    <div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+      <button type="button" id="btn-sol" aria-pressed="true" aria-label="Tema claro (sol)" title="Tema claro">☀️</button>
+      <button type="button" id="btn-lua" aria-pressed="false" aria-label="Tema escuro (lua)" title="Tema escuro">🌙</button>
+    </div>
+    <button class="cart-btn" id="open-cart" type="button">Meu pedido <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1800&q=80&auto=format&fit=crop" alt="Salão de restaurante acolhedor com mesas servidas"></div>
+  <div class="wrap hero-inner">
+    <span class="status-chip"><span class="status-dot" id="status-dot"></span><span id="status-texto">Verificando horário…</span></span>
+    <h1>Comida de verdade, <em>direto da brasa</em> para a sua mesa.</h1>
+    <p class="lead">Cardápio completo com fotos, combos para a família e adicionais do seu jeito. Monte o pedido, escolha entrega ou retirada e finalize pelo WhatsApp.</p>
+    <form class="hero-search" id="hero-search">
+      <input type="search" id="hero-busca" placeholder="O que você quer comer hoje? Ex.: burger, massa, salmão…" aria-label="Buscar no cardápio">
+      <button class="btn btn-primary btn-sm" type="submit">Buscar</button>
+    </form>
+    <div class="hero-info">
+      <div class="info-glass"><b>35–50 min</b>tempo médio de entrega</div>
+      <div class="info-glass"><b>A partir de R$ 5,00</b>taxa por bairro</div>
+      <div class="info-glass"><b>11h às 23h</b>todos os dias</div>
+      <div class="info-glass"><b>Pix, cartão ou dinheiro</b>na entrega ou retirada</div>
+    </div>
+  </div>
+</div>
+
+<div class="cat-bar"><div class="wrap"><div class="cat-scroll" id="cat-scroll" role="group" aria-label="Categorias do cardápio"></div></div></div>
+
+<section id="cardapio">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Cardápio</span>
+      <h2>Escolha, personalize e peça</h2>
+      <p>Toque em “Adicionar” para escolher adicionais, ponto da carne e observações. Preços e pratos são demonstrativos deste modelo.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="busca" placeholder="Buscar prato ou ingrediente…" aria-label="Buscar prato"></label>
+      <label class="check-chip"><input type="checkbox" id="so-promo"> Só promoções</label>
+      <label class="check-chip"><input type="checkbox" id="so-veg"> Vegetariano</label>
+      <select id="ordenar" aria-label="Ordenar cardápio">
+        <option value="relevancia">Mais pedidos primeiro</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+        <option value="nome">Nome (A–Z)</option>
+      </select>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+    <p class="empty-note" id="menu-vazio" hidden>Nenhum prato encontrado com esses filtros. Limpe a busca para ver o cardápio completo.</p>
+  </div>
+</section>
+
+<section class="alt" id="combos">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Combos da casa</span><h2>Para dividir — ou não</h2><p>Combos com preço fechado e adicionais liberados na hora de montar.</p></div>
+    <div class="combo-grid" id="combo-grid"></div>
+  </div>
+</section>
+
+<section id="casa">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">A casa</span><h2>Ambiente quente, cozinha aberta</h2><p>Galeria demonstrativa do salão e dos pratos. No site real entram as fotos do seu restaurante.</p></div>
+    <div class="bento">
+      <figure class="big"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1100&q=80&auto=format&fit=crop" alt="Salão do restaurante com mesas de madeira" loading="lazy"><figcaption>Salão principal</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&q=80&auto=format&fit=crop" alt="Espetinhos grelhando na brasa" loading="lazy"><figcaption>Direto da brasa</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80&auto=format&fit=crop" alt="Mesa posta em restaurante elegante" loading="lazy"><figcaption>Jantar a dois</figcaption></figure>
+      <figure class="wide"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1100&q=80&auto=format&fit=crop" alt="Clientes no balcão do restaurante" loading="lazy"><figcaption>Balcão e retirada rápida</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80&auto=format&fit=crop" alt="Costela assada servida na tábua" loading="lazy"><figcaption>Costela da casa</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700&q=80&auto=format&fit=crop" alt="Sobremesa de chocolate em taça" loading="lazy"><figcaption>Sobremesas</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="cozinha">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Painel demonstrativo</span>
+      <h2>Cozinha e pedidos em tempo real</h2>
+      <p>Prévia do painel do restaurante: avance o status dos pedidos e veja seu próprio pedido entrar na fila ao finalizar pelo carrinho. Dados de demonstração.</p>
+    </div>
+    <div class="kitchen">
+      <div class="k-stats" id="k-stats"></div>
+      <div class="kanban" id="kanban"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn btn-ghost btn-sm" type="button" id="btn-imprimir">Imprimir comandas</button>
+        <span class="muted" style="align-self:center;font-size:.9rem">No sistema real, cada pedido novo imprime a comanda e avisa a cozinha.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Perguntas frequentes</span><h2>Antes de pedir</h2></div>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+
+<section class="alt" id="contato">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Onde estamos</span><h2>Venha ou peça em casa</h2></div>
+    <div class="contact-grid">
+      <div class="card">
+        <h3 style="font-size:1.45rem;margin-bottom:8px">Sabor &amp; Brasa</h3>
+        <div class="info-line"><span>⌂</span><div><b>Endereço demonstrativo</b><br><span class="muted">Rua das Brasas, 123 — Centro, São Paulo/SP</span></div></div>
+        <div class="info-line"><span>◷</span><div><b>Horários</b><br><span class="muted">Segunda a domingo, das 11h às 23h<br>Cozinha fecha às 22h30</span></div></div>
+        <div class="info-line"><span>✆</span><div><b>Pedidos e reservas</b><br><span class="muted">WhatsApp principal: (11) 95691-5920<br>Alternativo: (11) 96257-9428</span></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <a class="btn btn-wa btn-sm" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Sabor%20%26%20Brasa." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+          <a class="btn btn-ghost btn-sm" href="#cardapio">Ver cardápio</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=1000&q=80&auto=format&fit=crop" alt="Mesa de restaurante pronta para receber clientes" loading="lazy" style="border-radius:16px;margin-top:18px;height:200px;width:100%;object-fit:cover">
+      </div>
+      <div class="card" style="padding:14px">
+        <iframe class="map-frame" title="Mapa — região central de São Paulo" loading="lazy" src="https://www.google.com/maps?q=Centro,+S%C3%A3o+Paulo,+SP&output=embed"></iframe>
+        <a class="btn btn-ghost btn-sm" style="margin-top:12px" href="https://www.google.com/maps/search/?api=1&query=Centro,+S%C3%A3o+Paulo,+SP" target="_blank" rel="noopener">Abrir rota no mapa</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#inicio" style="margin-bottom:12px"><span class="logo-mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M12 2c1 4-4 5.5-4 9a4.5 4.5 0 0 0 9 0c0-1.5-.7-2.6-1.5-3.8C15 8.6 14 10 13 10c.8-2.6.2-5.6-1-8Z"/></svg></span><span>Sabor &amp; Brasa<small>Restaurante e delivery</small></span></a>
+        <p class="muted" style="max-width:390px">Modelo demonstrativo 06 — Restaurante e Delivery. Cardápio, preços e pedidos são exemplos para apresentação e serão trocados pelos dados reais do restaurante.</p>
+        <p style="margin-top:16px"><span class="selo"><span class="seal-ico">✓</span> Site criado pelo <b>Especialista em Sites</b></span></p>
+      </div>
+      <div><h3 style="margin-bottom:10px;font-size:1.15rem">Cardápio</h3><a href="#cardapio">Pratos e categorias</a><a href="#combos">Combos da casa</a><a href="#cozinha">Painel da cozinha</a><a href="#faq">Perguntas frequentes</a></div>
+      <div><h3 style="margin-bottom:10px;font-size:1.15rem">Contato</h3>
+        <a href="https://wa.me/5511956915920" target="_blank" rel="noopener">WhatsApp principal: (11) 95691-5920</a>
+        <a href="https://wa.me/5511962579428" target="_blank" rel="noopener">WhatsApp alternativo: (11) 96257-9428</a>
+        <a href="#contato">Endereço e horários</a>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:30px;font-size:.86rem">© 2026 Sabor &amp; Brasa (modelo demonstrativo). O pedido pelo WhatsApp só é confirmado após a resposta do restaurante.</p>
+  </div>
+</footer>
+
+<button class="sticky-cart" id="sticky-cart" type="button" hidden><span id="sticky-texto">Ver meu pedido</span><b id="sticky-total">R$ 0,00</b></button>
+<a class="wa-float" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20Sabor%20%26%20Brasa." target="_blank" rel="noopener" aria-label="Falar no WhatsApp principal">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+  WhatsApp
+</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Seu pedido" aria-hidden="true">
+  <div class="drawer-head"><h3>Seu pedido</h3><span class="muted" id="drawer-sub">Sabor &amp; Brasa</span><button class="close-x" id="close-cart" type="button" aria-label="Fechar pedido">✕</button></div>
+  <div class="drawer-body">
+    <div id="cart-items"></div>
+    <p class="empty-note" id="cart-vazio">Seu pedido está vazio. Escolha um prato no cardápio para começar.</p>
+    <div id="cart-form" hidden>
+      <div class="mode-toggle" role="group" aria-label="Entrega ou retirada">
+        <button type="button" id="mode-entrega" aria-pressed="true">Entrega</button>
+        <button type="button" id="mode-retirada" aria-pressed="false">Retirada no balcão</button>
+      </div>
+      <div class="coupon">
+        <input type="text" id="cupom" placeholder="Cupom (tente BRASA10)" aria-label="Cupom de desconto">
+        <button class="btn btn-ghost btn-sm" type="button" id="aplicar-cupom">Aplicar</button>
+      </div>
+      <form id="form-pedido" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="p-nome">Seu nome *</label><input type="text" id="p-nome" placeholder="Ex.: Ana Paula" autocomplete="name"></div>
+          <div class="field"><label for="p-tel">Seu WhatsApp *</label><input type="tel" id="p-tel" placeholder="(11) 90000-0000" autocomplete="tel"></div>
+          <div class="field full" id="campo-bairro"><label for="p-bairro">Bairro (taxa de entrega)</label>
+            <select id="p-bairro">
+              <option value="5">Centro — R$ 5,00</option>
+              <option value="7">Bela Vista — R$ 7,00</option>
+              <option value="9">Consolação — R$ 9,00</option>
+              <option value="12">Pinheiros — R$ 12,00</option>
+              <option value="15">Moema — R$ 15,00</option>
+            </select></div>
+          <div class="field full" id="campo-endereco"><label for="p-endereco">Endereço de entrega *</label><input type="text" id="p-endereco" placeholder="Rua, número, complemento e referência"></div>
+          <div class="field"><label for="p-pagamento">Pagamento</label>
+            <select id="p-pagamento"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></div>
+          <div class="field" id="campo-troco" hidden><label for="p-troco">Troco para</label><input type="text" id="p-troco" placeholder="Ex.: R$ 100,00"></div>
+          <div class="field full"><label for="p-obs">Observação do pedido</label><textarea id="p-obs" rows="2" placeholder="Ex.: campainha quebrada, chamar no WhatsApp"></textarea></div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="drawer-foot" id="drawer-foot" hidden>
+    <div class="sum-line"><span>Subtotal</span><b id="sum-sub">R$ 0,00</b></div>
+    <div class="sum-line" id="sum-desconto-line" hidden><span>Desconto do cupom</span><b id="sum-desconto" style="color:var(--ok)">− R$ 0,00</b></div>
+    <div class="sum-line"><span id="sum-taxa-label">Taxa de entrega</span><b id="sum-taxa">R$ 0,00</b></div>
+    <div class="sum-total"><span>Total</span><b id="sum-total">R$ 0,00</b></div>
+    <button class="btn btn-wa" type="button" id="enviar-pedido" style="width:100%;justify-content:center;margin-top:13px">Enviar pedido no WhatsApp</button>
+    <p class="muted" style="font-size:.83rem;text-align:center;margin-top:9px">Principal (11) 95691-5920 · Alternativo <a href="https://wa.me/5511962579428" target="_blank" rel="noopener" style="text-decoration:underline">(11) 96257-9428</a></p>
+  </div>
+</aside>
+
+<div class="modal-back" id="modal-item" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+  <div class="modal">
+    <img class="hero-img" id="modal-img" src="" alt="">
+    <div class="modal-body">
+      <h3 id="modal-nome" style="font-size:1.65rem"></h3>
+      <p class="muted" id="modal-desc" style="margin:7px 0 15px"></p>
+      <div id="modal-ponto" hidden>
+        <label for="ponto-select" style="font-weight:800;font-size:.92rem">Ponto da carne</label>
+        <select id="ponto-select" style="margin:7px 0 15px"><option>Mal passada</option><option selected>Ao ponto</option><option>Bem passada</option></select>
+      </div>
+      <h4 style="font-family:Inter;font-size:.95rem;margin-bottom:10px">Adicionais</h4>
+      <div id="modal-extras"></div>
+      <div class="field" style="margin-top:13px"><label for="modal-obs">Observação deste item</label><input type="text" id="modal-obs" placeholder="Ex.: sem cebola, molho à parte"></div>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:19px">
+        <span class="qty"><button type="button" id="modal-menos" aria-label="Diminuir quantidade">−</button><b id="modal-qtd">1</b><button type="button" id="modal-mais" aria-label="Aumentar quantidade">+</button></span>
+        <button class="btn btn-primary" type="button" id="modal-add" style="flex:1;justify-content:center">Adicionar · R$ 0,00</button>
+      </div>
+      <button class="btn btn-ghost" type="button" id="modal-fechar" style="width:100%;justify-content:center;margin-top:11px">Voltar ao cardápio</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const WA_PRINCIPAL='5511956915920';
+const BRL=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const IMG=(id,w)=>'https://images.unsplash.com/photo-'+id+'?w='+(w||800)+'&q=80&auto=format&fit=crop';
+
+/* tema sol/lua persistente */
+function aplicarTema(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('saborebrasa-tema',t);}catch(e){}
+  $('#btn-sol').setAttribute('aria-pressed',t==='light');
+  $('#btn-lua').setAttribute('aria-pressed',t==='dark');
+}
+aplicarTema(document.documentElement.getAttribute('data-theme')||'light');
+$('#btn-sol').onclick=()=>aplicarTema('light');
+$('#btn-lua').onclick=()=>aplicarTema('dark');
+
+/* menu mobile */
+const burger=$('#burger'),menu=$('#menu');
+burger.onclick=()=>{const open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',open);};
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3400);}
+
+/* aberto/fechado pelo horário */
+(function(){
+  const h=new Date().getHours(),aberto=h>=11&&h<23;
+  $('#status-dot').classList.toggle('fechado',!aberto);
+  $('#status-texto').textContent=aberto?'Aberto agora · pedidos até às 22h30':'Fechado agora · abrimos às 11h (pedido demonstrativo liberado)';
+})();
+
+/* dados do cardápio */
+const CATEGORIAS=[
+ {nome:'Todas',img:'1504674900247-0877df9cc836'},
+ {nome:'Entradas',img:'1547592180-85f173990554'},
+ {nome:'Pratos principais',img:'1600891964092-4316c288032e'},
+ {nome:'Burgers',img:'1568901346375-23c9450c58cd'},
+ {nome:'Massas',img:'1473093295043-cdd812d0e601'},
+ {nome:'Saudáveis',img:'1546069901-ba9599a7e63c'},
+ {nome:'Sobremesas',img:'1551024506-0bccd828d307'},
+ {nome:'Bebidas',img:'1541167760496-1628856ab772'}
+];
+const ADICIONAIS=[
+ {nome:'Queijo extra',preco:6},{nome:'Bacon crocante',preco:8},{nome:'Molho da casa',preco:4},
+ {nome:'Fritas rústicas',preco:12},{nome:'Salada fresca',preco:9},{nome:'Pão de alho da brasa',preco:7}
+];
+const PRATOS=[
+ {id:'sopa',nome:'Sopa cremosa do dia',cat:'Entradas',preco:24,tempo:'15 min',veg:true,desc:'Creme encorpado com legumes da estação, croutons dourados e fio de azeite.',img:'1547592180-85f173990554',tags:['Vegetariano']},
+ {id:'fritas',nome:'Fritas rústicas com páprica',cat:'Entradas',preco:22,precoOld:28,tempo:'15 min',veg:true,desc:'Batatas rústicas crocantes, páprica defumada e maionese de ervas.',img:'1541592106381-b31e9677c0e5',tags:['Promoção','Vegetariano'],promo:true},
+ {id:'tacos',nome:'Tacos da brasa (3 un.)',cat:'Entradas',preco:34,tempo:'20 min',desc:'Tortillas macias, carne grelhada, pico de gallo e creme azedo.',img:'1551504734-5ee1c4a1479b',tags:['Para compartilhar']},
+ {id:'costela',nome:'Costela assada lentamente',cat:'Pratos principais',preco:79,tempo:'45 min',carne:true,desc:'Costela macia que desmancha, molho barbecue da casa e acompanhamentos.',img:'1544025162-d76694265947',tags:['Mais pedido'],destaque:'Mais pedido'},
+ {id:'steak',nome:'Filé grelhado com legumes',cat:'Pratos principais',preco:72,tempo:'35 min',carne:true,desc:'Filé alto selado na brasa, legumes grelhados e manteiga de ervas.',img:'1600891964092-4316c288032e',tags:['Da brasa']},
+ {id:'salmao',nome:'Salmão grelhado cítrico',cat:'Pratos principais',preco:68,tempo:'30 min',desc:'Posta de salmão com crosta cítrica, arroz de ervas e legumes no vapor.',img:'1559847844-5315695dadae',tags:['Leve']},
+ {id:'frango',nome:'Frango dourado com arroz temperado',cat:'Pratos principais',preco:44,tempo:'30 min',desc:'Sobrecoxa dourada, arroz soltinho temperado e vinagrete fresco.',img:'1603133872878-684f208fb84b',tags:['Caseiro']},
+ {id:'curry',nome:'Curry cremoso com arroz jasmim',cat:'Pratos principais',preco:49,tempo:'30 min',desc:'Molho cremoso de especiarias, legumes e arroz jasmim perfumado.',img:'1606491956689-2ea866880c84',tags:['Picante leve']},
+ {id:'burger-brasa',nome:'Burger da Brasa',cat:'Burgers',preco:38,precoOld:45,tempo:'25 min',carne:true,desc:'Blend 180g na brasa, queijo derretido, alface, tomate e molho da casa no brioche.',img:'1568901346375-23c9450c58cd',tags:['Promoção','Mais pedido'],promo:true,destaque:'Mais pedido'},
+ {id:'burger-duplo',nome:'Duplo defumado',cat:'Burgers',preco:48,tempo:'25 min',carne:true,desc:'Dois blends, cheddar cremoso, cebola caramelizada e bacon crocante.',img:'1553979459-d2229ba7433b',tags:['Caprichado']},
+ {id:'burger-classico',nome:'Clássico com fritas',cat:'Burgers',preco:36,tempo:'25 min',carne:true,desc:'Burger suculento com queijo, picles e fritas rústicas acompanhando.',img:'1571091718767-18b5b1457add',tags:['Com fritas']},
+ {id:'massa-pesto',nome:'Massa fresca ao pesto',cat:'Massas',preco:46,tempo:'25 min',veg:true,desc:'Massa fresca, pesto de manjericão, tomatinhos e parmesão ralado na hora.',img:'1473093295043-cdd812d0e601',tags:['Vegetariano']},
+ {id:'massa-camarao',nome:'Massa com camarões',cat:'Massas',preco:64,tempo:'30 min',desc:'Camarões salteados no alho, molho cremoso e ervas frescas.',img:'1563379926898-05f4575a45d8',tags:['Especial']},
+ {id:'massa-tomate',nome:'Massa ao sugo rústico',cat:'Massas',preco:39,precoOld:46,tempo:'25 min',veg:true,desc:'Molho de tomate rústico cozido lentamente e manjericão fresco.',img:'1612874742237-6526221588e3',tags:['Promoção','Vegetariano'],promo:true},
+ {id:'bowl',nome:'Bowl verde completo',cat:'Saudáveis',preco:36,tempo:'15 min',veg:true,desc:'Folhas, grãos, legumes coloridos, ovo cozido e molho de iogurte com ervas.',img:'1546069901-ba9599a7e63c',tags:['Vegetariano','Leve'],destaque:'Leve'},
+ {id:'salada',nome:'Salada da horta',cat:'Saudáveis',preco:29,tempo:'15 min',veg:true,desc:'Mix de folhas, tomate, cenoura, sementes tostadas e vinagrete cítrico.',img:'1512621776951-a57141f2eefd',tags:['Vegetariano']},
+ {id:'bowl-arroz',nome:'Bowl de arroz e legumes',cat:'Saudáveis',preco:34,tempo:'20 min',desc:'Arroz temperado, legumes grelhados e proteína do dia com molho especial.',img:'1512058564366-18510be2db19',tags:['Equilibrado']},
+ {id:'chocolate',nome:'Taça de chocolate intenso',cat:'Sobremesas',preco:22,tempo:'10 min',veg:true,desc:'Creme de chocolate meio amargo, chantilly leve e raspas de chocolate.',img:'1551024506-0bccd828d307',tags:['Mais pedido'],destaque:'Mais pedido'},
+ {id:'sorvete',nome:'Sorvete artesanal (2 bolas)',cat:'Sobremesas',preco:18,tempo:'10 min',veg:true,desc:'Sabores do dia com calda quente e castanhas crocantes.',img:'1563805042-7684c019e1cb',tags:['Artesanal']},
+ {id:'panna',nome:'Creme brûlée da casa',cat:'Sobremesas',preco:24,tempo:'10 min',veg:true,desc:'Creme aveludado com casquinha de açúcar maçaricada na hora.',img:'1488477181946-6428a0291777',tags:['Clássico']},
+ {id:'cafe',nome:'Café especial coado',cat:'Bebidas',preco:9,tempo:'5 min',veg:true,desc:'Grãos selecionados coados na hora, para fechar a refeição.',img:'1495474472287-4d71bcdd2085',tags:['Especial']},
+ {id:'latte',nome:'Latte cremoso',cat:'Bebidas',preco:14,tempo:'8 min',veg:true,desc:'Espresso encorpado com leite vaporizado e arte na xícara.',img:'1541167760496-1628856ab772',tags:['Cremoso']}
+];
+const COMBOS=[
+ {id:'combo-familia',nome:'Combo Família da Brasa',preco:149,precoOld:189,tempo:'50 min',carne:true,desc:'Costela assada, frango dourado, fritas rústicas, salada grande e 2 sobremesas. Serve 4 pessoas.',img:'1555939594-58d7cb561ad1',grande:true},
+ {id:'combo-casal',nome:'Combo Casal',preco:99,tempo:'40 min',carne:true,desc:'Dois filés grelhados, massa ao pesto para dividir e taça de chocolate.',img:'1414235077428-338989a2e8c0'},
+ {id:'combo-burger',nome:'Combo Burger em Dobro',preco:69,precoOld:84,tempo:'30 min',carne:true,desc:'Dois Burgers da Brasa com fritas rústicas e molho da casa extra.',img:'1551782450-a2132b4ba21d'}
+];
+const TODOS=[...PRATOS,...COMBOS.map(c=>({...c,cat:'Combos',tags:['Combo']}))];
+
+let catAtiva='Todas';
+function renderCategorias(){
+  $('#cat-scroll').innerHTML=CATEGORIAS.map(c=>
+    '<button type="button" class="cat-card" data-cat="'+c.nome+'" aria-pressed="'+(c.nome===catAtiva)+'"><img src="'+IMG(c.img,160)+'" alt="" loading="lazy">'+c.nome+'</button>').join('');
+  $$('#cat-scroll .cat-card').forEach(b=>b.onclick=()=>{catAtiva=b.dataset.cat;renderCategorias();renderCardapio();});
+}
+function renderCardapio(){
+  const busca=$('#busca').value.trim().toLowerCase();
+  let lista=PRATOS.filter(p=>
+    (catAtiva==='Todas'||p.cat===catAtiva)&&
+    (!$('#so-promo').checked||p.promo)&&
+    (!$('#so-veg').checked||p.veg)&&
+    (!busca||(p.nome+' '+p.desc+' '+p.cat).toLowerCase().includes(busca)));
+  const ord=$('#ordenar').value;
+  if(ord==='menor')lista=[...lista].sort((a,b)=>a.preco-b.preco);
+  if(ord==='maior')lista=[...lista].sort((a,b)=>b.preco-a.preco);
+  if(ord==='nome')lista=[...lista].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  $('#menu-grid').innerHTML=lista.map(p=>
+    '<article class="dish"><div class="dish-photo"><img src="'+IMG(p.img,800)+'" alt="'+p.nome+'" loading="lazy">'
+    +(p.promo?'<span class="badge promo">Promoção</span>':p.destaque?'<span class="badge">'+p.destaque+'</span>':p.veg?'<span class="badge veg">Vegetariano</span>':'')
+    +'<span class="dish-time">◷ '+p.tempo+'</span></div>'
+    +'<div class="dish-body"><h3>'+p.nome+'</h3><p>'+p.desc+'</p>'
+    +'<div class="dish-tags">'+p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'
+    +'<div class="dish-foot"><span>'+(p.precoOld?'<span class="price-old">'+BRL(p.precoOld)+'</span><br>':'')+'<span class="price">'+BRL(p.preco)+'</span></span>'
+    +'<button type="button" class="add-btn" data-add="'+p.id+'">Adicionar</button></div></div></article>').join('');
+  $('#menu-vazio').hidden=lista.length>0;
+  ligarBotoesAdicionar();
+}
+function renderCombos(){
+  $('#combo-grid').innerHTML=COMBOS.map(c=>
+    '<article class="combo"><img src="'+IMG(c.img,1100)+'" alt="'+c.nome+'" loading="lazy"><div class="combo-body">'
+    +'<span class="badge" style="position:static">Combo · ◷ '+c.tempo+'</span><h3 style="margin-top:10px">'+c.nome+'</h3><p>'+c.desc+'</p>'
+    +'<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span>'+(c.precoOld?'<span class="price-old" style="color:#ffd9c2">'+BRL(c.precoOld)+'</span> ':'')+'<span class="price">'+BRL(c.preco)+'</span></span>'
+    +'<button type="button" class="add-btn" data-add="'+c.id+'">Adicionar combo</button></div></div></article>').join('');
+  ligarBotoesAdicionar();
+}
+function ligarBotoesAdicionar(){
+  $$('[data-add]').forEach(b=>b.onclick=()=>abrirModal(b.dataset.add));
+}
+['busca','so-promo','so-veg','ordenar'].forEach(id=>{
+  document.getElementById(id).addEventListener(id==='busca'?'input':'change',renderCardapio);
+});
+$('#hero-search').addEventListener('submit',e=>{
+  e.preventDefault();
+  $('#busca').value=$('#hero-busca').value;catAtiva='Todas';renderCategorias();renderCardapio();
+  document.getElementById('cardapio').scrollIntoView({behavior:'smooth'});
+});
+
+/* modal do item com adicionais */
+let itemAtual=null,qtdModal=1;
+function abrirModal(id){
+  itemAtual=TODOS.find(p=>p.id===id);qtdModal=1;
+  $('#modal-img').src=IMG(itemAtual.img,1000);$('#modal-img').alt=itemAtual.nome;
+  $('#modal-nome').textContent=itemAtual.nome;
+  $('#modal-desc').textContent=itemAtual.desc+' · Preparo em '+itemAtual.tempo+'.';
+  $('#modal-ponto').hidden=!itemAtual.carne;
+  $('#modal-obs').value='';
+  $('#modal-extras').innerHTML=ADICIONAIS.map((a,i)=>
+    '<label class="extra"><input type="checkbox" data-extra="'+i+'"><span>'+a.nome+'</span><b>+ '+BRL(a.preco)+'</b></label>').join('');
+  $$('#modal-extras input').forEach(chk=>chk.onchange=atualizarModal);
+  atualizarModal();
+  $('#modal-item').classList.add('open');
+}
+function totalModal(){
+  const extras=$$('#modal-extras input:checked').reduce((s,chk)=>s+ADICIONAIS[+chk.dataset.extra].preco,0);
+  return (itemAtual.preco+extras)*qtdModal;
+}
+function atualizarModal(){
+  $('#modal-qtd').textContent=qtdModal;
+  $('#modal-add').textContent='Adicionar · '+BRL(totalModal());
+}
+$('#modal-menos').onclick=()=>{qtdModal=Math.max(1,qtdModal-1);atualizarModal();};
+$('#modal-mais').onclick=()=>{qtdModal=Math.min(20,qtdModal+1);atualizarModal();};
+$('#modal-fechar').onclick=()=>$('#modal-item').classList.remove('open');
+$('#modal-item').addEventListener('click',e=>{if(e.target.id==='modal-item')e.currentTarget.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal-item').classList.remove('open');fecharCarrinho();}});
+$('#modal-add').onclick=()=>{
+  const extras=$$('#modal-extras input:checked').map(chk=>ADICIONAIS[+chk.dataset.extra]);
+  const ponto=itemAtual.carne?$('#ponto-select').value:null;
+  const obs=$('#modal-obs').value.trim();
+  const chave=itemAtual.id+'|'+extras.map(e=>e.nome).join(',')+'|'+(ponto||'')+'|'+obs;
+  const existente=carrinho.find(i=>i.chave===chave);
+  if(existente)existente.qtd+=qtdModal;
+  else carrinho.push({chave,id:itemAtual.id,nome:itemAtual.nome,img:itemAtual.img,preco:itemAtual.preco,extras,ponto,obs,qtd:qtdModal});
+  $('#modal-item').classList.remove('open');
+  renderCarrinho();
+  toast(itemAtual.nome+' adicionado ao pedido.');
+};
+
+/* carrinho */
+let carrinho=[];
+try{carrinho=JSON.parse(localStorage.getItem('saborebrasa-carrinho')||'[]');}catch(e){carrinho=[];}
+let modo='entrega',descontoPct=0;
+function precoItem(i){return i.preco+i.extras.reduce((s,e)=>s+e.preco,0);}
+function totais(){
+  const sub=carrinho.reduce((s,i)=>s+precoItem(i)*i.qtd,0);
+  const desconto=sub*descontoPct;
+  const taxa=modo==='entrega'&&carrinho.length?parseFloat($('#p-bairro').value):0;
+  return{sub,desconto,taxa,total:sub-desconto+taxa,itens:carrinho.reduce((s,i)=>s+i.qtd,0)};
+}
+function renderCarrinho(){
+  try{localStorage.setItem('saborebrasa-carrinho',JSON.stringify(carrinho));}catch(e){}
+  const t=totais();
+  $('#cart-count').textContent=t.itens;
+  $('#cart-vazio').hidden=carrinho.length>0;
+  $('#cart-form').hidden=!carrinho.length;
+  $('#drawer-foot').hidden=!carrinho.length;
+  $('#cart-items').innerHTML=carrinho.map((i,idx)=>
+    '<div class="cart-item"><img src="'+IMG(i.img,200)+'" alt="'+i.nome+'"><div style="flex:1"><b>'+i.nome+'</b>'
+    +(i.ponto?'<small>Ponto: '+i.ponto+'</small>':'')
+    +(i.extras.length?'<small>+ '+i.extras.map(e=>e.nome).join(', ')+'</small>':'')
+    +(i.obs?'<small>Obs.: '+i.obs+'</small>':'')
+    +'<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><span class="qty"><button type="button" data-menos="'+idx+'" aria-label="Diminuir">−</button><b>'+i.qtd+'</b><button type="button" data-mais="'+idx+'" aria-label="Aumentar">+</button></span>'
+    +'<button type="button" class="mini-btn" data-remover="'+idx+'">Remover</button></div></div>'
+    +'<b>'+BRL(precoItem(i)*i.qtd)+'</b></div>').join('');
+  $$('[data-menos]').forEach(b=>b.onclick=()=>{const i=carrinho[+b.dataset.menos];i.qtd--;if(i.qtd<1)carrinho.splice(+b.dataset.menos,1);renderCarrinho();});
+  $$('[data-mais]').forEach(b=>b.onclick=()=>{carrinho[+b.dataset.mais].qtd++;renderCarrinho();});
+  $$('[data-remover]').forEach(b=>b.onclick=()=>{carrinho.splice(+b.dataset.remover,1);renderCarrinho();toast('Item removido do pedido.');});
+  $('#sum-sub').textContent=BRL(t.sub);
+  $('#sum-desconto-line').hidden=!t.desconto;
+  $('#sum-desconto').textContent='− '+BRL(t.desconto);
+  $('#sum-taxa-label').textContent=modo==='entrega'?'Taxa de entrega':'Retirada no balcão';
+  $('#sum-taxa').textContent=modo==='entrega'?BRL(t.taxa):'Grátis';
+  $('#sum-total').textContent=BRL(t.total);
+  const sticky=$('#sticky-cart');
+  sticky.hidden=!carrinho.length;
+  $('#sticky-texto').textContent='Ver meu pedido · '+t.itens+(t.itens===1?' item':' itens');
+  $('#sticky-total').textContent=BRL(t.total);
+}
+function abrirCarrinho(){$('#drawer').classList.add('open');$('#overlay').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');}
+function fecharCarrinho(){$('#drawer').classList.remove('open');$('#overlay').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');}
+$('#open-cart').onclick=abrirCarrinho;
+$('#sticky-cart').onclick=abrirCarrinho;
+$('#close-cart').onclick=fecharCarrinho;
+$('#overlay').onclick=fecharCarrinho;
+
+function setModo(m){
+  modo=m;
+  $('#mode-entrega').setAttribute('aria-pressed',m==='entrega');
+  $('#mode-retirada').setAttribute('aria-pressed',m==='retirada');
+  $('#campo-bairro').hidden=m!=='entrega';
+  $('#campo-endereco').hidden=m!=='entrega';
+  renderCarrinho();
+}
+$('#mode-entrega').onclick=()=>setModo('entrega');
+$('#mode-retirada').onclick=()=>setModo('retirada');
+$('#p-bairro').addEventListener('change',renderCarrinho);
+$('#p-pagamento').addEventListener('change',e=>{$('#campo-troco').hidden=e.target.value!=='Dinheiro';});
+$('#aplicar-cupom').onclick=()=>{
+  const codigo=$('#cupom').value.trim().toUpperCase();
+  if(codigo==='BRASA10'){descontoPct=0.10;toast('Cupom BRASA10 aplicado: 10% de desconto (demonstração).');}
+  else{descontoPct=0;toast('Cupom não reconhecido. Na demonstração, tente BRASA10.');}
+  renderCarrinho();
+};
+
+/* painel da cozinha */
+const COLUNAS=['Novo','Preparando','Pronto','Saiu para entrega'];
+let pedidos=[
+ {id:'#1042',cliente:'Ana Paula',itens:['1× Burger da Brasa (ao ponto)','1× Fritas rústicas'],total:60,modo:'Entrega',status:1,hora:'19:12'},
+ {id:'#1043',cliente:'Carlos Menezes',itens:['1× Combo Casal','2× Latte cremoso'],total:127,modo:'Retirada',status:0,hora:'19:20'},
+ {id:'#1044',cliente:'Fernanda Rocha',itens:['1× Salmão grelhado cítrico','1× Bowl verde completo'],total:104,modo:'Entrega',status:2,hora:'18:58'},
+ {id:'#1045',cliente:'Paulo Martins',itens:['2× Massa ao sugo rústico'],total:83,modo:'Entrega',status:3,hora:'18:41'}
+];
+let seqPedido=1046;
+function renderCozinha(){
+  const ativos=pedidos.filter(p=>p.status<3).length;
+  const faturamento=pedidos.reduce((s,p)=>s+p.total,0);
+  $('#k-stats').innerHTML=
+    '<div class="k-stat"><b>'+pedidos.length+'</b>pedidos de hoje</div>'
+    +'<div class="k-stat"><b>'+ativos+'</b>em andamento</div>'
+    +'<div class="k-stat"><b>'+BRL(faturamento)+'</b>em pedidos (demo)</div>'
+    +'<div class="k-stat"><b>38 min</b>tempo médio</div>';
+  $('#kanban').innerHTML=COLUNAS.map((col,ci)=>
+    '<div class="k-col"><h4>'+col+'<span>'+pedidos.filter(p=>p.status===ci).length+'</span></h4>'
+    +(pedidos.filter(p=>p.status===ci).map(p=>
+      '<article class="order"><b>Pedido '+p.id+'</b> · '+p.cliente
+      +'<ul>'+p.itens.map(i=>'<li>'+i+'</li>').join('')+'</ul>'
+      +'<div class="meta"><span>'+p.modo+' · '+p.hora+'</span><b>'+BRL(p.total)+'</b></div>'
+      +(ci<3?'<button type="button" class="mini-btn main" data-avancar="'+p.id+'">'+(ci===0?'Começar a preparar':ci===1?'Marcar como pronto':'Saiu para entrega')+'</button>'
+            :'<button type="button" class="mini-btn" data-entregar="'+p.id+'">Confirmar entrega</button>')
+      +'</article>').join('')||'<p class="k-empty">Nenhum pedido aqui.</p>')
+    +'</div>').join('');
+  $$('[data-avancar]').forEach(b=>b.onclick=()=>{
+    const p=pedidos.find(x=>x.id===b.dataset.avancar);p.status++;
+    renderCozinha();toast('Pedido '+p.id+' agora está em: '+COLUNAS[p.status]+'.');
+  });
+  $$('[data-entregar]').forEach(b=>b.onclick=()=>{
+    pedidos=pedidos.filter(x=>x.id!==b.dataset.entregar);
+    renderCozinha();toast('Entrega confirmada e pedido arquivado (demonstração).');
+  });
+}
+$('#btn-imprimir').onclick=()=>{
+  const janela=window.open('','_blank','width=420,height=640');
+  if(!janela){toast('Permita pop-ups para imprimir as comandas demonstrativas.');return;}
+  janela.document.write('<title>Comandas — Sabor & Brasa</title><style>body{font-family:monospace;padding:16px}hr{border-top:2px dashed #000}</style><h2>SABOR &amp; BRASA — COMANDAS</h2>'
+    +pedidos.map(p=>'<hr><b>Pedido '+p.id+'</b> · '+p.cliente+'<br>'+p.modo+' · '+p.hora+'<br>'+p.itens.join('<br>')+'<br><b>Total: '+BRL(p.total)+'</b><br>Status: '+COLUNAS[p.status]).join('')
+    +'<hr><p>Comandas demonstrativas do modelo.</p>');
+  janela.document.close();janela.focus();janela.print();
+};
+
+/* enviar pedido -> WhatsApp + entra na cozinha */
+$('#enviar-pedido').onclick=()=>{
+  const nome=$('#p-nome').value.trim(),tel=$('#p-tel').value.trim(),endereco=$('#p-endereco').value.trim();
+  if(!carrinho.length){toast('Adicione pelo menos um item ao pedido.');return;}
+  if(!nome||tel.replace(/\D/g,'').length<10){toast('Informe seu nome e um WhatsApp válido.');return;}
+  if(modo==='entrega'&&!endereco){toast('Informe o endereço de entrega ou escolha retirada.');return;}
+  const t=totais();
+  const linhas=['Olá, Sabor & Brasa! Quero fazer um pedido:',''];
+  carrinho.forEach(i=>{
+    linhas.push(i.qtd+'× '+i.nome+' — '+BRL(precoItem(i)*i.qtd));
+    if(i.ponto)linhas.push('   Ponto: '+i.ponto);
+    if(i.extras.length)linhas.push('   Adicionais: '+i.extras.map(e=>e.nome+' (+'+BRL(e.preco)+')').join(', '));
+    if(i.obs)linhas.push('   Obs.: '+i.obs);
+  });
+  linhas.push('','Subtotal: '+BRL(t.sub));
+  if(t.desconto)linhas.push('Desconto do cupom: − '+BRL(t.desconto));
+  linhas.push(modo==='entrega'?'Entrega ('+$('#p-bairro').selectedOptions[0].text.split(' — ')[0]+'): '+BRL(t.taxa):'Retirada no balcão: grátis');
+  linhas.push('Total: '+BRL(t.total),'','Nome: '+nome,'Meu WhatsApp: '+tel);
+  if(modo==='entrega')linhas.push('Endereço: '+endereco);
+  linhas.push('Pagamento: '+$('#p-pagamento').value);
+  if($('#p-pagamento').value==='Dinheiro'&&$('#p-troco').value.trim())linhas.push('Troco para: '+$('#p-troco').value.trim());
+  if($('#p-obs').value.trim())linhas.push('Observação: '+$('#p-obs').value.trim());
+  linhas.push('','Aguardo a confirmação do restaurante. Obrigado(a)!');
+  /* entra no painel da cozinha como demonstração */
+  pedidos.unshift({
+    id:'#'+(seqPedido++),cliente:nome,
+    itens:carrinho.map(i=>i.qtd+'× '+i.nome+(i.ponto?' ('+i.ponto.toLowerCase()+')':'')),
+    total:t.total,modo:modo==='entrega'?'Entrega':'Retirada',status:0,
+    hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})
+  });
+  renderCozinha();
+  window.open('https://wa.me/'+WA_PRINCIPAL+'?text='+encodeURIComponent(linhas.join('\n')),'_blank');
+  toast('Pedido montado no WhatsApp e registrado no painel da cozinha (demonstração).');
+};
+
+/* FAQ */
+const FAQ=[
+ ['Qual é o tempo de entrega?','Em média de 35 a 50 minutos, conforme o bairro e o movimento da cozinha. Na retirada, seu pedido costuma ficar pronto em 20 a 30 minutos.'],
+ ['Quais formas de pagamento vocês aceitam?','Pix, cartão na entrega ou retirada e dinheiro (informe o troco no pedido). O pagamento só é feito na entrega ou na retirada — esta página apenas monta o pedido.'],
+ ['Posso personalizar meu prato?','Pode. Ao adicionar um item, escolha adicionais, ponto da carne e escreva observações como “sem cebola” ou “molho à parte”.'],
+ ['Existe pedido mínimo ou taxa de entrega?','A taxa varia por bairro (a partir de R$ 5,00) e aparece no resumo antes de enviar. Na retirada no balcão não há taxa.'],
+ ['O pedido já está confirmado ao enviar no WhatsApp?','Ainda não: o restaurante confirma o pedido, o tempo e o total respondendo na conversa. Só então a cozinha começa a preparar.'],
+ ['Vocês atendem restrições alimentares?','Use o filtro “Vegetariano” no cardápio e descreva sua restrição na observação do item. Para alergias, confirme sempre com o restaurante antes de pedir.']
+];
+$('#faq-list').innerHTML=FAQ.map(([q,a])=>'<div class="faq-item"><button type="button" aria-expanded="false">'+q+'<span aria-hidden="true">▾</span></button><div class="ans">'+a+'</div></div>').join('');
+$$('.faq-item button').forEach(b=>b.onclick=()=>{
+  const item=b.parentElement,abrir=!item.classList.contains('open');
+  $$('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('button').setAttribute('aria-expanded','false');});
+  if(abrir){item.classList.add('open');b.setAttribute('aria-expanded','true');}
+});
+
+/* início */
+renderCategorias();renderCardapio();renderCombos();renderCarrinho();renderCozinha();
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
