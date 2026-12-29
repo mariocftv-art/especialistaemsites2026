@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercadinho Boa Praça — Peça pelo celular | Modelo demonstrativo</title>
+<meta name="description" content="Mercadinho online demonstrativo em formato de aplicativo: ofertas do dia, categorias, lista rápida, entrega ou retirada e pedido pelo WhatsApp.">
+<script>
+(function(){try{var t=localStorage.getItem('bp-tema');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --bg:#f2fbf0;--surface:#ffffff;--surface2:#eaf7e6;--ink:#14240f;--muted:#5b7052;--line:#d8eccf;
+  --verde:#16a34a;--lima:#84cc16;--laranja:#ff7a18;--rosa:#e83e8c;--roxo:#7c3aed;--azul:#0ea5e9;
+  --err:#c62828;--ok:#15803d;--shadow:0 20px 50px rgba(22,101,52,.18);--radius:22px;--input:#fff;
+  --grad:linear-gradient(92deg,#16a34a,#84cc16 45%,#ffb020);
+  --grad2:linear-gradient(92deg,#ff7a18,#e83e8c 55%,#7c3aed);
+}
+[data-theme="dark"]{
+  --bg:#0b1409;--surface:#16220f;--surface2:#1e2f16;--ink:#eefbe8;--muted:#a9c79b;--line:#2c4420;
+  --err:#ff9d94;--ok:#7fd6a4;--shadow:0 20px 50px rgba(0,0,0,.55);--input:#101b0b;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;padding-bottom:92px;
+ background:radial-gradient(820px 460px at 108% -4%,color-mix(in srgb,var(--laranja) 20%,transparent),transparent 60%),
+ radial-gradient(760px 460px at -12% 26%,color-mix(in srgb,var(--lima) 20%,transparent),transparent 60%),
+ radial-gradient(700px 500px at 60% 92%,color-mix(in srgb,var(--rosa) 13%,transparent),transparent 60%),var(--bg);
+ transition:background .3s,color .3s}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,94%);margin-inline:auto}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.12}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid transparent;border-radius:999px;padding:.85rem 1.4rem;font-weight:800;cursor:pointer;text-decoration:none;font-size:.95rem;transition:.2s;background:var(--surface);color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 14px 32px rgba(22,163,74,.35)}
+.btn-grad2{background:var(--grad2);color:#fff;box-shadow:0 14px 32px rgba(232,62,140,.35)}
+.btn-ghost{border-color:var(--line);background:transparent}
+.btn-wa{background:linear-gradient(92deg,#12b76a,#0ea5a4);color:#fff;box-shadow:0 14px 32px rgba(18,183,106,.35)}
+/* Cabeçalho de aplicativo */
+.appbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 76%,transparent);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line)}
+.appbar-in{display:flex;align-items:center;gap:.9rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.logo-mark{width:46px;height:46px;border-radius:15px;background:conic-gradient(from 200deg,#16a34a,#84cc16,#ffb020,#ff7a18,#16a34a);display:grid;place-items:center;color:#fff;font-size:1.35rem;box-shadow:0 12px 28px rgba(22,163,74,.4)}
+.logo b{font-size:1.18rem;display:block;line-height:1.05}
+.logo small{color:var(--muted);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+.status-loja{margin-left:auto;display:flex;align-items:center;gap:.45rem;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;font-size:.82rem;font-weight:800}
+.dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25);animation:pulsa 1.8s infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 7px rgba(34,197,94,.08)}}
+.theme-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.theme-toggle button{border:0;background:transparent;padding:.55rem .8rem;cursor:pointer;font-size:1rem;opacity:.45}
+.theme-toggle button[aria-pressed="true"]{opacity:1;background:var(--surface2)}
+.icon-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
+.badge-count{position:absolute;top:-4px;right:-4px;background:var(--grad2);color:#fff;font-size:.68rem;font-weight:900;min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.searchbar{padding:0 0 .85rem;display:flex;gap:.6rem}
+.searchbar .box{flex:1;display:flex;align-items:center;gap:.6rem;background:var(--input);border:2px solid var(--line);border-radius:999px;padding:.15rem .4rem .15rem 1.1rem}
+.searchbar input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:.6rem 0;min-width:0}
+.searchbar input:focus{outline:none}
+.searchbar .box:focus-within{border-color:var(--verde)}
+/* Hero bento vibrante */
+.hero{padding:1.6rem 0 .6rem}
+.bento{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-auto-rows:168px;gap:1rem}
+.tile{position:relative;border-radius:26px;overflow:hidden;color:#fff;padding:1.4rem;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;border:0;cursor:pointer;text-align:left;font:inherit}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,26,8,.85),transparent 62%)}
+.tile>*{position:relative;z-index:2}
+.tile.main{grid-row:span 2;justify-content:center}
+.tile.main::after{background:linear-gradient(100deg,rgba(6,40,14,.88) 8%,rgba(6,40,14,.35) 58%,transparent)}
+.tile h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:900;max-width:11ch}
+.tile h1 .grad{background:linear-gradient(92deg,#a3e635,#fde047,#fb923c,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile p{color:#e7f6df;max-width:34ch;margin:.6rem 0 1.1rem}
+.tile h3{font-size:1.25rem;font-weight:900}
+.tile small{color:#dcf2d2;font-weight:700}
+.tile .blob{position:absolute;z-index:1;width:300px;height:300px;right:-90px;top:-110px;border-radius:42% 58% 63% 37%/45% 42% 58% 55%;background:linear-gradient(135deg,rgba(132,204,22,.65),rgba(255,122,24,.55),rgba(232,62,140,.5));filter:blur(4px);animation:flutua 10s ease-in-out infinite alternate}
+@keyframes flutua{from{transform:translateY(0) rotate(0)}to{transform:translateY(26px) rotate(10deg)}}
+.countdown{display:inline-flex;gap:.45rem;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);border-radius:999px;padding:.45rem .95rem;font-weight:900}
+section{padding:2.6rem 0 .6rem}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.sec-head h2{font-size:clamp(1.55rem,3.4vw,2.3rem);font-weight:900}
+.sec-head p{color:var(--muted)}
+.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:.7rem;font-weight:900;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Categorias em trilhos */
+.cat-rail{display:flex;gap:.9rem;overflow-x:auto;padding:.4rem .2rem 1rem;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cat-rail::-webkit-scrollbar{display:none}
+.cat-card{scroll-snap-align:start;flex:0 0 128px;border:2px solid transparent;background:var(--surface);border-radius:22px;padding:.7rem;cursor:pointer;color:var(--ink);font:inherit;text-align:center;box-shadow:0 12px 30px rgba(22,101,52,.1);transition:.2s}
+.cat-card img{width:100%;height:78px;object-fit:cover;border-radius:15px;margin-bottom:.55rem}
+.cat-card b{font-size:.9rem;display:block}
+.cat-card span{font-size:.74rem;color:var(--muted);font-weight:700}
+.cat-card[aria-pressed="true"]{border-color:var(--verde);background:var(--surface2);transform:translateY(-3px)}
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin:.4rem 0 1rem}
+.toolbar select{padding:.75rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--input);color:var(--ink);font:inherit;font-weight:700}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.6rem 1.05rem;font-weight:800;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+/* Trilhos de produtos */
+.rail-head{display:flex;align-items:center;justify-content:space-between;margin:1.5rem 0 .7rem}
+.rail-head h3{font-size:1.3rem;font-weight:900}
+.rail-head button{border:0;background:transparent;color:var(--verde);font-weight:900;cursor:pointer;font:inherit}
+.rail{display:flex;gap:1rem;overflow-x:auto;padding:.3rem .2rem 1.2rem;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.pcard{scroll-snap-align:start;flex:0 0 218px;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(22,101,52,.1);transition:transform .3s,box-shadow .3s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(22,101,52,.2)}
+.pcard .photo{position:relative;aspect-ratio:4/3}
+.pcard .photo img{width:100%;height:100%;object-fit:cover}
+.off{position:absolute;top:.7rem;left:.7rem;background:var(--grad2);color:#fff;font-weight:900;font-size:.74rem;padding:.32rem .65rem;border-radius:999px}
+.pbody{padding:.95rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.pbody h4{font-size:1rem;line-height:1.25}
+.unit{color:var(--muted);font-size:.8rem;font-weight:700}
+.price-row{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+.price{font-size:1.35rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="dark"] .price{background:linear-gradient(92deg,#a3e635,#fde047);-webkit-background-clip:text;background-clip:text}
+.old{color:var(--muted);text-decoration:line-through;font-size:.85rem}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:.28rem;margin-top:.55rem}
+.stepper button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;font-size:1.2rem;font-weight:900;background:var(--surface);color:var(--ink)}
+.stepper button.plus{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.4)}
+.stepper b{min-width:2ch;text-align:center}
+.add-btn{margin-top:.55rem;width:100%}
+.empty{text-align:center;padding:2.6rem 1rem;color:var(--muted);border:2px dashed var(--line);border-radius:24px;background:var(--surface)}
+/* Lista rápida */
+.kits{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.kit{position:relative;border-radius:24px;overflow:hidden;border:0;cursor:pointer;padding:0;text-align:left;color:#fff;min-height:190px;font:inherit;box-shadow:var(--shadow)}
+.kit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.kit:hover img{transform:scale(1.06)}
+.kit::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,26,8,.88),transparent 65%)}
+.kit div{position:absolute;z-index:2;left:1.1rem;right:1.1rem;bottom:1rem}
+.kit h3{font-size:1.2rem;font-weight:900}
+.kit p{color:#dcf2d2;font-size:.88rem}
+.kit .kit-price{display:inline-block;margin-top:.5rem;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);border-radius:999px;padding:.3rem .8rem;font-weight:900}
+.quick-add{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+.quick-add input{flex:1;min-width:220px;padding:.9rem 1.2rem;border:2px solid var(--line);border-radius:999px;background:var(--input);color:var(--ink);font:inherit}
+.msg{font-size:.88rem;min-height:1.25em;margin-top:.45rem}
+.msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+/* Painel, FAQ, mapa */
+.panel{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:1.8rem;box-shadow:var(--shadow)}
+.panel::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#16a34a,#84cc16,#ffb020,#ff7a18,#e83e8c,#7c3aed)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.3rem 0}
+.kpi{border-radius:18px;padding:1.05rem;background:linear-gradient(150deg,color-mix(in srgb,var(--lima) 18%,var(--surface)),color-mix(in srgb,var(--laranja) 14%,var(--surface)))}
+.kpi b{font-size:1.55rem;display:block;font-weight:900}
+.kpi span{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:.72rem .55rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);text-transform:uppercase;font-size:.7rem;letter-spacing:.09em}
+.status{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:.38rem .85rem;font-weight:800;cursor:pointer;font-size:.82rem}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.05rem 1.25rem;margin-bottom:.75rem}
+.faq summary{cursor:pointer;font-weight:800}
+.faq p{color:var(--muted);margin-top:.55rem}
+.map-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.4rem}
+.map-grid iframe{width:100%;min-height:360px;border:0;border-radius:26px}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:1.6rem;display:flex;flex-direction:column;gap:1rem;box-shadow:var(--shadow)}
+footer{margin-top:3rem;background:linear-gradient(120deg,#0c2b10,#14532d 45%,#3b0764);color:#eaf7e6;padding:3rem 0 2rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer a{color:inherit;opacity:.88;text-decoration:none;display:block;margin:.35rem 0}
+.selo{margin-top:2.2rem;border-top:1px solid rgba(255,255,255,.25);padding-top:1.3rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem}
+.selo b{background:linear-gradient(92deg,#a3e635,#fde047,#fb923c,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Barra inferior tipo aplicativo + carrinho em folha inferior */
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:.8rem;z-index:70;display:flex;gap:.3rem;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--line);border-radius:999px;padding:.45rem;box-shadow:var(--shadow);max-width:96vw}
+.bottomnav a,.bottomnav button{border:0;background:transparent;color:var(--muted);text-decoration:none;font:inherit;font-weight:800;font-size:.8rem;padding:.6rem 1rem;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.05rem;line-height:1.1}
+.bottomnav .ico{font-size:1.15rem}
+.bottomnav .cart-cta{background:var(--grad);color:#fff;flex-direction:row;gap:.5rem;padding:.6rem 1.2rem;box-shadow:0 12px 28px rgba(22,163,74,.4)}
+.overlay{position:fixed;inset:0;background:rgba(5,20,6,.55);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.overlay.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(760px,100vw);max-height:94dvh;background:var(--surface);z-index:90;border-radius:30px 30px 0 0;transition:transform .38s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.sheet.open{transform:translate(-50%,0)}
+.sheet::before{content:"";position:absolute;top:.65rem;left:50%;transform:translateX(-50%);width:56px;height:5px;border-radius:99px;background:var(--line)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:1.7rem 1.5rem .8rem}
+.sheet-body{overflow-y:auto;padding:.4rem 1.5rem 1.2rem}
+.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:.85rem;padding:.85rem 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-item img{width:64px;height:64px;object-fit:cover;border-radius:15px}
+.cart-item small{color:var(--muted);display:block}
+.mini-step{display:inline-flex;align-items:center;gap:.6rem;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:.18rem .45rem;margin-top:.4rem}
+.mini-step button{width:28px;height:28px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-weight:900;cursor:pointer}
+.remove{border:0;background:transparent;color:var(--err);cursor:pointer;font-weight:800;font-size:.82rem;padding:0;margin-left:.6rem}
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.2rem 0}
+.mode-toggle button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:1rem;cursor:pointer;font:inherit;font-weight:900;text-align:left}
+.mode-toggle button small{display:block;color:var(--muted);font-weight:700;margin-top:.25rem}
+.mode-toggle button[aria-pressed="true"]{border-color:var(--verde);background:var(--surface2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+.field label{display:block;font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:.32rem}
+.field input,.field select,.field textarea{width:100%;padding:.82rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--input);color:var(--ink);font:inherit}
+.field.full{grid-column:1/-1}
+.totals{border-top:2px dashed var(--line);margin-top:1.2rem;padding-top:1rem;display:grid;gap:.4rem}
+.totals div{display:flex;justify-content:space-between;color:var(--muted);font-weight:700}
+.totals .grand{color:var(--ink);font-size:1.35rem;font-weight:900;border-top:1px solid var(--line);padding-top:.7rem}
+.sheet-foot{padding:1rem 1.5rem 1.4rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:.7rem}
+.toast{position:fixed;left:50%;bottom:6.2rem;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:.9rem 1.4rem;border-radius:999px;z-index:120;font-weight:800;transition:.35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+[data-theme="dark"] .toast{background:#eefbe8;color:#14240f}
+.toast.show{transform:translate(-50%,0)}
+#printArea{display:none}
+@media(max-width:980px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.tile.main{grid-column:span 2}.kits{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.map-grid{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:132px}.tile{padding:1rem}.tile.main{min-height:300px}.status-loja{display:none}.logo small{display:none}.form-grid{grid-template-columns:1fr}.sheet-foot{grid-template-columns:1fr}.bottomnav a span.lbl{display:none}.bottomnav a{padding:.6rem .8rem}body{padding-bottom:104px}.hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  body>*{display:none!important}
+  #printArea{display:block!important;color:#000;font-family:"Courier New",monospace;font-size:13px;line-height:1.5;padding:8mm}
+  #printArea h1{font-size:19px;text-align:center}
+  #printArea .center{text-align:center}
+  #printArea hr{border:0;border-top:1px dashed #000;margin:8px 0}
+  #printArea table{width:100%;border-collapse:collapse}
+  #printArea td{padding:2px 0;border:0}
+  #printArea .r{text-align:right}
+}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="wrap">
+    <div class="appbar-in">
+      <a class="logo" href="#inicio" aria-label="Mercadinho Boa Praça — início">
+        <span class="logo-mark" aria-hidden="true">🧺</span>
+        <span><b>Boa Praça</b><small>Mercadinho online</small></span>
+      </a>
+      <span class="status-loja"><span class="dot" aria-hidden="true"></span> Aberto agora · entrega em 40–70 min*</span>
+      <div class="theme-toggle" role="group" aria-label="Tema claro ou escuro" style="margin-left:auto">
+        <button type="button" id="btnSol" aria-pressed="true" title="Tema claro (sol)" aria-label="Ativar tema claro">☀️</button>
+        <button type="button" id="btnLua" aria-pressed="false" title="Tema escuro (lua)" aria-label="Ativar tema escuro">🌙</button>
+      </div>
+      <button class="icon-btn" id="openCartTop" aria-label="Abrir minha lista">🛒<span class="badge-count" id="cartCount">0</span></button>
+    </div>
+    <div class="searchbar">
+      <div class="box"><span aria-hidden="true">🔎</span><input id="busca" type="search" placeholder="Buscar arroz, banana, leite, sabão…" aria-label="Buscar produto" autocomplete="off"></div>
+      <a class="btn btn-grad2" href="#ofertas" style="white-space:nowrap">Ofertas</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio" class="wrap">
+  <div class="hero">
+    <div class="bento">
+      <div class="tile main">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80" alt="Banca de hortifruti colorida e fresca do mercadinho">
+        <span class="blob" aria-hidden="true"></span>
+        <p class="eyebrow" style="color:#fde047;background:none;-webkit-text-fill-color:#fde047">Mercadinho do bairro, no seu celular</p>
+        <h1>Feira fresca, <span class="grad">preço de praça</span>, sem sair de casa.</h1>
+        <p>Monte a lista em minutos, escolha entrega ou retirada e envie o pedido pronto pelo WhatsApp.</p>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <a class="btn btn-grad" href="#categorias">Começar a lista</a>
+          <a class="btn" href="#lista-rapida" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(10px)">Lista rápida</a>
+        </div>
+      </div>
+      <button class="tile" data-goto-cat="Hortifruti">
+        <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=800&q=80" alt="Caixa de legumes frescos">
+        <h3>Hortifruti do dia</h3><small>Colhido e selecionado hoje*</small>
+      </button>
+      <button class="tile" data-goto-cat="Padaria">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Pães artesanais dourados">
+        <h3>Padaria quentinha</h3><small>Fornadas às 7h e às 16h*</small>
+      </button>
+      <a class="tile" href="#ofertas" style="background:var(--grad2)">
+        <h3>Ofertas do dia</h3><small>Acabam em</small>
+        <span class="countdown" id="countdown" aria-live="off">--:--:--</span>
+      </a>
+      <button class="tile" data-goto-cat="Açougue">
+        <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=800&q=80" alt="Cortes de carne fresca">
+        <h3>Açougue da casa</h3><small>Corte na hora, do seu jeito*</small>
+      </button>
+    </div>
+  </div>
+
+  <section id="categorias">
+    <div class="sec-head"><div><p class="eyebrow">Departamentos</p><h2>O que você precisa hoje?</h2></div>
+    <p id="resultInfo" aria-live="polite"></p></div>
+    <div class="cat-rail" id="catRail" role="group" aria-label="Filtrar por departamento"></div>
+    <div class="toolbar">
+      <button class="chip" id="chipOfertas" aria-pressed="false">Só ofertas</button>
+      <label style="font-weight:800;color:var(--muted)" for="ordenar">Ordenar</label>
+      <select id="ordenar"><option value="relevancia">Relevância</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="desconto">Maior desconto</option></select>
+      <button class="chip" id="limparFiltros">Limpar filtros</button>
+    </div>
+    <div id="rails"></div>
+  </section>
+
+  <section id="ofertas">
+    <div class="sec-head"><div><p class="eyebrow">Só hoje*</p><h2>Ofertas do dia</h2></div>
+    <p>Preços demonstrativos. O relógio conta até a meia-noite para você ver a urgência funcionando.</p></div>
+    <div class="rail" id="offerRail" aria-label="Produtos em oferta"></div>
+  </section>
+
+  <section id="lista-rapida">
+    <div class="sec-head"><div><p class="eyebrow">Lista rápida</p><h2>Um toque e a lista está pronta</h2></div>
+    <p>Escolha um kit pronto ou escreva um item que não achou — ele entra na lista como “preço a confirmar”.</p></div>
+    <div class="kits">
+      <button class="kit" data-kit="semana"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="Salada e vegetais frescos"><div><h3>Cesta da semana</h3><p>Arroz, feijão da casa*, ovos, leite, pão e frutas</p><span class="kit-price" data-kit-price="semana"></span></div></button>
+      <button class="kit" data-kit="cafe"><img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80" alt="Xícara de café"><div><h3>Café da manhã</h3><p>Café, leite, pão, queijo, ovos e banana</p><span class="kit-price" data-kit-price="cafe"></span></div></button>
+      <button class="kit" data-kit="churrasco"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" alt="Preparo de comida na cozinha"><div><h3>Churrasco do fim de semana</h3><p>Carne, linguiça da casa*, pão de alho* e salada</p><span class="kit-price" data-kit-price="churrasco"></span></div></button>
+    </div>
+    <form class="quick-add" id="quickForm">
+      <input id="quickInput" placeholder="Não achou? Escreva aqui: ex.: farinha de mandioca 1 kg" aria-label="Item avulso para a lista" maxlength="80">
+      <button class="btn btn-grad" type="submit">Adicionar à lista</button>
+    </form>
+    <p class="msg" id="quickMsg" aria-live="polite"></p>
+  </section>
+
+  <section id="painel">
+    <div class="sec-head"><div><p class="eyebrow">Painel demonstrativo</p><h2>Como o dono acompanha os pedidos</h2></div>
+    <p>Toque no status para avançar a etapa do pedido, como na separação de verdade.</p></div>
+    <div class="panel">
+      <div class="kpis">
+        <div class="kpi"><span>Pedidos hoje*</span><b id="kpiPedidos">48</b></div>
+        <div class="kpi"><span>Vendas hoje*</span><b>R$ 3.214</b></div>
+        <div class="kpi"><span>Ticket médio*</span><b>R$ 66,96</b></div>
+        <div class="kpi"><span>Itens na sua lista</span><b id="kpiLista">0</b></div>
+      </div>
+      <div style="overflow-x:auto">
+      <table aria-label="Pedidos recentes demonstrativos">
+        <thead><tr><th>Pedido</th><th>Cliente*</th><th class="hide-m">Modalidade</th><th>Valor</th><th>Status (toque para avançar)</th></tr></thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+      </div>
+      <p class="msg" style="color:var(--muted)">*Dados fictícios para demonstração. Enviar pelo WhatsApp não confirma pagamento — a loja confirma com você.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="sec-head"><div><p class="eyebrow">Dúvidas frequentes</p><h2>Como funciona o pedido</h2></div></div>
+    <details><summary>Como envio meu pedido?</summary><p>Monte a lista, toque em “Ver minha lista”, escolha entrega ou retirada, preencha nome e endereço e toque em “Enviar pedido pelo WhatsApp”. A mensagem chega organizada para a loja confirmar itens, taxa e pagamento.</p></details>
+    <details><summary>Qual é o valor mínimo e a taxa de entrega?</summary><p>Neste modelo demonstrativo, o pedido mínimo para entrega é R$ 30,00 e a taxa é R$ 6,90 — grátis acima de R$ 120,00. Na retirada, não há taxa nem mínimo.</p></details>
+    <details><summary>Posso pedir item que não está no catálogo?</summary><p>Pode. Use a lista rápida para escrever o item; ele entra como “preço a confirmar” e a loja responde o valor antes de fechar.</p></details>
+    <details><summary>Dá para imprimir o pedido?</summary><p>Sim. Na sua lista, toque em “Imprimir pedido” para gerar a comanda/lista de separação em formato de cupom, pronta para impressora comum ou térmica.</p></details>
+    <details><summary>Quais formas de pagamento são aceitas?</summary><p>Pix, cartão na entrega/retirada ou dinheiro (informe se precisa de troco). Esta página não processa pagamento nem pede dados de cartão.</p></details>
+  </section>
+
+  <section id="contato">
+    <div class="sec-head"><div><p class="eyebrow">Onde estamos</p><h2>Passe aqui ou peça de casa</h2></div></div>
+    <div class="map-grid">
+      <div class="contact-card">
+        <div><b>Endereço demonstrativo</b><p style="color:var(--muted)">Praça da Sé, 100 — Centro, São Paulo/SP<br>Seg a sáb, 7h às 21h · Dom, 7h às 14h</p></div>
+        <div><b>WhatsApp principal (pedidos)</b><p><a href="https://wa.me/5511956915920" target="_blank" rel="noopener">(11) 95691-5920</a></p></div>
+        <div><b>WhatsApp secundário</b><p><a href="https://wa.me/5511962579428" target="_blank" rel="noopener">(11) 96257-9428</a></p></div>
+        <a class="btn btn-wa" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Mercadinho%20Boa%20Pra%C3%A7a." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+      <iframe title="Mapa da região do mercadinho (Praça da Sé, São Paulo)" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-46.6430%2C-23.5580%2C-46.6230%2C-23.5430&amp;layer=mapnik&amp;marker=-23.5505%2C-46.6333"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h3 style="margin-bottom:.7rem">Mercadinho Boa Praça</h3><p style="opacity:.88">Modelo demonstrativo de mercadinho online em formato de aplicativo: categorias em trilhos, ofertas do dia, lista rápida, entrega ou retirada, impressão e pedido pelo WhatsApp.</p></div>
+      <div><h3 style="margin-bottom:.7rem">Comprar</h3><a href="#categorias">Departamentos</a><a href="#ofertas">Ofertas do dia</a><a href="#lista-rapida">Lista rápida</a><a href="#painel">Painel demonstrativo</a></div>
+      <div><h3 style="margin-bottom:.7rem">Ajuda</h3><a href="#faq">Dúvidas frequentes</a><a href="#contato">Contato e mapa</a><a href="https://wa.me/5511956915920" target="_blank" rel="noopener">WhatsApp principal</a><a href="https://wa.me/5511962579428" target="_blank" rel="noopener">WhatsApp secundário</a></div>
+    </div>
+    <div class="selo">
+      <span>✦ Site demonstrativo criado por <b>Especialista em Sites</b> — modelo 04 · Mercadinho</span>
+      <span>Preços e prazos ilustrativos.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottomnav" aria-label="Navegação do aplicativo">
+  <a href="#inicio"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Início</span></a>
+  <a href="#categorias"><span class="ico" aria-hidden="true">🧺</span><span class="lbl">Departamentos</span></a>
+  <a href="#ofertas"><span class="ico" aria-hidden="true">🏷️</span><span class="lbl">Ofertas</span></a>
+  <button class="cart-cta" id="openCartBottom" aria-label="Abrir minha lista">🛒 <span id="bottomTotal">Lista vazia</span></button>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<aside class="sheet" id="sheet" aria-label="Minha lista de compras" aria-hidden="true">
+  <div class="sheet-head"><h2 style="font-size:1.5rem;font-weight:900">Minha lista</h2>
+    <button class="icon-btn" id="closeCart" aria-label="Fechar lista">✕</button></div>
+  <div class="sheet-body">
+    <div id="cartItems"></div>
+    <div class="mode-toggle" role="group" aria-label="Entrega ou retirada">
+      <button type="button" id="modeEntrega" aria-pressed="true">🛵 Entrega<small>Taxa R$ 6,90 · grátis acima de R$ 120 · mínimo R$ 30</small></button>
+      <button type="button" id="modeRetirada" aria-pressed="false">🏪 Retirada<small>Sem taxa · pronto em 30 min*</small></button>
+    </div>
+    <form id="checkoutForm" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="nome">Seu nome *</label><input id="nome" autocomplete="name" placeholder="Como te chamamos?"></div>
+        <div class="field"><label for="telefone">Seu WhatsApp *</label><input id="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"></div>
+        <div class="field full" id="enderecoField"><label for="endereco">Endereço de entrega *</label><input id="endereco" autocomplete="street-address" placeholder="Rua, número, bairro e referência"></div>
+        <div class="field"><label for="horario">Horário preferido</label>
+          <select id="horario"><option>Assim que possível</option><option>Hoje, 12h–14h</option><option>Hoje, 16h–18h</option><option>Hoje, 18h–20h</option><option>Amanhã de manhã</option></select></div>
+        <div class="field"><label for="pagamento">Pagamento</label>
+          <select id="pagamento"><option>Pix</option><option>Cartão na entrega/retirada</option><option>Dinheiro</option></select></div>
+        <div class="field" id="trocoField" hidden><label for="troco">Troco para quanto?</label><input id="troco" inputmode="decimal" placeholder="Ex.: R$ 100"></div>
+        <div class="field full"><label for="obs">Observações</label><textarea id="obs" rows="2" placeholder="Ex.: banana mais verde, tocar a campainha…"></textarea></div>
+      </div>
+      <p class="msg err" id="checkoutMsg" aria-live="polite"></p>
+    </form>
+    <div class="totals" id="totals"></div>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn btn-wa" id="finishWa" type="button">Enviar pedido pelo WhatsApp</button>
+    <button class="btn btn-ghost" id="printBtn" type="button">🖨️ Imprimir pedido</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+"use strict";
+const WA_PRINCIPAL="5511956915920",WA_SECUNDARIO="5511962579428";
+const BRL=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+const $=s=>document.querySelector(s);
+const IMG=id=>"https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w=640&q=80";
+
+/* Tema sol/lua persistente */
+function aplicarTema(t){
+  document.documentElement.dataset.theme=t;
+  $("#btnSol").setAttribute("aria-pressed",String(t==="light"));
+  $("#btnLua").setAttribute("aria-pressed",String(t==="dark"));
+  try{localStorage.setItem("bp-tema",t);}catch(e){}
+}
+$("#btnSol").addEventListener("click",()=>aplicarTema("light"));
+$("#btnLua").addEventListener("click",()=>aplicarTema("dark"));
+aplicarTema(document.documentElement.dataset.theme||"light");
+
+/* Catálogo demonstrativo */
+const PRODUTOS=[
+ {id:1,nome:"Banana prata",cat:"Hortifruti",un:"kg",preco:6.49,antigo:8.99,img:"1571771894821-ce9b6c11b08e"},
+ {id:2,nome:"Maçã gala",cat:"Hortifruti",un:"kg",preco:12.9,antigo:0,img:"1560806887-1e4cd0b6cbd6"},
+ {id:3,nome:"Laranja pera",cat:"Hortifruti",un:"kg",preco:5.99,antigo:7.49,img:"1590502593747-42a996133562"},
+ {id:4,nome:"Morango bandeja 250 g",cat:"Hortifruti",un:"bandeja",preco:9.9,antigo:12.9,img:"1464965911861-746a04b4bca6"},
+ {id:5,nome:"Tomate italiano",cat:"Hortifruti",un:"kg",preco:8.49,antigo:0,img:"1592924357228-91a4daadcfea"},
+ {id:6,nome:"Batata lavada",cat:"Hortifruti",un:"kg",preco:5.49,antigo:6.99,img:"1518977676601-b53f82aba655"},
+ {id:7,nome:"Arroz branco 5 kg",cat:"Mercearia",un:"pacote",preco:24.9,antigo:29.9,img:"1586201375761-83865001e31c"},
+ {id:8,nome:"Macarrão espaguete 500 g",cat:"Mercearia",un:"pacote",preco:4.79,antigo:0,img:"1621996346565-e3dbc646d9a9"},
+ {id:9,nome:"Café torrado e moído 500 g",cat:"Mercearia",un:"pacote",preco:18.9,antigo:22.9,img:"1553530666-ba11a7da3888"},
+ {id:10,nome:"Mel puro 300 g",cat:"Mercearia",un:"pote",preco:21.9,antigo:0,img:"1587049352846-4a222e784d38"},
+ {id:11,nome:"Pão francês (6 un.)",cat:"Padaria",un:"pacote",preco:7.5,antigo:0,img:"1509440159596-0249088772ff"},
+ {id:12,nome:"Bolo de cenoura da casa",cat:"Padaria",un:"unidade",preco:16.9,antigo:19.9,img:"1558961363-fa8fdf82db35"},
+ {id:13,nome:"Leite integral 1 L",cat:"Laticínios",un:"caixa",preco:5.89,antigo:6.79,img:"1550583724-b2692b85b150"},
+ {id:14,nome:"Queijo muçarela fatiado 300 g",cat:"Laticínios",un:"pacote",preco:14.9,antigo:0,img:"1486297678162-eb2a19b0a32d"},
+ {id:15,nome:"Ovos brancos (12 un.)",cat:"Laticínios",un:"dúzia",preco:11.9,antigo:13.9,img:"1582722872445-44dc5f7e3c8f"},
+ {id:16,nome:"Contra-filé resfriado",cat:"Açougue",un:"kg",preco:44.9,antigo:52.9,img:"1607623814075-e51df1bdc82f"},
+ {id:17,nome:"Sorvete de creme 1,5 L",cat:"Congelados",un:"pote",preco:19.9,antigo:24.9,img:"1563805042-7684c019e1cb"},
+ {id:18,nome:"Pizza congelada muçarela",cat:"Congelados",un:"unidade",preco:17.9,antigo:0,img:"1565299624946-b28f40a0ae38"},
+ {id:19,nome:"Salada pronta higienizada",cat:"Hortifruti",un:"pacote",preco:8.9,antigo:10.9,img:"1540420773420-3366772f4999"},
+ {id:20,nome:"Cesta de legumes da estação",cat:"Hortifruti",un:"cesta",preco:39.9,antigo:49.9,img:"1610348725531-843dff563e2c"},
+ {id:21,nome:"Maçã verde importada",cat:"Hortifruti",un:"kg",preco:16.9,antigo:0,img:"1568702846914-96b305d2aaeb"},
+ {id:22,nome:"Sopa pronta da casa 500 ml",cat:"Congelados",un:"pote",preco:13.9,antigo:0,img:"1547592180-85f173990554"},
+ {id:23,nome:"Kit limpeza essencial",cat:"Limpeza",un:"kit",preco:27.9,antigo:34.9,img:"1585421514738-01798e348b17"},
+ {id:24,nome:"Álcool em gel 500 ml",cat:"Limpeza",un:"frasco",preco:9.9,antigo:0,img:"1583947215259-38e31be8751f"}
+];
+const CATS=[
+ {nome:"Todas",img:"1542838132-92c53300491e"},
+ {nome:"Hortifruti",img:"1610348725531-843dff563e2c"},
+ {nome:"Mercearia",img:"1586201375761-83865001e31c"},
+ {nome:"Padaria",img:"1509440159596-0249088772ff"},
+ {nome:"Laticínios",img:"1550583724-b2692b85b150"},
+ {nome:"Açougue",img:"1607623814075-e51df1bdc82f"},
+ {nome:"Congelados",img:"1563805042-7684c019e1cb"},
+ {nome:"Limpeza",img:"1585421514738-01798e348b17"}
+];
+const KITS={
+ semana:{nome:"Cesta da semana",itens:[[7,1],[15,1],[13,2],[11,1],[1,1],[3,1]]},
+ cafe:{nome:"Café da manhã",itens:[[9,1],[13,1],[11,1],[14,1],[15,1],[1,1]]},
+ churrasco:{nome:"Churrasco do fim de semana",itens:[[16,2],[11,2],[19,1],[18,1]]}
+};
+const estado={cat:"Todas",busca:"",soOfertas:false,ordem:"relevancia",modo:"entrega",lista:new Map()};
+try{
+  JSON.parse(localStorage.getItem("bp-lista")||"[]").forEach(([chave,i])=>{
+    if(i.avulso)estado.lista.set(chave,{avulso:i.avulso,qtd:i.qtd});
+    else{const p=PRODUTOS.find(x=>x.id===i.id);if(p)estado.lista.set(chave,{p,qtd:i.qtd});}
+  });
+}catch(e){}
+function salvar(){try{localStorage.setItem("bp-lista",JSON.stringify([...estado.lista.entries()].map(([c,i])=>[c,i.avulso?{avulso:i.avulso,qtd:i.qtd}:{id:i.p.id,qtd:i.qtd}])));}catch(e){}}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2600);}
+const qtdDe=id=>{const i=estado.lista.get("p"+id);return i?i.qtd:0;};
+function definirQtd(id,qtd){
+  const chave="p"+id;
+  if(qtd<1)estado.lista.delete(chave);
+  else{const p=PRODUTOS.find(x=>x.id===id);estado.lista.set(chave,{p,qtd});}
+  salvar();renderTudo();
+}
+function totais(){
+  let sub=0,qtd=0,avulsos=0;
+  estado.lista.forEach(i=>{qtd+=i.qtd;if(i.avulso)avulsos+=i.qtd;else sub+=i.p.preco*i.qtd;});
+  const taxa=estado.modo==="entrega"?(sub>=120?0:6.9):0;
+  return{sub,taxa,total:sub+taxa,qtd,avulsos};
+}
+
+/* Categorias */
+$("#catRail").innerHTML=CATS.map(c=>{
+  const n=c.nome==="Todas"?PRODUTOS.length:PRODUTOS.filter(p=>p.cat===c.nome).length;
+  return '<button class="cat-card" data-cat="'+c.nome+'" aria-pressed="'+(c.nome==="Todas")+'"><img src="'+IMG(c.img)+'" alt="'+c.nome+'" loading="lazy"><b>'+c.nome+"</b><span>"+n+" itens</span></button>";
+}).join("");
+function filtrarCategoria(cat){
+  estado.cat=cat;
+  document.querySelectorAll("#catRail .cat-card").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cat===cat)));
+  renderRails();
+}
+$("#catRail").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b)filtrarCategoria(b.dataset.cat);});
+document.querySelectorAll("[data-goto-cat]").forEach(b=>b.addEventListener("click",()=>{
+  filtrarCategoria(b.dataset.gotoCat);
+  document.querySelector("#categorias").scrollIntoView({behavior:"smooth"});
+}));
+$("#busca").addEventListener("input",e=>{estado.busca=e.target.value.trim().toLowerCase();renderRails();});
+$("#ordenar").addEventListener("change",e=>{estado.ordem=e.target.value;renderRails();});
+$("#chipOfertas").addEventListener("click",e=>{
+  estado.soOfertas=!estado.soOfertas;
+  e.currentTarget.setAttribute("aria-pressed",String(estado.soOfertas));renderRails();
+});
+$("#limparFiltros").addEventListener("click",()=>{
+  estado.busca="";estado.soOfertas=false;estado.ordem="relevancia";
+  $("#busca").value="";$("#ordenar").value="relevancia";
+  $("#chipOfertas").setAttribute("aria-pressed","false");filtrarCategoria("Todas");
+  toast("Filtros limpos ✓");
+});
+
+function filtrados(){
+  let l=PRODUTOS.filter(p=>
+    (estado.cat==="Todas"||p.cat===estado.cat)&&
+    (!estado.soOfertas||p.antigo>p.preco)&&
+    (!estado.busca||(p.nome+" "+p.cat).toLowerCase().includes(estado.busca)));
+  if(estado.ordem==="menor")l.sort((a,b)=>a.preco-b.preco);
+  if(estado.ordem==="maior")l.sort((a,b)=>b.preco-a.preco);
+  if(estado.ordem==="desconto")l.sort((a,b)=>((b.antigo-b.preco)/Math.max(b.antigo,1))-((a.antigo-a.preco)/Math.max(a.antigo,1)));
+  return l;
+}
+function cardHTML(p){
+  const q=qtdDe(p.id),off=p.antigo?Math.round((1-p.preco/p.antigo)*100):0;
+  return '<article class="pcard"><div class="photo"><img src="'+IMG(p.img)+'" alt="'+p.nome+'" loading="lazy">'
+    +(off?'<span class="off">-'+off+"%</span>":"")+'</div><div class="pbody">'
+    +"<h4>"+p.nome+'</h4><span class="unit">'+p.cat+" · "+p.un+"</span>"
+    +'<div class="price-row"><span class="price">'+BRL.format(p.preco)+"</span>"
+    +(p.antigo?'<span class="old">'+BRL.format(p.antigo)+"</span>":"")+"</div>"
+    +(q===0
+      ?'<button class="btn btn-grad add-btn" data-add="'+p.id+'">Adicionar</button>'
+      :'<div class="stepper"><button data-dec="'+p.id+'" aria-label="Tirar um '+p.nome+'">−</button><b aria-label="Quantidade">'+q+'</b><button class="plus" data-inc="'+p.id+'" aria-label="Adicionar mais um '+p.nome+'">+</button></div>')
+    +"</div></article>";
+}
+function renderRails(){
+  const l=filtrados();
+  $("#resultInfo").textContent=l.length+" produto(s)"+(estado.cat!=="Todas"?" em "+estado.cat:"")+(estado.soOfertas?" em oferta":"")+".";
+  if(!l.length){
+    $("#rails").innerHTML='<div class="empty"><h3>Nada por aqui com esse filtro</h3><p>Limpe os filtros ou escreva o item na lista rápida — a gente procura para você.</p></div>';
+  }else if(estado.cat!=="Todas"||estado.busca||estado.soOfertas){
+    $("#rails").innerHTML='<div class="rail">'+l.map(cardHTML).join("")+"</div>";
+  }else{
+    $("#rails").innerHTML=CATS.slice(1).map(c=>{
+      const itens=l.filter(p=>p.cat===c.nome);if(!itens.length)return"";
+      return '<div class="rail-head"><h3>'+c.nome+'</h3><button data-ver-cat="'+c.nome+'">Ver tudo →</button></div>'
+        +'<div class="rail">'+itens.map(cardHTML).join("")+"</div>";
+    }).join("");
+  }
+  const ofertas=PRODUTOS.filter(p=>p.antigo>p.preco)
+    .sort((a,b)=>(1-b.preco/b.antigo)-(1-a.preco/a.antigo)).slice(0,10);
+  $("#offerRail").innerHTML=ofertas.map(cardHTML).join("");
+}
+document.addEventListener("click",e=>{
+  const add=e.target.closest("[data-add]"),inc=e.target.closest("[data-inc]"),
+        dec=e.target.closest("[data-dec]"),ver=e.target.closest("[data-ver-cat]");
+  if(add){definirQtd(Number(add.dataset.add),1);toast("Adicionado à lista ✓");}
+  if(inc)definirQtd(Number(inc.dataset.inc),qtdDe(Number(inc.dataset.inc))+1);
+  if(dec)definirQtd(Number(dec.dataset.dec),qtdDe(Number(dec.dataset.dec))-1);
+  if(ver)filtrarCategoria(ver.dataset.verCat);
+});
+
+/* Lista rápida */
+Object.entries(KITS).forEach(([chave,kit])=>{
+  const total=kit.itens.reduce((s,[id,q])=>s+PRODUTOS.find(p=>p.id===id).preco*q,0);
+  const el=document.querySelector('[data-kit-price="'+chave+'"]');
+  if(el)el.textContent="Adicionar tudo · "+BRL.format(total);
+});
+document.querySelectorAll("[data-kit]").forEach(b=>b.addEventListener("click",()=>{
+  const kit=KITS[b.dataset.kit];
+  kit.itens.forEach(([id,q])=>{
+    const chave="p"+id,atual=estado.lista.get(chave);
+    estado.lista.set(chave,{p:PRODUTOS.find(p=>p.id===id),qtd:(atual?atual.qtd:0)+q});
+  });
+  salvar();renderTudo();toast(kit.nome+" adicionado à lista ✓");abrirLista();
+}));
+$("#quickForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nome=$("#quickInput").value.trim(),m=$("#quickMsg");
+  if(nome.length<3){m.className="msg err";m.textContent="Escreva o item com pelo menos 3 letras.";return;}
+  const chave="a"+nome.toLowerCase(),atual=estado.lista.get(chave);
+  estado.lista.set(chave,{avulso:nome,qtd:(atual?atual.qtd:0)+1});
+  $("#quickInput").value="";m.className="msg ok";
+  m.textContent="“"+nome+"” entrou na lista como preço a confirmar ✓";
+  salvar();renderTudo();
+});
+
+/* Carrinho / folha inferior */
+function renderCarrinho(){
+  const t=totais();
+  $("#cartCount").textContent=t.qtd;$("#kpiLista").textContent=t.qtd;
+  $("#bottomTotal").textContent=t.qtd?t.qtd+" itens · "+BRL.format(t.total):"Lista vazia";
+  const box=$("#cartItems");
+  if(!estado.lista.size){
+    box.innerHTML='<div class="empty"><h3>Sua lista está vazia</h3><p>Adicione produtos nos departamentos ou use um kit da lista rápida.</p></div>';
+  }else{
+    box.innerHTML=[...estado.lista.entries()].map(([chave,i])=>{
+      if(i.avulso)return '<div class="cart-item"><img src="'+IMG("1542838132-92c53300491e")+'" alt="Item avulso"><div><b>'+i.avulso+"</b><small>Preço a confirmar pela loja</small>"
+        +'<span class="mini-step"><button data-cdec="'+chave+'" aria-label="Diminuir">−</button><b>'+i.qtd+'</b><button data-cinc="'+chave+'" aria-label="Aumentar">+</button></span>'
+        +'<button class="remove" data-crem="'+chave+'">Remover</button></div><b>a confirmar</b></div>';
+      return '<div class="cart-item"><img src="'+IMG(i.p.img)+'" alt="'+i.p.nome+'"><div><b>'+i.p.nome+"</b><small>"+BRL.format(i.p.preco)+" / "+i.p.un+"</small>"
+        +'<span class="mini-step"><button data-cdec="'+chave+'" aria-label="Diminuir">−</button><b>'+i.qtd+'</b><button data-cinc="'+chave+'" aria-label="Aumentar">+</button></span>'
+        +'<button class="remove" data-crem="'+chave+'">Remover</button></div><b>'+BRL.format(i.p.preco*i.qtd)+"</b></div>";
+    }).join("");
+  }
+  $("#totals").innerHTML=
+    "<div><span>Subtotal</span><span>"+BRL.format(t.sub)+"</span></div>"
+    +(t.avulsos?"<div><span>Itens a confirmar</span><span>"+t.avulsos+" item(ns)</span></div>":"")
+    +"<div><span>"+(estado.modo==="entrega"?"Taxa de entrega":"Retirada na loja")+"</span><span>"+(t.taxa===0?"Grátis":BRL.format(t.taxa))+"</span></div>"
+    +'<div class="grand"><span>Total'+(t.avulsos?" (sem os a confirmar)":"")+"</span><span>"+BRL.format(t.total)+"</span></div>"
+    +(estado.modo==="entrega"&&t.sub>0&&t.sub<30?'<p class="msg err">Faltam '+BRL.format(30-t.sub)+" para o mínimo de entrega (R$ 30).</p>":"")
+    +(estado.modo==="entrega"&&t.sub>=30&&t.sub<120?'<p class="msg ok">Faltam '+BRL.format(120-t.sub)+" para a entrega sair grátis.</p>":"");
+}
+$("#cartItems").addEventListener("click",e=>{
+  const inc=e.target.closest("[data-cinc]"),dec=e.target.closest("[data-cdec]"),rem=e.target.closest("[data-crem]");
+  if(inc)estado.lista.get(inc.dataset.cinc).qtd++;
+  if(dec){const i=estado.lista.get(dec.dataset.cdec);i.qtd--;if(i.qtd<1)estado.lista.delete(dec.dataset.cdec);}
+  if(rem)estado.lista.delete(rem.dataset.crem);
+  if(inc||dec||rem){salvar();renderTudo();}
+});
+function definirModo(modo){
+  estado.modo=modo;
+  $("#modeEntrega").setAttribute("aria-pressed",String(modo==="entrega"));
+  $("#modeRetirada").setAttribute("aria-pressed",String(modo==="retirada"));
+  $("#enderecoField").style.display=modo==="entrega"?"":"none";
+  renderCarrinho();
+}
+$("#modeEntrega").addEventListener("click",()=>definirModo("entrega"));
+$("#modeRetirada").addEventListener("click",()=>definirModo("retirada"));
+$("#pagamento").addEventListener("change",e=>{$("#trocoField").hidden=e.target.value!=="Dinheiro";});
+function abrirLista(){$("#sheet").classList.add("open");$("#overlay").classList.add("open");$("#sheet").setAttribute("aria-hidden","false");}
+function fecharLista(){$("#sheet").classList.remove("open");$("#overlay").classList.remove("open");$("#sheet").setAttribute("aria-hidden","true");}
+$("#openCartTop").addEventListener("click",abrirLista);
+$("#openCartBottom").addEventListener("click",abrirLista);
+$("#closeCart").addEventListener("click",fecharLista);
+$("#overlay").addEventListener("click",fecharLista);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharLista();});
+
+function validar(){
+  const m=$("#checkoutMsg"),t=totais();
+  const nome=$("#nome").value.trim(),tel=$("#telefone").value.replace(/\D/g,""),end=$("#endereco").value.trim();
+  if(!estado.lista.size){m.textContent="Sua lista está vazia. Adicione algum produto primeiro.";return null;}
+  if(estado.modo==="entrega"&&t.sub<30&&!t.avulsos){m.textContent="Pedido mínimo para entrega: R$ 30,00. Faltam "+BRL.format(30-t.sub)+" — ou escolha retirada.";return null;}
+  if(nome.length<3){m.textContent="Informe seu nome.";$("#nome").focus();return null;}
+  if(tel.length<10){m.textContent="Informe seu WhatsApp com DDD.";$("#telefone").focus();return null;}
+  if(estado.modo==="entrega"&&end.length<8){m.textContent="Informe o endereço de entrega completo.";$("#endereco").focus();return null;}
+  m.textContent="";
+  return{nome,tel:$("#telefone").value.trim(),end,t};
+}
+$("#finishWa").addEventListener("click",()=>{
+  const v=validar();if(!v)return;
+  const pag=$("#pagamento").value,hor=$("#horario").value,obs=$("#obs").value.trim(),troco=$("#troco").value.trim();
+  const linhas=["*NOVO PEDIDO — Mercadinho Boa Praça (demonstração)*","",
+    "*Cliente:* "+v.nome,"*WhatsApp:* "+v.tel,
+    "*Modalidade:* "+(estado.modo==="entrega"?"Entrega":"Retirada na loja"),
+    ...(estado.modo==="entrega"?["*Endereço:* "+v.end]:[]),
+    "*Horário:* "+hor,"*Pagamento:* "+pag+(pag==="Dinheiro"&&troco?" (troco para "+troco+")":""),"","*Itens:*"];
+  estado.lista.forEach(i=>{
+    if(i.avulso)linhas.push("• "+i.qtd+"x "+i.avulso+" — preço a confirmar");
+    else linhas.push("• "+i.qtd+"x "+i.p.nome+" ("+i.p.un+") — "+BRL.format(i.p.preco*i.qtd));
+  });
+  linhas.push("","Subtotal: "+BRL.format(v.t.sub),
+    (estado.modo==="entrega"?"Taxa de entrega: ":"Retirada: ")+(v.t.taxa===0?"Grátis":BRL.format(v.t.taxa)),
+    "*Total: "+BRL.format(v.t.total)+"*"+(v.t.avulsos?" (+ itens a confirmar)":""));
+  if(obs)linhas.push("","Observações: "+obs);
+  linhas.push("","Pode confirmar os itens e o prazo, por favor?");
+  window.open("https://wa.me/"+WA_PRINCIPAL+"?text="+encodeURIComponent(linhas.join("\n")),"_blank","noopener");
+  toast("Abrindo o WhatsApp com seu pedido pronto ✓");
+});
+$("#printBtn").addEventListener("click",()=>{
+  const v=validar();if(!v)return;
+  const agora=new Date().toLocaleString("pt-BR");
+  const linhas=[...estado.lista.values()].map(i=>i.avulso
+    ?"<tr><td>"+i.qtd+"x "+i.avulso+"</td><td class='r'>a confirmar</td></tr>"
+    :"<tr><td>"+i.qtd+"x "+i.p.nome+" ("+i.p.un+")</td><td class='r'>"+BRL.format(i.p.preco*i.qtd)+"</td></tr>").join("");
+  $("#printArea").innerHTML="<h1>MERCADINHO BOA PRAÇA</h1><p class='center'>Pedido demonstrativo · "+agora+"</p><hr>"
+    +"<p>Cliente: "+v.nome+"<br>WhatsApp: "+v.tel+"<br>Modalidade: "+(estado.modo==="entrega"?"Entrega — "+v.end:"Retirada na loja")
+    +"<br>Horário: "+$("#horario").value+" · Pagamento: "+$("#pagamento").value+"</p><hr>"
+    +"<table>"+linhas+"</table><hr>"
+    +"<table><tr><td>Subtotal</td><td class='r'>"+BRL.format(v.t.sub)+"</td></tr>"
+    +"<tr><td>"+(estado.modo==="entrega"?"Taxa de entrega":"Retirada")+"</td><td class='r'>"+(v.t.taxa===0?"Grátis":BRL.format(v.t.taxa))+"</td></tr>"
+    +"<tr><td><b>TOTAL</b></td><td class='r'><b>"+BRL.format(v.t.total)+"</b></td></tr></table><hr>"
+    +"<p class='center'>Lista de separação — confira os itens<br>Site demonstrativo · Especialista em Sites</p>";
+  window.print();
+});
+
+/* Contagem regressiva das ofertas */
+function tick(){
+  const agora=new Date(),fim=new Date(agora);fim.setHours(23,59,59,999);
+  let s=Math.max(0,Math.floor((fim-agora)/1000));
+  const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");
+  $("#countdown").textContent=h+":"+m+":"+ss;
+}
+tick();setInterval(tick,1000);
+
+/* Painel demonstrativo */
+const STATUS=["Novo","Aguardando confirmação","Confirmado","Em separação","Pronto / saiu para entrega","Entregue"];
+const PEDIDOS=[
+ {n:"#312",cliente:"Dona Cida",modo:"Entrega",valor:87.4,st:0},
+ {n:"#311",cliente:"Marcos T.",modo:"Retirada",valor:42.9,st:2},
+ {n:"#310",cliente:"Juliana R.",modo:"Entrega",valor:156.2,st:3},
+ {n:"#309",cliente:"Seu Antônio",modo:"Entrega",valor:63.75,st:4},
+ {n:"#308",cliente:"Patrícia M.",modo:"Retirada",valor:38.5,st:5}
+];
+function renderPedidos(){
+  $("#ordersBody").innerHTML=PEDIDOS.map((p,i)=>
+    "<tr><td><b>"+p.n+"</b></td><td>"+p.cliente+'</td><td class="hide-m">'+p.modo+"</td><td>"+BRL.format(p.valor)+"</td>"
+    +'<td><button class="status" data-order="'+i+'" title="Toque para avançar o status">'+STATUS[p.st]+" →</button></td></tr>").join("");
+}
+$("#ordersBody").addEventListener("click",e=>{
+  const b=e.target.closest("[data-order]");if(!b)return;
+  const p=PEDIDOS[Number(b.dataset.order)];
+  p.st=(p.st+1)%STATUS.length;renderPedidos();
+  toast("Pedido "+p.n+": "+STATUS[p.st]+" (demonstração)");
+});
+function renderTudo(){renderRails();renderCarrinho();}
+renderTudo();renderPedidos();
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
