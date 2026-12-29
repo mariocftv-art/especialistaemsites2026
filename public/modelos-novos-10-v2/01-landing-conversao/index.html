@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMINA Estética Avançada — Agende sua avaliação</title>
+<meta name="description" content="Tratamentos faciais, corporais e capilares com avaliação personalizada. Monte seu plano, veja o total e peça pelo WhatsApp.">
+<script>
+(function(){try{var t=localStorage.getItem('lumina-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<style>
+:root{--bg:#0d0a0c;--bg2:#161013;--card:#1c1519;--card2:#241a20;--ink:#f7efe9;--muted:#c9b6ad;--line:#3a2a31;--gold:#d9a45b;--gold2:#f0c98a;--rose:#c97b84;--wa:#25d366;--wa-ink:#062b16;--shadow:0 24px 60px rgba(0,0,0,.5);--r:22px}
+html[data-theme="light"]{--bg:#faf5ef;--bg2:#f3e9de;--card:#ffffff;--card2:#fdf8f2;--ink:#2b1d20;--muted:#7a625c;--line:#e7d6c8;--gold:#a9742c;--gold2:#c08a3e;--rose:#b35a66;--shadow:0 24px 50px rgba(120,80,40,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .35s,color .35s}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;font-weight:600}
+h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:700}
+.lead{color:var(--muted);max-width:640px;margin-top:.7rem}
+section{padding:84px 0}
+.btn{display:inline-flex;align-items:center;gap:.55rem;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:.95rem 1.7rem;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#241505;box-shadow:0 12px 30px rgba(217,164,91,.35)}
+.btn-wa{background:var(--wa);color:var(--wa-ink);box-shadow:0 12px 30px rgba(37,211,102,.3)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-sm{padding:.6rem 1.15rem;font-size:.9rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* topo */
+.topbar{background:linear-gradient(90deg,#3a2410,var(--gold),#3a2410);color:#fff8ec;text-align:center;font-size:.85rem;padding:.5rem 1rem;font-weight:600}
+.topbar b{color:#ffe1a8}
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1.4rem;padding:.85rem 0}
+.logo{font-family:Georgia,serif;font-size:1.45rem;letter-spacing:.22em}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-family:inherit;font-size:.58rem;letter-spacing:.34em;color:var(--muted);text-transform:uppercase}
+.menu{display:flex;gap:1.4rem;margin-left:auto;font-size:.94rem}
+.menu a{color:var(--muted)} .menu a:hover{color:var(--gold)}
+.theme-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.theme-toggle button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;padding:.45rem .8rem;line-height:1}
+.theme-toggle button[aria-pressed="true"]{background:var(--gold);color:#241505}
+.cart-btn{position:relative;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.55rem 1.05rem;cursor:pointer;font:inherit;font-weight:700}
+.cart-count{position:absolute;top:-8px;right:-6px;background:var(--rose);color:#fff;font-size:.7rem;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.burger{display:none;background:none;border:0;color:var(--ink);font-size:1.5rem;cursor:pointer}
+/* hero */
+.hero{position:relative;padding:0;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,8,.93) 0%,rgba(10,6,8,.78) 46%,rgba(10,6,8,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 26%)}
+html[data-theme="light"] .hero-bg::after{background:linear-gradient(90deg,rgba(250,243,235,.96) 0%,rgba(250,243,235,.85) 48%,rgba(250,243,235,.3) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 26%)}
+.hero-in{position:relative;padding:104px 0 92px;max-width:660px}
+.hero h1{font-size:clamp(2.5rem,6vw,4.3rem);margin:.9rem 0 1rem}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);font-size:1.12rem;max-width:540px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.hero-proof{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.6rem}
+.hero-proof div b{font-family:Georgia,serif;font-size:1.6rem;color:var(--gold);display:block;line-height:1.1}
+.hero-proof div span{font-size:.82rem;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:.15em}
+/* oferta */
+.offer{background:var(--bg2);border-block:1px solid var(--line);padding:34px 0}
+.offer-in{display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem;justify-content:space-between}
+.count{display:flex;gap:.6rem}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:66px;text-align:center;padding:.5rem .3rem}
+.count b{font-family:Georgia,serif;font-size:1.5rem;display:block;line-height:1.1;color:var(--gold)}
+.count span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* benefícios */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.6rem}
+.bene{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;transition:transform .25s,border-color .25s}
+.bene:hover{transform:translateY(-5px);border-color:var(--gold)}
+.bene .ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--rose));display:grid;place-items:center;font-size:1.45rem;margin-bottom:1rem}
+.bene p{color:var(--muted);font-size:.95rem;margin-top:.45rem}
+/* catálogo */
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;margin:2.2rem 0 1.4rem;align-items:center}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.7rem 1.2rem}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;outline:none}
+select{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.72rem 1.1rem;font:inherit;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:.5rem 1.05rem;cursor:pointer;font:inherit;font-weight:600;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--gold);color:#241505;border-color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card .ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--card2),var(--rose))}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:rgba(13,8,10,.78);color:#f0c98a;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.32rem .7rem;border-radius:999px}
+.off{position:absolute;top:12px;right:12px;background:var(--rose);color:#fff;font-size:.72rem;font-weight:800;padding:.32rem .6rem;border-radius:999px}
+.card .bd{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card h3{font-size:1.12rem}
+.card p{color:var(--muted);font-size:.88rem;flex:1}
+.meta{font-size:.8rem;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:.55rem;margin-top:.35rem}
+.price s{color:var(--muted);font-size:.85rem}
+.price b{font-family:Georgia,serif;font-size:1.35rem;color:var(--gold)}
+.price small{color:var(--muted)}
+.card .btn{justify-content:center;margin-top:.7rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 1rem;border:1px dashed var(--line);border-radius:var(--r)}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:2.6rem;counter-reset:passo}
+.step{padding:1.7rem;border-radius:var(--r);background:var(--card2);border:1px solid var(--line)}
+.step::before{counter-increment:passo;content:"0" counter(passo);font-family:Georgia,serif;font-size:2rem;color:var(--gold);display:block;margin-bottom:.6rem}
+.step p{color:var(--muted);font-size:.93rem;margin-top:.4rem}
+/* depoimentos */
+.testi{background:var(--bg2);border-block:1px solid var(--line)}
+.tbox{max-width:780px;margin:2.6rem auto 0;text-align:center}
+.tbox blockquote{font-family:Georgia,serif;font-size:clamp(1.25rem,2.6vw,1.7rem);font-style:italic;line-height:1.45;min-height:7.5rem}
+.twho{display:flex;align-items:center;justify-content:center;gap:.9rem;margin-top:1.4rem}
+.twho img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.twho div{text-align:left}.twho span{color:var(--muted);font-size:.86rem;display:block}
+.tdots{display:flex;gap:.5rem;justify-content:center;margin-top:1.5rem}
+.tdots button{width:11px;height:11px;border-radius:50%;border:0;background:var(--line);cursor:pointer}
+.tdots button[aria-current="true"]{background:var(--gold)}
+/* preços */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.8rem;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:2.1rem;display:flex;flex-direction:column}
+.plan.hot{border:2px solid var(--gold);box-shadow:var(--shadow);position:relative}
+.plan .flag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--gold);color:#241505;font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;white-space:nowrap}
+.plan .val{font-family:Georgia,serif;font-size:2.5rem;color:var(--gold);margin:.7rem 0 .1rem}
+.plan ul{list-style:none;margin:1.2rem 0 1.7rem;display:grid;gap:.6rem;color:var(--muted);font-size:.94rem;flex:1}
+.plan li::before{content:"✓ ";color:var(--gold);font-weight:800}
+.plan .btn{justify-content:center}
+/* formulário */
+.lead-sec{background:linear-gradient(140deg,var(--bg2),var(--bg));border-block:1px solid var(--line)}
+.lead-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.2rem;align-items:start}
+.lead-grid img{border-radius:26px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+form{display:grid;gap:1rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{font-size:.86rem;font-weight:700;display:grid;gap:.4rem}
+input[type=text],input[type=tel],input[type=date],textarea,form select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:.85rem 1rem;font:inherit;font-weight:400}
+textarea{resize:vertical;min-height:92px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.25rem;font-size:.93rem}
+.summary div{display:flex;justify-content:space-between;padding:.22rem 0;color:var(--muted)}
+.summary .tot{border-top:1px dashed var(--line);margin-top:.5rem;padding-top:.6rem;color:var(--ink);font-weight:800;font-size:1.05rem}
+.coupon{display:flex;gap:.6rem}.coupon input{flex:1;text-transform:uppercase}
+/* faq / mapa */
+.faq{max-width:820px;margin:2.4rem auto 0;display:grid;gap:.8rem}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.35rem}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:.7rem;font-size:.95rem}
+.map-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:2.4rem;align-items:stretch;margin-top:2.4rem}
+.map-info{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.9rem;display:grid;gap:1rem;align-content:start}
+.map-info p{color:var(--muted);font-size:.95rem}
+.map-frame{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:340px}
+.map-frame iframe{width:100%;height:100%;min-height:340px;border:0}
+/* rodapé / selo */
+footer{border-top:1px solid var(--line);padding:52px 0 110px;background:var(--bg2)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.4rem}
+.foot p,.foot a{color:var(--muted);font-size:.93rem}
+.foot ul{list-style:none;display:grid;gap:.5rem;margin-top:.8rem}
+.seal{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:.45rem 1rem;font-size:.8rem;font-weight:700;letter-spacing:.06em;margin-top:1.2rem}
+/* gaveta / modal / toast */
+.overlay{position:fixed;inset:0;background:rgba(8,4,6,.66);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--card);z-index:90;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.on{transform:none}
+.drawer header{position:static;background:none;backdrop-filter:none;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+.x{background:none;border:0;color:var(--ink);font-size:1.5rem;cursor:pointer;line-height:1}
+.ditems{flex:1;overflow:auto;padding:1.1rem 1.4rem;display:grid;gap:1rem;align-content:start}
+.ditem{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center}
+.ditem img{width:64px;height:64px;object-fit:cover;border-radius:14px}
+.ditem b{font-size:.93rem;display:block;line-height:1.3}
+.ditem span{color:var(--muted);font-size:.83rem}
+.qty{display:flex;align-items:center;gap:.45rem;margin-top:.35rem}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;font-weight:800}
+.rm{background:none;border:0;color:var(--rose);cursor:pointer;font-size:1.05rem}
+.dfoot{border-top:1px solid var(--line);padding:1.2rem 1.4rem;display:grid;gap:.7rem}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:1rem}
+.modal.on{display:grid}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:24px;width:min(920px,100%);max-height:92dvh;overflow:auto;padding:1.8rem;box-shadow:var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.4rem 0}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.kpi b{font-family:Georgia,serif;font-size:1.65rem;color:var(--gold);display:block}
+.kpi span{color:var(--muted);font-size:.82rem}
+.chart{display:flex;align-items:flex-end;gap:.7rem;height:150px;padding:1rem;background:var(--card2);border:1px solid var(--line);border-radius:16px}
+.chart div{flex:1;display:grid;justify-items:center;gap:.45rem;height:100%;align-content:end}
+.chart i{display:block;width:100%;max-width:44px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--gold2),var(--rose))}
+.chart span{font-size:.72rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:1rem}
+th,td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.badge{font-size:.72rem;font-weight:800;padding:.25rem .65rem;border-radius:999px;background:var(--bg2);color:var(--gold);border:1px solid var(--line);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:.8rem 1.4rem;border-radius:999px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+.mobile-bar{display:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}.grid3,.plans{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.lead-grid,.map-grid{grid-template-columns:1fr}.lead-grid img{aspect-ratio:16/10}.foot{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+ section{padding:58px 0}.menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);flex-direction:column;padding:1.1rem 4%;border-bottom:1px solid var(--line)}
+ .menu.open{display:flex}.burger{display:block;margin-left:auto}.nav{gap:.7rem}.logo{font-size:1.15rem}
+ .cards,.grid3,.plans,.steps,.frow{grid-template-columns:1fr}.hero-in{padding:70px 0 64px}
+ .cart-btn{padding:.5rem .8rem}.foot{grid-template-columns:1fr}
+ .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:65;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:.65rem .8rem calc(.65rem + env(safe-area-inset-bottom));gap:.6rem}
+ .mobile-bar .btn{flex:1;justify-content:center;padding:.8rem .5rem;font-size:.92rem}
+ .wa-float{bottom:92px;width:54px;height:54px}
+}
+
+/* ===== camada moderna vibrante ===== */
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+ background:radial-gradient(42rem 30rem at 12% 8%,rgba(217,70,180,.28),transparent 62%),
+ radial-gradient(38rem 28rem at 88% 18%,rgba(124,58,237,.30),transparent 62%),
+ radial-gradient(34rem 26rem at 55% 95%,rgba(245,158,11,.22),transparent 62%);
+ filter:blur(10px)}
+html[data-theme="light"] body::before{opacity:.55}
+.topbar{background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b,#db2777,#7c3aed);background-size:220% 100%;animation:fluxo 9s linear infinite}
+@keyframes fluxo{to{background-position:220% 0}}
+header{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.logo span,.hero h1 em,.price b,.plan .val,.step::before,.count b,.kpi b{
+ background:linear-gradient(92deg,#f59e0b,#ec4899 55%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-block;padding:.34rem .85rem;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);
+ border-radius:999px;background:color-mix(in srgb,var(--card) 55%,transparent);backdrop-filter:blur(8px)}
+.btn-gold{background:linear-gradient(115deg,#f59e0b,#ec4899 58%,#8b5cf6);color:#fff;box-shadow:0 14px 36px rgba(219,39,119,.42)}
+.btn-wa{background:linear-gradient(115deg,#16c95c,#25d366 55%,#0ea5a4);color:#fff;box-shadow:0 14px 36px rgba(37,211,102,.38)}
+.btn-ghost{backdrop-filter:blur(8px);background:color-mix(in srgb,var(--card) 45%,transparent)}
+.bene,.card,.plan,.step,.faq details,.map-info,.summary,.kpi,.chart{
+ background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px)}
+.bene:hover,.card:hover{box-shadow:0 26px 54px rgba(219,39,119,.28);border-color:#ec4899}
+.card .ph{overflow:hidden}.card .ph img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.07)}
+.tag{background:rgba(20,8,24,.55);backdrop-filter:blur(8px);color:#ffd9ec}
+.off{background:linear-gradient(115deg,#ec4899,#f59e0b)}
+.chip[aria-pressed="true"]{background:linear-gradient(115deg,#f59e0b,#ec4899,#8b5cf6);color:#fff;border-color:transparent}
+.plan.hot{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(150deg,#f59e0b,#ec4899,#8b5cf6) border-box}
+.plan .flag{background:linear-gradient(115deg,#ec4899,#8b5cf6);color:#fff}
+.bene .ic{background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);box-shadow:0 12px 26px rgba(219,39,119,.4)}
+.drawer,.modal-box{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px)}
+.toast{background:linear-gradient(115deg,#7c3aed,#db2777);color:#fff;box-shadow:0 16px 40px rgba(219,39,119,.45)}
+.seal{background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(115deg,#f59e0b,#ec4899,#8b5cf6) border-box;border:1px solid transparent;color:var(--gold2)}
+.reveal{filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
+.reveal.in{filter:none}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(124,58,237,.16),rgba(219,39,119,.16),rgba(245,158,11,.16));padding:.85rem 0}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:rola 26s linear infinite;font-family:Georgia,serif;font-style:italic;font-size:1.08rem;white-space:nowrap}
+.marquee-track span::after{content:" ✦";color:#ec4899}
+@keyframes rola{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track,.topbar{animation:none}}
+</style>
+</head>
+<body>
+<div class="topbar">Avaliação personalizada <b>sem custo</b> nesta semana · use o cupom <b>BEMVINDA10</b> e ganhe 10% no primeiro plano</div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#inicio">LUMINA<span>.</span><small>Estética avançada</small></a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav class="menu" id="menu" aria-label="Navegação principal">
+   <a href="#tratamentos">Tratamentos</a><a href="#planos">Planos</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a>
+  </nav>
+  <div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+   <button type="button" data-theme-btn="light" aria-label="Tema claro (sol)" title="Tema claro">☀️</button>
+   <button type="button" data-theme-btn="dark" aria-label="Tema escuro (lua)" title="Tema escuro">🌙</button>
+  </div>
+  <button class="cart-btn" id="openCart" type="button">Meu plano <span class="cart-count" id="cartCount">0</span></button>
+ </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+ <div class="hero-bg"><img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1800&q=80" alt="Cliente em tratamento facial relaxante na LUMINA" fetchpriority="high"></div>
+ <div class="wrap hero-in">
+  <p class="eyebrow">Estética avançada · São Paulo</p>
+  <h1>Sua pele no melhor momento, <em>sem promessa milagrosa.</em></h1>
+  <p>Avaliação individual, protocolo desenhado para o seu rosto e acompanhamento sessão a sessão. Monte seu plano abaixo, veja o investimento total e peça pelo WhatsApp — sem compromisso.</p>
+  <div class="hero-cta">
+   <a class="btn btn-gold" href="#agendar">Agendar avaliação gratuita</a>
+   <a class="btn btn-ghost" href="#tratamentos">Ver tratamentos e preços</a>
+  </div>
+  <div class="hero-proof">
+   <div><b>+4.800</b><span>clientes atendidas</span></div>
+   <div><b>12 anos</b><span>de experiência clínica</span></div>
+   <div><b><span class="stars">★★★★★</span> 4,9</b><span>avaliação média das clientes</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="offer"><div class="wrap offer-in">
+ <div><p class="eyebrow">Condição da semana</p><h3 style="font-size:1.5rem;margin-top:.3rem">Avaliação gratuita + 10% no primeiro plano</h3><p style="color:var(--muted);font-size:.92rem">Vagas de avaliação limitadas por dia para manter o atendimento individual.</p></div>
+ <div class="count" aria-label="Tempo restante da condição">
+  <div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>minutos</span></div><div><b id="cdS">00</b><span>segundos</span></div>
+ </div>
+ <a class="btn btn-wa" href="#agendar">Garantir minha vaga</a>
+</div></div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Avaliação gratuita</span><span>Pele luminosa</span><span>Protocolo personalizado</span><span>Resultados acompanhados</span><span>Atendimento humanizado</span><span>São Paulo · Av. Paulista</span><span>Avaliação gratuita</span><span>Pele luminosa</span><span>Protocolo personalizado</span><span>Resultados acompanhados</span><span>Atendimento humanizado</span><span>São Paulo · Av. Paulista</span></div></div>
+<section><div class="wrap reveal">
+ <p class="eyebrow">Por que a LUMINA</p><h2>Resultado com método, não com sorte</h2>
+ <p class="lead">Cada protocolo nasce de uma avaliação da sua pele, do seu histórico e da sua rotina. Nada de pacote igual para todo mundo.</p>
+ <div class="grid3">
+  <article class="bene"><div class="ic">🔬</div><h3>Avaliação de verdade</h3><p>Análise da pele, conversa sobre hábitos e registro fotográfico para acompanhar a evolução com transparência.</p></article>
+  <article class="bene"><div class="ic">🧴</div><h3>Produtos profissionais</h3><p>Linhas de uso clínico, com procedência e registro, escolhidas para o seu tipo de pele — sem empurrar venda.</p></article>
+  <article class="bene"><div class="ic">💬</div><h3>Acompanhamento próximo</h3><p>Orientação de home care pelo WhatsApp entre as sessões e ajuste do protocolo sempre que a pele pedir.</p></article>
+ </div>
+</div></section>
+
+<section id="tratamentos" style="padding-top:10px"><div class="wrap reveal">
+ <p class="eyebrow">Catálogo de tratamentos</p><h2>Monte o seu plano</h2>
+ <p class="lead">Busque, filtre por categoria e adicione as sessões que quiser. O total aparece na hora e vai pronto na mensagem do WhatsApp.</p>
+ <div class="tools">
+  <label class="search">🔎<input id="q" type="search" placeholder="Buscar tratamento… ex.: limpeza, drenagem" aria-label="Buscar tratamento"></label>
+  <select id="sort" aria-label="Ordenar tratamentos">
+   <option value="pop">Mais procurados</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option>
+  </select>
+ </div>
+ <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+ <div class="cards" id="cards" style="margin-top:1.5rem"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap reveal">
+ <p class="eyebrow">Como funciona</p><h2>Da avaliação ao resultado</h2>
+ <div class="steps">
+  <div class="step"><h3>Você monta e pede</h3><p>Escolha os tratamentos ou um plano e envie pelo WhatsApp. Respondemos em horário comercial.</p></div>
+  <div class="step"><h3>Avaliação gratuita</h3><p>Conhecemos sua pele e confirmamos se o plano escolhido é mesmo o ideal para você.</p></div>
+  <div class="step"><h3>Sessões agendadas</h3><p>Horários que cabem na sua rotina, com lembrete antes de cada sessão.</p></div>
+  <div class="step"><h3>Evolução acompanhada</h3><p>Comparativo fotográfico e ajustes de protocolo ao longo do tratamento.</p></div>
+ </div>
+</div></section>
+
+<section class="testi" id="depoimentos"><div class="wrap reveal" style="text-align:center">
+ <p class="eyebrow">Depoimentos</p><h2>Quem já viveu a experiência</h2>
+ <div class="tbox">
+  <div class="stars" aria-hidden="true">★★★★★</div>
+  <blockquote id="tQuote"></blockquote>
+  <div class="twho"><img id="tImg" src="" alt="Foto da cliente do depoimento"><div><b id="tName"></b><span id="tRole"></span></div></div>
+  <div class="tdots" id="tDots"></div>
+ </div>
+</div></section>
+
+<section id="planos"><div class="wrap reveal">
+ <p class="eyebrow">Planos</p><h2>Invista com previsibilidade</h2>
+ <p class="lead">Planos fechados com sessões combinadas. Pagamento no local ou por Pix; condições de parcelamento confirmadas na avaliação.</p>
+ <div class="plans" id="plans"></div>
+</div></section>
+
+<section class="lead-sec" id="agendar"><div class="wrap lead-grid reveal">
+ <div>
+  <p class="eyebrow">Agende agora</p><h2>Sua avaliação gratuita começa aqui</h2>
+  <p class="lead" style="margin-bottom:1.6rem">Preencha e envie: a mensagem chega pronta no nosso WhatsApp principal, com seu plano e o total. Se preferir, fale no número secundário.</p>
+  <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?auto=format&fit=crop&w=1000&q=80" alt="Ambiente acolhedor de atendimento estético" loading="lazy">
+ </div>
+ <form id="leadForm" novalidate>
+  <div class="frow">
+   <label>Seu nome*<input type="text" id="fNome" placeholder="Ex.: Mariana Silva" autocomplete="name" required></label>
+   <label>Seu WhatsApp*<input type="tel" id="fTel" placeholder="(11) 90000-0000" autocomplete="tel" required></label>
+  </div>
+  <div class="frow">
+   <label>Interesse principal
+    <select id="fInteresse"><option>Avaliação gratuita</option><option>Tratamento facial</option><option>Tratamento corporal</option><option>Tratamento capilar</option><option>Plano fechado</option><option>Outro</option></select>
+   </label>
+   <label>Data preferida<input type="date" id="fData"></label>
+  </div>
+  <label>Observações<textarea id="fObs" placeholder="Conte o que você procura, alergias, tratamentos anteriores…"></textarea></label>
+  <div>
+   <label style="margin-bottom:.45rem">Cupom de desconto</label>
+   <div class="coupon"><input type="text" id="cupom" placeholder="Ex.: BEMVINDA10" aria-label="Cupom de desconto"><button class="btn btn-ghost btn-sm" type="button" id="applyCoupon">Aplicar</button></div>
+  </div>
+  <div class="summary" id="summary" aria-live="polite"></div>
+  <button class="btn btn-wa" type="submit" style="justify-content:center;font-size:1.05rem">Enviar pedido pelo WhatsApp</button>
+  <p style="color:var(--muted);font-size:.84rem;text-align:center">Ao enviar, o WhatsApp abre com a mensagem pronta. Nada é cobrado agora — confirmamos tudo com você antes.</p>
+ </form>
+</div></section>
+
+<section id="faq"><div class="wrap reveal">
+ <p class="eyebrow" style="text-align:center">Dúvidas frequentes</p><h2 style="text-align:center">Perguntas e respostas</h2>
+ <div class="faq">
+  <details><summary>A avaliação é realmente gratuita?</summary><p>Sim. Na avaliação analisamos sua pele, ouvimos seu objetivo e indicamos o protocolo ideal, sem custo e sem obrigação de fechar plano.</p></details>
+  <details><summary>Preciso pagar algo ao enviar pelo WhatsApp?</summary><p>Não. O envio só inicia a conversa com seu plano montado. Pagamento e condições são combinados depois, com tudo explicado.</p></details>
+  <details><summary>Quantas sessões vou precisar?</summary><p>Depende do objetivo e da resposta da sua pele. Na avaliação indicamos uma estimativa honesta e acompanhamos a evolução sessão a sessão.</p></details>
+  <details><summary>Os tratamentos servem para pele sensível?</summary><p>Temos protocolos específicos para peles sensíveis e reativas. Informe alergias e tratamentos anteriores no formulário para prepararmos sua avaliação.</p></details>
+  <details><summary>Posso remarcar minha sessão?</summary><p>Pode. Pedimos apenas que avise com antecedência pelo WhatsApp para liberarmos o horário para outra cliente.</p></details>
+  <details><summary>Vocês atendem aos sábados?</summary><p>Sim, aos sábados das 9h às 15h, com agendamento. De segunda a sexta, das 9h às 20h.</p></details>
+ </div>
+</div></section>
+
+<section id="contato" style="padding-top:0"><div class="wrap reveal">
+ <p class="eyebrow">Onde estamos</p><h2>Venha conhecer o espaço</h2>
+ <div class="map-grid">
+  <div class="map-info">
+   <div><h3>Endereço</h3><p>Av. Paulista, 1000 — Bela Vista<br>São Paulo/SP (endereço demonstrativo do modelo)</p></div>
+   <div><h3>Horários</h3><p>Segunda a sexta · 9h às 20h<br>Sábado · 9h às 15h</p></div>
+   <div><h3>WhatsApp</h3><p>Principal: <a href="https://wa.me/5511956915920" target="_blank" rel="noopener"><b>(11) 95691-5920</b></a><br>Secundário: <a href="https://wa.me/5511962579428" target="_blank" rel="noopener"><b>(11) 96257-9428</b></a></p></div>
+   <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/search/?api=1&query=Av.+Paulista,+1000+-+Bela+Vista,+S%C3%A3o+Paulo" target="_blank" rel="noopener">Abrir rota no mapa</a>
+   <button class="btn btn-ghost btn-sm" type="button" data-open-panel>Ver painel demonstrativo</button>
+  </div>
+  <div class="map-frame"><iframe title="Mapa da LUMINA Estética Avançada" loading="lazy" src="https://www.google.com/maps?q=Av.+Paulista,+1000+-+Bela+Vista,+S%C3%A3o+Paulo&output=embed"></iframe></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+ <div>
+  <a class="logo" href="#inicio">LUMINA<span>.</span><small>Estética avançada</small></a>
+  <p style="margin-top:1rem">Beleza com método, avaliação individual e acompanhamento próximo em São Paulo.</p>
+  <span class="seal">◆ Site modelo · Especialista em Sites</span>
+ </div>
+ <div><h3>Navegação</h3><ul><li><a href="#tratamentos">Tratamentos</a></li><li><a href="#planos">Planos</a></li><li><a href="#depoimentos">Depoimentos</a></li><li><a href="#faq">Dúvidas frequentes</a></li></ul></div>
+ <div><h3>Contato</h3><ul>
+  <li><a href="https://wa.me/5511956915920" target="_blank" rel="noopener">WhatsApp principal · (11) 95691-5920</a></li>
+  <li><a href="https://wa.me/5511962579428" target="_blank" rel="noopener">WhatsApp secundário · (11) 96257-9428</a></li>
+  <li><button class="badge" type="button" data-open-panel>Painel demonstrativo</button></li>
+ </ul></div>
+</div>
+<div class="wrap" style="margin-top:2.4rem;color:var(--muted);font-size:.84rem">© <span id="ano"></span> LUMINA Estética Avançada — modelo demonstrativo. Preços e depoimentos ilustrativos para apresentação do modelo.</div>
+</footer>
+
+<div class="mobile-bar">
+ <a class="btn btn-gold" href="#agendar">Avaliação gratuita</a>
+ <button class="btn btn-wa" type="button" id="mobileCart">Meu plano · <span id="mobileTotal">R$ 0,00</span></button>
+</div>
+<a class="wa-float" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20gratuita%20na%20LUMINA." target="_blank" rel="noopener" aria-label="Falar no WhatsApp principal">
+ <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2.1 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.8-1.3-4.4C7.7 11.4 11.4 7.7 16 7.7s8.3 3.7 8.3 8.3-3.7 8.6-8.3 8.6zm4.6-6.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.6l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Meu plano" aria-hidden="true">
+ <header><h3 style="font-size:1.3rem">Meu plano</h3><button class="x" id="closeCart" type="button" aria-label="Fechar plano">×</button></header>
+ <div class="ditems" id="ditems"></div>
+ <div class="dfoot">
+  <div class="summary" id="dsummary"></div>
+  <a class="btn btn-gold" href="#agendar" id="goForm" style="justify-content:center">Continuar para o agendamento</a>
+  <button class="btn btn-ghost" type="button" id="clearCart">Limpar plano</button>
+ </div>
+</aside>
+
+<div class="modal" id="panel" role="dialog" aria-modal="true" aria-label="Painel demonstrativo">
+ <div class="modal-box">
+  <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem">
+   <div><p class="eyebrow">Painel demonstrativo</p><h3 style="font-size:1.7rem;margin-top:.3rem">Gestão LUMINA</h3><p style="color:var(--muted);font-size:.9rem">Prévia de como a dona acompanha pedidos e avaliações. Dados ilustrativos; pedidos feitos nesta página entram na lista.</p></div>
+   <button class="x" type="button" data-close-panel aria-label="Fechar painel">×</button>
+  </div>
+  <div class="kpis">
+   <div class="kpi"><b id="kLeads">128</b><span>avaliações pedidas no mês</span></div>
+   <div class="kpi"><b>46</b><span>planos fechados</span></div>
+   <div class="kpi"><b>R$ 18.430</b><span>receita do mês (demo)</span></div>
+   <div class="kpi"><b>4,9 ★</b><span>satisfação média</span></div>
+  </div>
+  <h3 style="margin-bottom:.7rem">Avaliações por dia da semana</h3>
+  <div class="chart" id="chart"></div>
+  <h3 style="margin-top:1.6rem">Pedidos recentes</h3>
+  <div style="overflow:auto"><table><thead><tr><th>Cliente</th><th>Interesse</th><th>Total</th><th>Status (toque p/ avançar)</th></tr></thead><tbody id="panelRows"></tbody></table></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const WA_PRINCIPAL="5511956915920", WA_SECUNDARIO="5511962579428";
+const IMG=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=800&q=80";
+const TRATAMENTOS=[
+ {id:"limpeza",nome:"Limpeza de pele profunda",cat:"Facial",preco:189,de:249,dur:"75 min",pop:98,img:"photo-1570172619644-dfd03ed5d881",desc:"Extração suave, máscara calmante e finalização com proteção solar."},
+ {id:"hidra",nome:"Hidratação intensiva com ácido hialurônico",cat:"Facial",preco:229,de:289,dur:"60 min",pop:92,img:"photo-1616394584738-fc6e612e71b9",desc:"Reposição de água e viço para peles opacas, cansadas ou sensibilizadas."},
+ {id:"peeling",nome:"Peeling químico renovador",cat:"Facial",preco:299,de:379,dur:"50 min",pop:88,img:"photo-1620331311520-246422fd82f9",desc:"Renovação celular para manchas, textura irregular e poros dilatados."},
+ {id:"drenagem",nome:"Drenagem linfática corporal",cat:"Corporal",preco:169,de:219,dur:"60 min",pop:95,img:"photo-1512290923902-8a9f81dc236c",desc:"Redução de retenção e sensação de leveza, com técnica manual precisa."},
+ {id:"modeladora",nome:"Massagem modeladora",cat:"Corporal",preco:179,de:229,dur:"55 min",pop:84,img:"photo-1608248543803-ba4f8c70ae0b",desc:"Manobras firmes para contorno corporal e melhora da circulação local."},
+ {id:"capilar",nome:"Terapia capilar reconstrutora",cat:"Capilar",preco:199,de:259,dur:"70 min",pop:81,img:"photo-1522337660859-02fbefca4702",desc:"Reconstrução da fibra, brilho e força para fios danificados por química."},
+ {id:"couro",nome:"Detox do couro cabeludo",cat:"Capilar",preco:149,de:189,dur:"45 min",pop:76,img:"photo-1560066984-138dadb4c035",desc:"Limpeza profunda, equilíbrio da oleosidade e estímulo ao crescimento."},
+ {id:"relax",nome:"Massagem relaxante aromática",cat:"Bem-estar",preco:159,de:199,dur:"60 min",pop:90,img:"photo-1515377905703-c4788e51af15",desc:"Óleos essenciais e ritmo lento para soltar tensão e desacelerar."},
+ {id:"pedras",nome:"Terapia com pedras quentes",cat:"Bem-estar",preco:189,de:239,dur:"70 min",pop:73,img:"photo-1544161515-4ab6ce6db874",desc:"Calor terapêutico profundo para dores musculares e relaxamento total."}
+];
+const PLANOS=[
+ {id:"plano-essencial",nome:"Essencial",preco:449,de:557,img:"photo-1570172619644-dfd03ed5d881",itens:["3 sessões de limpeza de pele","Avaliação completa gratuita","Orientação de home care","Lembrete de cada sessão"]},
+ {id:"plano-renovacao",nome:"Renovação",preco:899,de:1147,hot:true,img:"photo-1616394584738-fc6e612e71b9",itens:["2 limpezas de pele profundas","2 hidratações intensivas","1 peeling químico renovador","Comparativo fotográfico","Acompanhamento no WhatsApp"]},
+ {id:"plano-corpo",nome:"Corpo & Mente",preco:749,de:956,img:"photo-1512290923902-8a9f81dc236c",itens:["4 drenagens linfáticas","2 massagens relaxantes","Avaliação corporal gratuita","Plano de manutenção em casa"]}
+];
+const DEPOIMENTOS=[
+ {q:"“Eu já tinha tentado de tudo para as manchas. Aqui, antes de vender qualquer pacote, avaliaram minha pele e montaram um plano que fez sentido. Em três meses, a diferença nas fotos é impressionante.”",n:"Mariana S.",r:"Tratamento facial · cliente há 8 meses",img:"photo-1494790108377-be9c29b29330"},
+ {q:"“O atendimento é pontual, o espaço é lindo e ninguém tenta empurrar produto. A drenagem virou meu compromisso fixo da semana — saio leve de verdade.”",n:"Fernanda L.",r:"Drenagem linfática · cliente há 1 ano",img:"photo-1438761681033-6461ffad8d80"},
+ {q:"“Meu cabelo estava destruído de química. A terapia capilar recuperou o brilho sem cortar o comprimento. Explicaram cada etapa, sem promessa milagrosa.”",n:"Juliana R.",r:"Terapia capilar · cliente há 5 meses",img:"photo-1544005313-94ddf0286df2"}
+];
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $=s=>document.querySelector(s);
+let cart={}; try{cart=JSON.parse(localStorage.getItem("lumina-plano")||"{}")}catch(e){cart={}}
+let cupomAtivo=localStorage.getItem("lumina-cupom")==="BEMVINDA10";
+let catAtiva="Todos";
+const catalogo={}; [...TRATAMENTOS,...PLANOS].forEach(i=>catalogo[i.id]=i);
+
+/* tema */
+function aplicarTema(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("lumina-tema",t)}catch(e){}
+ document.querySelectorAll("[data-theme-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeBtn===t)));}
+document.querySelectorAll("[data-theme-btn]").forEach(b=>b.addEventListener("click",()=>aplicarTema(b.dataset.themeBtn)));
+aplicarTema(document.documentElement.dataset.theme==="light"?"light":"dark");
+
+/* menu mobile */
+const menu=$("#menu"),burger=$("#burger");
+burger.addEventListener("click",()=>{const open=menu.classList.toggle("open");burger.setAttribute("aria-expanded",String(open))});
+menu.addEventListener("click",e=>{if(e.target.tagName==="A")menu.classList.remove("open")});
+
+/* contagem até o fim do dia */
+function tick(){const agora=new Date(),fim=new Date(agora);fim.setHours(23,59,59,999);
+ let s=Math.max(0,Math.floor((fim-agora)/1000));
+ $("#cdH").textContent=String(Math.floor(s/3600)).padStart(2,"0");
+ $("#cdM").textContent=String(Math.floor(s%3600/60)).padStart(2,"0");
+ $("#cdS").textContent=String(s%60).padStart(2,"0");}
+tick();setInterval(tick,1000);
+
+/* catálogo */
+const cats=["Todos",...new Set(TRATAMENTOS.map(t=>t.cat))];
+$("#chips").innerHTML=cats.map(c=>'<button type="button" class="chip" data-cat="'+c+'" aria-pressed="'+(c==="Todos")+'">'+c+"</button>").join("");
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;catAtiva=b.dataset.cat;
+ document.querySelectorAll("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));renderCards();});
+$("#q").addEventListener("input",renderCards); $("#sort").addEventListener("change",renderCards);
+function renderCards(){
+ const q=$("#q").value.trim().toLowerCase(),ord=$("#sort").value;
+ let lista=TRATAMENTOS.filter(t=>(catAtiva==="Todos"||t.cat===catAtiva)&&(t.nome+" "+t.desc+" "+t.cat).toLowerCase().includes(q));
+ if(ord==="menor")lista.sort((a,b)=>a.preco-b.preco);else if(ord==="maior")lista.sort((a,b)=>b.preco-a.preco);
+ else if(ord==="nome")lista.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));else lista.sort((a,b)=>b.pop-a.pop);
+ $("#cards").innerHTML=lista.length?lista.map(t=>{
+  const off=Math.round((1-t.preco/t.de)*100);
+  return '<article class="card"><div class="ph"><img loading="lazy" src="'+IMG(t.img)+'" alt="'+t.nome+'"><span class="tag">'+t.cat+'</span><span class="off">-'+off+'%</span></div>'
+  +'<div class="bd"><h3>'+t.nome+'</h3><p>'+t.desc+'</p><span class="meta">⏱ '+t.dur+' por sessão</span>'
+  +'<div class="price"><s>'+brl(t.de)+'</s><b>'+brl(t.preco)+'</b><small>/ sessão</small></div>'
+  +'<button class="btn btn-gold btn-sm" type="button" data-add="'+t.id+'">Adicionar ao meu plano</button></div></article>';}).join("")
+  :'<div class="empty">Nenhum tratamento encontrado para essa busca. Tente outra palavra ou limpe o filtro.</div>';
+}
+$("#plans").innerHTML=PLANOS.map(p=>'<article class="plan'+(p.hot?" hot":"")+'">'+(p.hot?'<span class="flag">Mais escolhido</span>':"")
+ +'<p class="eyebrow">Plano</p><h3 style="font-size:1.6rem;margin-top:.3rem">'+p.nome+'</h3>'
+ +'<div class="val">'+brl(p.preco)+'</div><span style="color:var(--muted);font-size:.9rem">de <s>'+brl(p.de)+'</s> · sessões combinadas</span>'
+ +"<ul>"+p.itens.map(i=>"<li>"+i+"</li>").join("")+"</ul>"
+ +'<button class="btn '+(p.hot?"btn-gold":"btn-ghost")+'" type="button" data-add="'+p.id+'">Quero este plano</button></article>').join("");
+
+/* carrinho / plano */
+function salvar(){try{localStorage.setItem("lumina-plano",JSON.stringify(cart))}catch(e){}}
+function totais(){let sub=0,qtd=0;for(const id in cart){sub+=catalogo[id].preco*cart[id];qtd+=cart[id]}
+ const desc=cupomAtivo?sub*0.10:0;return{sub,desc,total:sub-desc,qtd};}
+function resumoHTML(){const t=totais();
+ if(!t.qtd)return "<div><span>Seu plano</span><span>nenhum item ainda — a avaliação gratuita já está garantida</span></div>"
+  +'<div class="tot"><span>Total estimado</span><span>'+brl(0)+"</span></div>";
+ return "<div><span>Subtotal ("+t.qtd+(t.qtd>1?" itens":" item")+")</span><span>"+brl(t.sub)+"</span></div>"
+ +(t.desc?'<div><span>Cupom BEMVINDA10 (−10%)</span><span>− '+brl(t.desc)+"</span></div>":"")
+ +'<div class="tot"><span>Total estimado</span><span>'+brl(t.total)+"</span></div>";}
+function renderCart(){
+ const t=totais();$("#cartCount").textContent=t.qtd;$("#mobileTotal").textContent=brl(t.total);
+ $("#summary").innerHTML=resumoHTML();$("#dsummary").innerHTML=resumoHTML();
+ const ids=Object.keys(cart);
+ $("#ditems").innerHTML=ids.length?ids.map(id=>{const i=catalogo[id];return '<div class="ditem"><img src="'+IMG(i.img)+'" alt="">'
+  +"<div><b>"+i.nome+"</b><span>"+brl(i.preco)+" cada</span>"
+  +'<div class="qty"><button type="button" data-dec="'+id+'" aria-label="Diminuir">−</button><b>'+cart[id]+'</b><button type="button" data-inc="'+id+'" aria-label="Aumentar">+</button></div></div>'
+  +'<div style="text-align:right"><b>'+brl(i.preco*cart[id])+'</b><br><button class="rm" type="button" data-rm="'+id+'" aria-label="Remover '+i.nome+'">🗑</button></div></div>';}).join("")
+  :'<p style="color:var(--muted);text-align:center;padding:2rem 0">Seu plano está vazio.<br>Adicione tratamentos ou um plano fechado — ou peça só a avaliação gratuita.</p>';
+ salvar();
+}
+let toastTimer;
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("on"),2600);}
+document.addEventListener("click",e=>{
+ const add=e.target.closest("[data-add]"),inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rm=e.target.closest("[data-rm]");
+ if(add){cart[add.dataset.add]=(cart[add.dataset.add]||0)+1;renderCart();toast("✓ "+catalogo[add.dataset.add].nome+" adicionado ao seu plano");}
+ if(inc){cart[inc.dataset.inc]++;renderCart();}
+ if(dec){const id=dec.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id];renderCart();}
+ if(rm){delete cart[rm.dataset.rm];renderCart();toast("Item removido do plano");}
+});
+const drawer=$("#drawer"),overlay=$("#overlay");
+function abrirPlano(v){drawer.classList.toggle("on",v);overlay.classList.toggle("on",v);drawer.setAttribute("aria-hidden",String(!v));}
+$("#openCart").addEventListener("click",()=>abrirPlano(true));
+$("#mobileCart").addEventListener("click",()=>abrirPlano(true));
+$("#closeCart").addEventListener("click",()=>abrirPlano(false));
+overlay.addEventListener("click",()=>abrirPlano(false));
+$("#goForm").addEventListener("click",()=>abrirPlano(false));
+$("#clearCart").addEventListener("click",()=>{cart={};renderCart();toast("Plano limpo");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){abrirPlano(false);$("#panel").classList.remove("on");}});
+
+/* cupom */
+if(cupomAtivo)$("#cupom").value="BEMVINDA10";
+$("#applyCoupon").addEventListener("click",()=>{
+ const v=$("#cupom").value.trim().toUpperCase();
+ if(v==="BEMVINDA10"){cupomAtivo=true;try{localStorage.setItem("lumina-cupom",v)}catch(e){}renderCart();toast("✓ Cupom aplicado: 10% de desconto");}
+ else{cupomAtivo=false;try{localStorage.removeItem("lumina-cupom")}catch(e){}renderCart();toast("Cupom não reconhecido. Confira e tente de novo.");}
+});
+
+/* depoimentos */
+let ti=0,tTimer;
+$("#tDots").innerHTML=DEPOIMENTOS.map((_,i)=>'<button type="button" data-t="'+i+'" aria-label="Depoimento '+(i+1)+'"></button>').join("");
+function mostrarDepo(i){ti=i;const d=DEPOIMENTOS[i];$("#tQuote").textContent=d.q;$("#tName").textContent=d.n;$("#tRole").textContent=d.r;
+ $("#tImg").src=IMG(d.img);document.querySelectorAll("#tDots button").forEach((b,j)=>b.setAttribute("aria-current",String(j===i)));}
+function girarDepo(){clearInterval(tTimer);tTimer=setInterval(()=>mostrarDepo((ti+1)%DEPOIMENTOS.length),6000);}
+$("#tDots").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){mostrarDepo(+b.dataset.t);girarDepo();}});
+mostrarDepo(0);girarDepo();
+
+/* painel demonstrativo */
+const STATUS=["Novo","Aguardando confirmação","Confirmado","Concluído"];
+let pedidos=[{n:"Mariana S.",i:"Plano Renovação",v:899,s:2},{n:"Fernanda L.",i:"Drenagem linfática",v:169,s:1},{n:"Juliana R.",i:"Terapia capilar",v:199,s:3},{n:"Camila T.",i:"Avaliação gratuita",v:0,s:0}];
+try{const extra=JSON.parse(localStorage.getItem("lumina-pedidos")||"[]");pedidos=[...extra,...pedidos];}catch(e){}
+function renderPanel(){
+ $("#panelRows").innerHTML=pedidos.map((p,i)=>"<tr><td><b>"+p.n+"</b></td><td>"+p.i+"</td><td>"+brl(p.v)+'</td><td><button type="button" class="badge" data-status="'+i+'" title="Avançar status">'+STATUS[p.s]+"</button></td></tr>").join("");
+ $("#kLeads").textContent=128+pedidos.filter(p=>p.meu).length;
+}
+$("#panelRows").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(!b)return;
+ const p=pedidos[+b.dataset.status];p.s=(p.s+1)%STATUS.length;renderPanel();toast("Status atualizado para: "+STATUS[p.s]);});
+const dias=[["Seg",62],["Ter",74],["Qua",81],["Qui",90],["Sex",100],["Sáb",58]];
+$("#chart").innerHTML=dias.map(d=>'<div><i style="height:'+d[1]+'%"></i><span>'+d[0]+"</span></div>").join("");
+document.querySelectorAll("[data-open-panel]").forEach(b=>b.addEventListener("click",()=>{renderPanel();$("#panel").classList.add("on");}));
+document.querySelectorAll("[data-close-panel]").forEach(b=>b.addEventListener("click",()=>$("#panel").classList.remove("on")));
+$("#panel").addEventListener("click",e=>{if(e.target.id==="panel")e.target.classList.remove("on");});
+
+/* formulário → WhatsApp */
+$("#leadForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const nome=$("#fNome").value.trim(),tel=$("#fTel").value.trim();
+ if(nome.length<2){toast("Informe seu nome para continuarmos");$("#fNome").focus();return;}
+ if(tel.replace(/\D/g,"").length<10){toast("Informe um WhatsApp válido com DDD");$("#fTel").focus();return;}
+ const t=totais(),linhas=["Olá, LUMINA! Quero agendar minha avaliação gratuita.","","Nome: "+nome,"Meu WhatsApp: "+tel,
+  "Interesse: "+$("#fInteresse").value];
+ const data=$("#fData").value;
+ if(data)linhas.push("Data preferida: "+data.split("-").reverse().join("/"));
+ const ids=Object.keys(cart);
+ if(ids.length){linhas.push("","Meu plano montado no site:");
+  ids.forEach(id=>linhas.push("• "+cart[id]+"x "+catalogo[id].nome+" — "+brl(catalogo[id].preco*cart[id])));
+  linhas.push("Subtotal: "+brl(t.sub));
+  if(t.desc)linhas.push("Cupom BEMVINDA10 (−10%): − "+brl(t.desc));
+  linhas.push("Total estimado: "+brl(t.total));
+ }else linhas.push("","Ainda não escolhi tratamentos — quero a avaliação primeiro.");
+ const obs=$("#fObs").value.trim(); if(obs)linhas.push("","Observações: "+obs);
+ try{const meus=JSON.parse(localStorage.getItem("lumina-pedidos")||"[]");
+  meus.unshift({n:nome,i:$("#fInteresse").value,v:t.total,s:0,meu:true});
+  localStorage.setItem("lumina-pedidos",JSON.stringify(meus.slice(0,10)));pedidos=[meus[0],...pedidos];}catch(err){}
+ toast("Abrindo o WhatsApp com seu pedido pronto…");
+ window.open("https://wa.me/"+WA_PRINCIPAL+"?text="+encodeURIComponent(linhas.join("\n")),"_blank","noopener");
+});
+
+/* revelação ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+$("#ano").textContent=new Date().getFullYear();
+renderCards();renderCart();
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
