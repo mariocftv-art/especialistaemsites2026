@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jardim de Maio — Casamentos e Eventos (modelo demonstrativo)</title>
+<meta name="description" content="Modelo demonstrativo de espaço de eventos e casamento: pacotes com busca e filtros, orçamento por convidados com total e fechamento pelo WhatsApp. Criado pelo Especialista em Sites.">
+<script>
+(function(){try{var t=localStorage.getItem('jardimdemaio-tema');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8f3;--bg2:#f7ecdf;--surface:#ffffff;--surface2:#fbf1e6;--text:#3d2c1e;--muted:#8a6f57;--border:#ecdcc8;--primary:#9a6a2f;--accent:#c2703d;--accent-hero:#f2c894;--ok:#4d7c0f;--bad:#b91c1c;--chip:#f6e8d5;--input:#ffffff;--shadow:0 22px 50px rgba(122,82,40,.20);--shadow-sm:0 8px 24px rgba(122,82,40,.12);--grad:linear-gradient(115deg,#7c4a1e,#b07d3c 45%,#c2703d 78%,#7d8c4f);--hero-shade:linear-gradient(180deg,rgba(46,30,16,.42),rgba(46,30,16,.30) 40%,rgba(38,24,12,.78)),linear-gradient(100deg,rgba(46,30,16,.55),transparent 60%);--footer-bg:#2e1f12;--footer-text:#f7ecdf;--font-display:'Italiana',serif;--font-body:'Jost',system-ui,sans-serif;--radius-card:18px;--radius-mark:50% 50% 50% 6px}
+[data-theme="dark"]{--bg:#1d130b;--bg2:#2a1c10;--surface:#33220f;--surface2:#3f2a14;--text:#f9efe2;--muted:#d3b795;--border:#5a3f22;--primary:#e3b878;--accent:#e59a5f;--accent-hero:#f2c894;--ok:#a3e635;--bad:#f87171;--chip:#453014;--input:#2a1c10;--shadow:0 22px 50px rgba(0,0,0,.55);--shadow-sm:0 8px 24px rgba(0,0,0,.45);--grad:linear-gradient(115deg,#9a6a2f,#c99a52 45%,#d97f4a 78%,#97a85f);--hero-shade:linear-gradient(180deg,rgba(30,18,8,.55),rgba(30,18,8,.42) 40%,rgba(24,14,6,.86)),linear-gradient(100deg,rgba(30,18,8,.62),transparent 60%);--footer-bg:#140c05;--footer-text:#f7ecdf;--font-display:'Italiana',serif;--font-body:'Jost',system-ui,sans-serif;--radius-card:18px;--radius-mark:50% 50% 50% 6px}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;transition:background .3s,color .3s;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.mr-logo{display:inline-block;height:38px;width:auto;vertical-align:middle;background:#fff;border-radius:8px;padding:2px;margin-right:10px}
+.mr-logo-foot{height:64px;width:auto;background:#fff;border-radius:14px;padding:4px}
+.announce{background:var(--grad);background-size:220% 100%;animation:fluxo 9s linear infinite alternate;color:#fff;text-align:center;font-size:.87rem;padding:9px 16px;font-weight:700}
+@keyframes fluxo{from{background-position:0 0}to{background-position:100% 0}}
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:20px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:800;font-size:1.28rem;line-height:1.05}
+.logo-mark{width:46px;height:46px;border-radius:var(--radius-mark);background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm);flex:none}
+.logo-mark svg{width:26px;height:26px}
+.logo small{display:block;font-family:var(--font-body);font-size:.62rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.menu{display:flex;gap:22px;margin-left:auto;font-weight:700;font-size:.95rem}
+.menu a{padding:6px 2px;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--primary);border-color:var(--accent)}
+.theme-toggle{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;flex:none}
+.theme-toggle button{border:0;background:transparent;font-size:1rem;padding:5px 11px;border-radius:999px;color:var(--muted);line-height:1}
+.theme-toggle button[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow-sm);color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:.98rem;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.35) 50%,transparent 68%);transform:translateX(-120%);transition:transform .55s}
+.btn:hover::after{transform:translateX(120%)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--primary) 40%,transparent)}
+.btn-ghost{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-wa{background:#1faa55;color:#fff}
+.btn-sm{padding:9px 17px;font-size:.9rem}
+.cart-btn{position:relative;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:11px 19px;font-weight:800;box-shadow:var(--shadow-sm);flex:none}
+.cart-count{position:absolute;top:-7px;right:-5px;background:var(--text);color:var(--bg);min-width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font-size:.76rem;padding:0 5px}
+.burger{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:1.1rem;color:var(--text)}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);animation:zoomLento 18s ease-in-out infinite alternate}
+@keyframes zoomLento{from{transform:scale(1.03)}to{transform:scale(1.12)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:var(--hero-shade)}
+.hero-inner{position:relative;z-index:1;padding:84px 0 70px}
+.hero.center .hero-inner{text-align:center;max-width:860px;margin:0 auto}
+.hero.center .hero-ctas,.hero.center .hero-stats{justify-content:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);padding:8px 16px;border-radius:999px;font-weight:700;font-size:.87rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.3);flex:none}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800;max-width:14ch;margin:22px 0 16px;text-wrap:balance}
+.hero.center h1{margin-inline:auto}
+.hero h1 em{font-style:normal;color:var(--accent-hero)}
+.hero .lead{font-size:clamp(1.05rem,2vw,1.25rem);max-width:56ch;color:rgba(255,255,255,.93)}
+.hero.center .lead{margin-inline:auto}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);border-radius:18px;padding:14px 20px;min-width:140px}
+.stat b{font-family:var(--font-display);font-size:1.55rem;display:block;line-height:1.1}
+.stat span{font-size:.83rem;color:rgba(255,255,255,.88)}
+/* booking bar (hotel) / barra rapida */
+.quickbar{position:relative;z-index:2;margin-top:-34px}
+.quickbar-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:18px;display:grid;grid-template-columns:repeat(var(--qb-cols,4),1fr) auto;gap:14px;align-items:end}
+.field label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:var(--input);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text)}
+.field textarea{resize:vertical;min-height:96px}
+section{padding:78px 0}
+section.alt{background:var(--bg2)}
+.sec-head{max-width:760px;margin-bottom:38px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--primary);background:var(--chip);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;text-wrap:balance}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+/* catalogo */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.search{flex:1;min-width:240px;position:relative}
+.search input{width:100%;background:var(--input);border:1px solid var(--border);border-radius:999px;padding:13px 18px 13px 46px;color:var(--text)}
+.search::before{content:"⌕";position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:1.25rem;color:var(--muted)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 17px;font-weight:700;font-size:.92rem;transition:.15s}
+.chip:hover{border-color:var(--primary)}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.07)}
+.badge{position:absolute;top:12px;left:12px;background:var(--grad);color:#fff;font-size:.74rem;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.03em}
+.badge-demo{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.62);color:#fff;font-size:.7rem;font-weight:700;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-body h3{font-size:1.22rem}
+.card-meta{font-size:.87rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.card-body p{color:var(--muted);font-size:.95rem;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.price b{font-family:var(--font-display);font-size:1.4rem;color:var(--primary)}
+.price small{display:block;color:var(--muted);font-size:.76rem}
+.price s{color:var(--muted);font-size:.88rem}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-card)}
+/* diferenciais / passos / depoimentos */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:26px;box-shadow:var(--shadow-sm)}
+.feat .ico{width:52px;height:52px;border-radius:16px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.45rem;margin-bottom:15px}
+.feat h3{font-size:1.14rem;margin-bottom:7px}
+.feat p{color:var(--muted);font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:passo}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:26px;position:relative;overflow:hidden}
+.step::before{counter-increment:passo;content:counter(passo);font-family:var(--font-display);font-size:4.6rem;font-weight:800;color:var(--chip);position:absolute;top:-12px;right:12px;line-height:1}
+.step h3{position:relative;margin-bottom:7px}
+.step p{position:relative;color:var(--muted);font-size:.95rem}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:26px;box-shadow:var(--shadow-sm)}
+.quote .stars{color:var(--accent);letter-spacing:3px;margin-bottom:11px}
+.quote p{font-size:1rem}
+.quote footer{margin-top:16px;display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.quote footer b{display:block;line-height:1.2}
+.quote footer span{color:var(--muted);font-size:.85rem}
+/* calculadora / simulador */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:stretch}
+.calc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:30px}
+.calc-result{background:var(--grad);color:#fff;border-radius:var(--radius-card);padding:30px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.calc-result .big{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.9rem);font-weight:800;line-height:1.05}
+.calc-lines{display:grid;gap:9px;font-size:.97rem}
+.calc-lines div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(255,255,255,.35);padding-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--primary);height:34px}
+.range-val{font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--primary)}
+/* painel demonstrativo */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.panel-top{display:flex;align-items:center;gap:10px;padding:15px 22px;border-bottom:1px solid var(--border);background:var(--surface2);flex-wrap:wrap}
+.panel-top b{font-family:var(--font-display)}
+.pill{font-size:.74rem;font-weight:800;background:var(--chip);border:1px solid var(--border);padding:4px 11px;border-radius:999px;color:var(--primary)}
+.panel-body{padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:18px}
+.kpi span{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi b{font-family:var(--font-display);font-size:1.7rem;display:block;margin:4px 0}
+.kpi small{color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:12px}
+.bars i{flex:1;background:var(--grad);border-radius:7px 7px 3px 3px;min-height:8px;transition:height 1s ease}
+.panel table{width:100%;border-collapse:collapse;font-size:.93rem}
+.panel th,.panel td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--border)}
+.panel th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.status{font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--primary)}
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:4px 22px}
+.faq summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.3rem;color:var(--primary);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);padding:0 0 18px}
+/* formulario + mapa */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:30px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-grid .full{grid-column:1/-1}
+.map-frame{width:100%;height:100%;min-height:380px;border:0;border-radius:var(--radius-card);box-shadow:var(--shadow-sm)}
+.contact-list{display:grid;gap:13px;margin-top:18px}
+.contact-list div{display:flex;gap:12px;align-items:flex-start}
+.contact-list .ico{width:40px;height:40px;border-radius:12px;background:var(--chip);display:grid;place-items:center;flex:none}
+/* rodape */
+footer.site{background:var(--footer-bg);color:var(--footer-text);padding:56px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:36px}
+footer.site h3{margin-bottom:13px;font-size:1.05rem}
+footer.site a{display:block;padding:4px 0;opacity:.88}
+footer.site a:hover{opacity:1;color:var(--accent-hero)}
+.foot-base{border-top:1px solid rgba(255,255,255,.18);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem;opacity:.9}
+/* gaveta do fluxo */
+.overlay{position:fixed;inset:0;background:rgba(10,6,20,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(460px,94vw);background:var(--surface);z-index:90;transform:translateX(105%);transition:transform .32s ease;display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.3)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--border)}
+.drawer-head h2{font-size:1.35rem}
+.drawer-close{background:var(--surface2);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;font-size:1.05rem;color:var(--text)}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 22px;display:grid;gap:16px;align-content:start}
+.cart-item{display:grid;grid-template-columns:74px 1fr;gap:14px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:12px}
+.cart-item img{width:74px;height:74px;object-fit:cover;border-radius:11px}
+.cart-item h4{font-size:.98rem;line-height:1.25}
+.cart-item .unit{color:var(--muted);font-size:.84rem}
+.qty{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px;margin-top:8px}
+.qty button{width:29px;height:29px;border-radius:50%;border:0;background:var(--surface2);color:var(--text);font-weight:800;font-size:1rem}
+.qty b{min-width:30px;text-align:center}
+.qty-label{font-size:.78rem;color:var(--muted);margin-left:8px}
+.remove{background:none;border:0;color:var(--bad,#b91c1c);font-weight:700;font-size:.84rem;margin-top:8px;padding:0}
+.extras{display:grid;gap:10px}
+.extras h3{font-size:1.02rem}
+.extra{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:13px 15px;cursor:pointer}
+.extra input{width:20px;height:20px;accent-color:var(--primary);margin-top:2px;flex:none}
+.extra b{display:block;font-size:.95rem}
+.extra span{color:var(--muted);font-size:.86rem}
+.extra .ex-price{margin-left:auto;font-weight:800;color:var(--primary);white-space:nowrap}
+.drawer-foot{border-top:1px solid var(--border);padding:20px 22px;display:grid;gap:13px;background:var(--surface)}
+.totals{display:grid;gap:6px;font-size:.95rem}
+.totals div{display:flex;justify-content:space-between;gap:16px}
+.totals .grand{font-family:var(--font-display);font-size:1.3rem;font-weight:800;border-top:1px dashed var(--border);padding-top:10px;margin-top:4px}
+.totals .grand b{color:var(--primary)}
+.drawer-empty{text-align:center;color:var(--muted);padding:36px 10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--text);color:var(--bg);padding:14px 24px;border-radius:999px;font-weight:700;z-index:120;transition:transform .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;width:60px;height:60px;border-radius:50%;background:#1faa55;color:#fff;display:grid;place-items:center;box-shadow:0 16px 34px rgba(31,170,85,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:960px){
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;padding:18px 22px;border-bottom:1px solid var(--border);gap:6px}
+  .menu.open{display:flex}
+  .burger{display:block;margin-left:auto}
+  .calc,.split{grid-template-columns:1fr}
+  .quickbar-card{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .hero-inner{padding:60px 0 54px}
+}
+@media (max-width:560px){
+  .form-grid{grid-template-columns:1fr}
+  .quickbar-card{grid-template-columns:1fr}
+  .cart-btn{padding:10px 14px}
+  .logo{font-size:1.08rem}
+  .logo-mark{width:40px;height:40px}
+  .hero-stats .stat{min-width:calc(50% - 7px);flex:1}
+  .theme-toggle button{padding:5px 8px}
+}
+
+.hero h1{font-weight:400;letter-spacing:.01em}.sec-head h2{font-weight:400}.card-body h3{font-size:1.45rem}.logo{font-weight:400;font-size:1.5rem}
+</style>
+</head>
+<body>
+<div class="announce"><img class="mr-logo" src="../../assets/logo-link-mr-store.png" alt="Link MR Store"><span>Especialista em Sites · Agenda de sábados de 2026 quase completa — consulte sua data e garanta com sinal facilitado</span></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="14" r="5.2"/><circle cx="15" cy="14" r="5.2"/><path d="M12 3.5 14 6l-2 2.2L10 6z"/></svg></span><span>Jardim de Maio<small>Casamentos & Eventos</small></span></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="menu" id="menu"><a href="#catalogo">Pacotes</a><a href="#diferenciais">O espaço</a><a href="#simulador">Orçamento</a><a href="#como-funciona">Como funciona</a><a href="#painel">Agenda</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></nav>
+    <div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+      <button data-theme="light" aria-pressed="true" title="Tema claro">☀️</button>
+      <button data-theme="dark" aria-pressed="false" title="Tema escuro">🌙</button>
+    </div>
+    <button class="cart-btn" id="open-cart">💍 Meu orçamento<span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<section class="hero center" style="padding:0">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=80" alt="Cerimônia de casamento ao ar livre com arco de flores e convidados"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow"><span class="dot"></span>Espaço no campo a 40 min da capital · até 400 convidados</span>
+    <h1>O dia mais bonito da sua vida, <em>num jardim de verdade</em></h1>
+    <p class="lead">Cerimônia sob as árvores, festa no salão de vidro e uma equipe que cuida de tudo para você só viver o momento. Monte o orçamento aqui e receba a proposta completa.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#catalogo">Ver pacotes e valores</a>
+      <a class="btn btn-wa" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20site%20modelo%20Jardim%20de%20Maio%20e%20quero%20or%C3%A7amento%20para%20meu%20evento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+    <div class="hero-stats reveal"><div class="stat"><b data-count="640" data-suffix="+">0</b><span>casamentos realizados</span></div><div class="stat"><b data-count="400" data-suffix="">0</b><span>convidados por festa</span></div><div class="stat"><b data-count="12" data-suffix=" mil m²">0</b><span>de jardim e salão</span></div><div class="stat"><b data-count="15" data-suffix="">0</b><span>anos de história</span></div></div>
+  </div>
+</section>
+
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Pacotes e serviços</span><h2>Monte o orçamento do seu grande dia</h2><p>Filtre pelo tipo de evento e adicione pacotes e serviços: a quantidade serve para itens por convidado ou por unidade. Valores de demonstração.</p></div>
+    <div class="toolbar">
+      <div class="search"><input id="search" type="search" placeholder="Buscar: buffet, cerimônia, foto, debutante…" aria-label="Buscar"></div>
+      <div class="field" style="min-width:190px"><label for="sort">Ordenar por</label>
+        <select id="sort"><option value="relevancia">Mais procurados</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option></select></div>
+    </div>
+    <div class="chips"><button class="chip" data-cat="todos" aria-pressed="true">Tudo</button><button class="chip" data-cat="casamento" aria-pressed="false">Casamento</button><button class="chip" data-cat="debutante" aria-pressed="false">Debutante</button><button class="chip" data-cat="corporativo" aria-pressed="false">Corporativo</button><button class="chip" data-cat="servicos" aria-pressed="false">Serviços extras</button></div>
+    <p class="muted" id="count" style="margin-bottom:16px;font-weight:700"></p>
+    <div class="grid" id="grid"></div>
+    <p class="muted" style="margin-top:20px;font-size:.9rem">⚠️ Modelo demonstrativo criado pelo <strong>Especialista em Sites</strong>: nomes, fotos e preços são exemplos para mostrar como o seu site pode funcionar. Os valores finais são confirmados no atendimento pelo WhatsApp.</p>
+  </div>
+</section>
+
+<section class="alt" id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Por que aqui</span><h2>Um espaço pensado para emocionar</h2><p>Cada canto foi desenhado para a foto ficar linda e o convidado se sentir em casa.</p></div>
+    <div class="feat-grid"><div class="feat reveal"><div class="ico">🌳</div><h3>Cerimônia no jardim</h3><p>Arco sob as árvores centenárias, com plano B elegante no salão de vidro se chover.</p></div><div class="feat reveal"><div class="ico">🏛️</div><h3>Salão de vidro climatizado</h3><p>Pé-direito alto, vista para o jardim e pista de dança que não esquenta ninguém.</p></div><div class="feat reveal"><div class="ico">👰</div><h3>Suíte dos noivos</h3><p>Camarim completo com espelhos, frigobar e entrada privativa para a cerimônia.</p></div><div class="feat reveal"><div class="ico">⚡</div><h3>Gerador e estrutura própria</h3><p>Energia garantida, cozinha industrial, estacionamento para 180 carros e acessibilidade total.</p></div><div class="feat reveal"><div class="ico">📋</div><h3>Cerimonial incluso</h3><p>Coordenadora do dia acompanha cronograma, fornecedores e cada entrada da festa.</p></div><div class="feat reveal"><div class="ico">💳</div><h3>Parcele até a festa</h3><p>Sinal facilitado e parcelas mensais sem juros até 30 dias antes do evento.</p></div></div>
+  </div>
+</section>
+
+<section id="simulador">
+ <div class="wrap">
+  <div class="sec-head center reveal"><span class="kicker">Orçamento rápido</span><h2>Quanto custa celebrar aqui?</h2>
+  <p>Arraste o número de convidados e escolha o estilo da festa para ter uma estimativa na hora. Valores de demonstração.</p></div>
+  <div class="calc">
+   <div class="calc-card reveal">
+     <div class="field"><label>Quantos convidados?</label>
+       <input type="range" id="calc-conv" min="40" max="400" step="10" value="150">
+       <div class="range-val" id="calc-conv-val"></div></div>
+     <div class="field" style="margin-top:18px"><label>Estilo da festa</label>
+       <select id="calc-estilo"><option value="essencial">Essencial — espaço + mobiliário</option><option value="classico" selected>Clássico — espaço, buffet e decoração</option><option value="completo">Completo — tudo incluso com foto e banda</option></select></div>
+     <div class="field" style="margin-top:18px"><label>Dia da semana</label>
+       <select id="calc-dia"><option value="sabado">Sábado</option><option value="sexta">Sexta ou domingo (15% off)</option><option value="semana">Segunda a quinta (25% off)</option></select></div>
+   </div>
+   <div class="calc-result reveal">
+     <span style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem">Investimento estimado</span>
+     <div class="big" id="calc-total">—</div>
+     <div class="calc-lines">
+       <div><span>Valor por convidado</span><b id="calc-por">—</b></div>
+       <div><span>Parcelas mensais sem juros</span><b id="calc-parcelas">—</b></div>
+       <div><span>Sinal para reservar a data</span><b id="calc-sinal">—</b></div>
+     </div>
+     <p style="opacity:.92;font-size:.93rem">A estimativa entra automaticamente na mensagem quando você pedir a proposta pelo WhatsApp.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Passo a passo</span><h2>Da visita ao sim, sem estresse</h2></div>
+    <div class="steps"><div class="step reveal"><h3>Monte o orçamento</h3><p>Escolha pacotes e serviços aqui e veja a estimativa completa na hora.</p></div><div class="step reveal"><h3>Receba a proposta</h3><p>Enviamos pelo WhatsApp a proposta detalhada e as datas livres próximas à sua.</p></div><div class="step reveal"><h3>Visite o jardim</h3><p>Conheça o espaço, prove o buffet e tire todas as dúvidas com a equipe.</p></div><div class="step reveal"><h3>Reserve a data</h3><p>Sinal facilitado, contrato claro e parcelas mensais até o grande dia.</p></div></div>
+  </div>
+</section>
+
+<section class="alt" id="painel">
+ <div class="wrap">
+  <div class="sec-head center reveal"><span class="kicker">Painel de agenda</span><h2>Datas, contratos e parcelas sob controle</h2>
+  <p>Prévia demonstrativa do painel que acompanha o site: a equipe enxerga a agenda e cada casal acompanha o próprio contrato.</p></div>
+  <div class="panel reveal">
+    <div class="panel-top"><b>Agenda Jardim de Maio</b><span class="pill">Demonstração</span><span class="pill">Próximos 90 dias</span></div>
+    <div class="panel-body">
+      <div class="kpi"><span>Eventos confirmados</span><b data-count="38">0</b><small>nos próximos 90 dias</small></div>
+      <div class="kpi"><span>Sábados livres em 2026</span><b data-count="6">0</b><small>alta procura: reserve cedo</small></div>
+      <div class="kpi"><span>Orçamentos pelo site/mês</span><b data-count="214">0</b><small>resposta média em 12 min</small></div>
+      <div class="kpi"><span>Eventos por mês</span><div class="bars"><i data-h="45"></i><i data-h="58"></i><i data-h="52"></i><i data-h="72"></i><i data-h="86"></i><i data-h="100"></i><i data-h="92"></i></div><small>temporada de casamentos</small></div>
+    </div>
+    <div style="overflow-x:auto;padding:0 24px 24px"><table>
+      <tr><th>Evento</th><th>Data</th><th>Convidados</th><th>Situação</th></tr>
+      <tr><td>Casamento Luiza &amp; Pedro</td><td>Sáb · 14/03</td><td>220</td><td><span class="status">Contrato assinado</span></td></tr>
+      <tr><td>15 anos da Sofia</td><td>Sex · 20/03</td><td>180</td><td><span class="status">Degustação agendada</span></td></tr>
+      <tr><td>Confraternização Vetor Tech</td><td>Qui · 26/03</td><td>320</td><td><span class="status">Proposta enviada</span></td></tr>
+      <tr><td>Mini wedding Ana &amp; Rafa</td><td>Dom · 29/03</td><td>55</td><td><span class="status">Visita confirmada</span></td></tr>
+    </table></div>
+  </div>
+ </div>
+</section>
+<section class="alt" id="depoimentos">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Quem já viveu</span><h2>Histórias que começaram aqui</h2><p>Depoimentos de demonstração, no formato que os comentários reais dos seus clientes terão aqui.</p></div>
+    <div class="quotes"><div class="quote reveal"><div class="stars">★★★★★</div><p>“A cerimônia no jardim ao pôr do sol foi de cinema. A equipe cuidou de tudo e a gente só viveu o dia. Nossos convidados falam da festa até hoje.”</p><footer><div class="avatar">L</div><div><b>Luiza & Pedro</b><span>Casamento Completo · 220 convidados</span></div></footer></div><div class="quote reveal"><div class="stars">★★★★★</div><p>“Fizemos o orçamento pelo site, visitamos no sábado seguinte e fechamos na hora. Preço claro, sem taxa escondida, e a festa da minha filha foi perfeita.”</p><footer><div class="avatar">F</div><div><b>Família Andrade</b><span>Festa de 15 anos da Sofia</span></div></footer></div><div class="quote reveal"><div class="stars">★★★★★</div><p>“Já fizemos três confraternizações da empresa aqui. Estrutura impecável, buffet elogiado por todo mundo e zero dor de cabeça para o RH.”</p><footer><div class="avatar">M</div><div><b>Marina Duarte</b><span>Eventos corporativos</span></div></footer></div></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal"><span class="kicker">Tire suas dúvidas</span><h2>Perguntas e respostas</h2></div>
+    <div class="faq"><details><summary>Com quanta antecedência devo reservar?</summary><p>Sábados costumam fechar com 12 a 18 meses de antecedência. Sextas, domingos e dias de semana têm mais disponibilidade e ainda saem com desconto de 15% a 25%.</p></details><details><summary>E se chover no dia da cerimônia?</summary><p>O salão de vidro recebe a cerimônia com o mesmo arco e decoração, sem custo extra. A decisão é tomada com vocês até 4 horas antes, olhando a previsão juntos.</p></details><details><summary>Posso trazer meus próprios fornecedores?</summary><p>Pode: foto, banda, bolo e doces são livres. Buffet e decoração podem ser os nossos ou de parceiros credenciados, para garantir qualidade e horário.</p></details><details><summary>Como funciona o pagamento?</summary><p>Sinal de 20% para reservar a data e o restante em parcelas mensais sem juros até 30 dias antes do evento. Aceitamos Pix, boleto e cartão.</p></details><details><summary>Vocês fazem degustação do buffet?</summary><p>Fazemos, gratuita para o casal que fecha o pacote com buffet. É o momento de montar o cardápio provando cada prato.</p></details><details><summary>O espaço tem acessibilidade e estacionamento?</summary><p>Tem: rampas, banheiros acessíveis, estacionamento próprio para 180 carros com manobrista e gerador para a festa nunca parar.</p></details></div>
+  </div>
+</section>
+
+<section class="alt" id="contato">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Fale com a gente</span><h2>Consulte sua data</h2><p>Conte a data sonhada e o número de convidados: respondemos com disponibilidade e a proposta completa no seu WhatsApp.</p></div>
+    <div class="split">
+      <form class="form-card reveal" id="lead-form">
+        <div class="form-grid"><div class="field"><label>Nome *</label><input type="text" data-field="Nome" placeholder="Seu nome (e do par, se for casamento)" required></div><div class="field"><label>WhatsApp *</label><input type="tel" data-field="WhatsApp" placeholder="(11) 99999-9999" required></div><div class="field"><label>Tipo de evento</label><select data-field="Tipo de evento"><option value="">Selecione…</option><option>Casamento</option><option>Festa de 15 anos</option><option>Aniversário</option><option>Evento corporativo</option><option>Formatura</option><option>Outro</option></select></div><div class="field"><label>Data pretendida</label><input type="date" data-field="Data pretendida" placeholder=""></div><div class="field"><label>Convidados (estimativa)</label><input type="number" data-field="Convidados (estimativa)" placeholder="Ex.: 180"></div><div class="field full"><label>Mensagem</label><textarea data-field="Mensagem" placeholder="Conte o sonho: estilo, cores, o que não pode faltar…"></textarea></div></div>
+        <button class="btn btn-wa" type="submit" style="width:100%;margin-top:20px">Pedir proposta no WhatsApp</button>
+        <p class="muted" style="font-size:.86rem;margin-top:12px;text-align:center">Ao enviar, abrimos o WhatsApp com tudo preenchido. Nada é cobrado aqui no site.</p>
+      </form>
+      <div class="reveal">
+        <iframe class="map-frame" title="Mapa de localização (demonstração)" loading="lazy" src="https://www.google.com/maps?q=Atibaia,+SP&output=embed"></iframe>
+        <div class="contact-list">
+          <div><span class="ico">📍</span><div><b>Estrada das Hortênsias, km 4 — Vale Verde (endereço de demonstração)</b><br><span class="muted">A 40 minutos da capital, com estacionamento próprio para 180 carros.</span></div></div>
+          <div><span class="ico">🕐</span><div><b>Visitas de terça a domingo, 10h às 18h</b><br><span class="muted">Agende pelo WhatsApp e venha tomar um café no jardim.</span></div></div>
+          <div><span class="ico">📱</span><div><b>WhatsApp (11) 95691-5920</b><br><span class="muted">Alternativo: (11) 96257-9428 — atendimento em português, resposta rápida em horário comercial.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="#" style="color:inherit"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="14" r="5.2"/><circle cx="15" cy="14" r="5.2"/><path d="M12 3.5 14 6l-2 2.2L10 6z"/></svg></span><span>Jardim de Maio<small style="color:inherit;opacity:.75">Casamentos & Eventos</small></span></a>
+      <p style="margin-top:15px;opacity:.88;max-width:42ch">Espaço de casamentos e eventos no campo, com orçamento transparente direto pelo site.</p></div>
+      <div><h3>Navegue</h3><a href="#catalogo">Pacotes</a><a href="#diferenciais">O espaço</a><a href="#simulador">Orçamento</a><a href="#como-funciona">Como funciona</a><a href="#painel">Agenda</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></div>
+      <div><h3>Atendimento</h3>
+        <a href="https://wa.me/5511956915920" target="_blank" rel="noopener">WhatsApp (11) 95691-5920</a>
+        <a href="https://wa.me/5511962579428" target="_blank" rel="noopener">WhatsApp (11) 96257-9428</a>
+        <a href="#faq">Perguntas e respostas</a>
+        <a href="#contato">Como chegar</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Jardim de Maio — modelo demonstrativo.</span>
+      <span style="display:inline-flex;align-items:center;gap:12px"><img class="mr-logo-foot" src="../../assets/logo-link-mr-store.png" alt="Link MR Store"><span>Site criado pelo <strong>Especialista em Sites</strong><br>Link MR Store · Preços de demonstração</span></span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Meu orçamento">
+  <div class="drawer-head"><div><h2>Meu orçamento</h2><span class="muted" style="font-size:.87rem">Confira os itens e receba a proposta no WhatsApp</span></div>
+  <button class="drawer-close" id="close-cart" aria-label="Fechar">✕</button></div>
+  <div class="drawer-body">
+    <div id="cart-items" style="display:grid;gap:14px"></div>
+    <div class="extras"><h3>Toques que fazem diferença</h3><label class="extra"><input type="checkbox" value="fogos"><span><b>Chuva de prata na primeira dança</b><span>Efeito frio e seguro, liberado no salão.</span></span><span class="ex-price">+ R$ 890</span></label><label class="extra"><input type="checkbox" value="cabine"><span><b>Cabine de fotos instantâneas</b><span>4 horas com adereços e álbum de lembranças.</span></span><span class="ex-price">+ R$ 1.490</span></label><label class="extra"><input type="checkbox" value="carro"><span><b>Carro clássico para a noiva</b><span>Chegada em carro de época com motorista.</span></span><span class="ex-price">+ R$ 1.890</span></label><label class="extra"><input type="checkbox" value="kids"><span><b>Espaço kids com monitores</b><span>Recreação durante toda a festa, até 30 crianças.</span></span><span class="ex-price">+ R$ 1.290</span></label></div>
+    <div class="field"><label>Seu nome</label><input data-field="Nome" placeholder="Como podemos te chamar?"></div>
+    <div class="field"><label>Observações</label><textarea data-field="Observações" placeholder="Ex.: casamento em setembro, cerca de 180 convidados…"></textarea></div>
+  </div>
+  <div class="drawer-foot">
+    <div class="totals">
+      <div><span>Subtotal</span><span id="t-sub">R$ 0</span></div>
+      <div id="t-extras-row" style="display:none"><span>Adicionais</span><span id="t-extras">R$ 0</span></div>
+      <div id="t-disc-row" style="display:none;color:var(--ok,#15803d);font-weight:700"><span>Desconto pacote completo (8% acima de R$ 20 mil)</span><span id="t-disc">R$ 0</span></div>
+      <div class="grand"><span>Total estimado</span><b id="t-total">R$ 0</b></div>
+      <span class="muted" id="t-total-note" style="font-size:.83rem"></span>
+    </div>
+    <button class="btn btn-wa" id="wa-send" style="width:100%">Pedir proposta pelo WhatsApp</button>
+    <button class="btn btn-ghost btn-sm" id="wa-send-2" style="width:100%">Enviar para o WhatsApp alternativo (11) 96257-9428</button>
+  </div>
+</aside>
+
+<a class="wa-float" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20site%20modelo%20Jardim%20de%20Maio%20e%20quero%20or%C3%A7amento%20para%20meu%20evento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 29l7.3-1.9c1.3.7 2.7 1 4.1 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.3-4.3-.9-3.6-1.5-5.9-5.2-6.1-5.4-.2-.2-1.4-1.9-1.4-3.7s.9-2.6 1.2-3c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.4.4-.1.8.2.4 1 1.7 2.2 2.8 1.5 1.3 2.8 1.8 3.2 2 .4.2.6.2.8-.1l1-1.2c.2-.3.5-.2.8-.1l2.7 1.3c.3.2.6.3.7.4 0 .2 0 .9-.3 1.6z"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.__CFG__ = {"slug": "jardimdemaio", "brand": "Jardim de Maio", "addLabel": "Adicionar", "flowName": "orçamento", "flowTitle": "Meu orçamento", "qtyLabel": "unidade(s)/convidado(s)", "totalNote": "Total estimado do orçamento. A proposta final detalha cada item, sem surpresa.", "waVerb": "receber o orçamento do meu evento", "items": [{"id": "pac-essencial", "cat": "casamento", "catLabel": "Casamento", "name": "Casamento Essencial — salão + cerimônia", "price": 12900, "old": 15900, "unit": "por evento", "badge": "Até 150 convidados", "img": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80", "meta": ["🌳 Cerimônia no jardim", "🏛️ Salão de vidro", "🪑 Mobiliário incluso"], "desc": "Espaço completo por 8 horas, mobiliário, iluminação cênica, gerador, estacionamento e equipe de apoio."}, {"id": "pac-completo", "cat": "casamento", "catLabel": "Casamento", "name": "Casamento Completo — tudo incluso", "price": 38900, "old": 45900, "unit": "por evento", "badge": "Mais escolhido", "img": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80", "meta": ["🍽️ Buffet p/ 200", "🌸 Decoração", "🎧 DJ e som"], "desc": "Buffet, decoração floral, bolo, doces, DJ, cerimonial e suíte dos noivos. Você só escolhe as cores e aparece."}, {"id": "buffet", "cat": "servicos", "catLabel": "Serviços extras", "name": "Buffet completo por convidado", "price": 189, "old": 229, "unit": "por convidado", "badge": "", "img": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80", "meta": ["🍽️ Jantar empratado", "🥂 Bebidas inclusas", "👨‍🍳 Degustação grátis"], "desc": "Entrada, prato principal, sobremesa, bebidas e equipe de garçons. Degustação para o casal antes de fechar."}, {"id": "decoracao", "cat": "servicos", "catLabel": "Serviços extras", "name": "Decoração floral completa", "price": 8900, "old": 10900, "unit": "por evento", "badge": "", "img": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=80", "meta": ["🌸 Flores naturais", "🕯️ Velas e luzes", "🎨 Projeto personalizado"], "desc": "Arco da cerimônia, mesas dos convidados, mesa do bolo e buquê, desenhados com você em reunião de projeto."}, {"id": "foto-video", "cat": "servicos", "catLabel": "Serviços extras", "name": "Foto e filme do grande dia", "price": 6900, "old": 8400, "unit": "por evento", "badge": "", "img": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80", "meta": ["📸 2 fotógrafos", "🎬 Filme 4K", "📖 Álbum incluso"], "desc": "Cobertura completa dos preparativos à festa, filme editado em 30 dias e álbum fine art de 30 páginas."}, {"id": "debutante", "cat": "debutante", "catLabel": "Debutante", "name": "Festa de 15 anos Princesa", "price": 24900, "old": 29900, "unit": "por evento", "badge": "Até 200 convidados", "img": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80", "meta": ["👑 Cerimonial", "💃 Coreografia", "🎂 Bolo cenográfico"], "desc": "Salão, buffet, decoração temática, valsa coreografada, cabine de fotos e suíte da debutante."}, {"id": "corporativo", "cat": "corporativo", "catLabel": "Corporativo", "name": "Evento corporativo no jardim", "price": 9900, "old": 12900, "unit": "por evento", "badge": "", "img": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80", "meta": ["🎤 Palco e telão", "🍽️ Coquetel", "📶 Wi-Fi dedicado"], "desc": "Confraternização, lançamento ou convenção com estrutura audiovisual, coquetel e equipe de produção."}, {"id": "mini-wedding", "cat": "casamento", "catLabel": "Casamento", "name": "Mini wedding intimista", "price": 8900, "old": 10900, "unit": "por evento", "badge": "Até 60 convidados", "img": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80", "meta": ["🌿 Cerimônia ao pôr do sol", "🍽️ Jantar p/ 60", "🌸 Decoração"], "desc": "Para celebrar só com quem importa: cerimônia, jantar e festa em formato acolhedor, sem perder a magia."}, {"id": "banda", "cat": "servicos", "catLabel": "Serviços extras", "name": "Banda ao vivo + DJ", "price": 7900, "old": 9400, "unit": "por evento", "badge": "", "img": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=80", "meta": ["🎸 3h de banda", "🎧 DJ até o fim", "🔊 Som e luz"], "desc": "Banda completa para a pista ferver e DJ para não deixar ninguém sentar, com repertório montado com vocês."}], "extras": [{"id": "fogos", "name": "Chuva de prata na primeira dança", "desc": "Efeito frio e seguro, liberado no salão.", "price": 890, "priceLabel": "R$ 890"}, {"id": "cabine", "name": "Cabine de fotos instantâneas", "desc": "4 horas com adereços e álbum de lembranças.", "price": 1490, "priceLabel": "R$ 1.490"}, {"id": "carro", "name": "Carro clássico para a noiva", "desc": "Chegada em carro de época com motorista.", "price": 1890, "priceLabel": "R$ 1.890"}, {"id": "kids", "name": "Espaço kids com monitores", "desc": "Recreação durante toda a festa, até 30 crianças.", "price": 1290, "priceLabel": "R$ 1.290"}], "discountRate": 0.08, "discountMin": 20000};</script>
+<script>
+window.__calcInit=function(h){
+  var conv=h.$("#calc-conv"),estilo=h.$("#calc-estilo"),dia=h.$("#calc-dia");
+  var base={essencial:{fixo:12900,por:0},classico:{fixo:15900,por:189},completo:{fixo:24900,por:259}};
+  function run(){
+    var n=+conv.value,b=base[estilo.value];
+    h.$("#calc-conv-val").textContent=n+" convidados";
+    var bruto=b.fixo+b.por*n;
+    var desc=dia.value==="semana"?0.25:dia.value==="sexta"?0.15:0;
+    var total=bruto*(1-desc);
+    h.$("#calc-total").textContent=h.brl(Math.round(total));
+    h.$("#calc-por").textContent=h.brl(Math.round(total/n));
+    h.$("#calc-parcelas").textContent="12× de "+h.brl(Math.round(total/12));
+    h.$("#calc-sinal").textContent=h.brl(Math.round(total*0.2));
+    window.__calcSummary=n+" convidados, estilo "+estilo.options[estilo.selectedIndex].text+", "+dia.options[dia.selectedIndex].text+", investimento estimado de "+h.brl(Math.round(total))+".";
+  }
+  [conv,estilo,dia].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run)});
+  run();
+};</script>
+<script>
+(function(){
+"use strict";
+var CFG = window.__CFG__;
+var WA1 = "5511956915920", WA2 = "5511962579428";
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function brl(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:(v%1===0?0:2)})}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3200)}
+
+/* tema claro/escuro persistente */
+var KEY = CFG.slug + "-tema";
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  $$(".theme-toggle button").forEach(function(b){b.setAttribute("aria-pressed", b.dataset.theme===t ? "true":"false")});
+  try{localStorage.setItem(KEY,t)}catch(e){}
+}
+$$(".theme-toggle button").forEach(function(b){b.addEventListener("click",function(){applyTheme(b.dataset.theme)})});
+applyTheme(document.documentElement.getAttribute("data-theme")||"light");
+
+/* menu celular */
+var burger=$("#burger"),menu=$("#menu");
+if(burger){burger.addEventListener("click",function(){var open=menu.classList.toggle("open");burger.setAttribute("aria-expanded",open)});}
+$$("#menu a").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open")})});
+
+/* catalogo: busca + filtros */
+var state={q:"",cat:"todos",sort:"relevancia"};
+var grid=$("#grid"), countEl=$("#count");
+function itemHTML(it){
+  var old = it.old ? "<s>"+brl(it.old)+"</s> " : "";
+  return '<article class="card reveal in">'
+    +'<div class="card-media"><img src="'+it.img+'" alt="'+it.name+'" loading="lazy">'
+    +(it.badge?'<span class="badge">'+it.badge+'</span>':"")
+    +'<span class="badge-demo">Preço de demonstração</span></div>'
+    +'<div class="card-body"><h3>'+it.name+'</h3>'
+    +'<div class="card-meta">'+it.meta.map(function(m){return "<span>"+m+"</span>"}).join("")+'</div>'
+    +'<p>'+it.desc+'</p>'
+    +'<div class="card-foot"><div class="price">'+old+'<b>'+brl(it.price)+'</b><small>'+it.unit+'</small></div>'
+    +'<button class="btn btn-primary btn-sm" data-add="'+it.id+'">'+CFG.addLabel+'</button></div>'
+    +'</div></article>';
+}
+function renderGrid(){
+  var list = CFG.items.filter(function(it){
+    var okCat = state.cat==="todos" || it.cat===state.cat;
+    var hay = (it.name+" "+it.desc+" "+it.catLabel+" "+it.meta.join(" ")).toLowerCase();
+    return okCat && hay.indexOf(state.q.toLowerCase())>-1;
+  });
+  if(state.sort==="menor") list.sort(function(a,b){return a.price-b.price});
+  if(state.sort==="maior") list.sort(function(a,b){return b.price-a.price});
+  if(state.sort==="nome") list.sort(function(a,b){return a.name.localeCompare(b.name,"pt-BR")});
+  grid.innerHTML = list.length ? list.map(itemHTML).join("")
+    : '<div class="empty"><h3>Nada encontrado por aqui</h3><p>Tente outra palavra ou limpe os filtros para ver tudo de novo.</p></div>';
+  if(countEl) countEl.textContent = list.length + (list.length===1 ? " opção encontrada" : " opções encontradas");
+  $$("[data-add]",grid).forEach(function(b){b.addEventListener("click",function(){addToCart(b.dataset.add)})});
+}
+var search=$("#search");
+if(search) search.addEventListener("input",function(){state.q=search.value.trim();renderGrid()});
+$$(".chip[data-cat]").forEach(function(ch){
+  ch.addEventListener("click",function(){
+    $$(".chip[data-cat]").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    ch.setAttribute("aria-pressed","true"); state.cat=ch.dataset.cat; renderGrid();
+  });
+});
+var sort=$("#sort");
+if(sort) sort.addEventListener("change",function(){state.sort=sort.value;renderGrid()});
+renderGrid();
+
+/* fluxo: selecao com total */
+var cart={}; /* id -> qtd */
+var drawer=$("#drawer"),overlay=$("#overlay");
+function openDrawer(){drawer.classList.add("open");overlay.classList.add("open");document.body.style.overflow="hidden"}
+function closeDrawer(){drawer.classList.remove("open");overlay.classList.remove("open");document.body.style.overflow=""}
+$("#open-cart").addEventListener("click",openDrawer);
+$("#close-cart").addEventListener("click",closeDrawer);
+overlay.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer()});
+
+function byId(id){return CFG.items.filter(function(i){return i.id===id})[0]}
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;
+  renderCart();
+  toast(byId(id).name+" entrou no seu "+CFG.flowName+".");
+  openDrawer();
+}
+function totals(){
+  var sub=0,lines=[];
+  Object.keys(cart).forEach(function(id){
+    var it=byId(id),q=cart[id];
+    sub+=it.price*q;
+    lines.push({it:it,q:q,total:it.price*q});
+  });
+  var extrasTotal=0,extras=[];
+  $$(".extra input:checked").forEach(function(inp){
+    var ex=CFG.extras.filter(function(e){return e.id===inp.value})[0];
+    if(ex){extrasTotal+=ex.price;extras.push(ex)}
+  });
+  var discount = CFG.discountRate && sub>=CFG.discountMin ? sub*CFG.discountRate : 0;
+  return {lines:lines,sub:sub,extras:extras,extrasTotal:extrasTotal,discount:discount,total:sub+extrasTotal-discount,
+          count:lines.reduce(function(a,l){return a+l.q},0)};
+}
+function renderCart(){
+  var t=totals();
+  $("#cart-count").textContent=t.count;
+  var body=$("#cart-items");
+  if(!t.lines.length){
+    body.innerHTML='<div class="drawer-empty"><p style="font-size:2.2rem">🧺</p><h3>Seu '+CFG.flowName+' está vazio</h3><p>Escolha uma opção no catálogo para começar. Sem compromisso: você só confirma pelo WhatsApp.</p></div>';
+  }else{
+    body.innerHTML=t.lines.map(function(l){
+      return '<div class="cart-item"><img src="'+l.it.img+'" alt="">'
+      +'<div><h4>'+l.it.name+'</h4><div class="unit">'+brl(l.it.price)+' '+l.it.unit+'</div>'
+      +'<span class="qty"><button data-dec="'+l.it.id+'" aria-label="Diminuir">−</button><b>'+l.q+'</b><button data-inc="'+l.it.id+'" aria-label="Aumentar">+</button></span>'
+      +'<span class="qty-label">'+CFG.qtyLabel+'</span>'
+      +'<div><button class="remove" data-remove="'+l.it.id+'">Remover</button>'
+      +'<strong style="float:right">'+brl(l.total)+'</strong></div></div></div>';
+    }).join("");
+    $$("[data-inc]",body).forEach(function(b){b.addEventListener("click",function(){cart[b.dataset.inc]++;renderCart()})});
+    $$("[data-dec]",body).forEach(function(b){b.addEventListener("click",function(){var id=b.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id];renderCart()})});
+    $$("[data-remove]",body).forEach(function(b){b.addEventListener("click",function(){delete cart[b.dataset.remove];renderCart()})});
+  }
+  $("#t-sub").textContent=brl(t.sub);
+  $("#t-extras-row").style.display=t.extrasTotal?"flex":"none";
+  $("#t-extras").textContent=brl(t.extrasTotal);
+  $("#t-disc-row").style.display=t.discount?"flex":"none";
+  $("#t-disc").textContent="− "+brl(t.discount);
+  $("#t-total").textContent=brl(t.total);
+  $("#t-total-note").textContent=CFG.totalNote;
+}
+$$(".extra input").forEach(function(inp){inp.addEventListener("change",renderCart)});
+renderCart();
+
+/* dados do formulario (compartilhados entre gaveta e secao) */
+function formData(){
+  var d={};
+  $$("[data-field]").forEach(function(el){ if(el.value && el.value.trim()) d[el.dataset.field]=el.value.trim(); });
+  return d;
+}
+function buildMessage(origem){
+  var t=totals(),d=formData(),L=[];
+  L.push("Olá! Vim pelo site modelo *"+CFG.brand+"* (Especialista em Sites) e quero "+CFG.waVerb+".");
+  if(t.lines.length){
+    L.push("");L.push("*"+CFG.flowTitle+":*");
+    t.lines.forEach(function(l){L.push("• "+l.q+"× "+l.it.name+" — "+brl(l.total)+" ("+brl(l.it.price)+" "+l.it.unit+")")});
+    if(t.extras.length){L.push("");L.push("*Adicionais:*");t.extras.forEach(function(e){L.push("• "+e.name+" — "+brl(e.price))})}
+    L.push("");
+    L.push("Subtotal: "+brl(t.sub));
+    if(t.extrasTotal) L.push("Adicionais: "+brl(t.extrasTotal));
+    if(t.discount) L.push("Desconto aplicado: − "+brl(t.discount));
+    L.push("*Total estimado: "+brl(t.total)+"* ("+CFG.totalNote+")");
+    L.push("Valores de demonstração do modelo, a confirmar.");
+  }
+  if(window.__calcSummary){L.push("");L.push("*Simulação feita no site:*");L.push(window.__calcSummary)}
+  var keys=Object.keys(d);
+  if(keys.length){L.push("");L.push("*Meus dados:*");keys.forEach(function(k){L.push(k+": "+d[k])})}
+  if(origem) L.push(""); 
+  return L.join("\n");
+}
+function sendWA(numero){
+  var t=totals();
+  if(!t.lines.length && !window.__calcSummary){toast("Escolha pelo menos uma opção no catálogo para montar seu "+CFG.flowName+".");return}
+  var url="https://wa.me/"+numero+"?text="+encodeURIComponent(buildMessage());
+  window.open(url,"_blank");
+  toast("Abrindo o WhatsApp com seu "+CFG.flowName+" montado. É só enviar!");
+}
+$("#wa-send").addEventListener("click",function(){sendWA(WA1)});
+var wa2=$("#wa-send-2"); if(wa2) wa2.addEventListener("click",function(){sendWA(WA2)});
+
+/* formulario da secao */
+var form=$("#lead-form");
+if(form){
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nome=$("[data-field='Nome']",form);
+    if(nome && !nome.value.trim()){toast("Conta pra gente seu nome para continuarmos.");nome.focus();return}
+    var tel=$("[data-field='WhatsApp']",form);
+    if(tel && tel.value.replace(/\D/g,"").length<10){toast("Confira seu WhatsApp com DDD, por favor.");tel.focus();return}
+    sendWA(WA1);
+  });
+}
+
+/* calculadora do segmento */
+if(window.__calcInit) window.__calcInit({brl:brl,$:$,$$:$$,toast:toast});
+
+/* animacao de entrada + contadores + barras */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){
+    if(!en.isIntersecting) return;
+    en.target.classList.add("in");
+    $$("[data-count]",en.target).forEach(function(el){
+      var end=parseFloat(el.dataset.count),suf=el.dataset.suffix||"",t0=null;
+      function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);
+        el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString("pt-BR")+suf;
+        if(p<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    });
+    $$(".bars i",en.target).forEach(function(b){b.style.height=b.dataset.h+"%"});
+    io.unobserve(en.target);
+  });
+},{threshold:.15});
+$$(".reveal").forEach(function(el){io.observe(el)});
+})();
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
