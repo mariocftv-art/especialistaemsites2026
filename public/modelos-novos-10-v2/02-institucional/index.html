@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VETOR Engenharia &amp; Arquitetura — Projetos e obras com método</title>
+<meta name="description" content="Engenharia e arquitetura para residências, empresas e comércios: projeto, obra, retrofit e gestão. Conheça obras, equipe e peça orçamento pelo WhatsApp.">
+<script>
+(function(){try{var t=localStorage.getItem('vetor-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<style>
+:root{--paper:#f6f3ec;--paper2:#efe9dd;--card:#fffdf8;--ink:#1c1a16;--muted:#6d675c;--line:#d8d0bf;--accent:#9a5b1e;--accent2:#c07f35;--deep:#22201b;--wa:#1faa55;--shadow:0 20px 44px rgba(70,55,25,.14)}
+html[data-theme="dark"]{--paper:#141311;--paper2:#1b1a17;--card:#201e1a;--ink:#f0eadd;--muted:#a89f8d;--line:#38342c;--accent:#d29a4e;--accent2:#e4b36a;--deep:#0e0d0b;--shadow:0 20px 44px rgba(0,0,0,.5)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.62;transition:background .35s,color .35s}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,93%);margin:0 auto}
+.serif{font-family:Georgia,"Times New Roman",serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.06;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.kicker{display:flex;align-items:center;gap:1rem;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.kicker::after{content:"";flex:0 0 56px;height:1px;background:var(--accent)}
+.lead{color:var(--muted);max-width:620px;margin-top:1rem;font-size:1.04rem}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--ink);cursor:pointer;font:inherit;font-weight:700;font-size:.92rem;letter-spacing:.04em;padding:.95rem 1.8rem;background:var(--ink);color:var(--paper);transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn-wa:hover{background:#178a44;border-color:#178a44}
+.btn-sm{padding:.62rem 1.2rem;font-size:.86rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* cabeçalho editorial */
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:2rem;padding:1rem 0}
+.logo{font-family:Georgia,serif;font-size:1.7rem;letter-spacing:.14em}
+.logo b{color:var(--accent);font-weight:500}
+.logo small{display:block;font-family:inherit;font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;color:var(--muted)}
+.menu{display:flex;gap:1.7rem;margin-left:auto;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase}
+.menu a{color:var(--muted);padding-bottom:.2rem;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--ink);border-color:var(--accent)}
+.theme-toggle{display:flex;border:1px solid var(--line);background:var(--card)}
+.theme-toggle button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:.95rem;padding:.45rem .75rem;line-height:1}
+.theme-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.req-btn{position:relative;background:transparent;border:1px solid var(--ink);color:var(--ink);padding:.6rem 1.1rem;cursor:pointer;font:inherit;font-weight:700;font-size:.88rem}
+.req-count{position:absolute;top:-9px;right:-9px;background:var(--accent);color:#fff;font-size:.7rem;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.burger{display:none;background:none;border:0;color:var(--ink);font-size:1.5rem;cursor:pointer}
+/* capa assimétrica */
+.cover{padding:64px 0 0;overflow:hidden}
+.cover-top{display:grid;grid-template-columns:1.35fr .65fr;gap:3rem;align-items:end}
+.cover h1{font-size:clamp(2.7rem,6.4vw,5.4rem);margin-top:1.2rem}
+.cover h1 em{color:var(--accent)}
+.cover-side{border-left:1px solid var(--line);padding-left:1.8rem;color:var(--muted)}
+.cover-side p{margin-bottom:1.4rem}
+.cover-fig{margin-top:3.4rem;display:grid;grid-template-columns:2.2fr 1fr;gap:1.2rem}
+.cover-fig figure{position:relative;background:linear-gradient(135deg,var(--paper2),var(--accent2))}
+.cover-fig img{width:100%;height:100%;object-fit:cover}
+.cover-fig .main{aspect-ratio:16/8.2}
+.cover-fig .side{display:grid;gap:1.2rem}
+.cover-fig .side figure{aspect-ratio:16/7.6}
+figcaption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--muted);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;padding:.45rem .9rem}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:3.4rem}
+.numbers div{padding:1.7rem 1.4rem;border-left:1px solid var(--line)}
+.numbers div:first-child{border-left:0;padding-left:0}
+.numbers b{font-family:Georgia,serif;font-size:2.5rem;font-weight:500;color:var(--accent);display:block;line-height:1}
+.numbers span{color:var(--muted);font-size:.86rem}
+/* manifesto / empresa */
+.manifesto{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+.manifesto .big{font-family:Georgia,serif;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.35}
+.manifesto .big em{color:var(--accent)}
+.values{display:grid;gap:0;margin-top:.6rem}
+.values div{display:grid;grid-template-columns:64px 1fr;gap:1.2rem;padding:1.35rem 0;border-top:1px solid var(--line)}
+.values b.num{font-family:Georgia,serif;color:var(--accent);font-size:1.25rem}
+.values p{color:var(--muted);font-size:.95rem}
+/* obras — grade editorial assimétrica */
+.tools{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin:2.4rem 0 1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:.55rem 1.15rem;cursor:pointer;font:inherit;font-weight:600;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.search{margin-left:auto;display:flex;align-items:center;gap:.6rem;border:1px solid var(--line);background:var(--card);padding:.65rem 1.1rem;flex:0 1 320px}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;outline:none;min-width:0}
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:1.4rem}
+.work{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.work:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.work .ph{position:relative;background:linear-gradient(135deg,var(--paper2),var(--accent2));overflow:hidden}
+.work .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work:hover .ph img{transform:scale(1.045)}
+.work:nth-child(6n+1){grid-column:span 7}.work:nth-child(6n+1) .ph{aspect-ratio:16/9}
+.work:nth-child(6n+2){grid-column:span 5;margin-top:3.2rem}.work:nth-child(6n+2) .ph{aspect-ratio:4/3.4}
+.work:nth-child(6n+3){grid-column:span 5}.work:nth-child(6n+3) .ph{aspect-ratio:4/3.4}
+.work:nth-child(6n+4){grid-column:span 7;margin-top:-1.6rem}.work:nth-child(6n+4) .ph{aspect-ratio:16/9}
+.work:nth-child(6n+5){grid-column:span 6}.work:nth-child(6n+5) .ph{aspect-ratio:16/10}
+.work:nth-child(6n+6){grid-column:span 6;margin-top:2.2rem}.work:nth-child(6n+6) .ph{aspect-ratio:16/10}
+.work .bd{padding:1.4rem 1.5rem 1.6rem;display:grid;gap:.45rem;flex:1}
+.work .cat{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.work h3{font-family:Georgia,serif;font-size:1.5rem;font-weight:500}
+.work p{color:var(--muted);font-size:.93rem;flex:1}
+.work .spec{display:flex;flex-wrap:wrap;gap:1.3rem;border-top:1px solid var(--line);padding-top:.9rem;font-size:.84rem;color:var(--muted)}
+.work .spec b{color:var(--ink);display:block;font-size:.98rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 1rem;border:1px dashed var(--line)}
+/* serviços em linhas de índice */
+.svc-tools{display:flex;flex-wrap:wrap;gap:.9rem;margin:2.4rem 0 0;align-items:center}
+.svc-tools .search{margin-left:0;flex:1 1 300px}
+select{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:.68rem 1rem;font:inherit;cursor:pointer}
+.svc-list{margin-top:1.6rem;border-top:2px solid var(--ink)}
+.svc{display:grid;grid-template-columns:72px 1.5fr 1.6fr auto auto;gap:1.6rem;align-items:center;padding:1.5rem .4rem;border-bottom:1px solid var(--line);transition:background .2s}
+.svc:hover{background:var(--card)}
+.svc .idx{font-family:Georgia,serif;font-size:1.35rem;color:var(--accent)}
+.svc h3{font-family:Georgia,serif;font-size:1.28rem;font-weight:500}
+.svc .cat{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.svc p{color:var(--muted);font-size:.92rem}
+.svc .from{text-align:right;white-space:nowrap}
+.svc .from span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.svc .from b{font-family:Georgia,serif;font-size:1.25rem;color:var(--accent)}
+.add-btn{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:.62rem 1.15rem;cursor:pointer;font:inherit;font-weight:700;font-size:.86rem;white-space:nowrap;transition:.2s}
+.add-btn:hover,.add-btn.added{background:var(--accent);border-color:var(--accent);color:#fff}
+/* processo */
+.process{background:var(--deep);color:#f0eadd}
+html[data-theme="dark"] .process{background:#000}
+.process .lead{color:#b8ae99}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:3rem;border-top:1px solid #454033}
+.timeline div{padding:1.8rem 1.3rem 0 0;position:relative}
+.timeline div::before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--accent2)}
+.timeline b{font-family:Georgia,serif;font-size:1.2rem;font-weight:500;display:block;margin-bottom:.5rem}
+.timeline p{color:#b8ae99;font-size:.9rem}
+.timeline .n{font-size:.72rem;letter-spacing:.28em;color:var(--accent2);text-transform:uppercase;font-weight:700;display:block;margin-bottom:.7rem}
+/* equipe */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:2.8rem}
+.member{background:var(--card);border:1px solid var(--line)}
+.member .ph{aspect-ratio:4/4.4;background:linear-gradient(160deg,var(--paper2),var(--accent2));overflow:hidden}
+.member img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(35%);transition:filter .4s}
+.member:hover img{filter:none}
+.member .bd{padding:1.2rem 1.3rem 1.4rem}
+.member h3{font-family:Georgia,serif;font-size:1.25rem;font-weight:500}
+.member .role{color:var(--accent);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.member p{color:var(--muted);font-size:.9rem;margin-top:.55rem}
+/* depoimento editorial */
+.quote-sec{background:var(--paper2);border-block:1px solid var(--line)}
+.quote-grid{display:grid;grid-template-columns:auto 1fr;gap:2.6rem;align-items:start}
+.quote-mark{font-family:Georgia,serif;font-size:7rem;line-height:.7;color:var(--accent)}
+.quote-grid blockquote{font-family:Georgia,serif;font-size:clamp(1.4rem,3vw,2.15rem);line-height:1.4;font-style:italic}
+.quote-grid cite{display:block;margin-top:1.4rem;font-style:normal;font-family:inherit;font-size:.92rem;color:var(--muted)}
+.clients{display:flex;flex-wrap:wrap;gap:2.4rem;margin-top:3rem;padding-top:1.8rem;border-top:1px solid var(--line);font-family:Georgia,serif;font-size:1.15rem;color:var(--muted);letter-spacing:.06em}
+/* orçamento */
+.budget-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3.4rem;align-items:start}
+form{display:grid;gap:1.05rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1.05rem}
+label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:grid;gap:.45rem}
+input[type=text],input[type=tel],input[type=number],textarea,form select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:.88rem 1rem;font:inherit;font-weight:400;letter-spacing:0;text-transform:none}
+textarea{resize:vertical;min-height:96px}
+.estimate{background:var(--deep);color:#f0eadd;padding:2rem;position:sticky;top:96px}
+.estimate h3{font-family:Georgia,serif;font-size:1.5rem;font-weight:500;margin-bottom:1.1rem}
+.estimate .row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid #3d382d;color:#c9bfa9;font-size:.93rem}
+.estimate .row b{color:#f0eadd;text-align:right}
+.estimate .big{font-family:Georgia,serif;font-size:2.3rem;color:var(--accent2);margin:1.1rem 0 .2rem;line-height:1.1}
+.estimate small{color:#a89f8d;display:block;margin-bottom:1.4rem}
+.estimate .btn{width:100%;justify-content:center}
+.range-row{display:grid;gap:.5rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+/* faq / mapa */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3.4rem;align-items:start}
+.faq{display:grid}
+.faq details{border-bottom:1px solid var(--line);padding:1.25rem 0}
+.faq details:first-child{border-top:2px solid var(--ink)}
+.faq summary{cursor:pointer;font-family:Georgia,serif;font-size:1.22rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:.7rem;font-size:.95rem;max-width:640px}
+.map-grid{display:grid;grid-template-columns:.85fr 1.6fr;gap:2.6rem;margin-top:2.6rem;align-items:stretch}
+.map-info{border-top:2px solid var(--ink);padding-top:1.6rem;display:grid;gap:1.4rem;align-content:start}
+.map-info h3{font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.map-info p{color:var(--muted);margin-top:.35rem}
+.map-frame{border:1px solid var(--line);min-height:380px}
+.map-frame iframe{width:100%;height:100%;min-height:380px;border:0}
+/* rodapé */
+footer{background:var(--deep);color:#d9d0bc;padding:70px 0 44px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem}
+.foot .logo{color:#f0eadd}
+.foot p,.foot a{color:#a89f8d;font-size:.93rem}
+.foot ul{list-style:none;display:grid;gap:.55rem;margin-top:.9rem}
+.foot h3{font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent2)}
+.seal{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--accent2);color:var(--accent2);padding:.5rem 1.05rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;margin-top:1.4rem}
+.foot-base{border-top:1px solid #3d382d;margin-top:3rem;padding-top:1.4rem;font-size:.84rem;color:#8d8471;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+/* gaveta / painel / toast */
+.overlay{position:fixed;inset:0;background:rgba(15,13,10,.62);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(450px,95vw);background:var(--card);z-index:90;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.on{transform:none}
+.drawer header{position:static;background:none;backdrop-filter:none;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:2px solid var(--ink)}
+.x{background:none;border:0;color:var(--ink);font-size:1.6rem;cursor:pointer;line-height:1}
+.ditems{flex:1;overflow:auto;padding:1.2rem 1.5rem;display:grid;gap:0;align-content:start}
+.ditem{display:grid;grid-template-columns:1fr auto;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.ditem b{font-family:Georgia,serif;font-size:1.05rem;font-weight:500;display:block}
+.ditem span{color:var(--muted);font-size:.84rem}
+.rm{background:none;border:0;color:var(--accent);cursor:pointer;font-size:1rem;align-self:start}
+.dfoot{border-top:2px solid var(--ink);padding:1.3rem 1.5rem;display:grid;gap:.8rem}
+.dfoot .row{display:flex;justify-content:space-between;color:var(--muted);font-size:.93rem}
+.dfoot .tot{color:var(--ink);font-weight:800;font-size:1.08rem}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:1rem}
+.modal.on{display:grid}
+.modal-box{background:var(--card);border:1px solid var(--line);width:min(940px,100%);max-height:92dvh;overflow:auto;padding:2rem;box-shadow:var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.5rem 0}
+.kpi{border:1px solid var(--line);border-top:3px solid var(--accent);padding:1.1rem}
+.kpi b{font-family:Georgia,serif;font-size:1.8rem;font-weight:500;color:var(--accent);display:block}
+.kpi span{color:var(--muted);font-size:.82rem}
+.progress{display:grid;gap:1rem;margin-top:.6rem}
+.progress div{display:grid;gap:.4rem;font-size:.9rem}
+.progress .bar{height:10px;background:var(--paper2);border:1px solid var(--line)}
+.progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.progress span{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.8rem}
+th,td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+.badge{font-size:.74rem;font-weight:700;padding:.28rem .7rem;background:var(--paper2);color:var(--accent);border:1px solid var(--line);cursor:pointer;font:inherit}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:.85rem 1.5rem;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 32px rgba(0,0,0,.3)}
+.wa-float svg{width:31px;height:31px;fill:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media(max-width:1020px){
+ .cover-top,.manifesto,.budget-grid,.faq-grid,.map-grid{grid-template-columns:1fr}
+ .cover-side{border-left:0;padding-left:0}
+ .team{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr;gap:2rem}
+ .estimate{position:static}.numbers{grid-template-columns:1fr 1fr}
+ .numbers div{padding-left:1.4rem}.svc{grid-template-columns:48px 1fr auto}.svc p{grid-column:2/4}.svc .from{text-align:left}
+}
+@media(max-width:680px){
+ section{padding:62px 0}
+ .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);flex-direction:column;padding:1.1rem 4%;border-bottom:1px solid var(--line)}
+ .menu.open{display:flex}.burger{display:block;margin-left:auto}.nav{gap:.7rem}.logo{font-size:1.3rem}
+ .cover-fig{grid-template-columns:1fr}.cover-fig .main{aspect-ratio:4/3}
+ .works .work{grid-column:1/-1!important;margin-top:0!important}
+ .team,.frow,.kpis{grid-template-columns:1fr}.foot{grid-template-columns:1fr}
+ .quote-grid{grid-template-columns:1fr;gap:.4rem}.quote-mark{font-size:4.5rem}
+ .search{margin-left:0;flex:1 1 100%}.req-btn{padding:.55rem .7rem}
+}
+
+/* ===== camada moderna vibrante ===== */
+:root{--accent:#d9481f;--accent2:#f59e0b}
+html[data-theme="dark"]{--accent:#fb923c;--accent2:#fbbf24}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.8;
+ background:radial-gradient(40rem 28rem at 8% 6%,rgba(249,115,22,.20),transparent 62%),
+ radial-gradient(36rem 26rem at 92% 14%,rgba(13,148,136,.20),transparent 62%),
+ radial-gradient(34rem 26rem at 60% 96%,rgba(124,58,237,.16),transparent 62%);filter:blur(12px)}
+html[data-theme="dark"] body::before{opacity:.55}
+header{background:color-mix(in srgb,var(--paper) 74%,transparent)}
+.logo b,.cover h1 em,.numbers b,.svc .idx,.svc .from b,.quote-mark,.kpi b{
+ background:linear-gradient(92deg,#f97316,#db2777 58%,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker::after{background:linear-gradient(90deg,#f97316,#db2777,#7c3aed);height:2px}
+.btn{background:linear-gradient(115deg,#1c1a16,#4c1d95 130%);border-color:transparent;color:#fff;box-shadow:0 14px 32px rgba(76,29,149,.30)}
+.btn:hover{background:linear-gradient(115deg,#f97316,#db2777,#7c3aed);border-color:transparent}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--ink);box-shadow:none}
+.btn-line:hover{color:#fff}
+.btn-wa{background:linear-gradient(115deg,#16c95c,#25d366 55%,#0d9488);border-color:transparent}
+.cover-fig figure{border-radius:26px 26px 26px 8px;box-shadow:0 28px 56px rgba(60,35,10,.22)}
+.cover-fig .side figure:last-child{border-radius:8px 26px 26px 26px}
+figcaption{background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(10px);border-radius:0 14px 0 0}
+.work,.member{border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px)}
+.work:hover{box-shadow:0 28px 56px rgba(217,72,31,.26);border-color:#f97316}
+.work .cat{color:#db2777}
+.svc{transition:background .25s,padding-left .25s}
+.svc:hover{background:linear-gradient(90deg,rgba(249,115,22,.10),rgba(219,39,119,.08),transparent);padding-left:1rem}
+.chip[aria-pressed="true"]{background:linear-gradient(115deg,#f97316,#db2777,#7c3aed);border-color:transparent;color:#fff}
+.add-btn:hover,.add-btn.added{background:linear-gradient(115deg,#f97316,#db2777);border-color:transparent}
+.process{background:linear-gradient(140deg,#17102b,#2b1055 55%,#07332e)}
+.timeline div::before{background:linear-gradient(135deg,#f59e0b,#ec4899);box-shadow:0 0 0 6px rgba(236,72,153,.18),0 0 22px rgba(236,72,153,.65)}
+.estimate{background:linear-gradient(155deg,#1d1033,#3b1163 58%,#7c2d12);border-radius:24px;box-shadow:0 30px 60px rgba(76,29,149,.38)}
+.estimate .big{background:linear-gradient(92deg,#fbbf24,#f472b6,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.progress .bar{border-radius:999px;overflow:hidden}
+.progress .bar i{background:linear-gradient(90deg,#f97316,#db2777,#7c3aed)}
+.kpi{border-top:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(115deg,#f97316,#db2777,#7c3aed) border-box;border-radius:16px}
+.drawer,.modal-box{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(18px)}
+.modal-box{border-radius:24px}
+.toast{background:linear-gradient(115deg,#f97316,#db2777,#7c3aed);color:#fff;border-radius:999px;box-shadow:0 16px 40px rgba(219,39,119,.4)}
+.seal{border:1px solid transparent;background:linear-gradient(var(--deep),var(--deep)) padding-box,linear-gradient(115deg,#f59e0b,#ec4899,#8b5cf6) border-box;color:#fbbf24}
+.member img{filter:saturate(1.05)}
+.reveal{filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
+.reveal.in{filter:none}
+.marquee{overflow:hidden;background:linear-gradient(90deg,#f97316,#db2777,#7c3aed,#0d9488);color:#fff;padding:.8rem 0;margin-top:3.4rem}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:rola 28s linear infinite;font-family:Georgia,serif;font-style:italic;font-size:1.05rem;white-space:nowrap}
+.marquee-track span::after{content:" ◆";opacity:.75}
+@keyframes rola{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#inicio">VETOR<b>.</b><small>Engenharia &amp; Arquitetura</small></a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav class="menu" id="menu" aria-label="Navegação principal">
+   <a href="#empresa">Empresa</a><a href="#obras">Obras</a><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#orcamento">Orçamento</a>
+  </nav>
+  <div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+   <button type="button" data-theme-btn="light" aria-label="Tema claro (sol)" title="Tema claro">☀️</button>
+   <button type="button" data-theme-btn="dark" aria-label="Tema escuro (lua)" title="Tema escuro">🌙</button>
+  </div>
+  <button class="req-btn" id="openReq" type="button">Solicitação <span class="req-count" id="reqCount">0</span></button>
+ </div>
+</header>
+
+<main id="inicio">
+<section class="cover">
+ <div class="wrap">
+  <div class="cover-top">
+   <div>
+    <p class="kicker">Engenharia &amp; arquitetura · desde 2009</p>
+    <h1>Construímos com <em>método</em>, entregamos com data.</h1>
+   </div>
+   <div class="cover-side">
+    <p>Projeto, obra e gestão sob o mesmo teto: um único responsável técnico, cronograma público para o cliente e orçamento fechado antes da primeira pá de terra.</p>
+    <a class="btn" href="#orcamento">Pedir orçamento</a>
+    <a class="btn btn-line" href="#obras" style="margin-left:.5rem">Ver obras</a>
+   </div>
+  </div>
+  <div class="cover-fig">
+   <figure class="main"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&q=80" alt="Fachada de edifício contemporâneo projetado pela VETOR" fetchpriority="high"><figcaption>Edifício Aurora — São Paulo/SP</figcaption></figure>
+   <div class="side">
+    <figure><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Equipe revisando planta arquitetônica sobre a mesa" loading="lazy"><figcaption>Projeto executivo</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" alt="Canteiro de obra com estrutura em execução" loading="lazy"><figcaption>Obra em andamento</figcaption></figure>
+   </div>
+  </div>
+  <div class="numbers">
+   <div><b>16</b><span>anos de atuação</span></div>
+   <div><b>214</b><span>obras entregues</span></div>
+   <div><b>98%</b><span>entregas no prazo contratado</span></div>
+   <div><b>42 mil m²</b><span>de área construída e reformada</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Orçamento fechado</span><span>Prazo em contrato</span><span>Responsável técnico único</span><span>Relatório semanal da obra</span><span>Garantia registrada</span><span>São Paulo e região</span><span>Orçamento fechado</span><span>Prazo em contrato</span><span>Responsável técnico único</span><span>Relatório semanal da obra</span><span>Garantia registrada</span><span>São Paulo e região</span></div></div>
+<section id="empresa"><div class="wrap manifesto reveal">
+ <div>
+  <p class="kicker">01 — A empresa</p>
+  <p class="big" style="margin-top:1.4rem">Obra boa não é sorte: é <em>projeto bem resolvido</em>, orçamento honesto e presença diária no canteiro.</p>
+  <p class="lead">Nascemos como escritório de projetos e crescemos executando as próprias obras. Hoje atendemos famílias, empresas e comércios que querem construir ou reformar sem virar reféns da obra.</p>
+ </div>
+ <div class="values">
+  <div><b class="num">I.</b><div><h3>Orçamento fechado</h3><p>Preço e prazo em contrato antes do início. Aditivo só com sua aprovação por escrito.</p></div></div>
+  <div><b class="num">II.</b><div><h3>Responsável único</h3><p>Um engenheiro responde pelo seu projeto do desenho à entrega das chaves.</p></div></div>
+  <div><b class="num">III.</b><div><h3>Cronograma visível</h3><p>Relatório fotográfico semanal e marcos claros: você sabe exatamente onde a obra está.</p></div></div>
+  <div><b class="num">IV.</b><div><h3>Garantia registrada</h3><p>Garantia contratual dos serviços executados e manual de uso e manutenção na entrega.</p></div></div>
+ </div>
+</div></section>
+
+<section id="obras" style="padding-top:0"><div class="wrap reveal">
+ <p class="kicker">02 — Obras realizadas</p>
+ <h2 style="margin-top:1rem">Portfólio recente</h2>
+ <p class="lead">Filtre por tipo de obra ou busque pelo nome. Cada entrega com área, prazo e cidade. Neste modelo, obras e imagens são ilustrativas para apresentação.</p>
+ <div class="tools">
+  <div class="chips" id="workChips" role="group" aria-label="Filtrar obras por tipo"></div>
+  <label class="search">🔎<input id="workQ" type="search" placeholder="Buscar obra, bairro ou cidade…" aria-label="Buscar obra"></label>
+ </div>
+ <div class="works" id="works"></div>
+</div></section>
+
+<section id="servicos" style="padding-top:0"><div class="wrap reveal">
+ <p class="kicker">03 — Serviços</p>
+ <h2 style="margin-top:1rem">O que fazemos, com preço de partida</h2>
+ <p class="lead">Busque ou filtre e adicione serviços à sua solicitação. Os valores são estimativas de partida para o modelo — o orçamento fechado sai após a visita técnica, sem surpresa.</p>
+ <div class="svc-tools">
+  <label class="search">🔎<input id="svcQ" type="search" placeholder="Buscar serviço… ex.: reforma, laudo, projeto" aria-label="Buscar serviço"></label>
+  <div class="chips" id="svcChips" role="group" aria-label="Filtrar serviços por categoria"></div>
+ </div>
+ <div class="svc-list" id="svcList"></div>
+</div></section>
+
+<section class="process"><div class="wrap reveal">
+ <p class="kicker">04 — Método de trabalho</p>
+ <h2 style="margin-top:1rem">Cinco etapas, nenhum improviso</h2>
+ <p class="lead">O mesmo método em obra residencial, corporativa ou comercial — muda a escala, não o rigor.</p>
+ <div class="timeline">
+  <div><span class="n">Etapa 1</span><b>Escuta e visita</b><p>Entendemos objetivo, prazo e orçamento. Visitamos o local e levantamos medidas e condições reais.</p></div>
+  <div><span class="n">Etapa 2</span><b>Estudo e proposta</b><p>Estudo preliminar, estimativa transparente e proposta com escopo, prazo e condições por escrito.</p></div>
+  <div><span class="n">Etapa 3</span><b>Projeto executivo</b><p>Desenhos detalhados, especificação de materiais e aprovações necessárias antes de construir.</p></div>
+  <div><span class="n">Etapa 4</span><b>Obra acompanhada</b><p>Cronograma por marcos, relatório fotográfico semanal e um engenheiro responsável pelo seu caso.</p></div>
+  <div><span class="n">Etapa 5</span><b>Entrega e garantia</b><p>Vistoria conjunta, manual de uso e manutenção e garantia contratual dos serviços.</p></div>
+ </div>
+</div></section>
+
+<section id="equipe"><div class="wrap reveal">
+ <p class="kicker">05 — Equipe</p>
+ <h2 style="margin-top:1rem">Quem responde pela sua obra</h2>
+ <p class="lead">Direção técnica própria e rede de parceiros homologados — você sempre sabe com quem está falando.</p>
+ <div class="team" id="team"></div>
+</div></section>
+
+<section class="quote-sec"><div class="wrap reveal">
+ <div class="quote-grid">
+  <div class="quote-mark" aria-hidden="true">“</div>
+  <div>
+   <blockquote>Reformaram nosso escritório com a equipe trabalhando no andar de baixo. Cronograma cumprido semana a semana e zero surpresa no orçamento final.</blockquote>
+   <cite><b>Diretoria de operações</b> · empresa de tecnologia, cliente corporativo (depoimento ilustrativo do modelo)</cite>
+  </div>
+ </div>
+ <div class="clients" aria-label="Segmentos atendidos"><span>Residencial</span><span>Corporativo</span><span>Varejo</span><span>Saúde</span><span>Hotelaria</span><span>Educação</span></div>
+</div></section>
+
+<section id="orcamento"><div class="wrap reveal">
+ <p class="kicker">06 — Orçamento</p>
+ <h2 style="margin-top:1rem">Peça uma estimativa em 1 minuto</h2>
+ <p class="lead" style="margin-bottom:2.6rem">Informe o tipo de obra e a área: mostramos uma estimativa de partida na hora e enviamos tudo organizado para o nosso WhatsApp principal.</p>
+ <div class="budget-grid">
+  <form id="budgetForm" novalidate>
+   <div class="frow">
+    <label>Seu nome*<input type="text" id="fNome" placeholder="Ex.: Carlos Mendes" autocomplete="name" required></label>
+    <label>Seu WhatsApp*<input type="tel" id="fTel" placeholder="(11) 90000-0000" autocomplete="tel" required></label>
+   </div>
+   <div class="frow">
+    <label>Empresa (se houver)<input type="text" id="fEmpresa" placeholder="Nome da empresa" autocomplete="organization"></label>
+    <label>Cidade da obra<input type="text" id="fCidade" placeholder="Ex.: São Paulo/SP"></label>
+   </div>
+   <div class="frow">
+    <label>Tipo de obra
+     <select id="fTipo">
+      <option value="construcao">Construção residencial</option>
+      <option value="reforma">Reforma de apartamento/casa</option>
+      <option value="corporativo">Escritório / corporativo</option>
+      <option value="comercial">Loja / comercial</option>
+     </select>
+    </label>
+    <label>Prazo desejado
+     <select id="fPrazo"><option>Assim que possível</option><option>Nos próximos 3 meses</option><option>Em 3 a 6 meses</option><option>Só pesquisando por enquanto</option></select>
+    </label>
+   </div>
+   <div class="range-row">
+    <label for="fAreaRange">Área aproximada da obra</label>
+    <input type="range" id="fAreaRange" min="20" max="2000" step="10" value="120">
+    <label>Área em m²<input type="number" id="fArea" min="1" max="100000" value="120"></label>
+   </div>
+   <label>Descreva o que você quer fazer<textarea id="fDesc" placeholder="Ex.: reformar cozinha e dois banheiros, trocar piso da sala, prazo ideal até dezembro…"></textarea></label>
+   <button class="btn btn-wa" type="submit" style="justify-content:center">Enviar solicitação pelo WhatsApp</button>
+   <p style="color:var(--muted);font-size:.85rem;text-align:center">A estimativa é de partida e não substitui a visita técnica. Nada é cobrado pelo envio.</p>
+  </form>
+  <aside class="estimate" aria-live="polite">
+   <h3>Sua estimativa</h3>
+   <div class="row"><span>Tipo de obra</span><b id="eTipo">—</b></div>
+   <div class="row"><span>Área informada</span><b id="eArea">—</b></div>
+   <div class="row"><span>Referência por m²</span><b id="eM2">—</b></div>
+   <div class="row"><span>Serviços selecionados</span><b id="eSvc">nenhum</b></div>
+   <div class="big" id="eTotal">R$ 0</div>
+   <small>Estimativa de partida (obra + serviços selecionados). O valor fechado depende de projeto, padrão de acabamento e condições do local.</small>
+   <button class="btn btn-line" type="button" id="openReq2" style="color:#f0eadd;border-color:#f0eadd">Revisar serviços selecionados</button>
+  </aside>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq-grid reveal">
+ <div><p class="kicker">07 — Dúvidas</p><h2 style="margin-top:1rem">Perguntas frequentes</h2>
+ <p class="lead">Não achou a sua? Chame no WhatsApp principal <a href="https://wa.me/5511956915920" target="_blank" rel="noopener"><b>(11) 95691-5920</b></a> ou no secundário <a href="https://wa.me/5511962579428" target="_blank" rel="noopener"><b>(11) 96257-9428</b></a>.</p></div>
+ <div class="faq">
+  <details><summary>Vocês fazem só o projeto ou a obra inteira?</summary><p>Os dois. Você pode contratar só o projeto, só a execução com projeto de terceiros ou o pacote completo — que é onde conseguimos garantir prazo e orçamento com mais precisão.</p></details>
+  <details><summary>O orçamento é realmente fechado?</summary><p>Sim, após projeto executivo e visita técnica, preço e prazo vão para contrato. Mudanças de escopo pedidas por você são orçadas e aprovadas por escrito antes de executar.</p></details>
+  <details><summary>Quanto custa a visita técnica?</summary><p>Na capital e região metropolitana, a primeira visita de levantamento é sem custo para obras dentro do nosso escopo. Fora dessa área, combinamos antes, sem surpresa.</p></details>
+  <details><summary>Vocês cuidam de aprovações e alvarás?</summary><p>Sim. Temos serviço específico de regularização e aprovação junto à prefeitura e condomínios, com acompanhamento de protocolos.</p></details>
+  <details><summary>Qual é a garantia da obra?</summary><p>Garantia contratual dos serviços executados, com manual de uso e manutenção entregue na vistoria final e canal direto para chamados.</p></details>
+  <details><summary>Atendem quais cidades?</summary><p>São Paulo capital, região metropolitana e interior próximo. Para outras regiões, avaliamos projeto e gerenciamento à distância com parceiro local.</p></details>
+ </div>
+</div></section>
+
+<section id="contato" style="padding-top:0"><div class="wrap reveal">
+ <p class="kicker">08 — Contato</p>
+ <h2 style="margin-top:1rem">Escritório e atendimento</h2>
+ <div class="map-grid">
+  <div class="map-info">
+   <div><h3>Endereço</h3><p>Av. Paulista, 1000 — Bela Vista<br>São Paulo/SP (endereço demonstrativo do modelo)</p></div>
+   <div><h3>Horários</h3><p>Segunda a sexta · 8h às 18h<br>Sábado · com agendamento</p></div>
+   <div><h3>WhatsApp</h3><p>Principal: <a href="https://wa.me/5511956915920" target="_blank" rel="noopener"><b>(11) 95691-5920</b></a><br>Secundário: <a href="https://wa.me/5511962579428" target="_blank" rel="noopener"><b>(11) 96257-9428</b></a></p></div>
+   <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Av.+Paulista,+1000+-+Bela+Vista,+S%C3%A3o+Paulo" target="_blank" rel="noopener">Abrir rota no mapa</a>
+   <button class="btn btn-line btn-sm" type="button" data-open-panel>Ver painel demonstrativo</button>
+  </div>
+  <div class="map-frame"><iframe title="Mapa da VETOR Engenharia e Arquitetura" loading="lazy" src="https://www.google.com/maps?q=Av.+Paulista,+1000+-+Bela+Vista,+S%C3%A3o+Paulo&output=embed"></iframe></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="foot">
+  <div>
+   <a class="logo" href="#inicio">VETOR<b>.</b><small>Engenharia &amp; Arquitetura</small></a>
+   <p style="margin-top:1.1rem">Projeto, obra e gestão com método, orçamento fechado e responsável técnico único.</p>
+   <span class="seal">◆ Site modelo · Especialista em Sites</span>
+  </div>
+  <div><h3>Navegação</h3><ul><li><a href="#empresa">Empresa</a></li><li><a href="#obras">Obras</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#equipe">Equipe</a></li><li><a href="#orcamento">Orçamento</a></li></ul></div>
+  <div><h3>Contato</h3><ul>
+   <li><a href="https://wa.me/5511956915920" target="_blank" rel="noopener">WhatsApp principal · (11) 95691-5920</a></li>
+   <li><a href="https://wa.me/5511962579428" target="_blank" rel="noopener">WhatsApp secundário · (11) 96257-9428</a></li>
+   <li><button class="badge" type="button" data-open-panel>Painel demonstrativo</button></li>
+  </ul></div>
+ </div>
+ <div class="foot-base"><span>© <span id="ano"></span> VETOR Engenharia &amp; Arquitetura — modelo demonstrativo; obras, equipe, valores e depoimento ilustrativos.</span><span>Privacidade · Termos · Trabalhe conosco</span></div>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20com%20a%20VETOR%20Engenharia%20%26%20Arquitetura." target="_blank" rel="noopener" aria-label="Falar no WhatsApp principal">
+ <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2.1 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.6c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.8-1.3-4.4C7.7 11.4 11.4 7.7 16 7.7s8.3 3.7 8.3 8.3-3.7 8.6-8.3 8.6zm4.6-6.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.6l.4-.4c.1-.1.2-.3.3-.4.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Minha solicitação" aria-hidden="true">
+ <header><h3 class="serif" style="font-size:1.45rem;font-weight:500">Minha solicitação</h3><button class="x" id="closeReq" type="button" aria-label="Fechar solicitação">×</button></header>
+ <div class="ditems" id="ditems"></div>
+ <div class="dfoot">
+  <div class="row"><span>Serviços selecionados</span><b id="dQtd">0</b></div>
+  <div class="row tot"><span>Total estimado dos serviços</span><span id="dTotal">R$ 0</span></div>
+  <p style="color:var(--muted);font-size:.82rem">Ajuste a quantidade: em serviços por m², a quantidade é a área; por mês, são os meses.</p>
+  <a class="btn" href="#orcamento" id="goForm" style="justify-content:center">Continuar para o orçamento</a>
+  <button class="btn btn-line" type="button" id="clearReq">Limpar seleção</button>
+ </div>
+</aside>
+
+<div class="modal" id="panel" role="dialog" aria-modal="true" aria-label="Painel demonstrativo">
+ <div class="modal-box">
+  <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem">
+   <div><p class="kicker">Painel demonstrativo</p><h3 class="serif" style="font-size:1.9rem;font-weight:500;margin-top:.4rem">Gestão VETOR</h3>
+   <p style="color:var(--muted);font-size:.9rem">Prévia de acompanhamento de obras e solicitações. Dados ilustrativos; pedidos feitos nesta página entram na lista.</p></div>
+   <button class="x" type="button" data-close-panel aria-label="Fechar painel">×</button>
+  </div>
+  <div class="kpis">
+   <div class="kpi"><b>7</b><span>obras em andamento</span></div>
+   <div class="kpi"><b id="kReq">23</b><span>solicitações no mês</span></div>
+   <div class="kpi"><b>3.840 m²</b><span>em execução agora</span></div>
+   <div class="kpi"><b>98%</b><span>marcos no prazo</span></div>
+  </div>
+  <h3 class="serif" style="font-size:1.3rem;font-weight:500">Andamento das obras</h3>
+  <div class="progress" id="progress"></div>
+  <h3 class="serif" style="font-size:1.3rem;font-weight:500;margin-top:1.8rem">Solicitações recentes</h3>
+  <div style="overflow:auto"><table><thead><tr><th>Cliente</th><th>Tipo</th><th>Estimativa</th><th>Status (toque p/ avançar)</th></tr></thead><tbody id="panelRows"></tbody></table></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const WA_PRINCIPAL="5511956915920", WA_SECUNDARIO="5511962579428";
+const IMG=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1100&q=80";
+const OBRAS=[
+ {nome:"Casa Serra",cat:"Residencial",local:"Santana de Parnaíba/SP",area:"420 m²",prazo:"14 meses",ano:"2025",img:"photo-1600585154340-be6161a56a0c",desc:"Residência térrea com estrutura mista, grandes vãos de vidro e área de lazer integrada ao jardim."},
+ {nome:"Escritório Prisma",cat:"Corporativo",local:"Av. Faria Lima, São Paulo/SP",area:"850 m²",prazo:"5 meses",ano:"2025",img:"photo-1497366216548-37526070297c",desc:"Implantação completa de escritório: layout, salas de reunião, copa e infraestrutura de TI."},
+ {nome:"Café Nômade",cat:"Comercial",local:"Pinheiros, São Paulo/SP",area:"210 m²",prazo:"3 meses",ano:"2024",img:"photo-1600607687939-ce8a6c25118c",desc:"Reforma de ponto comercial com cozinha profissional, salão e fachada nova em tempo recorde."},
+ {nome:"Edifício Central",cat:"Retrofit",local:"República, São Paulo/SP",area:"3.200 m²",prazo:"11 meses",ano:"2024",img:"photo-1486406146926-c627a92ad1ab",desc:"Retrofit de fachada, halls e sistemas prediais de edifício dos anos 1970, com moradores no local."},
+ {nome:"Apartamento Jardim",cat:"Residencial",local:"Jardim Europa, São Paulo/SP",area:"260 m²",prazo:"6 meses",ano:"2025",img:"photo-1600566753086-00f18fb6b3ea",desc:"Reforma integral com automação, marcenaria sob medida e integração de sala, varanda e cozinha."},
+ {nome:"Clínica Vida Plena",cat:"Comercial",local:"Moema, São Paulo/SP",area:"480 m²",prazo:"4 meses",ano:"2025",img:"photo-1497366811353-6870744d04b2",desc:"Clínica com consultórios, recepção ampla e adequação às normas sanitárias vigentes."}
+];
+const SERVICOS=[
+ {id:"proj-res",nome:"Projeto arquitetônico residencial",cat:"Projetos",preco:8900,un:"projeto",desc:"Estudo, anteprojeto e projeto legal para casas e reformas residenciais."},
+ {id:"proj-com",nome:"Projeto executivo comercial",cat:"Projetos",preco:14500,un:"projeto",desc:"Detalhamento completo para lojas, clínicas e escritórios, pronto para obra."},
+ {id:"reforma",nome:"Reforma completa de apartamento",cat:"Obras",preco:1850,un:"m²",desc:"Demolição, instalações, revestimentos e acabamento com equipe própria."},
+ {id:"construcao",nome:"Construção residencial chave na mão",cat:"Obras",preco:3200,un:"m²",desc:"Da fundação à entrega, com cronograma por marcos e garantia contratual."},
+ {id:"retrofit",nome:"Retrofit corporativo",cat:"Obras",preco:2100,un:"m²",desc:"Modernização de escritórios e edifícios sem interromper a operação."},
+ {id:"gestao",nome:"Gerenciamento de obra",cat:"Gestão",preco:4500,un:"mês",desc:"Fiscalização, cronograma, compras e relatórios semanais da sua obra."},
+ {id:"laudo",nome:"Vistoria e laudo técnico",cat:"Consultoria",preco:1200,un:"visita",desc:"Inspeção predial, laudo de reforma e parecer técnico assinado."},
+ {id:"regularizacao",nome:"Regularização e aprovação",cat:"Consultoria",preco:3800,un:"processo",desc:"Aprovação em prefeitura e condomínio, com acompanhamento de protocolos."}
+];
+const EQUIPE=[
+ {nome:"Ricardo Almeida",cargo:"Diretor técnico · engenheiro civil",img:"photo-1560250097-0b93528c311a",bio:"16 anos de obra residencial e corporativa. Responde tecnicamente por cada entrega da VETOR."},
+ {nome:"Camila Ferraz",cargo:"Diretora de projetos · arquiteta",img:"photo-1573496359142-b8d87734a5a2",bio:"Especialista em retrofit e interiores corporativos, do estudo preliminar ao executivo."},
+ {nome:"Bruno Salles",cargo:"Gerente de obras · engenheiro",img:"photo-1519085360753-af0119f7cbe7",bio:"Cronograma, compras e qualidade no canteiro. É quem você vê no relatório semanal."},
+ {nome:"Larissa Prado",cargo:"Arquiteta de interiores",img:"photo-1581094794329-c8112a89af12",bio:"Marcenaria, iluminação e acabamentos que equilibram beleza, prazo e orçamento."}
+];
+const TIPOS={construcao:{rotulo:"Construção residencial",m2:3200},reforma:{rotulo:"Reforma de apartamento/casa",m2:1850},corporativo:{rotulo:"Escritório / corporativo",m2:2100},comercial:{rotulo:"Loja / comercial",m2:2400}};
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const $=s=>document.querySelector(s);
+const catalogo={};SERVICOS.forEach(s=>catalogo[s.id]=s);
+let sel={};try{sel=JSON.parse(localStorage.getItem("vetor-solicitacao")||"{}")}catch(e){sel={}}
+let obraCat="Todas",svcCat="Todos";
+
+/* tema */
+function aplicarTema(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("vetor-tema",t)}catch(e){}
+ document.querySelectorAll("[data-theme-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeBtn===t)));}
+document.querySelectorAll("[data-theme-btn]").forEach(b=>b.addEventListener("click",()=>aplicarTema(b.dataset.themeBtn)));
+aplicarTema(document.documentElement.dataset.theme==="dark"?"dark":"light");
+
+/* menu mobile */
+const menu=$("#menu"),burger=$("#burger");
+burger.addEventListener("click",()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",String(o))});
+menu.addEventListener("click",e=>{if(e.target.tagName==="A")menu.classList.remove("open")});
+
+/* obras */
+const obraCats=["Todas",...new Set(OBRAS.map(o=>o.cat))];
+$("#workChips").innerHTML=obraCats.map(c=>'<button type="button" class="chip" data-ocat="'+c+'" aria-pressed="'+(c==="Todas")+'">'+c+"</button>").join("");
+$("#workChips").addEventListener("click",e=>{const b=e.target.closest("[data-ocat]");if(!b)return;obraCat=b.dataset.ocat;
+ document.querySelectorAll("#workChips .chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));renderObras();});
+$("#workQ").addEventListener("input",renderObras);
+function renderObras(){
+ const q=$("#workQ").value.trim().toLowerCase();
+ const lista=OBRAS.filter(o=>(obraCat==="Todas"||o.cat===obraCat)&&(o.nome+" "+o.local+" "+o.cat+" "+o.desc).toLowerCase().includes(q));
+ $("#works").innerHTML=lista.length?lista.map(o=>'<article class="work"><div class="ph"><img loading="lazy" src="'+IMG(o.img)+'" alt="'+o.nome+' — '+o.cat+'"></div>'
+  +'<div class="bd"><span class="cat">'+o.cat+" · "+o.ano+"</span><h3>"+o.nome+"</h3><p>"+o.desc+"</p>"
+  +'<div class="spec"><span>Local<b>'+o.local+'</b></span><span>Área<b>'+o.area+'</b></span><span>Prazo<b>'+o.prazo+"</b></span></div></div></article>").join("")
+  :'<div class="empty">Nenhuma obra encontrada para essa busca. Tente outra palavra ou limpe o filtro.</div>';
+}
+
+/* serviços */
+const svcCats=["Todos",...new Set(SERVICOS.map(s=>s.cat))];
+$("#svcChips").innerHTML=svcCats.map(c=>'<button type="button" class="chip" data-scat="'+c+'" aria-pressed="'+(c==="Todos")+'">'+c+"</button>").join("");
+$("#svcChips").addEventListener("click",e=>{const b=e.target.closest("[data-scat]");if(!b)return;svcCat=b.dataset.scat;
+ document.querySelectorAll("#svcChips .chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));renderServicos();});
+$("#svcQ").addEventListener("input",renderServicos);
+function renderServicos(){
+ const q=$("#svcQ").value.trim().toLowerCase();
+ const lista=SERVICOS.filter(s=>(svcCat==="Todos"||s.cat===svcCat)&&(s.nome+" "+s.desc+" "+s.cat).toLowerCase().includes(q));
+ $("#svcList").innerHTML=lista.length?lista.map(s=>{
+  const i=SERVICOS.indexOf(s),dentro=!!sel[s.id];
+  return '<article class="svc"><span class="idx">'+String(i+1).padStart(2,"0")+'</span>'
+  +'<div><span class="cat">'+s.cat+"</span><h3>"+s.nome+"</h3></div><p>"+s.desc+"</p>"
+  +'<div class="from"><span>a partir de</span><b>'+brl(s.preco)+"</b><span>por "+s.un+"</span></div>"
+  +'<button type="button" class="add-btn'+(dentro?" added":"")+'" data-toggle="'+s.id+'">'+(dentro?"✓ Na solicitação":"Adicionar")+"</button></article>";}).join("")
+  :'<div class="empty">Nenhum serviço encontrado para essa busca. Tente outra palavra ou limpe o filtro.</div>';
+}
+
+/* equipe */
+$("#team").innerHTML=EQUIPE.map(m=>'<article class="member"><div class="ph"><img loading="lazy" src="'+IMG(m.img)+'" alt="Retrato de '+m.nome+'"></div>'
+ +'<div class="bd"><span class="role">'+m.cargo+"</span><h3>"+m.nome+"</h3><p>"+m.bio+"</p></div></article>").join("");
+
+/* seleção / solicitação */
+function salvar(){try{localStorage.setItem("vetor-solicitacao",JSON.stringify(sel))}catch(e){}}
+function totalServicos(){let t=0,q=0;for(const id in sel){t+=catalogo[id].preco*sel[id];q++}return{t,q};}
+let toastTimer;
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("on"),2600);}
+function renderSel(){
+ const {t,q}=totalServicos();$("#reqCount").textContent=q;$("#dQtd").textContent=q;$("#dTotal").textContent=brl(t);
+ const ids=Object.keys(sel);
+ $("#ditems").innerHTML=ids.length?ids.map(id=>{const s=catalogo[id];return '<div class="ditem"><div><b>'+s.nome+"</b>"
+  +"<span>"+brl(s.preco)+" por "+s.un+"</span>"
+  +'<div style="display:flex;align-items:center;gap:.5rem;margin-top:.45rem"><button type="button" class="badge" data-dec="'+id+'" aria-label="Diminuir quantidade">−</button>'
+  +"<b>"+sel[id]+" "+s.un+'</b><button type="button" class="badge" data-inc="'+id+'" aria-label="Aumentar quantidade">+</button>'
+  +'<span style="margin-left:auto"><b>'+brl(s.preco*sel[id])+"</b></span></div></div>"
+  +'<button class="rm" type="button" data-rm="'+id+'" aria-label="Remover '+s.nome+'">🗑</button></div>';}).join("")
+  :'<p style="color:var(--muted);text-align:center;padding:2.2rem 0">Nenhum serviço selecionado ainda.<br>Adicione na lista de serviços ou peça só a estimativa da obra.</p>';
+ salvar();renderServicos();atualizarEstimativa();
+}
+document.addEventListener("click",e=>{
+ const tg=e.target.closest("[data-toggle]"),inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rm=e.target.closest("[data-rm]");
+ if(tg){const id=tg.dataset.toggle;
+  if(sel[id]){delete sel[id];toast("Serviço removido da solicitação");}
+  else{sel[id]=catalogo[id].un==="m²"?50:1;toast("✓ "+catalogo[id].nome+" na sua solicitação");}
+  renderSel();}
+ if(inc){sel[inc.dataset.inc]+=catalogo[inc.dataset.inc].un==="m²"?10:1;renderSel();}
+ if(dec){const id=dec.dataset.dec,p=catalogo[id].un==="m²"?10:1;sel[id]-=p;if(sel[id]<=0)delete sel[id];renderSel();}
+ if(rm){delete sel[rm.dataset.rm];renderSel();toast("Serviço removido");}
+});
+const drawer=$("#drawer"),overlay=$("#overlay");
+function abrirSel(v){drawer.classList.toggle("on",v);overlay.classList.toggle("on",v);drawer.setAttribute("aria-hidden",String(!v));}
+$("#openReq").addEventListener("click",()=>abrirSel(true));
+$("#openReq2").addEventListener("click",()=>abrirSel(true));
+$("#closeReq").addEventListener("click",()=>abrirSel(false));
+overlay.addEventListener("click",()=>abrirSel(false));
+$("#goForm").addEventListener("click",()=>abrirSel(false));
+$("#clearReq").addEventListener("click",()=>{sel={};renderSel();toast("Seleção limpa");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){abrirSel(false);$("#panel").classList.remove("on");}});
+
+/* estimativa */
+function atualizarEstimativa(){
+ const tipo=TIPOS[$("#fTipo").value],area=Math.max(0,+$("#fArea").value||0),svc=totalServicos();
+ $("#eTipo").textContent=tipo.rotulo;$("#eArea").textContent=area.toLocaleString("pt-BR")+" m²";
+ $("#eM2").textContent=brl(tipo.m2)+"/m²";
+ $("#eSvc").textContent=svc.q?svc.q+(svc.q>1?" serviços · ":" serviço · ")+brl(svc.t):"nenhum";
+ $("#eTotal").textContent=brl(area*tipo.m2+svc.t);
+}
+$("#fTipo").addEventListener("change",atualizarEstimativa);
+$("#fArea").addEventListener("input",()=>{const v=+$("#fArea").value||0;$("#fAreaRange").value=Math.min(2000,Math.max(20,v));atualizarEstimativa();});
+$("#fAreaRange").addEventListener("input",()=>{$("#fArea").value=$("#fAreaRange").value;atualizarEstimativa();});
+
+/* painel demonstrativo */
+const STATUS=["Nova","Em análise","Visita agendada","Proposta enviada"];
+let pedidos=[{n:"Carlos M.",i:"Reforma · 120 m²",v:222000,s:2},{n:"Empresa Prisma",i:"Corporativo · 850 m²",v:1785000,s:3},{n:"Ana Paula R.",i:"Construção · 210 m²",v:672000,s:1},{n:"Loja Nômade",i:"Comercial · 95 m²",v:228000,s:0}];
+try{const extra=JSON.parse(localStorage.getItem("vetor-pedidos")||"[]");pedidos=[...extra,...pedidos];}catch(e){}
+const OBRAS_ATIVAS=[["Casa Serra — acabamento",86],["Escritório Prisma — instalações",64],["Clínica Vida Plena — marcenaria",47],["Edifício Central — fachada",32]];
+$("#progress").innerHTML=OBRAS_ATIVAS.map(o=>"<div><div style='display:flex;justify-content:space-between'><b>"+o[0]+"</b><span>"+o[1]+"%</span></div><div class='bar'><i style='width:"+o[1]+"%'></i></div></div>").join("");
+function renderPanel(){
+ $("#panelRows").innerHTML=pedidos.map((p,i)=>"<tr><td><b>"+p.n+"</b></td><td>"+p.i+"</td><td>"+brl(p.v)+'</td><td><button type="button" class="badge" data-status="'+i+'" title="Avançar status">'+STATUS[p.s]+"</button></td></tr>").join("");
+ $("#kReq").textContent=23+pedidos.filter(p=>p.meu).length;
+}
+$("#panelRows").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(!b)return;
+ const p=pedidos[+b.dataset.status];p.s=(p.s+1)%STATUS.length;renderPanel();toast("Status atualizado para: "+STATUS[p.s]);});
+document.querySelectorAll("[data-open-panel]").forEach(b=>b.addEventListener("click",()=>{renderPanel();$("#panel").classList.add("on");}));
+document.querySelectorAll("[data-close-panel]").forEach(b=>b.addEventListener("click",()=>$("#panel").classList.remove("on")));
+$("#panel").addEventListener("click",e=>{if(e.target.id==="panel")e.target.classList.remove("on");});
+
+/* formulário → WhatsApp */
+$("#budgetForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const nome=$("#fNome").value.trim(),tel=$("#fTel").value.trim();
+ if(nome.length<2){toast("Informe seu nome para continuarmos");$("#fNome").focus();return;}
+ if(tel.replace(/\D/g,"").length<10){toast("Informe um WhatsApp válido com DDD");$("#fTel").focus();return;}
+ const tipo=TIPOS[$("#fTipo").value],area=Math.max(0,+$("#fArea").value||0),svc=totalServicos();
+ const linhas=["Olá, VETOR! Quero um orçamento de obra.","","Nome: "+nome,"Meu WhatsApp: "+tel];
+ const emp=$("#fEmpresa").value.trim();if(emp)linhas.push("Empresa: "+emp);
+ const cid=$("#fCidade").value.trim();if(cid)linhas.push("Cidade da obra: "+cid);
+ linhas.push("Tipo de obra: "+tipo.rotulo,"Área aproximada: "+area.toLocaleString("pt-BR")+" m²",
+  "Prazo desejado: "+$("#fPrazo").value,"Estimativa de partida da obra: "+brl(area*tipo.m2)+" ("+brl(tipo.m2)+"/m²)");
+ const ids=Object.keys(sel);
+ if(ids.length){linhas.push("","Serviços que selecionei no site:");
+  ids.forEach(id=>linhas.push("• "+catalogo[id].nome+" — "+sel[id]+" "+catalogo[id].un+" × "+brl(catalogo[id].preco)+" = "+brl(catalogo[id].preco*sel[id])));
+  linhas.push("Total estimado dos serviços: "+brl(svc.t));}
+ linhas.push("","Estimativa geral de partida: "+brl(area*tipo.m2+svc.t));
+ const desc=$("#fDesc").value.trim();if(desc)linhas.push("","Descrição: "+desc);
+ try{const meus=JSON.parse(localStorage.getItem("vetor-pedidos")||"[]");
+  meus.unshift({n:nome,i:tipo.rotulo+" · "+area+" m²",v:area*tipo.m2+svc.t,s:0,meu:true});
+  localStorage.setItem("vetor-pedidos",JSON.stringify(meus.slice(0,10)));pedidos=[meus[0],...pedidos];}catch(err){}
+ toast("Abrindo o WhatsApp com sua solicitação pronta…");
+ window.open("https://wa.me/"+WA_PRINCIPAL+"?text="+encodeURIComponent(linhas.join("\n")),"_blank","noopener");
+});
+
+/* revelação ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}}),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+$("#ano").textContent=new Date().getFullYear();
+renderObras();renderSel();
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
