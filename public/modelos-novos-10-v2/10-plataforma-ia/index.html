@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Órbita IA — Plataforma de ferramentas de IA | Modelo Especialista em Sites</title>
+<meta name="description" content="Plataforma demonstrativa de ferramentas e agentes de IA com créditos, planos, histórico de uso e contratação pelo WhatsApp. Modelo Especialista em Sites.">
+<script>(function(){try{var t=localStorage.getItem('orbitaia-tema');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1fb;--bg2:#e2e8fa;--surface:#ffffff;--surface2:#f2f5ff;--text:#101736;--muted:#55608a;--border:#d3dcf5;--cyan:#0891b2;--violet:#6d28d9;--pink:#db2777;--green:#059669;--amber:#d97706;--shadow:0 22px 50px rgba(45,55,140,.16);--header:rgba(238,241,251,.9);--console:#0b1026;--console-text:#c9f7ff}
+[data-theme="dark"]{--bg:#05081a;--bg2:#090e28;--surface:#0d1330;--surface2:#121a3d;--text:#eef1ff;--muted:#9aa6d6;--border:#22306b;--cyan:#22d3ee;--violet:#a78bfa;--pink:#f472b6;--green:#34d399;--amber:#fbbf24;--shadow:0 22px 50px rgba(0,0,0,.55);--header:rgba(5,8,26,.9);--console:#04061a;--console-text:#a5f3fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;transition:background .3s,color .3s}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .5rem}h1{font-size:clamp(2.2rem,5.2vw,3.8rem);font-weight:700}h2{font-size:clamp(1.6rem,3.2vw,2.35rem)}p{margin:0 0 1rem}.muted{color:var(--muted)}a{color:inherit}
+.mono{font-family:"JetBrains Mono",monospace}
+.layout{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+aside.rail{position:sticky;top:0;height:100vh;padding:26px 20px;border-right:1px solid var(--border);background:var(--header);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:8px;z-index:50}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk";font-weight:700;font-size:1.35rem;text-decoration:none;margin-bottom:6px}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--cyan),var(--violet) 60%,var(--pink));display:grid;place-items:center;color:#fff;font-size:1.2rem;box-shadow:0 10px 26px rgba(109,40,217,.4)}
+.rail .tagline{font-size:.8rem;color:var(--muted);margin-bottom:18px}
+.rail nav{display:grid;gap:4px}.rail nav a{text-decoration:none;font-weight:600;color:var(--muted);padding:11px 13px;border-radius:12px;display:flex;gap:10px;align-items:center}
+.rail nav a:hover{background:var(--surface2);color:var(--text)}
+.rail .spacer{flex:1}
+.balance-card{background:linear-gradient(150deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:16px;padding:15px}
+.balance-card b{font-family:"Space Grotesk";font-size:1.5rem;display:block}
+.balance-bar{height:8px;border-radius:99px;background:var(--border);overflow:hidden;margin-top:9px}
+.balance-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s}
+.theme-toggle{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;margin-top:12px}
+.theme-toggle button{flex:1;border:0;background:transparent;cursor:pointer;font-size:.95rem;padding:7px 0;border-radius:999px;color:var(--muted);font-family:inherit;font-weight:700}
+.theme-toggle button[aria-pressed="true"]{background:var(--violet);color:#fff}
+main{min-width:0}.wrap{max-width:1140px;margin:0 auto;padding:0 30px}.section{padding:66px 0}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-family:"JetBrains Mono";font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--border);background:var(--surface2);padding:6px 14px;border-radius:999px;margin-bottom:15px}
+.topbar{display:none;position:sticky;top:0;z-index:60;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:12px 18px;align-items:center;gap:12px}
+.topbar .theme-toggle{margin:0 0 0 auto;width:118px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(760px 430px at 85% -10%,rgba(34,211,238,.28),transparent 60%),radial-gradient(680px 460px at -8% 25%,rgba(167,139,250,.32),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:42px;align-items:center;padding:60px 0 54px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:1.12rem;color:var(--muted);max-width:33rem}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;text-decoration:none;font-weight:800;font-family:inherit;padding:14px 24px;border-radius:14px;font-size:1rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn-main{background:linear-gradient(92deg,var(--cyan),var(--violet));color:#fff;box-shadow:0 14px 32px rgba(109,40,217,.35)}
+.btn-ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}.btn-wa{background:#1faa55;color:#fff}
+.hero-ctas{display:flex;gap:13px;flex-wrap:wrap;margin:26px 0 22px}
+.honesty{display:flex;gap:11px;background:var(--surface);border:1px dashed var(--amber);border-radius:14px;padding:14px 16px;font-size:.9rem;color:var(--muted);max-width:34rem}
+.console{background:var(--console);color:var(--console-text);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.console-head{display:flex;align-items:center;gap:8px;padding:13px 17px;border-bottom:1px solid rgba(255,255,255,.12);font-family:"JetBrains Mono";font-size:.8rem;color:#8fb8d8}
+.dot{width:11px;height:11px;border-radius:50%}
+.console-body{padding:19px;font-family:"JetBrains Mono";font-size:.88rem;line-height:1.75;min-height:238px;white-space:pre-wrap;word-break:break-word}
+.console-body .cmd{color:#f0abfc}.console-body .ok{color:#6ee7b7}.console-body .dim{color:#7d8fc9}
+.cursor{display:inline-block;width:9px;height:1.05em;background:var(--cyan);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-img{margin-top:16px;border-radius:20px;overflow:hidden;border:1px solid var(--border);position:relative;height:150px}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img figcaption{position:absolute;left:13px;bottom:13px;background:rgba(4,6,26,.8);color:#dbeafe;font-size:.79rem;font-weight:700;padding:6px 12px;border-radius:999px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0 6px}
+.search{flex:1;min-width:230px;display:flex;align-items:center;gap:9px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:0 16px}
+.search input{flex:1;border:0;background:transparent;color:var(--text);font:inherit;padding:14px 0;outline:none}
+select,input[type=text],input[type=email],input[type=tel],textarea{background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:13px;padding:12px 15px;font:inherit;width:100%}
+select{width:auto;font-weight:600}.toolbar label{font-weight:700;font-size:.9rem;color:var(--muted)}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1.5px solid var(--border);background:var(--surface);color:var(--muted);font-weight:700;padding:8px 17px;border-radius:999px;cursor:pointer;font-family:inherit}
+.chip.active{background:var(--violet);border-color:var(--violet);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:22px}
+.tool{background:var(--surface);border:1px solid var(--border);border-radius:19px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tool:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.tool.selected{border-color:var(--cyan);outline:2px solid var(--cyan)}
+.tool .thumb{height:138px;position:relative}.tool .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tool .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(4,6,26,.55))}
+.credit-badge{position:absolute;z-index:2;right:11px;bottom:11px;background:rgba(4,6,26,.85);color:#a5f3fc;font-family:"JetBrains Mono";font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px}
+.tool-body{padding:18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.tool-body h3{font-size:1.06rem}.tool-body p{color:var(--muted);font-size:.92rem;margin:0}
+.tool-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.meta{font-size:.74rem;font-weight:700;background:var(--surface2);border:1px solid var(--border);padding:3px 10px;border-radius:999px;color:var(--muted)}
+.meta.live{color:var(--green)}.meta.soon{color:var(--amber)}
+.select-btn{margin-top:auto;border:1.5px solid var(--violet);background:transparent;color:var(--violet);font-weight:800;padding:12px;border-radius:13px;cursor:pointer;font-family:inherit}
+.select-btn:hover{background:var(--violet);color:#fff}.tool.selected .select-btn{background:var(--cyan);border-color:var(--cyan);color:#04202b}
+.empty{grid-column:1/-1;text-align:center;padding:46px 20px;background:var(--surface);border:1.5px dashed var(--border);border-radius:19px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:27px;box-shadow:var(--shadow)}
+.demo-pill{background:var(--amber);color:#2b1a00;font-weight:800;font-size:.72rem;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.sim-out{background:var(--console);color:var(--console-text);border-radius:15px;padding:17px;font-family:"JetBrains Mono";font-size:.87rem;line-height:1.7;min-height:132px;white-space:pre-wrap;margin-top:15px}
+.calc-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--border);font-size:.96rem}
+.calc-row.total{border:0;font-weight:800;font-size:1.08rem}
+input[type=range]{width:100%;accent-color:var(--violet)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:26px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:21px;padding:27px;display:flex;flex-direction:column;position:relative}
+.plan.featured{border-color:var(--violet);outline:2px solid var(--violet);background:linear-gradient(170deg,var(--surface2),var(--surface))}
+.plan .flag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(92deg,var(--cyan),var(--violet));color:#fff;font-weight:800;font-size:.76rem;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.plan .price{font-family:"Space Grotesk";font-size:2.15rem;font-weight:700}.plan .per{color:var(--muted);font-size:.9rem}
+.plan ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:10px;color:var(--muted);font-size:.94rem}
+.plan ul li::before{content:"✓ ";color:var(--green);font-weight:800}
+.plan .btn{margin-top:auto;justify-content:center}
+.switch{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px}
+.switch button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:9px 20px;border-radius:999px;cursor:pointer;font-family:inherit}
+.switch button[aria-pressed="true"]{background:var(--violet);color:#fff}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}
+.pack{border:1.5px solid var(--border);background:var(--surface2);border-radius:16px;padding:18px;text-align:center;cursor:pointer;font-family:inherit;color:var(--text)}
+.pack b{font-family:"Space Grotesk";font-size:1.3rem;display:block}.pack span{color:var(--muted);font-size:.87rem}
+.pack.active{border-color:var(--cyan);outline:2px solid var(--cyan)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:21px}
+.kpi{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:17px}.kpi b{font-family:"Space Grotesk";font-size:1.45rem;display:block}.kpi span{color:var(--muted);font-size:.84rem}
+.bars{display:flex;align-items:flex-end;gap:9px;height:145px;padding:14px 14px 32px;background:var(--surface2);border:1px solid var(--border);border-radius:16px}
+.bar{flex:1;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--cyan),var(--violet));position:relative;min-height:8px}
+.bar i{position:absolute;left:50%;transform:translateX(-50%);bottom:-23px;font-style:normal;font-size:.68rem;color:var(--muted);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--border)}th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.status{font-size:.75rem;font-weight:800;padding:4px 11px;border-radius:999px}.st-ok{background:rgba(52,211,153,.16);color:var(--green)}.st-err{background:rgba(244,114,182,.16);color:var(--pink)}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:18px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:700;font-family:"Space Grotesk"}.faq details p{color:var(--muted);margin:12px 0 0}
+.map-frame{width:100%;height:330px;border:0;border-radius:20px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-grid .full{grid-column:1/-1}
+label.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+footer{background:#04061a;color:#c7d2fe;padding:52px 0 28px}
+footer a{color:#67e8f9}.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+.selo{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(251,191,36,.55);border-radius:14px;padding:10px 16px;font-weight:800;color:#fcd34d}
+.selo .medal{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#ffd970,#d99a06);display:grid;place-items:center;color:#4a3200}
+.selection-bar{position:sticky;bottom:16px;z-index:55;margin:26px 0 0;background:var(--surface);border:1.5px solid var(--violet);border-radius:18px;padding:16px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#101736;color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;z-index:120;transition:transform .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;width:60px;height:60px;border-radius:50%;background:#1faa55;color:#fff;display:grid;place-items:center;font-size:1.65rem;text-decoration:none;box-shadow:0 14px 32px rgba(31,170,85,.45)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:1080px){.grid,.plans{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside.rail{display:none}.topbar{display:flex}.hero-grid,.split{grid-template-columns:1fr}.wrap{padding:0 18px}}
+@media(max-width:600px){.grid,.plans,.packs{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.cursor{animation:none}}
+
+/* ===== Refino vibrante moderno ===== */
+body{background-image:linear-gradient(rgba(124,140,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(124,140,255,.055) 1px,transparent 1px);background-size:44px 44px}
+h1,h2{letter-spacing:-.02em}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(46px);pointer-events:none;animation:orb 12s ease-in-out infinite alternate}
+.hero::before{width:380px;height:380px;right:4%;top:-160px;background:rgba(34,211,238,.5)}
+.hero::after{width:320px;height:320px;left:-110px;bottom:-160px;background:rgba(219,39,119,.42);animation-delay:-5s}
+@keyframes orb{to{transform:translate(34px,26px) scale(1.12)}}
+.hero-grid{position:relative;z-index:1}
+aside.rail{box-shadow:18px 0 44px rgba(0,0,0,.14)}
+.panel,.tool,.plan,.balance-card{background-image:linear-gradient(165deg,var(--surface2),var(--surface));backdrop-filter:blur(10px)}
+.tool{position:relative}
+.tool::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));z-index:2}
+.tool .thumb img{transition:transform .5s}.tool:hover .thumb img{transform:scale(1.09)}
+.tool:hover,.plan:hover{box-shadow:0 24px 54px rgba(109,40,217,.30)}
+.btn-main{box-shadow:0 14px 36px rgba(34,211,238,.34),0 10px 28px rgba(109,40,217,.35)}
+.console{box-shadow:0 26px 60px rgba(34,211,238,.20),var(--shadow)}
+.kpis{grid-auto-flow:dense}.kpi:first-child{background:linear-gradient(140deg,var(--cyan),var(--violet));color:#fff;border:0}
+.kpi:first-child span{color:rgba(255,255,255,.85)}
+.selection-bar{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--surface) 86%,transparent)}
+.selo{box-shadow:0 0 0 1px rgba(251,191,36,.25),0 12px 30px rgba(0,0,0,.35)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+.split>*,.hero-grid>*,.panel{min-width:0}
+html,body{overflow-x:clip}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="rail" aria-label="Menu lateral da plataforma">
+<a class="logo" href="#inicio"><span class="logo-mark" aria-hidden="true">✦</span>Órbita <span style="color:var(--cyan)">IA</span></a>
+<div class="tagline">Ferramentas e agentes de IA para o seu negócio — modelo demonstrativo.</div>
+<nav>
+<a href="#ferramentas">🧰 Ferramentas e agentes</a>
+<a href="#simulador">▶️ Simulador demonstrativo</a>
+<a href="#planos">💎 Planos e créditos</a>
+<a href="#painel">📊 Painel e histórico</a>
+<a href="#faq">❓ Dúvidas frequentes</a>
+<a href="#contratar">🤝 Contratar</a>
+</nav>
+<div class="spacer"></div>
+<div class="balance-card">
+<span class="muted" style="font-size:.82rem;font-weight:700">SALDO DEMONSTRATIVO</span>
+<b><span id="balance">500</span> créditos</b>
+<div class="balance-bar"><i id="balanceBar" style="width:100%"></i></div>
+<span class="muted" style="font-size:.8rem">O simulador consome deste saldo fictício.</span>
+</div>
+<div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+<button class="btn-sol" aria-pressed="false" aria-label="Ativar tema claro">☀️ Claro</button>
+<button class="btn-lua" aria-pressed="true" aria-label="Ativar tema escuro">🌙 Escuro</button>
+</div>
+</aside>
+
+<main id="inicio">
+<div class="topbar">
+<a class="logo" href="#inicio" style="font-size:1.15rem"><span class="logo-mark" style="width:36px;height:36px">✦</span>Órbita <span style="color:var(--cyan)">IA</span></a>
+<div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+<button class="btn-sol" aria-pressed="false" aria-label="Ativar tema claro">☀️</button>
+<button class="btn-lua" aria-pressed="true" aria-label="Ativar tema escuro">🌙</button>
+</div>
+</div>
+
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow">✦ Plataforma de inteligência artificial</span>
+<h1>Agentes e ferramentas de IA, <span class="grad">sob seu controle</span>.</h1>
+<p class="lead">Texto, atendimento, imagens, análise de documentos e automações em um só painel, com créditos transparentes e histórico de tudo o que foi usado.</p>
+<div class="hero-ctas">
+<a class="btn btn-main" href="#ferramentas">Ver ferramentas ↓</a>
+<a class="btn btn-ghost" href="#planos">Planos e créditos</a>
+</div>
+<div class="honesty"><span aria-hidden="true">🛈</span><span><b>Transparência:</b> esta é uma página demonstrativa. Nenhuma IA real roda aqui dentro — as capacidades finais dependem dos serviços e integrações configurados na contratação, e serão confirmadas antes de qualquer pagamento.</span></div>
+</div>
+<div>
+<div class="console" aria-label="Console demonstrativo da plataforma">
+<div class="console-head"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span>orbita-ia — console demonstrativo</span></div>
+<div class="console-body" id="consoleBody"></div>
+</div>
+<figure class="hero-img" style="margin:16px 0 0"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80" alt="Arte digital colorida gerada por inteligência artificial"><figcaption>Imagem ilustrativa de arte gerada por IA</figcaption></figure>
+</div>
+</div></section>
+
+<section class="section" id="ferramentas"><div class="wrap">
+<span class="eyebrow">Catálogo</span><h2>Ferramentas e agentes disponíveis</h2>
+<p class="muted" style="max-width:44rem">Busque, filtre por categoria e selecione as ferramentas que fazem sentido para o seu negócio. A seleção monta a estimativa de créditos e entra na mensagem de contratação.</p>
+<div class="toolbar">
+<div class="search"><span aria-hidden="true">🔎</span><input id="search" type="search" placeholder="Buscar ferramenta ou agente…" aria-label="Buscar ferramentas"></div>
+<label for="sort">Ordenar</label>
+<select id="sort"><option value="relevancia">Mais relevantes</option><option value="creditos-menor">Menor custo em créditos</option><option value="creditos-maior">Maior custo em créditos</option><option value="nome">Nome (A–Z)</option></select>
+</div>
+<div class="chips" id="chipRow" role="group" aria-label="Filtrar por categoria"></div>
+<p class="muted" id="resultInfo" role="status" style="margin-top:14px"></p>
+<div class="grid" id="toolGrid"></div>
+<div class="selection-bar" id="selectionBar">
+<div style="flex:1;min-width:210px"><b id="selTitle">Nenhuma ferramenta selecionada</b><div class="muted" style="font-size:.88rem" id="selDetail">Selecione ferramentas acima para estimar o consumo.</div></div>
+<div class="range-wrap" style="min-width:220px;flex:1"><label for="uses" style="font-weight:700;font-size:.9rem">Usos por mês: <b id="usesLabel">100</b></label>
+<input id="uses" type="range" min="10" max="2000" step="10" value="100"></div>
+<div style="text-align:right"><span class="muted" style="font-size:.82rem;display:block">Estimativa mensal</span><b class="mono" id="selCredits" style="font-size:1.25rem">0 créditos</b></div>
+<a class="btn btn-main" href="#contratar">Contratar seleção</a>
+</div>
+</div></section>
+
+<section class="section" id="simulador" style="background:var(--bg2)"><div class="wrap">
+<span class="eyebrow">Área de conversa</span><h2>Simulador demonstrativo de agente</h2>
+<p class="muted" style="max-width:46rem">Teste o fluxo de uso: escolha a ferramenta, escreva um pedido e veja o consumo de créditos e o registro no histórico. <b>A resposta é um modelo fixo de demonstração</b> — nenhuma inteligência artificial real é executada nesta página.</p>
+<div class="split">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Conversar com o agente</h3><span class="demo-pill">Simulação</span></div>
+<label class="fl" for="simTool" style="margin-top:16px">Ferramenta</label>
+<select id="simTool" style="width:100%"></select>
+<label class="fl" for="simPrompt" style="margin-top:14px">Seu pedido</label>
+<textarea id="simPrompt" rows="4" placeholder="Ex.: Escreva uma legenda para divulgar minha loja de móveis no Instagram…"></textarea>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:15px">
+<button class="btn btn-main" id="simRun" type="button">▶ Executar simulação</button>
+<span class="muted" style="font-size:.9rem">Custo: <b class="mono" id="simCost">5 créditos</b> · Saldo: <b class="mono" id="simBalance">500</b></span>
+</div>
+<div class="sim-out" id="simOut" aria-live="polite">// A resposta demonstrativa aparece aqui.
+// Nenhum dado sai do seu navegador.</div>
+</div>
+<div>
+<figure style="margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)">
+<img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1000&q=80" alt="Mão humana tocando interface de inteligência artificial" style="width:100%;height:300px;object-fit:cover;display:block">
+</figure>
+<div class="panel" style="margin-top:18px">
+<h3>Como funciona na contratação real</h3>
+<div class="calc-row"><span>1. Você escolhe ferramentas e plano</span><b>✔</b></div>
+<div class="calc-row"><span>2. Configuramos os serviços de IA contratados</span><b>✔</b></div>
+<div class="calc-row"><span>3. Você usa com créditos e limites definidos</span><b>✔</b></div>
+<div class="calc-row total"><span>4. Histórico e custos sempre visíveis</span><b>✔</b></div>
+<p class="muted" style="font-size:.88rem;margin:12px 0 0">Modelos, provedores e limites exatos são confirmados na proposta, antes do pagamento. Não prometemos capacidade que não estiver configurada.</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="section" id="planos"><div class="wrap">
+<span class="eyebrow">Planos e créditos</span><h2>Escolha o tamanho da sua órbita</h2>
+<p class="muted" style="max-width:44rem">Valores ilustrativos do modelo. Créditos medem o consumo das ferramentas; cada ferramenta mostra seu custo por uso no catálogo.</p>
+<div class="switch" role="group" aria-label="Período de cobrança" style="margin-top:8px">
+<button id="billMonthly" aria-pressed="true">Mensal</button>
+<button id="billYearly" aria-pressed="false">Anual −20%</button>
+</div>
+<div class="plans" id="planGrid"></div>
+<h3 style="margin-top:38px">Pacotes extras de créditos</h3>
+<p class="muted">Selecione um pacote para somar à contratação (opcional).</p>
+<div class="packs" id="packGrid"></div>
+</div></section>
+
+<section class="section" id="painel" style="background:var(--bg2)"><div class="wrap">
+<span class="eyebrow">Painel e histórico</span><h2>Consumo sob controle, sem surpresa</h2>
+<p class="muted" style="max-width:46rem">Visão demonstrativa da área do cliente e da administração: créditos, atividade recente, histórico de execuções e limites de uso.</p>
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:19px">
+<div><b style="font-family:'Space Grotesk';font-size:1.15rem">Conta demonstrativa — Loja Exemplo</b><div class="muted" style="font-size:.9rem">Plano Profissional · ciclo atual</div></div>
+<span class="demo-pill">Painel demonstrativo</span></div>
+<div class="kpis">
+<div class="kpi"><b id="kpiBalance">500</b><span>Créditos restantes (simulação)</span></div>
+<div class="kpi"><b>1.842</b><span>Créditos usados no ciclo*</span></div>
+<div class="kpi"><b>617</b><span>Execuções no ciclo*</span></div>
+<div class="kpi"><b>3</b><span>Usuários ativos*</span></div>
+</div>
+<h3 style="font-size:1rem">Atividade recente — execuções por dia</h3>
+<div class="bars" id="bars" aria-label="Gráfico demonstrativo de execuções diárias" style="margin-bottom:26px"></div>
+<div class="split" style="gap:26px">
+<div>
+<h3 style="font-size:1rem">Histórico de execuções</h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+<select id="histFilter" aria-label="Filtrar histórico por resultado">
+<option value="todos">Todos os resultados</option><option value="Concluído">Concluídos</option><option value="Falha">Falhas</option>
+</select>
+<input id="histSearch" type="text" placeholder="Buscar no histórico…" aria-label="Buscar no histórico" style="flex:1;min-width:160px;width:auto">
+</div>
+<div style="overflow-x:auto"><table aria-label="Histórico demonstrativo de execuções">
+<thead><tr><th>Quando</th><th>Ferramenta</th><th>Créditos</th><th>Resultado</th></tr></thead>
+<tbody id="histBody"></tbody></table></div>
+<p class="muted" id="histInfo" style="font-size:.86rem;margin-top:10px"></p>
+</div>
+<div>
+<h3 style="font-size:1rem">Administração e limites</h3>
+<label class="fl" for="limitDaily">Limite diário de créditos: <b id="limitDailyLabel">300</b></label>
+<input id="limitDaily" type="range" min="50" max="2000" step="50" value="300">
+<label class="fl" for="limitAlert" style="margin-top:12px">Alertar ao atingir: <b id="limitAlertLabel">80%</b> do saldo</label>
+<input id="limitAlert" type="range" min="50" max="95" step="5" value="80">
+<div class="calc-row" style="margin-top:10px"><span>Bloquear uso ao zerar créditos</span><input type="checkbox" id="limitBlock" checked aria-label="Bloquear uso ao zerar créditos" style="width:20px;height:20px;accent-color:var(--violet)"></div>
+<div class="calc-row"><span>Exigir aprovação para agentes de atendimento</span><input type="checkbox" id="limitApprove" aria-label="Exigir aprovação para agentes de atendimento" style="width:20px;height:20px;accent-color:var(--violet)"></div>
+<button class="btn btn-ghost" id="saveLimits" type="button" style="margin-top:15px">Salvar limites (demonstração)</button>
+<p class="muted" style="font-size:.85rem;margin-top:12px">*Números ilustrativos. Na plataforma real, limites e permissões são aplicados no servidor, por usuário e por ferramenta.</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="section" id="faq"><div class="wrap">
+<span class="eyebrow">Dúvidas frequentes</span><h2>Perguntas e respostas</h2>
+<div class="faq" style="max-width:840px">
+<details><summary>O que são créditos e como são consumidos?</summary><p>Cada ferramenta tem um custo em créditos por uso, mostrado no catálogo. O painel registra cada execução e o saldo restante, para você acompanhar o consumo sem surpresa.</p></details>
+<details><summary>As ferramentas já funcionam nesta página?</summary><p>Não. Esta é uma página demonstrativa: o simulador mostra o fluxo com respostas-modelo e nenhum serviço de IA real é chamado. As ferramentas funcionam após a contratação e configuração dos serviços.</p></details>
+<details><summary>Posso limitar o uso da minha equipe?</summary><p>Sim, na plataforma contratada é possível definir limites por usuário e por ferramenta, alertas de consumo e bloqueio ao zerar o saldo, como demonstrado no painel acima.</p></details>
+<details><summary>Meus dados ficam seguros?</summary><p>Na contratação, definimos quais dados cada ferramenta acessa e quais provedores são usados. Chaves secretas nunca ficam expostas no navegador. Confirme os detalhes na proposta antes de fechar.</p></details>
+<details><summary>Como contrato e pago?</summary><p>Monte sua seleção, escolha o plano e envie pelo WhatsApp. Confirmamos escopo, capacidades e valores na conversa; o pagamento é combinado fora desta página demonstrativa.</p></details>
+</div>
+</div></section>
+
+<section class="section" id="contratar" style="background:var(--bg2)"><div class="wrap split">
+<div>
+<span class="eyebrow">Contratação</span><h2>Monte seu pedido e envie no WhatsApp</h2>
+<p class="muted">Atendimento de segunda a sexta, das 9h às 18h. Escritório demonstrativo na região da Avenida Paulista, São Paulo/SP.</p>
+<p><b>WhatsApp principal:</b> <a href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20modelo%20%C3%93rbita%20IA%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">(11) 95691-5920</a><br>
+<b>WhatsApp secundário:</b> <a href="https://wa.me/5511962579428?text=Ol%C3%A1!%20Vim%20pelo%20modelo%20%C3%93rbita%20IA%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">(11) 96257-9428</a></p>
+<iframe class="map-frame" title="Mapa demonstrativo da região da Avenida Paulista, São Paulo" src="https://www.google.com/maps?q=Avenida%20Paulista%2C%20S%C3%A3o%20Paulo%2C%20SP&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<div class="panel">
+<h3>Resumo da contratação</h3>
+<div id="orderSummary"></div>
+<form id="hireForm" style="margin-top:18px">
+<div class="form-grid">
+<div><label class="fl" for="hNome">Seu nome *</label><input id="hNome" type="text" required placeholder="Ex.: Carlos Lima"></div>
+<div><label class="fl" for="hEmpresa">Empresa</label><input id="hEmpresa" type="text" placeholder="Ex.: Loja Lima Móveis"></div>
+<div><label class="fl" for="hTel">Seu WhatsApp *</label><input id="hTel" type="tel" required placeholder="(11) 99999-9999"></div>
+<div><label class="fl" for="hEmail">E-mail</label><input id="hEmail" type="email" placeholder="voce@empresa.com.br"></div>
+<div class="full"><label class="fl" for="hMsg">O que você quer automatizar ou criar?</label><textarea id="hMsg" rows="3" placeholder="Ex.: Atendimento inicial no WhatsApp e legendas para o Instagram…"></textarea></div>
+</div>
+<button class="btn btn-wa" type="submit" style="margin-top:16px;width:100%;justify-content:center">Enviar contratação pelo WhatsApp 💬</button>
+<p class="muted" style="font-size:.82rem;margin-top:10px">A mensagem chega pronta no WhatsApp principal. Nada é cobrado nesta página.</p>
+</form>
+</div>
+</div></section>
+</main>
+</div>
+
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="#inicio" style="color:#fff"><span class="logo-mark">✦</span>Órbita <span style="color:#22d3ee">IA</span></a>
+<p style="opacity:.85;margin-top:14px">Modelo demonstrativo de plataforma de ferramentas de IA. Ferramentas, créditos, planos e histórico são ilustrativos; nenhuma IA real roda nesta página.</p>
+<span class="selo"><span class="medal">★</span> Modelo Especialista em Sites</span></div>
+<div><b>Navegação</b><p><a href="#ferramentas">Ferramentas e agentes</a><br><a href="#simulador">Simulador demonstrativo</a><br><a href="#planos">Planos e créditos</a><br><a href="#painel">Painel e histórico</a><br><a href="#faq">Dúvidas frequentes</a></p></div>
+<div><b>Atendimento</b><p>WhatsApp principal<br><a href="https://wa.me/5511956915920" target="_blank" rel="noopener">(11) 95691-5920</a><br><br>WhatsApp secundário<br><a href="https://wa.me/5511962579428" target="_blank" rel="noopener">(11) 96257-9428</a></p></div>
+</div>
+<p style="opacity:.7;font-size:.85rem;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;margin-top:26px">© 2026 Órbita IA (modelo demonstrativo). Capacidades reais dependem dos serviços configurados na contratação.</p>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20modelo%20%C3%93rbita%20IA%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬</a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const WA_MAIN='5511956915920';
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const U=id=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=800&q=80';
+const CATS=[{id:'todos',nome:'Todas'},{id:'texto',nome:'✍️ Texto e conteúdo'},{id:'atendimento',nome:'💬 Atendimento'},{id:'imagem',nome:'🖼️ Imagem e vídeo'},{id:'dados',nome:'📊 Dados e documentos'},{id:'automacao',nome:'⚙️ Automação'}];
+const TOOLS=[
+ {id:1,nome:'Redator Comercial',cat:'texto',desc:'Legendas, anúncios, descrições de produto e e-mails de venda a partir das suas informações.',creditos:5,status:'Disponível na contratação',img:U('1454165804606-c3d57bc86b40')},
+ {id:2,nome:'Atendente Virtual',cat:'atendimento',desc:'Respostas iniciais a perguntas frequentes, com transferência para humano quando necessário.',creditos:3,status:'Disponível na contratação',img:U('1522071820081-009f0129c71c')},
+ {id:3,nome:'Criador de Imagens',cat:'imagem',desc:'Imagens para campanhas e redes sociais, conforme o serviço de geração configurado.',creditos:15,status:'Sob consulta de capacidade',img:U('1677442136019-21780ecad995')},
+ {id:4,nome:'Analista de Documentos',cat:'dados',desc:'Resumo e extração de pontos-chave de contratos, relatórios e planilhas enviadas.',creditos:8,status:'Disponível na contratação',img:U('1551288049-bebda4e38f71')},
+ {id:5,nome:'Resumidor de Reuniões',cat:'texto',desc:'Transcrição resumida com decisões e tarefas a partir de áudios ou atas.',creditos:6,status:'Disponível na contratação',img:U('1552664730-d307ca884978')},
+ {id:6,nome:'Roteirista de Vídeos Curtos',cat:'imagem',desc:'Roteiros e ganchos para Reels, Shorts e TikTok no tom da sua marca.',creditos:10,status:'Sob consulta de capacidade',img:U('1574717024653-61fd2cf4d44d')},
+ {id:7,nome:'Classificador de Leads',cat:'automacao',desc:'Organiza contatos recebidos por interesse e prioridade para sua equipe comercial.',creditos:2,status:'Disponível na contratação',img:U('1460925895917-afdab827c52f')},
+ {id:8,nome:'Tradutor e Revisor',cat:'texto',desc:'Tradução e revisão de textos comerciais mantendo o sentido e o tom.',creditos:4,status:'Disponível na contratação',img:U('1501504905252-473c47e087f8')},
+ {id:9,nome:'Agente de Agendamento',cat:'automacao',desc:'Propõe horários, confirma compromissos e envia lembretes conforme suas regras.',creditos:3,status:'Disponível na contratação',img:U('1485827404703-89b55fcc595e')}];
+const PLANS=[
+ {id:'essencial',nome:'Essencial',mensal:49,creditos:'1.000 créditos/mês',itens:['Até 2 usuários','Ferramentas de texto e atendimento','Histórico de 30 dias','Suporte por WhatsApp']},
+ {id:'profissional',nome:'Profissional',mensal:119,creditos:'3.000 créditos/mês',destaque:true,itens:['Até 8 usuários','Todas as categorias de ferramentas','Limites por usuário e alertas','Histórico de 12 meses','Suporte prioritário']},
+ {id:'empresarial',nome:'Empresarial',mensal:299,creditos:'10.000 créditos/mês',itens:['Usuários ilimitados*','Agentes sob medida sob consulta','Administração avançada e auditoria','Histórico completo','Gerente de conta']}];
+const PACKS=[{creditos:500,preco:29},{creditos:1500,preco:79},{creditos:5000,preco:229}];
+let activeCat='todos',selected=new Set(JSON.parse(localStorage.getItem('orbitaia-selecao')||'[]')),
+ planId=localStorage.getItem('orbitaia-plano')||'profissional',yearly=false,packIdx=-1,balance=500;
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2900);}
+// Tema sol/lua persistente (todos os botões)
+function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('orbitaia-tema',t);}catch(e){}
+ document.querySelectorAll('.btn-sol').forEach(b=>b.setAttribute('aria-pressed',t==='light'));
+ document.querySelectorAll('.btn-lua').forEach(b=>b.setAttribute('aria-pressed',t==='dark'));}
+applyTheme(document.documentElement.dataset.theme||'dark');
+document.querySelectorAll('.btn-sol').forEach(b=>b.onclick=()=>applyTheme('light'));
+document.querySelectorAll('.btn-lua').forEach(b=>b.onclick=()=>applyTheme('dark'));
+// Console demonstrativo
+const LINES=['<span class="cmd">$ orbita status</span>','<span class="ok">✓</span> plataforma demonstrativa carregada','<span class="dim">ferramentas no catálogo:</span> 9','<span class="dim">saldo de simulação:</span> 500 créditos','<span class="cmd">$ orbita selecionar --ferramentas</span>','<span class="ok">✓</span> monte sua seleção abaixo e estime o consumo','<span class="dim">nenhuma IA real é executada nesta página.</span>'];
+$('consoleBody').innerHTML=LINES.join('\n')+'\n<span class="cmd">$</span> <span class="cursor"></span>';
+// Categorias
+$('chipRow').innerHTML=CATS.map(c=>`<button class="chip ${c.id===activeCat?'active':''}" data-cat="${c.id}" aria-pressed="${c.id===activeCat}">${c.nome}</button>`).join('');
+$('chipRow').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;activeCat=b.dataset.cat;
+ document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('active',x.dataset.cat===activeCat);x.setAttribute('aria-pressed',x.dataset.cat===activeCat);});renderTools();});
+// Ferramentas: busca + filtro + ordenação + seleção
+function renderTools(){
+ const q=$('search').value.trim().toLowerCase(),sort=$('sort').value;
+ let list=TOOLS.filter(t=>(activeCat==='todos'||t.cat===activeCat)&&(!q||(t.nome+' '+t.desc).toLowerCase().includes(q)));
+ if(sort==='creditos-menor')list.sort((a,b)=>a.creditos-b.creditos);
+ else if(sort==='creditos-maior')list.sort((a,b)=>b.creditos-a.creditos);
+ else if(sort==='nome')list.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+ $('resultInfo').textContent=list.length+' ferramenta(s) encontrada(s)'+(activeCat!=='todos'?' em '+CATS.find(c=>c.id===activeCat).nome:'')+'.';
+ $('toolGrid').innerHTML=list.length?list.map(t=>`<article class="tool ${selected.has(t.id)?'selected':''}">
+  <div class="thumb"><img src="${t.img}" alt="${t.nome}" loading="lazy"><span class="credit-badge">${t.creditos} créditos/uso</span></div>
+  <div class="tool-body"><h3>${t.nome}</h3><p>${t.desc}</p>
+  <div class="tool-meta"><span class="meta">${CATS.find(c=>c.id===t.cat).nome}</span>
+  <span class="meta ${t.status.startsWith('Disponível')?'live':'soon'}">● ${t.status}</span></div>
+  <button class="select-btn" data-select="${t.id}" aria-pressed="${selected.has(t.id)}">${selected.has(t.id)?'✓ Selecionada — tocar para remover':'Selecionar ferramenta'}</button>
+  </div></article>`).join('')
+ :`<div class="empty"><p style="font-size:2rem;margin:0">🛰️</p><b>Nenhuma ferramenta encontrada</b><p>Ajuste a busca ou a categoria.</p></div>`;
+ updateSelection();}
+$('search').addEventListener('input',renderTools);$('sort').addEventListener('change',renderTools);
+$('toolGrid').addEventListener('click',e=>{const b=e.target.closest('[data-select]');if(!b)return;const id=+b.dataset.select;
+ selected.has(id)?selected.delete(id):selected.add(id);
+ localStorage.setItem('orbitaia-selecao',JSON.stringify([...selected]));renderTools();renderSummary();
+ const t=TOOLS.find(x=>x.id===id);toast(selected.has(id)?'“'+t.nome+'” entrou na sua seleção ✦':'“'+t.nome+'” saiu da seleção');});
+function selectedTools(){return TOOLS.filter(t=>selected.has(t.id));}
+function estimate(){const uses=+$('uses').value;return selectedTools().reduce((s,t)=>s+t.creditos,0)*uses;}
+function updateSelection(){const tools=selectedTools();
+ $('usesLabel').textContent=(+$('uses').value).toLocaleString('pt-BR');
+ $('selTitle').textContent=tools.length?tools.length+' ferramenta(s) selecionada(s)':'Nenhuma ferramenta selecionada';
+ $('selDetail').textContent=tools.length?tools.map(t=>t.nome).join(' · '):'Selecione ferramentas acima para estimar o consumo.';
+ $('selCredits').textContent=estimate().toLocaleString('pt-BR')+' créditos';}
+$('uses').addEventListener('input',()=>{updateSelection();renderSummary();});
+// Planos e pacotes
+function planPrice(p){return yearly?Math.round(p.mensal*0.8):p.mensal;}
+function renderPlans(){$('planGrid').innerHTML=PLANS.map(p=>`<article class="plan ${p.destaque?'featured':''}">
+ ${p.destaque?'<span class="flag">Mais escolhido*</span>':''}
+ <h3>${p.nome}</h3><div class="muted">${p.creditos}</div>
+ <div style="margin-top:12px"><span class="price">${money(planPrice(p))}</span> <span class="per">/mês${yearly?' no plano anual':''}</span></div>
+ <ul>${p.itens.map(i=>`<li>${i}</li>`).join('')}</ul>
+ <button class="btn ${planId===p.id?'btn-main':'btn-ghost'}" data-plan="${p.id}" aria-pressed="${planId===p.id}">${planId===p.id?'✓ Plano selecionado':'Selecionar plano '+p.nome}</button>
+ </article>`).join('')+'<p class="muted" style="grid-column:1/-1;font-size:.82rem">*Ilustrativo. Valores e limites finais são confirmados na proposta.</p>';
+ $('packGrid').innerHTML=PACKS.map((p,i)=>`<button class="pack ${packIdx===i?'active':''}" data-pack="${i}" aria-pressed="${packIdx===i}">
+ <b>+${p.creditos.toLocaleString('pt-BR')} créditos</b><span>${money(p.preco)} · pagamento único ilustrativo</span></button>`).join('');}
+$('planGrid').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;planId=b.dataset.plan;
+ localStorage.setItem('orbitaia-plano',planId);renderPlans();renderSummary();toast('Plano '+PLANS.find(p=>p.id===planId).nome+' selecionado 💎');});
+$('packGrid').addEventListener('click',e=>{const b=e.target.closest('[data-pack]');if(!b)return;const i=+b.dataset.pack;
+ packIdx=packIdx===i?-1:i;renderPlans();renderSummary();toast(packIdx>=0?'Pacote de '+PACKS[i].creditos.toLocaleString('pt-BR')+' créditos somado à contratação':'Pacote extra removido');});
+function setBilling(y){yearly=y;$('billMonthly').setAttribute('aria-pressed',!y);$('billYearly').setAttribute('aria-pressed',y);renderPlans();renderSummary();}
+$('billMonthly').onclick=()=>setBilling(false);$('billYearly').onclick=()=>setBilling(true);
+// Resumo da contratação
+function renderSummary(){const plan=PLANS.find(p=>p.id===planId),tools=selectedTools(),pack=packIdx>=0?PACKS[packIdx]:null;
+ const total=planPrice(plan)+(pack?pack.preco:0);
+ $('orderSummary').innerHTML=`
+ <div class="calc-row"><span>Plano ${plan.nome} (${yearly?'anual −20%':'mensal'})</span><b>${money(planPrice(plan))}/mês</b></div>
+ <div class="calc-row"><span>Créditos do plano</span><b>${plan.creditos}</b></div>
+ <div class="calc-row"><span>Ferramentas selecionadas</span><b>${tools.length?tools.map(t=>t.nome).join(', '):'nenhuma ainda'}</b></div>
+ <div class="calc-row"><span>Estimativa de consumo</span><b>${estimate().toLocaleString('pt-BR')} créditos/mês</b></div>
+ ${pack?`<div class="calc-row"><span>Pacote extra de ${pack.creditos.toLocaleString('pt-BR')} créditos</span><b>${money(pack.preco)}</b></div>`:''}
+ <div class="calc-row total"><span>Total ilustrativo inicial</span><b>${money(total)}${pack?' (plano + pacote)':''}</b></div>`;}
+// Simulador + histórico
+let history=[
+ {quando:'Hoje, 09:41',ferramenta:'Redator Comercial',creditos:5,resultado:'Concluído'},
+ {quando:'Hoje, 09:12',ferramenta:'Atendente Virtual',creditos:3,resultado:'Concluído'},
+ {quando:'Ontem, 17:03',ferramenta:'Analista de Documentos',creditos:8,resultado:'Concluído'},
+ {quando:'Ontem, 15:47',ferramenta:'Criador de Imagens',creditos:0,resultado:'Falha'},
+ {quando:'Ontem, 11:20',ferramenta:'Classificador de Leads',creditos:2,resultado:'Concluído'}];
+function renderHistory(){const f=$('histFilter').value,q=$('histSearch').value.trim().toLowerCase();
+ const list=history.filter(h=>(f==='todos'||h.resultado===f)&&(!q||h.ferramenta.toLowerCase().includes(q)));
+ $('histBody').innerHTML=list.length?list.map(h=>`<tr><td>${h.quando}</td><td>${h.ferramenta}</td><td class="mono">${h.creditos}</td>
+ <td><span class="status ${h.resultado==='Concluído'?'st-ok':'st-err'}">${h.resultado}</span></td></tr>`).join('')
+ :'<tr><td colspan="4" class="muted">Nenhum registro com esse filtro.</td></tr>';
+ $('histInfo').textContent=list.length+' registro(s) exibido(s) de '+history.length+' (demonstrativo).';}
+$('histFilter').addEventListener('change',renderHistory);$('histSearch').addEventListener('input',renderHistory);
+$('simTool').innerHTML=TOOLS.map(t=>`<option value="${t.id}">${t.nome} — ${t.creditos} créditos/uso</option>`).join('');
+function simTool(){return TOOLS.find(t=>t.id==$('simTool').value);}
+function updateSim(){$('simCost').textContent=simTool().creditos+' créditos';$('simBalance').textContent=balance;
+ $('balance').textContent=balance;$('kpiBalance').textContent=balance;
+ $('balanceBar').style.width=Math.max(0,Math.min(100,balance/5))+'%';}
+$('simTool').addEventListener('change',updateSim);
+$('simRun').onclick=()=>{const t=simTool(),prompt=$('simPrompt').value.trim();
+ if(!prompt){toast('Escreva um pedido para executar a simulação.');$('simPrompt').focus();return;}
+ if(balance<t.creditos){toast('Saldo demonstrativo insuficiente. Recarregue a página para reiniciar a simulação.');return;}
+ balance-=t.creditos;updateSim();
+ history.unshift({quando:'Agora (simulação)',ferramenta:t.nome,creditos:t.creditos,resultado:'Concluído'});renderHistory();
+ $('simOut').textContent='[RESPOSTA-MODELO DE DEMONSTRAÇÃO]\nFerramenta: '+t.nome+'\nPedido recebido: “'+prompt+'”\n\nNa plataforma contratada, aqui apareceria o resultado gerado pelo serviço de IA configurado, revisável antes do uso.\n\nConsumo desta execução: '+t.creditos+' créditos · Saldo restante: '+balance+' créditos.';
+ toast('Simulação executada: −'+t.creditos+' créditos (fictícios)');};
+// Limites demonstrativos
+$('limitDaily').addEventListener('input',e=>$('limitDailyLabel').textContent=e.target.value);
+$('limitAlert').addEventListener('input',e=>$('limitAlertLabel').textContent=e.target.value+'%');
+$('saveLimits').onclick=()=>toast('Limites salvos nesta demonstração: '+$('limitDaily').value+' créditos/dia, alerta em '+$('limitAlert').value+'%.');
+// Gráfico demonstrativo
+const dias=[38,52,47,69,74,58,86];
+$('bars').innerHTML=dias.map((v,i)=>`<div class="bar" style="height:${v}%" title="${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i]}: ${v} execuções (demonstrativo)"><i>${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i]}</i></div>`).join('');
+// Contratação -> WhatsApp
+$('hireForm').addEventListener('submit',e=>{e.preventDefault();
+ const plan=PLANS.find(p=>p.id===planId),tools=selectedTools(),pack=packIdx>=0?PACKS[packIdx]:null;
+ const total=planPrice(plan)+(pack?pack.preco:0);
+ const msg=`Olá! Quero contratar a plataforma Órbita IA (modelo demonstrativo).\n\n*Plano:* ${plan.nome} — ${money(planPrice(plan))}/mês (${yearly?'anual com 20% de desconto':'mensal'})\n*Créditos do plano:* ${plan.creditos}\n*Ferramentas selecionadas:* ${tools.length?tools.map(t=>t.nome+' ('+t.creditos+' créditos/uso)').join(', '):'a definir na conversa'}\n*Estimativa de consumo:* ${estimate().toLocaleString('pt-BR')} créditos/mês (${(+$('uses').value).toLocaleString('pt-BR')} usos/mês por ferramenta)\n${pack?`*Pacote extra:* +${pack.creditos.toLocaleString('pt-BR')} créditos por ${money(pack.preco)}\n`:''}*Total ilustrativo inicial:* ${money(total)}\n\nNome: ${$('hNome').value.trim()}\nEmpresa: ${$('hEmpresa').value.trim()||'—'}\nMeu WhatsApp: ${$('hTel').value.trim()}\nE-mail: ${$('hEmail').value.trim()||'—'}\nObjetivo: ${$('hMsg').value.trim()||'—'}\n\nPode me confirmar as capacidades, os serviços configurados e os valores finais?`;
+ window.open('https://wa.me/'+WA_MAIN+'?text='+encodeURIComponent(msg),'_blank');});
+renderTools();renderPlans();renderSummary();renderHistory();updateSim();
+</script>
+
+<script>
+// Entrada suave das seções ao rolar (respeita movimento reduzido)
+(function(){var els=document.querySelectorAll('.section .wrap > h2, .card, .tool, .plan, .seller, .review, .panel');
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ els.forEach(function(el){el.classList.add('reveal');});
+ var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08});
+ els.forEach(function(el){io.observe(el);});})();
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
