@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMIÈRE — Joalheria fina | Modelo demonstrativo</title>
+<meta name="description" content="Modelo demonstrativo de joalheria: anéis, alianças, colares e brincos em ouro 18k com certificado, parcelamento e atendimento pelo WhatsApp. Criado pelo Especialista em Sites.">
+<script>(function(){try{var t=localStorage.getItem('lumiere-tema');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#fbf7ef;--bg2:#f3ead9;--surface:#ffffff;--surface2:#f7efe0;--ink:#2a2118;--muted:#7d6c55;--line:#e6d9bf;--brand:#9a7420;--accent:#c9a227;--chip:#f3ead2;--input:#ffffff;--grad:linear-gradient(120deg,#8a6414,#c9a227 55%,#e5c766);--shadow:0 24px 60px rgba(138,100,20,.18);--shadow-sm:0 8px 24px rgba(138,100,20,.18);--radius:4px;--radius-sm:2px;--radius-hero:4px;--font-head:'Cormorant Garamond',serif;--font-body:'Jost',system-ui,sans-serif;--hero-overlay:linear-gradient(100deg,rgba(10,8,4,.9) 8%,rgba(10,8,4,.55) 50%,rgba(10,8,4,.15) 82%)}
+[data-theme="dark"]{--bg:#12100c;--bg2:#1a1710;--surface:#201c14;--surface2:#2a2418;--ink:#f4ead2;--muted:#c9b892;--line:#3d3421;--brand:#e5c766;--accent:#e5c766;--chip:#2a2418;--input:#1a1710;--grad:linear-gradient(120deg,#a67c1a,#d4af37 55%,#f0d98c);--shadow:0 24px 60px rgba(0,0,0,.55);--shadow-sm:0 8px 24px rgba(0,0,0,.45)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.55;transition:background .3s,color .3s;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-head);line-height:1.08}
+.muted{color:var(--muted)}
+.announce{background:var(--grad);color:#fff;text-align:center;font-size:.87rem;padding:9px 16px;font-weight:700}
+header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1.1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.7rem}
+.logo-mark{width:46px;height:46px;border-radius:var(--radius-sm);background:var(--grad);display:grid;place-items:center;color:#fff;font-family:var(--font-head);font-size:1.35rem;font-weight:800;box-shadow:var(--shadow-sm);flex:none}
+.logo b{font-family:var(--font-head);font-size:1.22rem;display:block;line-height:1.05}
+.logo small{color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-size:.6rem;font-weight:700}
+nav.links{display:flex;gap:1.35rem;margin-left:auto;font-weight:700;font-size:.95rem}
+nav.links a{color:var(--muted)} nav.links a:hover{color:var(--brand)}
+.nav-actions{display:flex;gap:.55rem;align-items:center;margin-left:auto}
+nav.links + .nav-actions{margin-left:0}
+.theme-toggle{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.theme-toggle button{border:0;background:transparent;font-size:1rem;padding:5px 11px;border-radius:999px;color:var(--muted);line-height:1}
+.theme-toggle button[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow-sm);color:var(--ink)}
+.cart-btn{position:relative;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:11px 19px;font-weight:800;box-shadow:var(--shadow-sm)}
+.cart-count{position:absolute;top:-7px;right:-5px;background:var(--ink);color:var(--bg);min-width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font-size:.76rem;padding:0 5px}
+.burger{display:none;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1.1rem;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:13px 24px;font-weight:800;font-size:.98rem;transition:transform .15s,box-shadow .15s;background:var(--surface);color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-ghost{background:transparent;border-color:var(--line)}
+.btn-wa{background:#1faa55;color:#fff}
+.btn-sm{padding:9px 17px;font-size:.9rem}
+.eyebrow{display:inline-block;background:var(--chip);border:1px solid var(--line);color:var(--brand);font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 15px;border-radius:999px}
+section{padding:66px 0}
+section.alt{background:var(--bg2)}
+.sec-head{max-width:760px;margin-bottom:32px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(1.95rem,3.8vw,2.8rem);margin:13px 0 10px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.hero{position:relative;overflow:hidden}
+.hero-split .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:64px 0 72px}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);margin:18px 0 14px}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.14rem;color:var(--muted);max-width:34rem}
+.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.7rem}
+.hero-stats{display:flex;gap:2rem;margin-top:2.4rem;flex-wrap:wrap}
+.hero-stats b{font-family:var(--font-head);font-size:1.55rem;display:block}
+.hero-stats span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.hero-photo{position:relative;background:var(--grad);border-radius:var(--radius-hero);min-height:320px}
+.hero-photo img{width:100%;height:560px;object-fit:cover;border-radius:var(--radius-hero);box-shadow:var(--shadow)}
+.hero-card{position:absolute;left:-18px;bottom:26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;max-width:86%}
+.hero-card b{display:block}.hero-card span{color:var(--muted);font-size:.86rem}
+.status-dot{width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25);flex:none}
+.status-dot.fechado{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.25)}
+.hero-full{color:#fff;background:#14100c}
+.hero-full .hero-bg{position:absolute;inset:0}
+.hero-full .hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-full .hero-bg::after{content:"";position:absolute;inset:0;background:var(--hero-overlay)}
+.hero-full .hero-inner{position:relative;z-index:1;padding:96px 0 88px;max-width:760px}
+.hero-full p.lead{color:rgba(255,255,255,.88)}
+.hero-full .eyebrow{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff}
+.hero-full .hero-stats span{color:rgba(255,255,255,.8)}
+.marquee{background:var(--ink);color:var(--bg);overflow:hidden;padding:12px 0;font-family:var(--font-head);font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.marquee div{display:inline-block;animation:rola 26s linear infinite}
+@keyframes rola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.toolbar{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search{flex:1;min-width:230px;display:flex;align-items:center;gap:9px;background:var(--input);border:1px solid var(--line);border-radius:999px;padding:0 18px}
+.search input{flex:1;border:0;background:transparent;padding:13px 0;color:var(--ink);font-size:.98rem;outline:none;min-width:0;font-family:inherit}
+select,input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],textarea{background:var(--input);border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--ink);font-size:.96rem;font-family:inherit;width:100%}
+.toolbar select{width:auto;border-radius:999px;font-weight:700}
+.check-chip{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:11px 17px;font-weight:700;font-size:.9rem;cursor:pointer}
+.check-chip input{accent-color:var(--brand);width:17px;height:17px}
+.chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.55rem 1.1rem;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.35rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card .photo{position:relative;overflow:hidden;background:var(--grad)}
+.card .photo img{height:215px;width:100%;object-fit:cover;transition:transform .55s}
+.card:hover .photo img{transform:scale(1.06)}
+.tag{position:absolute;top:13px;left:13px;background:var(--grad);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px;z-index:2}
+.demo-tag{position:absolute;bottom:11px;right:11px;background:rgba(10,10,10,.72);color:#fff;font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:999px;z-index:2}
+.card-body{padding:19px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card-body h3{font-size:1.22rem}
+.card-body .desc{color:var(--muted);font-size:.93rem;flex:1}
+.card-body label{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.price-row{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;margin-top:4px}
+.price{font-family:var(--font-head);font-size:1.45rem;font-weight:800;color:var(--brand)}
+.old{color:var(--muted);text-decoration:line-through;font-size:.92rem}
+.parcelas{font-size:.84rem;color:var(--muted)}
+.card-actions{display:flex;gap:.55rem;margin-top:.55rem}
+.card-actions .btn{flex:1;padding:.8rem .5rem;font-size:.92rem}
+.empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+.result-count{color:var(--muted);font-weight:700;margin-bottom:14px}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.promo{position:relative;border-radius:var(--radius);overflow:hidden;min-height:280px;color:#fff;display:flex;align-items:flex-end;box-shadow:var(--shadow-sm)}
+.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.promo:hover img{transform:scale(1.06)}
+.promo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,14,.88) 4%,rgba(8,8,14,.2) 58%,transparent)}
+.promo-body{position:relative;z-index:1;padding:22px}
+.promo h3{font-size:1.45rem}.promo p{color:rgba(255,255,255,.88);font-size:.93rem;margin:5px 0 12px}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.perk{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.25rem}
+.perk .ico{font-size:1.7rem;display:block;margin-bottom:.5rem}
+.perk b{display:block;margin-bottom:.3rem}.perk p{color:var(--muted);font-size:.9rem}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.split>img{background:var(--grad);border-radius:var(--radius-hero);aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+.quote p{color:var(--muted);margin:.6rem 0 1rem}
+.stars{color:var(--accent);letter-spacing:.2em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:2rem;box-shadow:var(--shadow)}
+.panel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.4rem 0}
+.kpi{background:var(--surface2);border-radius:16px;padding:1.1rem}
+.kpi b{font-family:var(--font-head);font-size:1.65rem;display:block}
+.kpi span{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:.7rem;height:150px;padding-top:1.6rem;border-bottom:2px solid var(--line)}
+.bar{flex:1;background:var(--grad);border-radius:10px 10px 0 0;min-height:12px;position:relative}
+.bar i{position:absolute;top:-1.55rem;left:50%;transform:translateX(-50%);font-style:normal;font-size:.7rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.bar-labels{display:flex;gap:.7rem;margin-top:.5rem}
+.bar-labels span{flex:1;text-align:center;font-size:.75rem;color:var(--muted);font-weight:700}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:1.4rem;font-size:.93rem;min-width:560px}
+th,td{text-align:left;padding:.75rem .6rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);text-transform:uppercase;font-size:.72rem;letter-spacing:.1em}
+.status{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer;font-size:.82rem;white-space:nowrap}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;margin-bottom:.8rem}
+.faq summary{cursor:pointer;font-weight:800;font-size:1.02rem}
+.faq p{color:var(--muted);margin-top:.6rem}
+.map-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:stretch}
+.map-grid iframe{width:100%;min-height:380px;border:0;border-radius:var(--radius)}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow-sm)}
+.contact-card h3{font-size:1.4rem;margin-bottom:.7rem}
+.contact-card p{color:var(--muted);margin-bottom:.55rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:.35rem}
+.form-msg{font-weight:700;margin-top:.8rem;min-height:1.4em}
+.form-msg.erro{color:#dc2626}.form-msg.ok{color:#16a34a}
+footer.site{background:var(--ink);color:var(--bg);padding:3.4rem 0 2rem;margin-top:0}
+footer.site .muted{color:color-mix(in srgb,var(--bg) 68%,transparent)}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.4rem}
+.foot-grid h4{font-family:var(--font-head);margin-bottom:.8rem;font-size:1.1rem}
+.foot-grid a{display:block;padding:.28rem 0;opacity:.88}.foot-grid a:hover{opacity:1;text-decoration:underline}
+.marca-especialista{display:flex;align-items:center;gap:.9rem;margin-top:1.4rem;background:color-mix(in srgb,var(--bg) 10%,transparent);border:1px solid color-mix(in srgb,var(--bg) 24%,transparent);border-radius:16px;padding:.8rem 1rem;max-width:430px}
+.marca-especialista img{width:52px;height:52px;object-fit:contain;flex:none}
+.marca-especialista b{display:block;line-height:1.15}
+.marca-especialista span{font-size:.85rem;opacity:.85}
+.foot-bottom{border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);margin-top:2.4rem;padding-top:1.3rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;font-size:.88rem;opacity:.92}
+.drawer-overlay{position:fixed;inset:0;background:rgba(5,5,12,.55);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.drawer-overlay.aberto{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--surface);color:var(--ink);z-index:90;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.aberto{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.3rem}
+.drawer-close{border:1px solid var(--line);background:var(--surface2);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:1.05rem}
+.drawer-items{flex:1;overflow-y:auto;padding:1rem 1.3rem;display:flex;flex-direction:column;gap:.9rem}
+.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:.8rem;border:1px solid var(--line);border-radius:16px;padding:.7rem;background:var(--surface2)}
+.cart-item img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+.cart-item b{display:block;font-size:.94rem;line-height:1.25}
+.cart-item .opt{color:var(--muted);font-size:.82rem}
+.qty{display:inline-flex;align-items:center;gap:.55rem;margin-top:.45rem}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800}
+.remove{border:0;background:transparent;color:#dc2626;font-weight:700;font-size:.82rem;padding:0;margin-left:.6rem}
+.cart-item .line-total{font-weight:800;font-family:var(--font-head)}
+.drawer-foot{border-top:1px solid var(--line);padding:1.1rem 1.3rem;display:flex;flex-direction:column;gap:.55rem}
+.frete-bar{height:9px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.frete-bar i{display:block;height:100%;background:var(--grad);border-radius:999px;transition:width .35s}
+.total-row{display:flex;justify-content:space-between;font-size:.96rem}
+.total-row.grande{font-family:var(--font-head);font-size:1.3rem;font-weight:800}
+.drawer-foot .btn{width:100%}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.mostra{opacity:1;transform:translate(-50%,0)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:70;background:#1faa55;color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 16px 36px rgba(20,120,60,.4);display:flex;gap:8px;align-items:center}
+.mobile-bar{display:none}
+.builder{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:2rem;box-shadow:var(--shadow)}
+.builder-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:2rem}
+.opt-list{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1rem 0}
+.opt-item{display:flex;gap:.65rem;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:.8rem .95rem;cursor:pointer;background:var(--surface2)}
+.opt-item input{accent-color:var(--brand);width:18px;height:18px;margin-top:2px;flex:none}
+.opt-item b{display:block;font-size:.94rem}.opt-item span{color:var(--muted);font-size:.85rem}
+.builder-total{background:var(--surface2);border:1px dashed var(--line);border-radius:18px;padding:1.3rem;align-self:start}
+.builder-total .price{font-size:2rem}
+@media(max-width:1020px){
+  .grid,.promo-grid,.quotes{grid-template-columns:repeat(2,1fr)}
+  .perks,.panel-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-split .hero-grid,.split,.map-grid,.builder-grid{grid-template-columns:1fr}
+  .hero-photo img{height:400px}
+  nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;padding:1rem 4%;border-bottom:1px solid var(--line);gap:.9rem}
+  nav.links.aberto{display:flex}
+  .burger{display:block}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  section{padding:46px 0}
+  .grid,.promo-grid,.quotes,.perks,.form-grid,.opt-list{grid-template-columns:1fr}
+  .panel-grid{grid-template-columns:1fr 1fr}
+  .hero-split .hero-grid{padding:40px 0 48px}
+  .hero-photo img{height:320px}
+  .hero-card{left:12px}
+  .hero-full .hero-inner{padding:64px 0 60px}
+  .foot-grid{grid-template-columns:1fr}
+  .logo small{display:none}
+  .cart-btn{padding:10px 14px}
+  .wa-float{display:none}
+  .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;gap:.6rem}
+  .mobile-bar .btn{flex:1;box-shadow:var(--shadow)}
+  .mobile-bar .cart-count{position:static;background:transparent;color:inherit;min-width:0;height:auto;padding:0;display:inline}
+  .logo b{white-space:nowrap;font-size:1.05rem}
+  .nav{gap:.6rem}
+  body{padding-bottom:74px}
+  .panel,.builder{padding:1.3rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+</style>
+</head>
+<body>
+<div class="announce">✨ Ouro 18k com certificado de garantia · Até 12x sem juros · Gravação de nome grátis nas alianças</div>
+<header class="site"><div class="wrap"><div class="nav">
+  <a class="logo" href="#inicio" aria-label="LUMIÈRE — início"><span class="logo-mark" aria-hidden="true">◆</span>
+  <span><b>LUMIÈRE</b><small>Joalheria fina</small></span></a>
+  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav class="links" aria-label="Navegação principal"><a href="#promocoes">Coleções</a><a href="#catalogo">Catálogo</a><a href="#atendimento">Atendimento</a><a href="#vantagens">Vantagens</a><a href="#contato">Contato</a></nav>
+  <div class="nav-actions">
+    <div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+      <button type="button" data-tema="light" aria-pressed="true" title="Tema claro" aria-label="Tema claro">☀️</button>
+      <button type="button" data-tema="dark" aria-pressed="false" title="Tema escuro" aria-label="Tema escuro">🌙</button>
+    </div>
+    <button class="cart-btn" type="button" data-abre-carrinho>🛒 Carrinho<span class="cart-count">0</span></button>
+  </div>
+</div></div></header>
+<main id="inicio">
+<section class="hero hero-full" style="padding:0"><div class="hero-bg"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=80" alt="Anel de ouro com diamante em fundo escuro elegante" onerror="this.style.display='none'"></div>
+        <div class="wrap"><div class="hero-inner"><span class="eyebrow">Joalheria fina · desde 1998</span>
+        <h1>Joias que guardam <em>histórias</em></h1><p class="lead">Anéis de noivado, alianças, colares e brincos em ouro 18k com certificado, pedras selecionadas a dedo e atendimento reservado. Parcele em até 12x e receba com seguro total.</p>
+        <div class="hero-ctas"><a class="btn btn-primary" href="#catalogo">Ver a coleção</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=Ol%C3%A1%2C%20LUMI%C3%88RE!%20Vim%20pelo%20site%20e%20quero%20atendimento%20sobre%20uma%20joia.">Chamar no WhatsApp</a></div>
+        <div class="hero-stats"><div><b>Ouro 18k</b><span>com certificado</span></div><div><b>12x</b><span>sem juros</span></div><div><b>Garantia</b><span>vitalícia na liga</span></div></div></div></div></section>
+
+<section id="promocoes"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Divulgação da semana</span><h2>Coleções em destaque</h2><p>Divulgação elegante para noivados, datas especiais e a coleção da estação.</p></div>
+  <div class="promo-grid"><article class="promo"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80" alt="Noivado sob medida" loading="lazy" onerror="this.style.display='none'">
+      <div class="promo-body"><h3>Noivado sob medida</h3><p>Anéis solitários com diamantes certificados e desenho exclusivo para o seu pedido.</p>
+      <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Quero%20conhecer%20os%20an%C3%A9is%20de%20noivado.">Aproveitar no WhatsApp</a></div></article><article class="promo"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" alt="Alianças com gravação grátis" loading="lazy" onerror="this.style.display='none'">
+      <div class="promo-body"><h3>Alianças com gravação grátis</h3><p>Pares em ouro 18k com nome e data gravados por nossa conta neste mês.</p>
+      <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20alian%C3%A7as%20com%20grava%C3%A7%C3%A3o.">Aproveitar no WhatsApp</a></div></article><article class="promo"><img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80" alt="Coleção Luz: brincos e colares" loading="lazy" onerror="this.style.display='none'">
+      <div class="promo-body"><h3>Coleção Luz: brincos e colares</h3><p>Peças delicadas para presentear — e para se presentear.</p>
+      <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Quero%20ver%20a%20Cole%C3%A7%C3%A3o%20Luz.">Aproveitar no WhatsApp</a></div></article></div>
+</div></section>
+<section id="atendimento"><div class="wrap"><div class="builder"><div class="builder-grid">
+  <div><span class="eyebrow">Atendimento exclusivo</span>
+  <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin:12px 0 10px">Agende sua visita ou videochamada</h2>
+  <p class="muted">Escolha o melhor momento e um consultor separa as peças do seu interesse antes de você chegar. Para quem está longe, fazemos videochamada com as joias na mão, luz natural e todos os detalhes.</p>
+  <div class="opt-list">
+    <label class="opt-item"><input type="radio" name="visita-tipo" value="visita na loja" checked><span><b>Visita na loja</b><span>Sala reservada, café e sem pressa</span></span></label>
+    <label class="opt-item"><input type="radio" name="visita-tipo" value="videochamada"><span><b>Videochamada</b><span>Veja as peças ao vivo, de onde estiver</span></span></label>
+  </div>
+  <div class="form-grid">
+    <div class="field"><label for="visita-data">Data preferida</label><input id="visita-data" type="date"></div>
+    <div class="field"><label for="visita-hora">Horário</label><select id="visita-hora"><option>10h</option><option>11h30</option><option>14h</option><option>16h</option><option>18h</option></select></div>
+    <div class="field full"><label for="visita-interesse">O que você procura?</label>
+    <select id="visita-interesse"><option>Anel de noivado</option><option>Par de alianças</option><option>Presente (colar, brinco ou pulseira)</option><option>Joia sob medida</option><option>Avaliação de joia antiga</option></select></div>
+  </div>
+  <p class="form-msg" id="visita-msg" aria-live="polite"></p></div>
+  <div class="builder-total"><b>Por que agendar?</b>
+  <p class="muted" style="margin:.7rem 0">Peças separadas no seu tamanho, consultor dedicado e condições especiais de pagamento para quem agenda pelo site.</p>
+  <button class="btn btn-wa" type="button" id="visita-enviar" style="width:100%">Agendar pelo WhatsApp</button>
+  <p class="muted" style="font-size:.84rem;margin-top:.7rem">Sem compromisso: você confirma o horário na conversa.</p></div>
+ </div></div></div></section>
+<section id="catalogo" class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Catálogo</span><h2>Peças para celebrar</h2>
+  <p>Ouro 18k, prata 925 e pedras certificadas. Escolha a medida no card e finalize pelo WhatsApp com atendimento humano. <b>Todos os preços desta página são de demonstração</b> e serão trocados pelos valores reais da loja.</p></div>
+  <div class="toolbar">
+    <div class="search"><span aria-hidden="true">🔎</span><input id="busca" type="text" placeholder="Buscar anel, aliança, colar, brinco…" aria-label="Buscar no catálogo"></div>
+    <select id="ordenar" aria-label="Ordenar produtos">
+      <option value="relevancia">Mais procurados</option><option value="menor">Menor preço</option>
+      <option value="maior">Maior preço</option><option value="nome">Nome de A a Z</option></select>
+    <label class="check-chip"><input type="checkbox" id="so-promo"> Só promoções</label>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrar por categoria"><button type="button" class="chip" data-cat="todas" aria-pressed="true">Todos</button><button type="button" class="chip" data-cat="Anéis" aria-pressed="false">Anéis</button><button type="button" class="chip" data-cat="Alianças" aria-pressed="false">Alianças</button><button type="button" class="chip" data-cat="Colares" aria-pressed="false">Colares</button><button type="button" class="chip" data-cat="Brincos" aria-pressed="false">Brincos</button><button type="button" class="chip" data-cat="Pulseiras" aria-pressed="false">Pulseiras</button></div>
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+<section id="vantagens"><div class="wrap">
+  <div class="sec-head center"><span class="eyebrow">Por que comprar aqui</span><h2>Confiança em cada detalhe</h2></div>
+  <div class="perks"><div class="perk"><span class="ico" aria-hidden="true">📜</span><b>Certificado de garantia</b><p>Ouro 18k e pedras com certificado assinado pelo ourives responsável.</p></div><div class="perk"><span class="ico" aria-hidden="true">💳</span><b>Até 12x sem juros</b><p>Parcele no cartão ou ganhe condição especial no Pix.</p></div><div class="perk"><span class="ico" aria-hidden="true">🛡️</span><b>Envio segurado</b><p>Entrega discreta, com seguro total e assinatura na porta.</p></div><div class="perk"><span class="ico" aria-hidden="true">🔧</span><b>Manutenção vitalícia</b><p>Limpeza, polimento e ajuste de medida por nossa conta, para sempre.</p></div></div>
+</div></section>
+<section class="alt"><div class="wrap"><div class="split">
+  <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=80" alt="Anel de ouro delicado sobre superfície elegante" loading="lazy" onerror="this.style.display='none'">
+  <div><span class="eyebrow">Nossa história</span><h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin:13px 0 12px">Três gerações de ourives</h2>
+  <p class="muted">Desde 1998, a LUMIÈRE desenha e produz joias em ateliê próprio, uma a uma. Cada peça nasce de uma história — um pedido, um nascimento, uma conquista — e carrega certificado, garantia vitalícia na liga do ouro e o cuidado de quem faz joia para durar gerações.</p>
+  <div class="hero-ctas"><a class="btn btn-primary" href="#contato">Falar com a loja</a>
+  <a class="btn btn-ghost" href="#onde-estamos">Como chegar</a></div></div>
+</div></div></section>
+<section id="depoimentos"><div class="wrap">
+  <div class="sec-head center"><span class="eyebrow">Quem já comprou</span><h2>Clientes que voltam sempre</h2>
+  <p>Depoimentos de demonstração — no site real entram as avaliações verdadeiras dos seus clientes.</p></div>
+  <div class="quotes"><article class="quote"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><p>“Ela disse sim com o solitário da LUMIÈRE. O consultor me ajudou a escolher a pedra pelo orçamento, sem empurrar nada.”</p><b>Rafael T.</b><br><span class="muted">Noivado em 2025</span></article><article class="quote"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><p>“Nossas alianças têm nome e data gravados. Dez anos depois, o polimento gratuito deixou como novas.”</p><b>Marina e Paulo</b><br><span class="muted">Casados há 10 anos</span></article><article class="quote"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><p>“Comprei o colar por videochamada, de outro estado. Chegou segurado, com certificado e um cartão escrito à mão.”</p><b>Helena V.</b><br><span class="muted">Cliente de Curitiba</span></article></div>
+</div></section>
+<section id="painel" class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Painel do lojista · demonstração</span><h2>Ateliê e vendas sob controle</h2>
+  <p>Prévia de como o dono acompanha vendas e pedidos. Clique no status de um pedido para avançar. Dados fictícios de demonstração.</p></div>
+  <div class="panel"><div class="panel-grid"><div class="kpi"><b>R$ 18.450</b><span>vendas da semana</span></div><div class="kpi"><b>23</b><span>peças vendidas</span></div><div class="kpi"><b>9</b><span>agendamentos</span></div><div class="kpi"><b>5,0 ★</b><span>avaliação média</span></div></div>
+    <h3>Pedidos nos últimos 7 dias</h3>
+    <div class="bars"><div class="bar" style="height:38%" title="Seg: 38 pedidos"><i>38</i></div><div class="bar" style="height:45%" title="Ter: 45 pedidos"><i>45</i></div><div class="bar" style="height:52%" title="Qua: 52 pedidos"><i>52</i></div><div class="bar" style="height:66%" title="Qui: 66 pedidos"><i>66</i></div><div class="bar" style="height:84%" title="Sex: 84 pedidos"><i>84</i></div><div class="bar" style="height:100%" title="Sáb: 100 pedidos"><i>100</i></div><div class="bar" style="height:20%" title="Dom: 20 pedidos"><i>20</i></div></div><div class="bar-labels"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Valor</th><th>Status (clique para avançar)</th></tr></thead>
+    <tbody><tr><td>#0312</td><td>Rafael T. — solitário 0,30 ct</td><td>R$ 4.890,00</td><td><button type="button" class="status" title="Clique para avançar o status (demonstração)">Em preparo</button></td></tr><tr><td>#0313</td><td>Marina e Paulo — alianças 6 mm</td><td>R$ 3.290,00</td><td><button type="button" class="status" title="Clique para avançar o status (demonstração)">Novo</button></td></tr><tr><td>#0314</td><td>Helena V. — colar ponto de luz</td><td>R$ 1.290,00</td><td><button type="button" class="status" title="Clique para avançar o status (demonstração)">A caminho</button></td></tr><tr><td>#0311</td><td>Família Prado — brincos de pérola</td><td>R$ 690,00</td><td><button type="button" class="status" title="Clique para avançar o status (demonstração)">Entregue</button></td></tr></tbody></table></div>
+  </div>
+</div></section>
+<section id="faq"><div class="wrap">
+  <div class="sec-head center"><span class="eyebrow">Perguntas frequentes</span><h2>Dúvidas de quem compra</h2></div>
+  <div class="faq" style="max-width:820px;margin-inline:auto"><details><summary>Como descubro a medida do anel sem ela saber?</summary><p>Pegue um anel que ela já usa e meça o diâmetro interno, ou traga uma foto dele sobre uma régua pelo WhatsApp. Se errar, o primeiro ajuste de medida é grátis.</p></details><details><summary>O ouro é realmente 18k?</summary><p>Sim, e você recebe certificado de garantia assinado, com o peso da peça e a descrição das pedras. A garantia da liga do ouro é vitalícia.</p></details><details><summary>Posso parcelar?</summary><p>Em até 12x sem juros no cartão, conforme a peça. No Pix, oferecemos condição especial combinada no atendimento.</p></details><details><summary>A entrega é segura?</summary><p>Totalmente: embalagem discreta sem identificação externa, seguro pelo valor total da joia e entrega só com assinatura e documento.</p></details><details><summary>Vocês fazem joia sob medida?</summary><p>Fazemos. Você traz a ideia ou uma referência, desenhamos, aprovamos juntos e produzimos em 15 a 25 dias, com fotos de cada etapa pelo WhatsApp.</p></details></div>
+</div></section>
+<section id="contato" class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Fale com a gente</span><h2>Fale com um consultor</h2>
+  <p>Preencha e envie: a mensagem chega pronta no nosso WhatsApp, sem cadastro e sem senha.</p></div>
+  <form id="form-contato" class="contact-card" novalidate><div class="form-grid">
+    <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?"></div>
+    <div class="field"><label for="f-tel">Seu WhatsApp com DDD</label><input id="f-tel" type="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+    <div class="field full"><label for="f-assunto">Assunto</label><select id="f-assunto"><option>Anel de noivado</option><option>Alianças</option><option>Presente</option><option>Joia sob medida</option><option>Avaliação de joia antiga</option></select></div>
+    <div class="field full"><label for="f-msg">Mensagem</label><textarea id="f-msg" rows="4" placeholder="Ex.: quero um solitário até R$ 5 mil, como funciona a escolha da pedra?"></textarea></div>
+  </div>
+  <p class="form-msg" id="form-msg" aria-live="polite"></p>
+  <button class="btn btn-wa" type="submit">Enviar pelo WhatsApp</button></form>
+</div></section>
+<section id="onde-estamos"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Onde estamos</span><h2>Passe na loja ou peça de casa</h2></div>
+  <div class="map-grid">
+    <div class="contact-card"><h3>LUMIÈRE</h3>
+      <p>📍 Rua Oscar Freire, 321 — São Paulo/SP</p><p>🕐 Seg a sáb, das 10h às 19h · com hora marcada</p>
+      <p>📱 WhatsApp principal: <a href="https://wa.me/5511956915920" target="_blank" rel="noopener"><b>(11) 95691-5920</b></a></p>
+      <p>☎️ WhatsApp secundário: <a href="https://wa.me/5511962579428" target="_blank" rel="noopener"><b>(11) 96257-9428</b></a></p>
+      <p class="muted">Endereço de demonstração — no site real entra o endereço verdadeiro da loja.</p>
+      <div class="hero-ctas"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=Ol%C3%A1%2C%20LUMI%C3%88RE!%20Vim%20pelo%20site%20e%20quero%20atendimento%20sobre%20uma%20joia.">Chamar agora</a>
+      <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=-23.5505&mlon=-46.6333#map=15/-23.5505/-46.6333">Abrir rota no mapa</a></div>
+    </div>
+    <iframe title="Mapa da loja (demonstração)" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-46.6430%2C-23.5580%2C-46.6230%2C-23.5430&amp;layer=mapnik&amp;marker=-23.5505%2C-46.6333"></iframe>
+  </div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div><a class="logo" href="#inicio"><span class="logo-mark" aria-hidden="true">◆</span>
+      <span><b>LUMIÈRE</b><small>Joalheria fina</small></span></a>
+      <p class="muted" style="margin-top:1rem">Joias em ouro 18k com certificado, desenho próprio e garantia vitalícia na liga.</p>
+      <div class="marca-especialista">
+        <img src="../../assets/logo-link-mr-store.png" alt="Link MR Store">
+        <div><span>Site demonstrativo criado por</span><b>Especialista em Sites</b><span>Modelo 24 · Joalheria · Link MR Store</span></div>
+      </div></div>
+    <div><h4>Navegação</h4><a href="#promocoes">Coleções</a><a href="#catalogo">Catálogo</a><a href="#atendimento">Atendimento</a><a href="#vantagens">Vantagens</a><a href="#contato">Contato</a><a href="#painel">Painel do lojista</a><a href="#faq">Perguntas frequentes</a></div>
+    <div><h4>Atendimento</h4>
+      <a target="_blank" rel="noopener" href="https://wa.me/5511956915920">WhatsApp (11) 95691-5920</a>
+      <a target="_blank" rel="noopener" href="https://wa.me/5511962579428">WhatsApp (11) 96257-9428</a>
+      <a href="#onde-estamos">Rua Oscar Freire, 321 — São Paulo/SP</a><a href="#onde-estamos">Seg a sáb, das 10h às 19h · com hora marcada</a>
+      <a target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vi%20o%20modelo%2024%20(joalheria)%20do%20Especialista%20em%20Sites%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio."><b>Quero um site assim para o meu negócio →</b></a></div>
+  </div>
+  <div class="foot-bottom"><span>✦ Site demonstrativo criado por <b>Especialista em Sites</b> — modelo 24 · Joalheria</span>
+  <span>Preços, produtos e depoimentos de demonstração.</span></div>
+</div></footer>
+<div class="drawer-overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho de compras">
+  <div class="drawer-head"><h3>🛒 Seu carrinho</h3><button class="drawer-close" id="drawer-close" type="button" aria-label="Fechar carrinho">✕</button></div>
+  <div class="drawer-items" id="cart-items"></div>
+  <div class="drawer-foot">
+    <p class="muted" id="frete-msg" style="font-size:.9rem;font-weight:700"></p>
+    <div class="frete-bar"><i id="frete-fill" style="width:0%"></i></div>
+    <div class="total-row"><span>Subtotal</span><b id="cart-subtotal">R$ 0,00</b></div>
+    <div class="total-row"><span>Frete</span><b id="cart-frete">R$ 0,00</b></div>
+    <div class="total-row grande"><span>Total</span><span id="cart-total">R$ 0,00</span></div>
+    <input id="ck-nome" type="text" placeholder="Seu nome (opcional)" aria-label="Seu nome">
+    <input id="ck-end" type="text" placeholder="Endereço de entrega ou 'retirada na loja'" aria-label="Endereço de entrega">
+    <input id="ck-obs" type="text" placeholder="Observações (opcional)" aria-label="Observações">
+    <button class="btn btn-wa" id="checkout-wa" type="button">Finalizar pedido pelo WhatsApp</button>
+    <p class="muted" style="font-size:.82rem;text-align:center">O pedido vai montado para o WhatsApp (11) 95691-5920. Valores de demonstração.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=Ol%C3%A1%2C%20LUMI%C3%88RE!%20Vim%20pelo%20site%20e%20quero%20atendimento%20sobre%20uma%20joia.">💬 WhatsApp</a>
+<div class="mobile-bar"><button class="btn btn-primary" type="button" data-abre-carrinho>🛒 Carrinho (<span class="cart-count">0</span>)</button>
+<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=Ol%C3%A1%2C%20LUMI%C3%88RE!%20Vim%20pelo%20site%20e%20quero%20atendimento%20sobre%20uma%20joia.">💬 WhatsApp</a></div>
+<script>
+const WA="5511956915920", WA2="5511962579428", LOJA="LUMIÈRE", FRETE_GRATIS=500, FRETE=49.9;
+const PRODUTOS=[{"id": "j1", "nome": "Anel solitário diamante 0,30 ct", "cat": "Anéis", "preco": 4890, "img": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80", "desc": "Ouro branco 18k, diamante central certificado e cravação de seis garras.", "old": 5790, "tag": "Noivado", "optLabel": "Medida do anel", "opts": ["14", "16", "18", "20", "22", "Não sei — quero ajuda"], "parcelas": "ou 12x de R$ 407,50 sem juros"}, {"id": "j2", "nome": "Par de alianças anatômicas 6 mm", "cat": "Alianças", "preco": 3290, "img": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80", "desc": "Ouro amarelo 18k, conforto anatômico e gravação de nome grátis.", "old": 3890, "tag": "Gravação grátis", "optLabel": "Medidas do par", "opts": ["14 e 20", "16 e 22", "18 e 24", "Outras — medir na loja"], "parcelas": "ou 12x de R$ 274,17 sem juros"}, {"id": "j3", "nome": "Colar ponto de luz em ouro 18k", "cat": "Colares", "preco": 1290, "img": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80", "desc": "Diamante de 0,10 ct em corrente veneziana de 45 cm.", "old": 1590, "parcelas": "ou 10x de R$ 129,00 sem juros"}, {"id": "j4", "nome": "Brincos argola torcida média", "cat": "Brincos", "preco": 890, "img": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80", "desc": "Ouro 18k com fecho de segurança, leve para usar o dia todo.", "old": 1090, "parcelas": "ou 10x de R$ 89,00 sem juros"}, {"id": "j5", "nome": "Anel aparador cravejado", "cat": "Anéis", "preco": 1690, "img": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80", "desc": "Fileira de diamantes que abraça a aliança ou o solitário.", "old": 1990, "optLabel": "Medida do anel", "opts": ["14", "16", "18", "20", "22"], "parcelas": "ou 12x de R$ 140,83 sem juros"}, {"id": "j6", "nome": "Pulseira riviera de zircônias", "cat": "Pulseiras", "preco": 1490, "img": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80", "desc": "Brilho contínuo em prata 925 banhada a ouro, fecho gaveta duplo.", "old": 1790, "parcelas": "ou 10x de R$ 149,00 sem juros"}, {"id": "j7", "nome": "Brincos gota de pérola natural", "cat": "Brincos", "preco": 690, "img": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80", "desc": "Pérolas selecionadas em par, tarraxa reforçada em ouro 18k.", "old": 850, "tag": "Clássico", "parcelas": "ou 10x de R$ 69,00 sem juros"}, {"id": "j8", "nome": "Pingente coração lapidado", "cat": "Colares", "preco": 590, "img": "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=800&q=80", "desc": "Ouro 18k polido à mão, acompanha corrente de 40 cm.", "old": 720, "parcelas": "ou 10x de R$ 59,00 sem juros"}, {"id": "j9", "nome": "Anel de formatura sob medida", "cat": "Anéis", "preco": 2190, "img": "https://images.unsplash.com/photo-1620656798579-1984d9e87df7?auto=format&fit=crop&w=800&q=80", "desc": "Pedra da sua profissão, brasão gravado e desenho exclusivo.", "old": 2590, "tag": "Sob medida", "optLabel": "Área", "opts": ["Direito", "Medicina", "Engenharia", "Odontologia", "Outra área"], "parcelas": "ou 12x de R$ 182,50 sem juros"}];
+const fmt=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* tema sol/lua persistente */
+function aplicaTema(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("lumiere-tema",t)}catch(e){}
+  $$(".theme-toggle button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tema===t)));}
+$$(".theme-toggle button").forEach(b=>b.addEventListener("click",()=>aplicaTema(b.dataset.tema)));
+aplicaTema(document.documentElement.dataset.theme||"light");
+/* menu celular */
+const burger=$(".burger"),links=$("nav.links");
+if(burger)burger.addEventListener("click",()=>{const a=links.classList.toggle("aberto");burger.setAttribute("aria-expanded",String(a));});
+$$("nav.links a").forEach(a=>a.addEventListener("click",()=>links.classList.remove("aberto")));
+/* carrinho */
+let carrinho=[];try{carrinho=JSON.parse(localStorage.getItem("lumiere-carrinho")||"[]")}catch(e){carrinho=[]}
+function salvaCarrinho(){try{localStorage.setItem("lumiere-carrinho",JSON.stringify(carrinho))}catch(e){}}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("mostra");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("mostra"),2600);}
+function addCarrinho(item){const k=item.id+"|"+(item.opt||"");const ex=carrinho.find(i=>i.k===k);
+  if(ex)ex.qtd+=item.qtd||1;else carrinho.push({k,id:item.id,nome:item.nome,opt:item.opt||"",preco:item.preco,img:item.img||"",qtd:item.qtd||1});
+  salvaCarrinho();renderCarrinho();toast("Adicionado ao carrinho: "+item.nome);}
+function subtotal(){return carrinho.reduce((s,i)=>s+i.preco*i.qtd,0)}
+function renderCarrinho(){
+  const box=$("#cart-items"),qtd=carrinho.reduce((s,i)=>s+i.qtd,0);
+  $$(".cart-count").forEach(c=>c.textContent=qtd);
+  if(!carrinho.length){box.innerHTML='<p class="muted" style="text-align:center;padding:2rem 0">Seu carrinho está vazio.<br>Escolha algo no catálogo para começar.</p>';}
+  else box.innerHTML=carrinho.map((i,idx)=>`<div class="cart-item">
+    ${i.img?`<img src="${i.img}" alt="${i.nome}" onerror="this.style.display='none'">`:"<span></span>"}
+    <div><b>${i.nome}</b>${i.opt?`<span class="opt">${i.opt}</span>`:""}
+    <div class="qty"><button type="button" data-menos="${idx}" aria-label="Diminuir quantidade">−</button><span>${i.qtd}</span>
+    <button type="button" data-mais="${idx}" aria-label="Aumentar quantidade">+</button>
+    <button type="button" class="remove" data-remover="${idx}">remover</button></div></div>
+    <span class="line-total">${fmt(i.preco*i.qtd)}</span></div>`).join("");
+  const sub=subtotal(),frete=sub===0?0:(sub>=FRETE_GRATIS?0:FRETE);
+  $("#cart-subtotal").textContent=fmt(sub);
+  $("#cart-frete").textContent=sub===0?fmt(0):(frete===0?"Grátis":fmt(frete));
+  $("#cart-total").textContent=fmt(sub+frete);
+  const falta=Math.max(0,FRETE_GRATIS-sub);
+  $("#frete-msg").textContent=sub===0?`Frete grátis em pedidos acima de ${fmt(FRETE_GRATIS)}.`:
+    (falta>0?`Faltam ${fmt(falta)} para o frete grátis.`:"Você ganhou frete grátis!");
+  $("#frete-fill").style.width=Math.min(100,sub/FRETE_GRATIS*100)+"%";
+  $$("[data-mais]").forEach(b=>b.onclick=()=>{carrinho[+b.dataset.mais].qtd++;salvaCarrinho();renderCarrinho();});
+  $$("[data-menos]").forEach(b=>b.onclick=()=>{const i=carrinho[+b.dataset.menos];i.qtd--;if(i.qtd<1)carrinho.splice(+b.dataset.menos,1);salvaCarrinho();renderCarrinho();});
+  $$("[data-remover]").forEach(b=>b.onclick=()=>{carrinho.splice(+b.dataset.remover,1);salvaCarrinho();renderCarrinho();});
+}
+function abreCarrinho(){ $("#drawer").classList.add("aberto");$("#overlay").classList.add("aberto");document.body.style.overflow="hidden"; }
+function fechaCarrinho(){ $("#drawer").classList.remove("aberto");$("#overlay").classList.remove("aberto");document.body.style.overflow=""; }
+$$("[data-abre-carrinho]").forEach(b=>b.addEventListener("click",abreCarrinho));
+$("#drawer-close").addEventListener("click",fechaCarrinho);
+$("#overlay").addEventListener("click",fechaCarrinho);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fechaCarrinho();});
+$("#checkout-wa").addEventListener("click",()=>{
+  if(!carrinho.length){toast("Seu carrinho está vazio.");return;}
+  const sub=subtotal(),frete=sub>=FRETE_GRATIS?0:FRETE;
+  const nome=$("#ck-nome").value.trim(),end=$("#ck-end").value.trim(),obs=$("#ck-obs").value.trim();
+  let msg=`Olá, ${LOJA}! Quero fazer este pedido pelo site:\n\n`;
+  carrinho.forEach(i=>{msg+=`• ${i.qtd}x ${i.nome}${i.opt?" ("+i.opt+")":""} — ${fmt(i.preco*i.qtd)}\n`;});
+  msg+=`\nSubtotal: ${fmt(sub)}\nFrete: ${frete===0?"Grátis":fmt(frete)}\nTotal: ${fmt(sub+frete)}`;
+  if(nome)msg+=`\n\nNome: ${nome}`; if(end)msg+=`\nEntrega: ${end}`; if(obs)msg+=`\nObservações: ${obs}`;
+  msg+=`\n\n(valores de demonstração do modelo)`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+});
+/* catálogo: busca, filtros, ordenação */
+let catAtiva="todas";
+function renderCatalogo(){
+  const busca=($("#busca").value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const ordem=$("#ordenar").value, soPromo=$("#so-promo").checked;
+  let lista=PRODUTOS.filter(p=>{
+    const texto=(p.nome+" "+p.cat+" "+p.desc).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    return (catAtiva==="todas"||p.cat===catAtiva)&&(!soPromo||p.old)&&texto.includes(busca);});
+  if(ordem==="menor")lista.sort((a,b)=>a.preco-b.preco);
+  if(ordem==="maior")lista.sort((a,b)=>b.preco-a.preco);
+  if(ordem==="nome")lista.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  $("#result-count").textContent=lista.length===1?"1 item encontrado":lista.length+" itens encontrados";
+  $("#grid").innerHTML=lista.length?lista.map(p=>`<article class="card">
+    <div class="photo">${p.tag?`<span class="tag">${p.tag}</span>`:""}<span class="demo-tag">preço de demonstração</span>
+    <img src="${p.img}" alt="${p.nome}" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="card-body"><h3>${p.nome}</h3><p class="desc">${p.desc}</p>
+    ${p.opts?`<label for="opt-${p.id}">${p.optLabel}</label><select id="opt-${p.id}">${p.opts.map(o=>`<option>${o}</option>`).join("")}</select>`:""}
+    <div class="price-row"><span class="price">${fmt(p.preco)}</span>${p.old?`<span class="old">${fmt(p.old)}</span>`:""}</div>
+    <span class="parcelas">${p.parcelas||("ou 3x de "+fmt(p.preco/3)+" sem juros")}</span>
+    <div class="card-actions"><button type="button" class="btn btn-primary" data-add="${p.id}">Adicionar</button>
+    <button type="button" class="btn btn-wa" data-buy="${p.id}">Comprar</button></div></div></article>`).join("")
+    :'<div class="empty"><h3>Nada encontrado por aqui</h3><p>Tente outra palavra ou limpe os filtros.</p><br><button type="button" class="btn btn-ghost" id="limpar-filtros">Limpar filtros</button></div>';
+  const limpar=$("#limpar-filtros");if(limpar)limpar.onclick=()=>{$("#busca").value="";$("#so-promo").checked=false;catAtiva="todas";
+    $$(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.cat==="todas")));renderCatalogo();};
+  $$("[data-add]").forEach(b=>b.onclick=()=>{const p=PRODUTOS.find(x=>x.id===b.dataset.add);
+    const sel=$("#opt-"+p.id);addCarrinho({id:p.id,nome:p.nome,preco:p.preco,img:p.img,opt:sel?sel.value:""});});
+  $$("[data-buy]").forEach(b=>b.onclick=()=>{const p=PRODUTOS.find(x=>x.id===b.dataset.buy);
+    const sel=$("#opt-"+p.id);const opt=sel?" ("+sel.value+")":"";
+    const msg=`Olá, ${LOJA}! Quero comprar: ${p.nome}${opt} — ${fmt(p.preco)} (valor de demonstração do modelo). Pode me passar mais detalhes?`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");});
+}
+$$(".chip").forEach(c=>c.addEventListener("click",()=>{catAtiva=c.dataset.cat;
+  $$(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===c)));renderCatalogo();}));
+["busca","ordenar","so-promo"].forEach(id=>$("#"+id).addEventListener("input",renderCatalogo));
+/* busca da capa leva ao catálogo */
+const heroBusca=$("#hero-busca");
+if(heroBusca)heroBusca.addEventListener("submit",e=>{e.preventDefault();
+  $("#busca").value=$("#hero-busca-input").value;renderCatalogo();
+  document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});});
+/* formulário -> WhatsApp */
+$("#form-contato").addEventListener("submit",e=>{e.preventDefault();
+  const nome=$("#f-nome").value.trim(),tel=$("#f-tel").value.trim(),assunto=$("#f-assunto").value,msg=$("#f-msg").value.trim();
+  const aviso=$("#form-msg");
+  if(nome.length<2||tel.replace(/\D/g,"").length<10||msg.length<4){
+    aviso.textContent="Confira nome, telefone com DDD e a mensagem antes de enviar.";aviso.className="form-msg erro";return;}
+  aviso.textContent="Tudo certo! Abrindo o WhatsApp com a sua mensagem pronta…";aviso.className="form-msg ok";
+  const texto=`Olá, ${LOJA}! Sou ${nome} (${tel}).\nAssunto: ${assunto}\n${msg}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(texto)}`,"_blank");});
+/* painel demonstrativo: status clicável */
+const STATUS=["Novo","Em preparo","A caminho","Entregue"];
+$$(".status").forEach(b=>b.addEventListener("click",()=>{
+  const i=(STATUS.indexOf(b.textContent.trim())+1)%STATUS.length;b.textContent=STATUS[i];
+  toast("Status atualizado (demonstração): "+STATUS[i]);}));
+renderCatalogo();renderCarrinho();
+
+/* agendamento de visita */
+(function(){const btn=$("#visita-enviar");if(!btn)return;
+ btn.addEventListener("click",()=>{
+  const tipo=document.querySelector('input[name="visita-tipo"]:checked').value;
+  const data=$("#visita-data").value,hora=$("#visita-hora").value,interesse=$("#visita-interesse").value;
+  const aviso=$("#visita-msg");
+  if(!data){aviso.textContent="Escolha uma data para a gente reservar seu horário.";aviso.className="form-msg erro";return;}
+  const dataFmt=new Date(data+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  aviso.textContent="Perfeito! Abrindo o WhatsApp para confirmar…";aviso.className="form-msg ok";
+  const msg=`Olá, LUMIÈRE! Quero agendar ${tipo} no dia ${dataFmt}, às ${hora}. Interesse: ${interesse}.`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");});
+})();
+
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
