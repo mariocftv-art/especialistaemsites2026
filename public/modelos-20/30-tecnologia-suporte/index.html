@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NuvemDesk Tecnologia — Suporte de TI, nuvem e segurança para empresas | Modelo demonstrativo</title><meta name="description" content="Suporte de TI gerenciado, nuvem, backup, segurança e redes para empresas. Monte seu plano, veja o total e abra o chamado pelo WhatsApp.">
+<script>(function(){try{var t=localStorage.getItem('nuvemdesk-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>:root{--font:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--hfont:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--bg:#0b0716;--bg2:#120b26;--card:#1a1136;--ink:#f1ecff;--muted:#b6a8dd;--line:#32215e;--acc:#8b5cf6;--acc2:#22d3ee;}html[data-theme="light"]{--bg:#f4f1ff;--bg2:#e7e0ff;--card:#ffffff;--ink:#211544;--muted:#5d4f8a;--line:#d5c9f5;--acc:#6d28d9;--acc2:#0891b2;}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;transition:background .3s,color .3s}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}section{padding:76px 0}
+h1,h2,h3{font-family:var(--hfont);line-height:1.14}
+h2{font-size:clamp(1.8rem,4vw,2.7rem)}h1 em,h2 em{color:var(--acc);font-style:normal}
+.eyebrow{letter-spacing:.26em;text-transform:uppercase;font-size:.72rem;color:var(--acc);font-weight:800}
+.lead{color:var(--muted);max-width:640px;margin-top:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:.95rem 1.7rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-acc{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 12px 30px color-mix(in srgb,var(--acc) 40%,transparent)}
+.btn-wa{background:#25d366;color:#062b16}.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-sm{padding:.6rem 1.15rem;font-size:.9rem}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.topbar{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;text-align:center;font-size:.86rem;padding:.55rem 1rem;font-weight:700}
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1.2rem;padding:.85rem 0;flex-wrap:wrap}
+.logo{font-family:var(--hfont);font-size:1.5rem;font-weight:800}.logo span{color:var(--acc)}
+.logo small{display:block;font-size:.58rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;font-family:var(--font)}
+.menu{display:flex;gap:1.3rem;margin-left:auto;font-size:.94rem}.menu a{color:var(--muted)}.menu a:hover{color:var(--acc)}
+.theme-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.theme-toggle button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;padding:.45rem .8rem;line-height:1}
+.theme-toggle button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.cart-btn{position:relative;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.55rem 1.05rem;cursor:pointer;font:inherit;font-weight:800}
+.cart-count{position:absolute;top:-8px;right:-6px;background:var(--acc2);color:#fff;font-size:.7rem;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.hero{position:relative;overflow:hidden;padding:0}
+.hero-bg{position:absolute;inset:0}.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 48%,color-mix(in srgb,var(--bg) 22%,transparent) 100%),linear-gradient(0deg,var(--bg),transparent 28%)}
+.hero-in{position:relative;padding:100px 0 88px;max-width:680px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);margin:.9rem 0 1rem}
+.hero p{color:var(--muted);font-size:1.12rem;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.hero-proof{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:2.6rem}
+.hero-proof b{font-size:1.55rem;color:var(--acc);display:block;line-height:1.1}
+.hero-proof span{font-size:.82rem;color:var(--muted)}
+.band{background:var(--bg2);border-block:1px solid var(--line);padding:30px 0}
+.band-in{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.7rem;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card .num{font-size:1.6rem;color:var(--acc);font-weight:900}
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 1.2rem;align-items:center}
+.search{flex:1;min-width:220px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.85rem 1.2rem;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;font:inherit;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.item{display:flex;flex-direction:column;gap:.55rem}
+.item .tag{align-self:flex-start;background:color-mix(in srgb,var(--acc2) 22%,transparent);color:var(--acc2);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.25rem .7rem}
+.item h3{font-size:1.12rem}.item p{color:var(--muted);font-size:.93rem;flex:1}
+.item .cat{font-size:.78rem;color:var(--acc);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.price{font-size:1.45rem;font-weight:900}.price small{font-size:.8rem;color:var(--muted);font-weight:600}
+.demo-note{color:var(--muted);font-size:.85rem;margin-top:1rem}
+.panel{background:var(--bg2);border-block:1px solid var(--line)}
+.prow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;margin-top:1rem}
+.prow-top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.prow span{color:var(--acc);font-weight:800;font-size:.9rem}
+.bar{height:10px;background:var(--bg2);border-radius:999px;margin-top:.7rem;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.4rem;margin-top:.9rem}
+.faq summary{cursor:pointer;font-weight:800}.faq p{color:var(--muted);margin-top:.6rem}
+.map iframe{width:100%;height:360px;border:0;border-radius:20px}
+footer{border-top:1px solid var(--line);padding:44px 0;background:var(--bg2);color:var(--muted);font-size:.92rem}
+.drawer{position:fixed;inset:0;z-index:90;display:none}
+.drawer.open{display:block}
+.drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.drawer-box{position:absolute;right:0;top:0;height:100%;width:min(440px,94vw);background:var(--bg);border-left:1px solid var(--line);padding:1.4rem;overflow:auto}
+.drawer-box h3{font-size:1.4rem;margin-bottom:1rem}
+.crow{display:flex;justify-content:space-between;gap:.8rem;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:.9rem 1rem;margin-bottom:.7rem}
+.qty{display:flex;gap:.45rem;align-items:center}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font-weight:900}
+.total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:900;margin:1rem 0}
+.field{margin-bottom:.9rem}.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.35rem}
+.field input,.field select,.field textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:.8rem 1rem;font:inherit}
+.err{color:#ff5a5a;font-size:.88rem;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--acc);color:#fff;font-weight:800;border-radius:999px;padding:.85rem 1.5rem;z-index:99;transition:transform .3s;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.toast.show{transform:translate(-50%,0)}
+.mr-brand{display:flex;align-items:center;gap:.55rem;font-size:.8rem;color:var(--muted);font-weight:700}.mr-logo{height:36px;width:auto}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;background:#25d366;color:#062b16;font-weight:900;border-radius:999px;padding:.9rem 1.3rem;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+@media(max-width:900px){.grid3,.catalog{grid-template-columns:1fr 1fr}.menu{display:none}}
+@media(max-width:600px){.grid3,.catalog{grid-template-columns:1fr}section{padding:54px 0}.hero-in{padding:70px 0 60px}}
+</style>
+</head>
+<body>
+<div class="topbar">Implantação <b>grátis</b> no plano anual de suporte gerenciado — valores de demonstração</div>
+<header><div class="wrap nav">
+<a class="logo" href="#inicio">NuvemDesk<span>.</span><small>Tecnologia & Suporte</small></a>
+<span class="mr-brand"><img class="mr-logo" src="../../assets/logo-link-mr-store.png" alt="Link MR Store">Especialista em Sites</span>
+<nav class="menu"><a href="#servicos">Serviços e preços</a><a href="#como-funciona">Como funciona</a><a href="#painel">Painel</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+<div class="theme-toggle" role="group" aria-label="Tema claro ou escuro">
+<button id="btn-sol" aria-pressed="false" title="Tema claro">☀️</button>
+<button id="btn-lua" aria-pressed="true" title="Tema escuro">🌙</button></div>
+<button class="cart-btn" id="open-cart">Meu chamado <span class="cart-count" id="cart-count">0</span></button>
+</div></header>
+
+<section class="hero" id="inicio">
+<div class="hero-bg"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80" alt="Centro de dados moderno com servidores em nuvem"></div>
+<div class="wrap hero-in">
+<p class="eyebrow">Tecnologia e suporte de TI</p>
+<h1>TI que <em>não para</em> a sua empresa.</h1><p>Suporte gerenciado, nuvem, backup e segurança com SLA garantido e atendimento humano em minutos. Monte seu plano, veja o total mensal e abra o chamado pelo WhatsApp.</p>
+<div class="hero-cta"><a class="btn btn-acc" href="#servicos">Ver serviços e preços</a>
+<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=NuvemDesk%3A%20quero%20um%20or%C3%A7amento">Pedir no WhatsApp</a></div>
+<div class="hero-proof"><div><b>480+</b><span>empresas atendidas</span></div><div><b>12 min</b><span>tempo médio de resposta</span></div><div><b>99,9%</b><span>de disponibilidade</span></div></div>
+</div></section>
+
+<div class="band"><div class="wrap band-in">
+<div><strong>Divulgação:</strong> Implantação <b>grátis</b> no plano anual de suporte gerenciado — valores de demonstração</div>
+<a class="btn btn-ghost btn-sm" href="#servicos">Aproveitar agora</a></div></div>
+
+<section id="servicos"><div class="wrap">
+<p class="eyebrow">Catálogo de serviços</p>
+<h2>Escolha, monte seu chamado e <em>veja o total</em></h2>
+<p class="lead">Preços de demonstração deste modelo — no site real entram os valores da sua empresa.</p>
+<div class="tools"><input class="search" id="search" type="search" placeholder="Buscar serviço..." aria-label="Buscar serviço">
+<div class="chips" id="chips"></div></div>
+<div class="catalog" id="catalog"></div>
+<p class="demo-note" id="empty" hidden>Nenhum serviço encontrado para essa busca. Tente outra palavra ou categoria.</p>
+<p class="demo-note">* Valores de demonstração, sujeitos a confirmação no atendimento.</p>
+</div></section>
+
+<section id="como-funciona" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+<p class="eyebrow">Como funciona</p><h2>Simples do começo <em>ao fim</em></h2>
+<div class="grid3"><article class="card"><div class="num">1</div><h3>1. Monte seu plano ou chamado</h3><p style="color:var(--muted)">Escolha serviços e descreva a necessidade.</p></article><article class="card"><div class="num">2</div><h3>2. Diagnóstico gratuito</h3><p style="color:var(--muted)">Analisamos seu ambiente e fechamos o escopo.</p></article><article class="card"><div class="num">3</div><h3>3. Suporte com SLA</h3><p style="color:var(--muted)">Chamado aberto em minutos, com prazo garantido.</p></article></div></div></section>
+
+<section class="panel" id="painel"><div class="wrap">
+<p class="eyebrow">Acompanhamento</p><h2>Central de chamados (demonstração)</h2>
+<p class="lead">No site real, o cliente acompanha tudo em tempo real, sem precisar ligar.</p>
+<div class="prow"><div class="prow-top"><strong>Chamado #5210 — E-mail fora do ar</strong><span>Resolvido em 18 min</span></div><div class="bar"><i style="width:100%"></i></div></div><div class="prow"><div class="prow-top"><strong>Chamado #5211 — Novo notebook comercial</strong><span>Em atendimento</span></div><div class="bar"><i style="width:60%"></i></div></div><div class="prow"><div class="prow-top"><strong>Chamado #5212 — Backup falhou à noite</strong><span>Investigando</span></div><div class="bar"><i style="width:35%"></i></div></div><div class="prow"><div class="prow-top"><strong>Chamado #5213 — Wi-Fi lento no 2º andar</strong><span>Técnico a caminho</span></div><div class="bar"><i style="width:75%"></i></div></div></div></section>
+
+<section class="faq" id="duvidas"><div class="wrap">
+<p class="eyebrow">Perguntas frequentes</p><h2>Dúvidas <em>comuns</em></h2><details><summary>Vocês atendem empresa pequena?</summary><p>Sim, de 3 a 300 usuários. O plano cresce com a empresa, sem fidelidade forçada.</p></details><details><summary>Qual é o prazo de atendimento?</summary><p>Resposta média de 12 minutos no horário comercial e plantão 24h para incidentes críticos.</p></details><details><summary>Meus dados ficam seguros na nuvem?</summary><p>Sim: criptografia, backup imutável contra ransomware e conformidade com a LGPD.</p></details><details><summary>Preciso trocar meus equipamentos?</summary><p>Não necessariamente. Auditamos o parque atual e só recomendamos troca com retorno claro.</p></details>
+</div></section>
+
+<section class="map" id="contato"><div class="wrap">
+<p class="eyebrow">Onde estamos</p><h2>Venha nos <em>conhecer</em></h2>
+<p class="lead">Av. das Nações Unidas, 12000 — Brooklin, São Paulo/SP (endereço de demonstração)<br>WhatsApp principal: (11) 95691-5920 · Secundário: (11) 96257-9428</p>
+<div style="margin-top:1.6rem"><iframe title="Mapa de localização" loading="lazy" src="https://www.google.com/maps?q=Av.+das+Nações+Unidas,+12000+—+Brooklin,+São+Paulo/SP&output=embed"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+<p style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap"><img class="mr-logo" src="../../assets/logo-link-mr-store.png" alt="Link MR Store"><span><strong>NuvemDesk — Tecnologia & Suporte</strong> · Modelo demonstrativo criado pela <strong>Especialista em Sites</strong> · Link MR Store</span></p>
+<p style="margin-top:.5rem">Este é um modelo de demonstração: marca, preços, endereço e avaliações são fictícios e serão trocados pelos dados reais da sua empresa. Quer um site assim? Chame no WhatsApp (11) 95691-5920.</p>
+</div></footer>
+
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/5511956915920?text=NuvemDesk%3A%20quero%20um%20or%C3%A7amento">WhatsApp</a>
+
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-bg" id="drawer-bg"></div>
+<div class="drawer-box" role="dialog" aria-label="Meu chamado">
+<button class="btn btn-ghost btn-sm" id="close-cart" style="float:right">Fechar ✕</button>
+<h3>Meu chamado</h3>
+<div id="cart-items"></div>
+<div class="total"><span>Total mensal estimado</span><span id="cart-total">R$ 0,00</span></div>
+<form id="checkout" novalidate>
+<div class="field"><label for="f-nome">Seu nome *</label><input id="f-nome" autocomplete="name" placeholder="Nome completo"></div>
+<div class="field"><label for="f-tel">Seu WhatsApp *</label><input id="f-tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+<div class="field"><label for="f-extra">Empresa e necessidade</label><input id="f-extra" placeholder="Ex.: escritório 15 pessoas, e-mail e backup"></div>
+<div class="field"><label for="f-bairro">Bairro / cidade</label><input id="f-bairro" placeholder="Ex.: Moema, São Paulo"></div>
+<div class="field"><label for="f-pag">Forma de pagamento</label><select id="f-pag"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option><option>A combinar</option></select></div>
+<div class="field"><label for="f-obs">Observações</label><textarea id="f-obs" rows="3" placeholder="Algum detalhe importante?"></textarea></div>
+<p class="err" id="form-err"></p>
+<button class="btn btn-wa" type="submit" style="width:100%;justify-content:center">Enviar pelo WhatsApp</button>
+<p style="text-align:center;margin-top:.8rem;font-size:.9rem;color:var(--muted)">Prefere o outro número? <a href="#" id="wa-sec" style="color:var(--acc);font-weight:800">Enviar para (11) 96257-9428</a></p>
+</form></div></div>
+<div class="toast" id="toast">Adicionado!</div>
+
+<script>
+var ITEMS=[{"n": "Suporte gerenciado — até 10 usuários", "c": "Suporte", "p": 899, "u": "por mês", "d": "Help desk ilimitado, monitoramento e antivírus corporativo.", "t": "Mais pedido"}, {"n": "Suporte gerenciado — até 30 usuários", "c": "Suporte", "p": 1999, "u": "por mês", "d": "Tudo do essencial + técnico presencial mensal.", "t": ""}, {"n": "Suporte avulso remoto (hora)", "c": "Suporte", "p": 149, "u": "por hora", "d": "Resolução na hora, sem contrato de fidelidade.", "t": ""}, {"n": "Migração para nuvem (Microsoft 365)", "c": "Nuvem e backup", "p": 2499, "u": "projeto", "d": "E-mails, arquivos e Teams configurados sem parar a equipe.", "t": ""}, {"n": "Backup em nuvem 1 TB", "c": "Nuvem e backup", "p": 199, "u": "por mês", "d": "Cópia diária criptografada com restauração em minutos.", "t": "Mais pedido"}, {"n": "Servidor em nuvem gerenciado", "c": "Nuvem e backup", "p": 599, "u": "por mês", "d": "Sistema da empresa rodando 24h com monitoramento.", "t": ""}, {"n": "Firewall + segurança de rede", "c": "Segurança", "p": 449, "u": "por mês", "d": "Bloqueio de invasões, VPN segura e relatórios mensais.", "t": ""}, {"n": "Proteção contra ransomware", "c": "Segurança", "p": 299, "u": "por mês", "d": "Antivírus de nova geração e backup imutável.", "t": "Promoção"}, {"n": "Teste de invasão (pentest)", "c": "Segurança", "p": 4990, "u": "projeto", "d": "Relatório completo de vulnerabilidades e correções.", "t": ""}, {"n": "Rede Wi-Fi corporativa (projeto)", "c": "Redes e hardware", "p": 1899, "u": "projeto", "d": "Cobertura total, rede de visitantes e controle de acesso.", "t": ""}, {"n": "Cabeamento estruturado (ponto)", "c": "Redes e hardware", "p": 349, "u": "por ponto", "d": "Certificado, identificado e com garantia de 5 anos.", "t": ""}, {"n": "Locação de notebook corporativo", "c": "Redes e hardware", "p": 189, "u": "por mês", "d": "Equipamento novo, suporte e troca em 24h inclusos.", "t": ""}], CATS=["Todos", "Suporte", "Nuvem e backup", "Segurança", "Redes e hardware"];
+var WA1="5511956915920", WA2="5511962579428", BRAND="NuvemDesk", FLOW="chamado";
+var cart={}, catAtiva="Todos", termo="";
+var fmt=function(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});};
+var $=function(id){return document.getElementById(id);};
+function tema(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("nuvemdesk-tema",t);}catch(e){}
+ $("btn-sol").setAttribute("aria-pressed",t==="light");$("btn-lua").setAttribute("aria-pressed",t==="dark");}
+$("btn-sol").onclick=function(){tema("light");};$("btn-lua").onclick=function(){tema("dark");};
+tema(document.documentElement.dataset.theme||"dark");
+function renderChips(){$("chips").innerHTML=CATS.map(function(c){return '<button class="chip" data-cat="'+c+'" aria-pressed="'+(c===catAtiva)+'">'+c+"</button>";}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){catAtiva=b.dataset.cat;renderChips();renderCatalog();};});}
+function renderCatalog(){var list=ITEMS.map(function(it,i){return {it:it,i:i};}).filter(function(x){
+  return (catAtiva==="Todos"||x.it.c===catAtiva)&&(x.it.n+" "+x.it.d).toLowerCase().indexOf(termo)>-1;});
+ $("empty").hidden=list.length>0;
+ $("catalog").innerHTML=list.map(function(x){var it=x.it;return '<article class="card item">'
+  +(it.t?'<span class="tag">'+it.t+"</span>":"")+'<span class="cat">'+it.c+"</span><h3>"+it.n+"</h3><p>"+it.d+"</p>"
+  +'<div class="price">'+fmt(it.p)+' <small>'+it.u+' · demonstração</small></div>'
+  +'<button class="btn btn-acc btn-sm" data-add="'+x.i+'">Adicionar ao chamado</button></article>';}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-add]"),function(b){b.onclick=function(){add(+b.dataset.add);};});}
+$("search").oninput=function(){termo=this.value.trim().toLowerCase();renderCatalog();};
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},1800);}
+function add(i){cart[i]=(cart[i]||0)+1;renderCart();toast(ITEMS[i].n+" adicionado ao "+FLOW);}
+function total(){return Object.keys(cart).reduce(function(s,i){return s+ITEMS[i].p*cart[i];},0);}
+function renderCart(){var keys=Object.keys(cart);
+ $("cart-count").textContent=keys.reduce(function(s,i){return s+cart[i];},0);
+ $("cart-items").innerHTML=keys.length?keys.map(function(i){var it=ITEMS[i];return '<div class="crow"><div><strong>'+it.n+"</strong><br><small>"+fmt(it.p)+" "+it.u+"</small></div>"
+  +'<div class="qty"><button data-dec="'+i+'" aria-label="Diminuir">−</button><b>'+cart[i]+'</b><button data-inc="'+i+'" aria-label="Aumentar">+</button></div>'
+  +"<strong>"+fmt(it.p*cart[i])+"</strong></div>";}).join("")
+  :'<p style="color:var(--muted)">Seu '+FLOW+' está vazio. Escolha um serviço no catálogo.</p>';
+ $("cart-total").textContent=fmt(total());
+ Array.prototype.forEach.call(document.querySelectorAll("[data-inc]"),function(b){b.onclick=function(){cart[b.dataset.inc]++;renderCart();};});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-dec]"),function(b){b.onclick=function(){var i=b.dataset.dec;cart[i]--;if(cart[i]<=0)delete cart[i];renderCart();};});}
+function abrir(v){$("drawer").classList.toggle("open",v);$("drawer").setAttribute("aria-hidden",!v);}
+$("open-cart").onclick=function(){abrir(true);};$("close-cart").onclick=function(){abrir(false);};$("drawer-bg").onclick=function(){abrir(false);};
+function mensagem(){var linhas=["Olá! Vim pelo site "+BRAND+" e montei meu "+FLOW+":",""];
+ Object.keys(cart).forEach(function(i){linhas.push("• "+cart[i]+"x "+ITEMS[i].n+" — "+fmt(ITEMS[i].p*cart[i]));});
+ linhas.push("","Total estimado: "+fmt(total())+" (valores de demonstração)","",
+  "Nome: "+$("f-nome").value.trim(),"WhatsApp: "+$("f-tel").value.trim());
+ if($("f-extra").value.trim())linhas.push("Empresa e necessidade: "+$("f-extra").value.trim());
+ if($("f-bairro").value.trim())linhas.push("Bairro/cidade: "+$("f-bairro").value.trim());
+ linhas.push("Pagamento: "+$("f-pag").value);
+ if($("f-obs").value.trim())linhas.push("Observações: "+$("f-obs").value.trim());
+ return linhas.join("\n");}
+function enviar(numero){var err=$("form-err");
+ if(!Object.keys(cart).length){err.textContent="Adicione pelo menos um serviço ao "+FLOW+".";return;}
+ if($("f-nome").value.trim().length<2){err.textContent="Informe seu nome para continuarmos.";$("f-nome").focus();return;}
+ if($("f-tel").value.replace(/\D/g,"").length<10){err.textContent="Informe um WhatsApp válido com DDD.";$("f-tel").focus();return;}
+ err.textContent="";window.open("https://wa.me/"+numero+"?text="+encodeURIComponent(mensagem()),"_blank");}
+$("checkout").onsubmit=function(e){e.preventDefault();enviar(WA1);};
+$("wa-sec").onclick=function(e){e.preventDefault();enviar(WA2);};
+renderChips();renderCatalog();renderCart();
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body></html>
