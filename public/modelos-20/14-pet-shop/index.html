@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bicho Solto — Pet Shop | Ração, banho e acessórios</title>
+<meta name="description" content="Pet shop demonstrativo: catálogo com busca e filtros, carrinho, banho e tosa e fechamento pelo WhatsApp.">
+<script>
+(function(){try{var t=localStorage.getItem('14-pet-shop-tema');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--font-display:'Baloo 2',system-ui,sans-serif;--font-body:'Nunito',system-ui,sans-serif;--em-style:normal;--radius-nav:999px;--radius-mark:18px;--radius-btn:999px;--radius-card:28px;--radius-hero:40px;--bg:#fff7ec;--bg2:#ffeeda;--surface:#ffffff;--surface2:#fff0dd;--text:#3a2430;--muted:#7d6270;--line:#f3ddc4;--accent:#e85d3d;--accent-dark:#c2410c;--accent2:#ffc531;--input:#ffffff;--topbar:#5b2a86;--topbar-text:#fff3e0;--footer:#3d1d5c;--footer-text:#fff3e0}html[data-theme="dark"]{--bg:#241430;--surface:#321d42;--surface2:#3f2654;--text:#fff4e6;--muted:#d3b8c9;--line:#54356e;--accent:#ff8a5c;--accent-dark:#e85d3d;--accent2:#ffd166;--input:#2b1839;--topbar:#180b24;--footer:#180b24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;overflow-x:clip;transition:background .3s,color .3s}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.wrap{width:min(1220px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.05}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:800;color:var(--accent)}
+.topbar{background:var(--topbar);color:var(--topbar-text);text-align:center;padding:9px 16px;font-size:.88rem;font-weight:700}
+.topbar b{color:var(--accent2)}
+header{position:sticky;top:12px;z-index:60}
+.nav{display:flex;align-items:center;gap:18px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--radius-nav);padding:10px 12px 10px 20px;box-shadow:0 14px 36px rgba(0,0,0,.10)}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;min-width:0}
+.logo-mark{width:44px;height:44px;border-radius:var(--radius-mark);background:linear-gradient(140deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:1.35rem;flex:none;color:#fff}
+.logo b{font-family:var(--font-display);font-size:1.35rem;line-height:1;display:block;white-space:nowrap}
+.logo span{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.menu{display:flex;gap:20px;font-weight:700;font-size:.94rem}
+.menu a:hover{color:var(--accent)}
+.theme-switch{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
+.theme-switch button{border:0;background:transparent;cursor:pointer;padding:6px 11px;border-radius:999px;font-size:1rem;line-height:1}
+.theme-switch button[aria-pressed="true"]{background:var(--surface);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.cart-btn{position:relative;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:800;padding:10px 16px;border-radius:var(--radius-btn)}
+.cart-count{position:absolute;top:-8px;right:-8px;background:var(--accent);color:#fff;min-width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font-size:.78rem;padding:0 6px}
+.btn{display:inline-flex;align-items:center;gap:9px;justify-content:center;border:0;cursor:pointer;font-weight:800;border-radius:var(--radius-btn);padding:14px 26px;transition:transform .18s,box-shadow .18s;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 38%,transparent)}
+.btn-wa{background:#1faa55;color:#fff;box-shadow:0 12px 26px rgba(31,170,85,.3)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.btn-sm{padding:10px 18px;font-size:.92rem}
+section{padding:76px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);margin-top:10px}
+.sec-head p{color:var(--muted);max-width:520px}
+/* HERO variantes */
+.hero{position:relative;padding:58px 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 88% 8%,color-mix(in srgb,var(--accent2) 26%,transparent),transparent 65%),radial-gradient(560px 420px at 4% 90%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.7rem,6vw,4.7rem);margin:16px 0 18px}
+.hero h1 em{color:var(--accent);font-style:var(--em-style)}
+.hero p.lead{font-size:1.14rem;color:var(--muted);max-width:540px}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-proof{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.hero-proof div b{font-family:var(--font-display);font-size:1.8rem;color:var(--accent);display:block;line-height:1}
+.hero-proof div span{color:var(--muted);font-size:.88rem;font-weight:600}
+.hero-media{position:relative}
+.hero-media .ph{background:linear-gradient(140deg,var(--accent),var(--accent2));border-radius:var(--radius-hero);overflow:hidden;border:6px solid var(--surface);box-shadow:0 28px 60px rgba(0,0,0,.18);aspect-ratio:4/4.4}
+.hero-media .ph img{width:100%;height:100%;object-fit:cover}
+.float-card{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.16);display:flex;gap:12px;align-items:center}
+.float-card i{font-style:normal;font-size:1.6rem}
+.float-card b{display:block;line-height:1.25}
+.float-card span{color:var(--muted);font-size:.85rem;font-weight:600}
+.fc1{left:-24px;bottom:36px}.fc2{right:-10px;top:34px;border-radius:999px;font-weight:800}
+.stars{color:#f5a623;letter-spacing:2px}
+body.hero-full .hero{padding:0}
+body.hero-full .hero-grid{grid-template-columns:1fr;min-height:640px;align-items:end;padding:110px 0 70px}
+body.hero-full .hero-media{position:absolute;inset:0;z-index:-1}
+body.hero-full .hero-media .ph{border:0;border-radius:0;aspect-ratio:auto;height:100%}
+body.hero-full .hero-media .ph img{height:100%}
+body.hero-full .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,10,24,.88) 30%,rgba(5,10,24,.35) 70%,rgba(5,10,24,.15))}
+body.hero-full .hero h1,body.hero-full .hero p.lead{color:#fff}
+body.hero-full .hero p.lead{color:#e8e2d2}
+body.hero-full .hero-proof div span{color:#d8d2c2}
+body.hero-full .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+body.hero-full .fc1{left:auto;right:0;bottom:-46px}
+body.hero-full .fc2{display:none}
+body.hero-full .hero h1{max-width:920px}
+body.hero-full .hero h1 em{color:var(--accent2)}
+body.hero-full .eyebrow{color:var(--accent2)}
+body.hero-full .hero-proof div b{color:var(--accent2)}
+body.hero-diag .hero-media .ph{clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);border:0;border-radius:0}
+body.hero-diag .hero h1{text-transform:uppercase;letter-spacing:-.01em}
+body.hero-blob .hero-media .ph{border-radius:46% 54% 52% 48%/42% 46% 54% 58%}
+body.hero-industrial .hero-media .ph{border-radius:6px;border-width:0;outline:3px solid var(--accent2);outline-offset:10px}
+body.hero-industrial .hero h1{text-transform:uppercase}
+.marquee{background:var(--accent-dark);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-.5deg)}
+.marquee-track{display:flex;gap:46px;white-space:nowrap;font-family:var(--font-display);font-size:1.15rem;animation:slide 26s linear infinite;width:max-content}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:26px}
+.feature i{font-style:normal;font-size:1.9rem;display:block;margin-bottom:12px}
+.feature h3{font-size:1.25rem;margin-bottom:8px}
+.feature p{color:var(--muted);font-size:.95rem}
+/* catálogo */
+.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--input);border:1.5px solid var(--line);border-radius:var(--radius-btn);padding:12px 18px}
+.search input{border:0;background:transparent;outline:none;width:100%}
+select.sort{background:var(--input);border:1.5px solid var(--line);border-radius:var(--radius-btn);padding:12px 16px;font-weight:700;cursor:pointer}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.chip{border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:800;padding:9px 18px;border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,box-shadow .18s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(0,0,0,.12)}
+.card .icon{width:58px;height:58px;border-radius:var(--radius-mark);background:color-mix(in srgb,var(--accent) 14%,var(--surface));display:grid;place-items:center;font-size:1.8rem}
+.card h3{font-size:1.32rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.card .meta{font-size:.82rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.tag{position:absolute;top:18px;right:18px;background:var(--accent2);color:#1c1607;font-size:.72rem;font-weight:900;padding:5px 11px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price{font-family:var(--font-display);font-size:1.55rem;color:var(--accent-dark)}
+html[data-theme="dark"] .price{color:var(--accent2)}
+.old{text-decoration:line-through;color:var(--muted);font-size:.92rem}
+.demo-note{font-size:.78rem;color:var(--muted);font-weight:700}
+.card-actions{display:flex;gap:10px;margin-top:6px}
+.card-actions .btn{flex:1}
+.empty{grid-column:1/-1;text-align:center;padding:54px 20px;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius-card);color:var(--muted)}
+.empty b{font-family:var(--font-display);font-size:1.5rem;color:var(--text);display:block;margin-bottom:8px}
+/* divulgação / passos */
+.banner{border-radius:calc(var(--radius-card) + 10px);overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;background:linear-gradient(130deg,var(--accent-dark),var(--accent));color:#fff}
+.banner-txt{padding:48px}
+.banner-txt h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:10px 0 14px}
+.banner-txt p{opacity:.92}
+.banner .eyebrow{color:var(--accent2)}
+.banner-img{min-height:320px}
+.banner-img img{width:100%;height:100%;object-fit:cover}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:26px}
+.step b.num{font-family:var(--font-display);font-size:2.2rem;color:var(--accent2);display:block}
+.step h3{margin:6px 0 8px;font-size:1.25rem}
+.step p{color:var(--muted);font-size:.95rem}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:28px}
+.quote p{margin:12px 0 16px;color:var(--muted)}
+.quote b{font-size:.92rem}
+/* painel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius-card) + 8px);padding:32px;box-shadow:0 24px 50px rgba(0,0,0,.08)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius-card);padding:20px}
+.kpi b{font-family:var(--font-display);font-size:1.9rem;display:block;color:var(--accent-dark)}
+html[data-theme="dark"] .kpi b{color:var(--accent2)}
+.kpi span{color:var(--muted);font-size:.87rem;font-weight:700}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.status{font-size:.8rem;font-weight:900;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--accent-dark);white-space:nowrap}
+html[data-theme="dark"] .status{color:var(--accent2)}
+.advance{border:1.5px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.advance:hover{border-color:var(--accent);color:var(--accent)}
+/* faq + contato */
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:20px 24px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:800;font-family:var(--font-display);font-size:1.12rem}
+.faq details p{color:var(--muted);margin-top:10px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius-card) + 8px);padding:32px}
+.contact-card h3{font-size:1.5rem;margin-bottom:16px}
+.info-line{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.info-line:last-of-type{border-bottom:0}
+.map{border-radius:calc(var(--radius-card) + 8px);overflow:hidden;border:1px solid var(--line);min-height:340px}
+.map iframe{width:100%;height:100%;min-height:340px;border:0}
+form .field{margin-bottom:14px}
+label{font-weight:800;font-size:.9rem;display:block;margin-bottom:6px}
+input[type=text],input[type=tel],input[type=date],input[type=email],select,textarea{width:100%;background:var(--input);border:1.5px solid var(--line);border-radius:12px;padding:12px 15px}
+textarea{resize:vertical;min-height:84px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg{font-size:.92rem;font-weight:700;margin-top:10px;min-height:1.2em}
+.msg.err{color:#d63a3a}.msg.ok{color:#1faa55}
+footer{background:var(--footer);color:var(--footer-text);padding:60px 0 0;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-bottom:42px}
+footer h4{font-family:var(--font-display);font-size:1.2rem;margin-bottom:14px}
+footer a{display:block;padding:5px 0;opacity:.88}
+footer a:hover{opacity:1;color:var(--accent2)}
+.foot-base{border-top:1px solid rgba(255,255,255,.16);padding:20px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.9rem}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;background:#1faa55;color:#fff;font-weight:900;padding:15px 22px;border-radius:999px;box-shadow:0 16px 36px rgba(31,170,85,.4)}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(10,12,20,.55);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(460px,94vw);background:var(--bg);z-index:90;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.25)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line);background:var(--surface)}
+.drawer-head h3{font-size:1.4rem;margin-right:auto}
+.close-x{border:1px solid var(--line);background:var(--surface2);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.05rem;font-weight:900}
+.drawer-body{overflow-y:auto;padding:20px 22px;flex:1}
+.drawer-empty{text-align:center;color:var(--muted);padding:40px 10px}
+.drawer-empty b{font-family:var(--font-display);font-size:1.4rem;color:var(--text);display:block;margin-bottom:8px}
+.line-item{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;align-items:center}
+.line-item .icon{font-size:1.6rem}
+.line-item .grow{flex:1;min-width:0}
+.line-item b{display:block;line-height:1.3}
+.line-item span{color:var(--muted);font-size:.87rem;font-weight:700}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:900}
+.remove{border:0;background:transparent;color:#d63a3a;cursor:pointer;font-weight:800;font-size:.85rem}
+.coupon{display:flex;gap:10px;margin:16px 0}
+.coupon input{flex:1;text-transform:uppercase}
+.totals{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.totals div{display:flex;justify-content:space-between;padding:5px 0;font-weight:700}
+.totals .grand{border-top:1.5px dashed var(--line);margin-top:8px;padding-top:12px;font-size:1.18rem}
+.totals .grand b{color:var(--accent-dark);font-family:var(--font-display);font-size:1.5rem}
+html[data-theme="dark"] .totals .grand b{color:var(--accent2)}
+.drawer-foot{padding:18px 22px;border-top:1px solid var(--line);background:var(--surface)}
+.drawer-foot .btn{width:100%}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--text);color:var(--bg);font-weight:800;padding:14px 24px;border-radius:999px;z-index:120;transition:transform .3s;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:1020px){
+ .menu{display:none}
+ .features,.kpis{grid-template-columns:repeat(2,1fr)}
+ .grid,.quotes,.steps{grid-template-columns:repeat(2,1fr)}
+ .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+ section{padding:54px 0}
+ .hero-grid{grid-template-columns:1fr;gap:36px}
+ body.hero-full .hero-grid{min-height:560px;padding:90px 0 60px}
+ .hero-media .ph{aspect-ratio:4/3}
+ .fc1{left:10px;bottom:14px}.fc2{right:10px;top:14px}
+ .grid,.quotes,.steps,.contact-grid,.banner{grid-template-columns:1fr}
+ .banner-txt{padding:34px 26px}
+ .form-row{grid-template-columns:1fr}
+ .logo b{font-size:1rem;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+ .logo span span{letter-spacing:.14em;font-size:.52rem}
+ .logo-mark{width:38px;height:38px;font-size:1.15rem}
+ .theme-switch button{padding:5px 8px}
+ .cart-btn{padding:9px 12px}
+ .cart-btn .cart-label{display:none}
+ .nav{gap:10px;padding:9px 10px 9px 14px}
+ .features,.kpis{grid-template-columns:1fr 1fr}
+ .panel{padding:22px 16px}
+}
+@media(max-width:460px){.features,.kpis,.foot-grid{grid-template-columns:1fr}}
+
+.brand-credit{display:inline-flex;align-items:center;gap:10px}
+.brand-credit img{width:38px;height:38px;object-fit:contain}
+.topbar .brand-credit img{width:24px;height:24px;vertical-align:middle}
+</style>
+</head>
+<body class="hero-blob">
+<div class="topbar"><span class="brand-credit"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store"></span> Modelo demonstrativo · <b>10% de desconto</b> com o cupom <b>DEMO10</b> · Entrega grátis acima de R$ 99</div>
+<header><div class="wrap"><nav class="nav" aria-label="Navegação principal">
+<a class="logo" href="#"><span class="logo-mark" aria-hidden="true">🐾</span><span><b>Bicho Solto</b><span>Pet Shop & Banho</span></span></a>
+<div class="menu"><a href="#catalogo">Catálogo</a><a href="#como-funciona">Como funciona</a><a href="#painel">Painel</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></div>
+<div class="theme-switch" role="group" aria-label="Tema claro ou escuro">
+<button data-theme="light" aria-pressed="true" aria-label="Tema claro" title="Tema claro">☀️</button>
+<button data-theme="dark" aria-pressed="false" aria-label="Tema escuro" title="Tema escuro">🌙</button>
+</div>
+<button class="cart-btn" id="btn-abrir" aria-label="Abrir carrinho">🛒 <span class="cart-label">Carrinho</span><span class="cart-count" id="cart-count">0</span></button>
+</nav></div></header>
+
+<section class="hero"><div class="wrap"><div class="hero-grid">
+<div>
+<p class="eyebrow">✦ Pet Shop · São Paulo/SP</p>
+<h1>Tudo para o seu pet, <em>com entrega rápida</em> e banho cheiroso</h1>
+<p class="lead">Ração, brinquedos, acessórios e banho & tosa com agendamento online. Monte o carrinho, aplique o cupom e feche pelo WhatsApp em 1 minuto.</p>
+<div class="hero-cta">
+<a class="btn btn-main" href="#catalogo">Fechar pedido →</a>
+<a class="btn btn-ghost" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bicho%20Solto." target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
+</div>
+<div class="hero-proof"><div><b>+9 mil</b><span>pets atendidos</span></div><div><b>45 min</b><span>entrega média no bairro</span></div><div><b>4,9/5</b><span>avaliação média</span></div></div>
+</div>
+<div class="hero-media">
+<div class="ph"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1400&q=80" alt="Cães correndo felizes ao ar livre"></div>
+<div class="float-card fc1"><i aria-hidden="true">🚚</i><span><b>Entrega hoje</b><span>Pedidos até às 17h</span></span></div>
+<div class="float-card fc2"><span class="stars">★★★★★</span>&nbsp;tutores felizes</div>
+</div>
+</div></div></section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Ração premium ✦</span><span>Banho & tosa ✦</span><span>Entrega expressa ✦</span><span>Clube do banho ✦</span><span>Brinquedos ✦</span><span>Acessórios ✦</span><span>Ração premium ✦</span><span>Banho & tosa ✦</span><span>Entrega expressa ✦</span><span>Clube do banho ✦</span><span>Brinquedos ✦</span><span>Acessórios ✦</span></div></div>
+
+<section><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Por que a Bicho Solto</p><h2>Feito para você voltar sempre</h2></div>
+<p>Diferenciais pensados para quem quer qualidade, preço justo e atendimento de verdade — sem letra miúda.</p></div>
+<div class="features"><article class="feature"><i aria-hidden="true">🚚</i><h3>Entrega expressa</h3><p>Ração acabando? Entregamos no mesmo dia nos bairros próximos.</p></article><article class="feature"><i aria-hidden="true">🛁</i><h3>Banho & tosa com câmera</h3><p>Acompanhe o banho do seu pet ao vivo pelo celular.</p></article><article class="feature"><i aria-hidden="true">🔁</i><h3>Assinatura de ração</h3><p>Receba todo mês com desconto e nunca fique sem estoque.</p></article><article class="feature"><i aria-hidden="true">🩺</i><h3>Veterinário parceiro</h3><p>Consultas e vacinas com agendamento direto pela loja.</p></article></div>
+</div></section>
+
+<section id="catalogo" style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Catálogo demonstrativo</p><h2>Escolha e monte seu carrinho</h2></div>
+<p>Busque, filtre por categoria, ordene por preço e adicione os itens. Valores de demonstração deste modelo de site.</p></div>
+<div class="toolbar">
+<label class="search">🔍 <input id="busca" type="text" placeholder="Buscar no catálogo…" aria-label="Buscar no catálogo"></label>
+<select class="sort" id="ordenar" aria-label="Ordenar catálogo">
+<option value="relevancia">Mais relevantes</option><option value="menor">Menor preço</option>
+<option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option></select>
+</div>
+<div class="chips" role="group" aria-label="Filtrar por categoria"><button class="chip" data-cat="Todos" aria-pressed="true">Todos</button><button class="chip" data-cat="Cães" aria-pressed="false">Cães</button><button class="chip" data-cat="Gatos" aria-pressed="false">Gatos</button><button class="chip" data-cat="Banho & tosa" aria-pressed="false">Banho & tosa</button><button class="chip" data-cat="Brinquedos" aria-pressed="false">Brinquedos</button><button class="chip" data-cat="Acessórios" aria-pressed="false">Acessórios</button></div>
+<p class="demo-note" id="resultado" aria-live="polite" style="margin-bottom:16px"></p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="como-funciona" style="padding-top:10px"><div class="wrap">
+<div class="banner">
+<div class="banner-txt"><p class="eyebrow">Divulgação</p><h2>Clube Bicho Solto: banho toda semana com preço fechado</h2><p>Assine o clube e garanta banho semanal, tosa mensal e 10% em toda a loja — com busca e entrega do seu pet sem você sair de casa.</p>
+<p style="margin-top:22px"><a class="btn btn-wa" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bicho%20Solto." target="_blank" rel="noopener">💬 Quero aproveitar</a></p></div>
+<div class="banner-img"><img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1200&q=80" alt="Cachorro sendo cuidado em pet shop" loading="lazy"></div>
+</div>
+<div class="steps"><article class="step"><b class="num">01</b><h3>Monte o carrinho</h3><p>Busque por cães, gatos ou serviços e adicione o que seu pet precisa.</p></article><article class="step"><b class="num">02</b><h3>Aplique o cupom</h3><p>Use DEMO10, escolha entrega ou retirada e veja o total na hora.</p></article><article class="step"><b class="num">03</b><h3>Feche no WhatsApp</h3><p>Pedido organizado chega na loja e confirmamos a entrega.</p></article></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Quem já conhece</p><h2>Clientes que indicam de olhos fechados</h2></div></div>
+<div class="quotes"><article class="quote"><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div><p>“A ração chega em 40 minutos e meu golden volta do banho cheiroso e feliz.”</p><b>Tutora demonstrativa — São Paulo/SP</b></article><article class="quote"><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div><p>“Acompanhei o banho da minha gata pela câmera. Nunca mais levo em outro lugar.”</p><b>Tutora demonstrativa — Moema/SP</b></article><article class="quote"><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div><p>“Assinatura de ração salvou minha rotina: nunca mais fiquei sem estoque.”</p><b>Tutor demonstrativo — Pinheiros/SP</b></article></div>
+<p class="demo-note" style="margin-top:14px">*Depoimentos e imagens ilustrativos, para demonstração do modelo.</p>
+</div></section>
+
+<section id="painel" style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Painel demonstrativo</p><h2>Como a loja acompanha pedidos e banhos</h2></div>
+<p>Visão interna de demonstração: avance os status e veja como a operação fica organizada.</p></div>
+<div class="panel"><div class="kpis"><div class="kpi"><b>86</b><span>pedidos esta semana</span></div><div class="kpi"><b>42</b><span>banhos agendados</span></div><div class="kpi"><b>R$ 18,7 mil</b><span>vendas do mês</span></div><div class="kpi"><b>4,9</b><span>satisfação média</span></div></div>
+<div class="table-wrap"><table aria-label="Registros recentes demonstrativos"><thead><tr><th>Cliente / pet</th><th>Pedido</th><th>Entrega</th><th>Status</th><th>Ação</th></tr></thead><tbody><tr><td>Ana · Thor (golden)</td><td>Ração 15 kg + petisco</td><td>Hoje, 16:00</td><td><span class="status">Saiu para entrega</span></td><td><button class="advance">Avançar status</button></td></tr><tr><td>Bruno · Mia (gata)</td><td>Banho + tosa</td><td>Hoje, 14:30</td><td><span class="status">No banho</span></td><td><button class="advance">Avançar status</button></td></tr><tr><td>Carla · Bob (poodle)</td><td>Clube mensal</td><td>Amanhã, 09:00</td><td><span class="status">Agendado</span></td><td><button class="advance">Avançar status</button></td></tr><tr><td>Diego · Luna (srd)</td><td>Areia + arranhador</td><td>Amanhã, 11:00</td><td><span class="status">Separando</span></td><td><button class="advance">Avançar status</button></td></tr></tbody></table></div>
+<p class="demo-note" style="margin-top:14px">*Dados fictícios apenas para demonstrar o painel. Nenhum registro real é criado nesta página.</p>
+</div></div></section>
+
+<section id="faq" class="faq" style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Dúvidas frequentes</p><h2>Perguntas e respostas</h2></div></div>
+<details><summary>Os preços desta página são reais?</summary><p>São valores de demonstração deste modelo. Na loja real, o catálogo, o cupom DEMO10 e a entrega funcionam exatamente como você testou aqui.</p></details><details><summary>Qual o prazo de entrega?</summary><p>Pedidos até às 17h são entregues no mesmo dia nos bairros próximos. Acima de R$ 99, a entrega é grátis.</p></details><details><summary>Posso agendar banho pelo site?</summary><p>Sim: adicione o banho ao carrinho, escolha dia e horário e confirme pelo WhatsApp. Buscamos e devolvemos seu pet se você preferir.</p></details><details><summary>Vocês vendem remédios?</summary><p>Trabalhamos com antipulgas e vermífugos de venda livre. Medicamentos controlados só com receita, conforme a legislação.</p></details>
+</div></section>
+
+<section id="contato" style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Contato e mapa</p><h2>Venha conhecer ou chame no WhatsApp</h2></div></div>
+<div class="contact-grid">
+<div class="contact-card"><h3>Bicho Solto — Pet Shop & Banho</h3>
+<div class="info-line"><span aria-hidden="true">📍</span><span><b>Endereço demonstrativo</b><br>Rua dos Pinheiros, 800 — Pinheiros, São Paulo/SP (demonstrativo)</span></div>
+<div class="info-line"><span aria-hidden="true">🕐</span><span><b>Horários</b><br>Seg a sáb, 8h às 20h · Dom, 9h às 14h</span></div>
+<div class="info-line"><span aria-hidden="true">💬</span><span><b>WhatsApp principal</b><br><a href="https://wa.me/5511956915920" target="_blank" rel="noopener">(11) 95691-5920</a></span></div>
+<div class="info-line"><span aria-hidden="true">📱</span><span><b>WhatsApp secundário</b><br><a href="https://wa.me/5511962579428" target="_blank" rel="noopener">(11) 96257-9428</a></span></div>
+<form id="form-contato" style="margin-top:20px" novalidate>
+<div class="field"><label for="c-nome">Seu nome</label><input id="c-nome" type="text" placeholder="Como podemos te chamar?" autocomplete="name"></div>
+<div class="field"><label for="c-msg">Sua mensagem</label><textarea id="c-msg" placeholder="Conte o que você precisa…"></textarea></div>
+<button class="btn btn-wa" type="submit">Enviar pelo WhatsApp</button>
+<p class="msg" id="contato-msg" aria-live="polite"></p>
+</form></div>
+<div class="map"><iframe title="Mapa da região (Av. Paulista, São Paulo)" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-46.6650%2C-23.5750%2C-46.6400%2C-23.5550&amp;layer=mapnik&amp;marker=-23.5650%2C-46.6520"></iframe></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><h4>🐾 Bicho Solto</h4><p style="opacity:.88">Ração, brinquedos, acessórios e banho & tosa com agendamento online. Monte o carrinho, aplique o cupom e feche pelo WhatsApp em 1 minuto.</p></div>
+<div><h4>Navegação</h4><a href="#catalogo">Catálogo</a><a href="#como-funciona">Como funciona</a><a href="#painel">Painel demonstrativo</a><a href="#faq">Dúvidas frequentes</a></div>
+<div><h4>Atendimento</h4><a href="https://wa.me/5511956915920" target="_blank" rel="noopener">WhatsApp principal</a><a href="https://wa.me/5511962579428" target="_blank" rel="noopener">WhatsApp secundário</a><a href="#contato">Contato e mapa</a></div>
+<div><h4>Horários</h4><p style="opacity:.88">Seg a sáb, 8h às 20h · Dom, 9h às 14h<br>Rua dos Pinheiros, 800 — Pinheiros, São Paulo/SP (demonstrativo)</p></div>
+</div>
+<div class="foot-base">
+<span class="brand-credit"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store"><span>✦ Site demonstrativo criado por <b>Especialista em Sites</b> — modelo 14 · Pet Shop</span></span>
+<span>Valores e dados de demonstração</span>
+</div>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/5511956915920?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bicho%20Solto." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">💬 WhatsApp</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+<div class="drawer-head"><h3>🐾 Seu carrinho</h3>
+<button class="close-x" id="btn-fechar" aria-label="Fechar">✕</button></div>
+<div class="drawer-body">
+<div id="drawer-items"></div>
+<div class="coupon"><input id="cupom" type="text" placeholder="Cupom (experimente DEMO10)" aria-label="Cupom de desconto">
+<button class="btn btn-ghost btn-sm" id="btn-cupom">Aplicar</button></div>
+<p class="msg" id="cupom-msg" aria-live="polite"></p>
+<div class="totals">
+<div><span>Subtotal</span><span id="t-sub">R$ 0,00</span></div>
+<div id="linha-desc" style="display:none"><span>Desconto do cupom</span><span id="t-desc">− R$ 0,00</span></div>
+<div class="grand"><span>Total estimado*</span><b id="t-total">R$ 0,00</b></div>
+<p class="demo-note">*Valor de demonstração, confirmado no atendimento.</p>
+</div>
+<form id="form-fluxo" novalidate>
+<div class="field"><label for="f-nome">Seu nome *</label><input id="f-nome" type="text" placeholder="Nome completo" autocomplete="name"></div>
+<div class="field"><label for="f-tel">Telefone / WhatsApp com DDD *</label><input id="f-tel" type="tel" placeholder="(11) 99999-9999" autocomplete="tel"></div>
+<div class="field"><label for="f-extra">Como quer receber?</label><select id="f-extra"><option>Entrega em casa</option><option>Retirar na loja</option><option>Banho com busca e entrega</option></select></div>
+<div class="form-row">
+<div class="field"><label for="f-data">Data preferida</label><input id="f-data" type="date"></div>
+<div class="field"><label for="f-hora">Horário</label><select id="f-hora"><option>09:00</option><option>10:30</option><option>13:00</option><option>14:30</option><option>16:00</option><option>17:30</option></select></div>
+</div>
+<div class="field"><label for="f-obs">Observações (opcional)</label><textarea id="f-obs" placeholder="Algo que devemos saber?"></textarea></div>
+</form>
+</div>
+<div class="drawer-foot">
+<button class="btn btn-wa" id="btn-finalizar">💬 Fechar pedido pelo WhatsApp</button>
+<p class="msg" id="drawer-msg" aria-live="polite"></p>
+</div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const ITEMS=[{"id": 1, "nome": "Ração premium cães adultos 15 kg", "cat": "Cães", "icon": "🐶", "preco": 289.9, "old": 349.9, "desc": "Frango e arroz, sem corantes, para cães de porte médio e grande.", "unit": "saco 15 kg", "tag": "Mais vendido"}, {"id": 2, "nome": "Ração filhotes raças pequenas 3 kg", "cat": "Cães", "icon": "🍼", "preco": 119.9, "old": 149.9, "desc": "DHA para desenvolvimento e grãos no tamanho certo.", "unit": "saco 3 kg", "tag": ""}, {"id": 3, "nome": "Petisco natural de frango 500 g", "cat": "Cães", "icon": "🍗", "preco": 34.9, "old": 44.9, "desc": "Desidratado artesanal, sem conservantes artificiais.", "unit": "pacote 500 g", "tag": ""}, {"id": 4, "nome": "Ração gatos castrados 7,5 kg", "cat": "Gatos", "icon": "🐱", "preco": 219.9, "old": 269.9, "desc": "Controle de peso e saúde do trato urinário.", "unit": "saco 7,5 kg", "tag": "Mais vendido"}, {"id": 5, "nome": "Areia higiênica premium 12 kg", "cat": "Gatos", "icon": "✨", "preco": 59.9, "old": 79.9, "desc": "Aglomeração rápida e controle de odor por até 30 dias.", "unit": "saco 12 kg", "tag": ""}, {"id": 6, "nome": "Arranhador torre com toca", "cat": "Gatos", "icon": "🏰", "preco": 189.9, "old": 249.9, "desc": "Sisal natural, plataforma e toca aconchegante.", "unit": "1 unidade", "tag": "Novo"}, {"id": 7, "nome": "Banho completo porte pequeno", "cat": "Banho & tosa", "icon": "🛁", "preco": 55, "old": 70, "desc": "Banho, secagem, corte de unhas e limpeza de ouvidos.", "unit": "até 10 kg", "tag": ""}, {"id": 8, "nome": "Banho + tosa higiênica", "cat": "Banho & tosa", "icon": "✂️", "preco": 85, "old": 110, "desc": "Tosa na tesoura ou máquina, com hidratação de pelagem.", "unit": "até 15 kg", "tag": "Agende online"}, {"id": 9, "nome": "Hidratação e desembolo", "cat": "Banho & tosa", "icon": "💆", "preco": 65, "old": 85, "desc": "Máscara reconstrutora para pelagem longa e sem nós.", "unit": "sessão", "tag": ""}, {"id": 10, "nome": "Brinquedo interativo recheável", "cat": "Brinquedos", "icon": "🧸", "preco": 42.9, "old": 54.9, "desc": "Borracha atóxica que libera petisco e distrai por horas.", "unit": "1 unidade", "tag": ""}, {"id": 11, "nome": "Bolinha com apito (kit 3)", "cat": "Brinquedos", "icon": "🎾", "preco": 29.9, "old": 39.9, "desc": "Kit com 3 bolinhas resistentes para buscar e morder.", "unit": "kit 3 un.", "tag": ""}, {"id": 12, "nome": "Coleira peitoral + guia", "cat": "Acessórios", "icon": "🦮", "preco": 79.9, "old": 99.9, "desc": "Ajustável, refletiva e com fecho de segurança.", "unit": "tamanhos P a G", "tag": ""}];
+const STATUS=["Separando", "No banho", "Saiu para entrega", "Entregue"];
+
+const WA_PRINCIPAL="5511956915920",WA_SECUNDARIO="5511962579428";
+const BRL=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* tema sol/lua persistente */
+const THEME_KEY="14-pet-shop-tema";
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);
+ $$(".theme-switch button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===t)));
+ try{localStorage.setItem(THEME_KEY,t)}catch(e){}}
+$$(".theme-switch button").forEach(b=>b.addEventListener("click",()=>{applyTheme(b.dataset.theme);toast(b.dataset.theme==="dark"?"Tema escuro ativado 🌙":"Tema claro ativado ☀️")}));
+applyTheme(document.documentElement.getAttribute("data-theme")||"light");
+/* catálogo */
+let catAtiva="Todos",busca="",ordem="relevancia";
+const grid=$("#grid");
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function render(){
+ let lista=ITEMS.filter(p=>(catAtiva==="Todos"||p.cat===catAtiva)&&(norm(p.nome+" "+p.desc+" "+p.cat).includes(norm(busca))));
+ if(ordem==="menor")lista=[...lista].sort((a,b)=>a.preco-b.preco);
+ if(ordem==="maior")lista=[...lista].sort((a,b)=>b.preco-a.preco);
+ if(ordem==="nome")lista=[...lista].sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+ $("#resultado").textContent=lista.length===1?"1 item encontrado":lista.length+" itens encontrados";
+ if(!lista.length){grid.innerHTML='<div class="empty"><b>Nada por aqui 😕</b>Tente outra palavra ou limpe os filtros para ver tudo de novo.<br><br><button class="btn btn-main btn-sm" onclick="limparFiltros()">Limpar filtros</button></div>';return}
+ grid.innerHTML=lista.map(p=>`
+ <article class="card">
+  ${p.tag?`<span class="tag">${p.tag}</span>`:""}
+  <div class="icon" aria-hidden="true">${p.icon}</div>
+  <span class="meta">${p.cat} · ${p.unit}</span>
+  <h3>${p.nome}</h3><p>${p.desc}</p>
+  <div class="price-row">${p.preco===0?'<span class="price">Grátis*</span>':`<span class="price">${BRL.format(p.preco)}</span>${p.old>p.preco?`<span class="old">${BRL.format(p.old)}</span>`:""}`}</div>
+  <span class="demo-note">*Valor de demonstração deste modelo</span>
+  <div class="card-actions">
+   <button class="btn btn-main btn-sm" onclick="adicionar(${p.id})">Adicionar</button>
+   <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" aria-label="Perguntar sobre ${p.nome} no WhatsApp" href="https://wa.me/${WA_PRINCIPAL}?text=${encodeURIComponent("Olá! Tenho interesse em: "+p.nome+" ("+BRL.format(p.preco)+"). Pode me passar mais detalhes?")}">WhatsApp</a>
+  </div>
+ </article>`).join("");
+}
+function limparFiltros(){catAtiva="Todos";busca="";$("#busca").value="";$$(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.cat==="Todos")));render()}
+$$(".chip").forEach(c=>c.addEventListener("click",()=>{catAtiva=c.dataset.cat;$$(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===c)));render()}));
+$("#busca").addEventListener("input",e=>{busca=e.target.value.trim();render()});
+$("#ordenar").addEventListener("change",e=>{ordem=e.target.value;render()});
+/* fluxo: carrinho / agendamento / orçamento */
+const sacola=new Map();let cupom=0;
+function adicionar(id){sacola.set(id,(sacola.get(id)||0)+1);atualizar();const p=ITEMS.find(x=>x.id===id);toast("✅ "+p.nome+" adicionado ao carrinho")}
+function mudarQtd(id,d){const q=(sacola.get(id)||0)+d;if(q<=0)sacola.delete(id);else sacola.set(id,q);atualizar()}
+function remover(id){sacola.delete(id);atualizar()}
+function totais(){let sub=0,qtd=0;sacola.forEach((q,id)=>{const p=ITEMS.find(x=>x.id===id);sub+=p.preco*q;qtd+=q});const desc=sub*cupom;return{sub,desc,total:sub-desc,qtd}}
+function atualizar(){
+ const t=totais();$("#cart-count").textContent=t.qtd;
+ const box=$("#drawer-items");
+ if(!sacola.size){box.innerHTML='<div class="drawer-empty"><b>Seu carrinho está vazio</b>Escolha itens no catálogo e adicione aqui para ver o total e fechar pelo WhatsApp.</div>'}
+ else{box.innerHTML=[...sacola.entries()].map(([id,q])=>{const p=ITEMS.find(x=>x.id===id);return `
+  <div class="line-item"><span class="icon" aria-hidden="true">${p.icon}</span>
+   <div class="grow"><b>${p.nome}</b><span>${BRL.format(p.preco)} · ${p.unit}</span><br><button class="remove" onclick="remover(${id})">Remover</button></div>
+   <div class="qty"><button aria-label="Diminuir quantidade de ${p.nome}" onclick="mudarQtd(${id},-1)">−</button><b>${q}</b><button aria-label="Aumentar quantidade de ${p.nome}" onclick="mudarQtd(${id},1)">+</button></div>
+  </div>`}).join("")}
+ $("#t-sub").textContent=BRL.format(t.sub);
+ $("#t-desc").textContent="− "+BRL.format(t.desc);
+ $("#linha-desc").style.display=t.desc>0?"flex":"none";
+ $("#t-total").textContent=BRL.format(t.total);
+}
+$("#btn-cupom").addEventListener("click",()=>{
+ const v=$("#cupom").value.trim().toUpperCase();const m=$("#cupom-msg");
+ if(v==="DEMO10"){cupom=.10;m.textContent="Cupom DEMO10 aplicado: 10% de desconto 🎉";m.className="msg ok"}
+ else{cupom=0;m.textContent="Cupom não reconhecido. Experimente DEMO10.";m.className="msg err"}
+ atualizar();
+});
+function abrirDrawer(){$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden"}
+function fecharDrawer(){$("#drawer").classList.remove("open");$("#overlay").classList.remove("open");document.body.style.overflow=""}
+$("#btn-abrir").addEventListener("click",abrirDrawer);
+$("#btn-fechar").addEventListener("click",fecharDrawer);
+$("#overlay").addEventListener("click",fecharDrawer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharDrawer()});
+/* data mínima = hoje */
+const hoje=new Date();const iso=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
+$("#f-data").min=iso;$("#f-data").value=iso;
+function dataBR(v){if(!v)return"";const[a,m,d]=v.split("-");return d+"/"+m+"/"+a}
+$("#btn-finalizar").addEventListener("click",()=>{
+ const m=$("#drawer-msg");const nome=$("#f-nome").value.trim();const tel=$("#f-tel").value.trim();
+ if(!sacola.size){m.textContent="Adicione pelo menos um item do catálogo para continuar.";m.className="msg err";return}
+ if(nome.length<2){m.textContent="Conte pra gente o seu nome para confirmar 🙂";m.className="msg err";$("#f-nome").focus();return}
+ if(tel.replace(/\D/g,"").length<10){m.textContent="Confira o telefone/WhatsApp com DDD, por favor.";m.className="msg err";$("#f-tel").focus();return}
+ const t=totais();
+ const linhas=["*CARRINHO — Bicho Solto (demonstração)*","","Nome: "+nome,"Telefone: "+tel,
+  "Como quer receber?: "+$("#f-extra").value,"Data preferida: "+dataBR($("#f-data").value)+" às "+$("#f-hora").value,"","*Itens:*"];
+ sacola.forEach((q,id)=>{const p=ITEMS.find(x=>x.id===id);linhas.push("• "+q+"x "+p.nome+" — "+BRL.format(p.preco*q))});
+ linhas.push("","Subtotal: "+BRL.format(t.sub));
+ if(t.desc>0)linhas.push("Cupom DEMO10 (−10%): − "+BRL.format(t.desc));
+ linhas.push("*Total estimado (demonstração): "+BRL.format(t.total)+"*");
+ const obs=$("#f-obs").value.trim();if(obs)linhas.push("","Observações: "+obs);
+ m.textContent="Tudo certo! Abrindo o WhatsApp com seu carrinho montado 💬";m.className="msg ok";
+ window.open("https://wa.me/"+WA_PRINCIPAL+"?text="+encodeURIComponent(linhas.join("\n")),"_blank","noopener");
+});
+/* formulário de contato */
+$("#form-contato").addEventListener("submit",e=>{
+ e.preventDefault();const nome=$("#c-nome").value.trim();const msg=$("#c-msg").value.trim();const m=$("#contato-msg");
+ if(nome.length<2||msg.length<4){m.textContent="Preencha seu nome e a mensagem para enviar.";m.className="msg err";return}
+ m.textContent="Abrindo o WhatsApp com sua mensagem 💬";m.className="msg ok";
+ window.open("https://wa.me/"+WA_PRINCIPAL+"?text="+encodeURIComponent("Olá! Sou "+nome+". "+msg),"_blank","noopener");
+});
+/* painel demonstrativo */
+$$(".advance").forEach(btn=>btn.addEventListener("click",()=>{
+ const cell=btn.closest("tr").querySelector(".status");const atual=cell.textContent.trim();
+ const i=STATUS.indexOf(atual);const prox=STATUS[(i+1)%STATUS.length];cell.textContent=prox;
+ toast("Status atualizado para: "+prox+" (demonstração)");
+}));
+let toastTimer;
+function toast(txt){const el=$("#toast");el.textContent=txt;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3200)}
+render();atualizar();
+
+</script>
+<footer data-rodape-agencia style="background:transparent;color:inherit;padding:38px 22px;font-family:Inter,Arial,sans-serif;margin-top:40px;border-top:1px solid rgba(127,140,200,.35)"><div style="max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><img src="../../assets/logo-link-mr-store.png" alt="Link MR Store" style="height:118px;width:auto;background:transparent;border:0;padding:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))"><div><b style="font-size:21px">Especialista em Sites</b><p style="margin:5px 0;opacity:.85">Site criado pelo Especialista em Sites — Link MR Store.<br>Quer um site assim para sua empresa? Peça sua prévia pelo WhatsApp.</p></div></div><a href="https://wa.me/5511956915920" style="background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);color:#05081a;font-weight:800;padding:14px 20px;border-radius:999px;text-decoration:none">Quero meu site</a></div><p style="max-width:1080px;margin:22px auto 0;opacity:.65;font-size:13px">© Especialista em Sites · Link MR Store · WhatsApp (11) 95691-5920 · (11) 96257-9428</p></footer></body>
+</html>
