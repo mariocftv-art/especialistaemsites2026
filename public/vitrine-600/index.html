@@ -73,7 +73,7 @@ iframe.previaReal{width:100%;height:100%;border:0;display:block;background:#fff}
  .card{flex-basis:88vw}.wrap{padding:0 14px}.hero{padding-top:24px}
  .barraSite .cont{display:none}
 }
-</style><link rel="stylesheet" href="../assets/loja-completa.css" data-loja-completa></head><body>
+</style><link rel="stylesheet" href="../assets/loja-completa.css" data-loja-completa></head><body class="pagina-vitrine">
 <header><div class="nav"><img class="logo" src="../assets/logo-link-mr-store.png" alt="Link MR Store">
 <div class="marca">Especialista em Sites<small>600 estilos para escolher</small></div>
 <a href="../index.html" style="margin-left:auto;text-decoration:none;font-weight:900;padding:9px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;white-space:nowrap">← Voltar</a></div></header>
@@ -82,15 +82,17 @@ iframe.previaReal{width:100%;height:100%;border:0;display:block;background:#fff}
 <p class="sub">Preencha uma vez, passe para o lado e toque para ver o site completo. Sem grade poluída: é um por um, grande na tela.</p>
 <div class="ficha">
 <div class="nome"><label for="fNome">Nome da empresa</label><input id="fNome" placeholder="Ex.: Minha Empresa" autocomplete="organization"></div>
-<div><label for="fSegmento">Segmento</label><select id="fSegmento"><option>Meu negócio</option><option>Loja virtual</option><option>Mercado</option><option>Confeitaria</option><option>Estética</option><option>Restaurante</option><option>Serviços</option><option>Tecnologia</option><option>Outro</option></select></div>
+<div><label for="fSegmento">Segmento</label><select id="fSegmento"><option>Meu negócio</option><option>Loja virtual</option><option>Mercado</option><option>Confeitaria</option><option>Padaria</option><option>Estética</option><option>Restaurante</option><option>Serviços</option><option>Tecnologia</option><option>Academia</option><option>Advocacia</option><option>Farmácia</option><option>Imobiliária</option><option>Moda e roupas</option><option>Odontologia</option><option>Oficina mecânica</option><option>Pet shop</option><option>Salão e estética</option><option>Turismo e hotel</option><option>Outro</option></select></div>
 <div><label for="fTel">Seu telefone</label><input id="fTel" placeholder="(11) 90000-0000" inputmode="tel" autocomplete="tel"></div>
-<div><label for="fCnpj">CNPJ</label><input id="fCnpj" placeholder="00.000.000/0001-00" inputmode="numeric" autocomplete="off"></div>
+<details class="maisDados"><summary>Mais dados da empresa (opcional): CNPJ, endereço, horário e e-mail</summary><div class="maisGrade"><div><label for="fCnpj">CNPJ</label><input id="fCnpj" placeholder="00.000.000/0001-00" inputmode="numeric" autocomplete="off"></div>
 <div><label for="fEndereco">Endereço</label><input id="fEndereco" placeholder="Rua, número e bairro" autocomplete="street-address"></div>
 <div><label for="fCidade">Cidade e UF</label><input id="fCidade" placeholder="São Paulo/SP" autocomplete="address-level2"></div>
 <div><label for="fHorario">Horário</label><input id="fHorario" placeholder="Seg a sáb, 8h às 18h"></div>
-<div><label for="fEmail">E-mail</label><input id="fEmail" type="email" placeholder="contato@suaempresa.com.br" autocomplete="email"></div>
+<div><label for="fEmail">E-mail</label><input id="fEmail" type="email" placeholder="contato@suaempresa.com.br" autocomplete="email"></div></div></details>
 <button class="logoBtn" id="logoBtn" type="button"><img id="logoMini" alt="">Colocar logo</button>
-<input id="fLogo" type="file" accept="image/*" hidden></div>
+<input id="fLogo" type="file" accept="image/*" hidden>
+<button class="salvarBtn" id="salvarBtn" type="button">Salvar meus dados</button>
+<p class="salvoMsg" id="salvoMsg" aria-live="polite">Preencha, toque em salvar e escolha um modelo logo abaixo.</p></div>
 <div class="busca"><input id="busca" type="search" placeholder="Buscar estilo pelo nome ou número" aria-label="Buscar estilo">
 <select id="filtro" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option></select></div>
 <div class="carHead"><div class="contador" id="contador">Carregando os 600 estilos…</div>
@@ -102,7 +104,7 @@ iframe.previaReal{width:100%;height:100%;border:0;display:block;background:#fff}
 </main>
 <footer><div class="wrap"><img class="logo" src="../assets/logo-link-mr-store.png" alt="Link MR Store">
 <p><b>Especialista em Sites</b> · Link MR Store<br>WhatsApp (11) 95691-5920 · (11) 96257-9428</p></div></footer>
-<div id="site" role="dialog" aria-modal="true"><div id="siteConteudo"></div>
+<div id="site" role="dialog" aria-modal="true"><button class="setaLado esquerda" id="ladoAnt" aria-label="Site anterior">‹</button><button class="setaLado direita" id="ladoProx" aria-label="Próximo site">›</button><div id="siteConteudo"></div>
 <div class="barraSite"><button class="navb" id="siteFechar" aria-label="Fechar">✕</button>
 <button class="navb" id="siteAnt" aria-label="Anterior">‹</button><span class="cont" id="siteCont"></span>
 <button class="navb" id="siteProx" aria-label="Próximo">›</button>
@@ -115,16 +117,16 @@ const $=id=>document.getElementById(id);
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function ficha(){return{nome:$('fNome').value.trim()||'Sua Empresa',cnpj:$('fCnpj').value.trim(),segmento:$('fSegmento').value,tel:$('fTel').value.trim(),endereco:$('fEndereco').value.trim(),cidade:$('fCidade').value.trim(),horario:$('fHorario').value.trim(),email:$('fEmail').value.trim()}}
 function salvar(){try{localStorage.setItem('especialista-ficha',JSON.stringify(ficha()))}catch(e){}}
-try{const f=JSON.parse(localStorage.getItem('especialista-ficha')||'null');if(f){$('fNome').value=f.nome==='Sua Empresa'?'':(f.nome||'');$('fTel').value=f.tel||'';$('fCnpj').value=f.cnpj||'';$('fEndereco').value=f.endereco||'';$('fCidade').value=f.cidade||'';$('fHorario').value=f.horario||'';$('fEmail').value=f.email||'';}}catch(e){}
+try{const f=JSON.parse(localStorage.getItem('especialista-ficha')||'null');if(f){$('fNome').value=f.nome==='Sua Empresa'?'':(f.nome||'');$('fTel').value=f.tel||'';$('fCnpj').value=f.cnpj||'';$('fEndereco').value=f.endereco||'';$('fCidade').value=f.cidade||'';$('fHorario').value=f.horario||'';$('fEmail').value=f.email||'';if(f.segmento&&[...$('fSegmento').options].some(o=>o.value===f.segmento))$('fSegmento').value=f.segmento;}}catch(e){}
 ['fNome','fCnpj','fSegmento','fTel','fEndereco','fCidade','fHorario','fEmail'].forEach(id=>$(id).addEventListener('input',salvar));
 $('logoBtn').onclick=()=>$('fLogo').click();
 $('fLogo').onchange=e=>{const a=e.target.files[0];if(!a)return;const r=new FileReader();r.onload=()=>{logoData=r.result;try{localStorage.setItem('especialista-logo',logoData)}catch(e){}$('logoMini').src=logoData;$('logoMini').style.display='block';};r.readAsDataURL(a);};
 function capa(m){return '../modulo-1341-correcao/assets/img/capas/'+m.slug+'.jpg'}
-function link(m){return 'estilos/'+m.slug+'.html'}
+function link(m){return '../modulo-1341-correcao/estilos/'+m.slug+'.html'}
 function mostrar(){if(!LISTA.length){$('palco').innerHTML='<div class="caixa">Nenhum estilo encontrado. Limpe a busca para ver os 600.</div>';$('contador').textContent='0 de 600';return;}
 atual=((atual%LISTA.length)+LISTA.length)%LISTA.length;const m=LISTA[atual];
 $('contador').textContent=(atual+1)+' de '+LISTA.length+' estilos · passe para o lado';
-$('palco').innerHTML=`<button type="button" class="card" id="cardAtual" style="flex:none;width:100%"><span class="foto" style="display:block;height:min(64vw,360px)"><img src="${capa(m)}" alt="Prévia do estilo ${esc(m.nome)}"><span class="selo">Estilo #${esc(m.numero)}</span></span><span class="info" style="display:block"><small class="contador">${esc(TIPOS[m.categoria]||'Estilo de site')} · tema ${esc(m.tema)}</small><h3>${esc(m.nome)}</h3><p>${esc(m.descricao_pt)}</p><span class="ver">Ver site completo</span></span></button>`;
+$('palco').innerHTML=`<button type="button" class="card" id="cardAtual" style="flex:none;width:100%"><span class="foto" style="display:block;height:min(64vw,360px)"><img src="${capa(m)}" alt="Imagem do estilo ${esc(m.nome)}" onerror="this.onerror=null;this.src='../modulo-1341-correcao/assets/img/capas/'+m.slug+'.jpg'"><span class="selo">Estilo #${esc(m.numero)}</span></span><span class="info" style="display:block"><small class="contador">${esc(TIPOS[m.categoria]||'Estilo de site')} · tema ${esc(m.tema)}</small><h3>${esc(m.nome)}</h3><p>${esc(m.descricao_pt)}</p><span class="ver">Ver site completo</span></span></button>`;
 $('cardAtual').onclick=()=>abrir(atual);}
 function filtrar(){const q=$('busca').value.trim().toLowerCase(),c=$('filtro').value;
 LISTA=TODOS.filter(m=>(!c||m.categoria===c)&&(!q||(m.nome+' '+m.numero+' '+(TIPOS[m.categoria]||'')+' '+m.descricao_pt).toLowerCase().includes(q)));
@@ -134,7 +136,9 @@ $('ant').onclick=()=>{atual--;mostrar();};$('prox').onclick=()=>{atual++;mostrar
 let tx=null;$('palco').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 $('palco').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60){atual+=d<0?1:-1;mostrar();}tx=null;},{passive:true});
 function abrir(i){if(!LISTA.length)return;atual=((i%LISTA.length)+LISTA.length)%LISTA.length;const m=LISTA[atual],f=ficha();
-$('siteConteudo').innerHTML=`<iframe class="previaReal" title="Site completo do estilo ${esc(m.nome)}" src="${link(m)}"></iframe>`;
+const iniciais=f.nome.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+$('siteConteudo').style.display='flex';$('siteConteudo').style.flexDirection='column';
+$('siteConteudo').innerHTML=`<div class="siteTopo">${logoData?`<img class="logoCli" src="${logoData}" alt="Logo da sua empresa" style="display:block">`:`<span class="mono" style="background:linear-gradient(135deg,#0891b2,#6d28d9)">${esc(iniciais)}</span>`}<div style="min-width:0"><b style="font-size:19px">${esc(f.nome)}</b><br><span>${esc(f.segmento)}${f.cnpj?' · CNPJ '+esc(f.cnpj):''}${f.tel?' · '+esc(f.tel):''}</span><br><small>Estilo #${esc(m.numero)} — ${esc(m.nome)} · passe pelas setinhas do lado para trocar de site</small></div></div><iframe class="previaReal" style="flex:1;min-height:0" title="Site completo do estilo ${esc(m.nome)}" src="${link(m)}"></iframe>`;
 $('siteCont').textContent=(atual+1)+' de '+LISTA.length+' · #'+m.numero;
 const msg=`Olá! Quero este estilo do Especialista em Sites.\n\n*Estilo:* #${m.numero} — ${m.nome}\n*Empresa:* ${f.nome}\n*Segmento:* ${f.segmento}\n*CNPJ:* ${f.cnpj||'—'}\n*Telefone:* ${f.tel||'—'}\n*Endereço:* ${f.endereco||'—'} ${f.cidade||''}\n*Horário:* ${f.horario||'—'}\n*E-mail:* ${f.email||'—'}\n*Logo:* ${logoData?'tenho a logo e envio aqui na conversa':'ainda não tenho logo'}`;
 $('siteQuero').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
@@ -145,4 +149,13 @@ fetch('estilos.json').then(r=>r.json()).then(d=>{TODOS=d;
 [...new Set(d.map(m=>m.categoria))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=TIPOS[c]||c;$('filtro').appendChild(o);});
 LISTA=d;mostrar();}).catch(()=>{$('contador').textContent='Não foi possível carregar os estilos agora.';});
 addEventListener('message',e=>{if(e.data&&e.data.mrPassar&&$('site').classList.contains('aberto'))abrir(atual+e.data.mrPassar)});addEventListener('keydown',e=>{if(!$('site').classList.contains('aberto'))return;if(e.key==='ArrowRight')abrir(atual+1);if(e.key==='ArrowLeft')abrir(atual-1);if(e.key==='Escape')$('siteFechar').click()});
-</script><script src="../assets/loja-completa.js" defer data-loja-completa></script></body></html>
+
+$('salvarBtn').onclick=()=>{salvar();try{if(logoData)localStorage.setItem('especialista-logo',logoData)}catch(e){}
+$('salvoMsg').textContent='Dados salvos ✓ Agora escolha um modelo logo abaixo: passe para o lado e toque para ver o site completo.';
+document.getElementById('palco').scrollIntoView({behavior:'smooth'})};
+$('fTel').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);
+if(v.length>6)v='('+v.slice(0,2)+') '+v.slice(2,v.length>10?7:6)+'-'+v.slice(v.length>10?7:6);
+else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length)v='('+v;e.target.value=v;salvar();});
+$('ladoAnt').onclick=()=>abrir(atual-1);$('ladoProx').onclick=()=>abrir(atual+1);
+try{const lg=localStorage.getItem('especialista-logo');if(lg){logoData=lg;$('logoMini').src=lg;$('logoMini').style.display='block';}}catch(e){}
+</script><script src="../assets/imagens-1.js"></script><script src="../assets/imagens-2.js"></script><script src="../assets/imagens-3.js"></script><script src="../assets/imagens-4.js"></script><script src="../assets/loja-completa.js" defer data-loja-completa></script></body></html>

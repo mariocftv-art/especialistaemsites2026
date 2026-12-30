@@ -1,15 +1,15 @@
 
 (function(){if(window.__mrLoja)return;window.__mrLoja=1;
 const WA='5511956915920';let carrinho=JSON.parse(localStorage.getItem('mr-carrinho')||'[]'),favs=JSON.parse(localStorage.getItem('mr-favs')||'[]'),comp=[];
-const baseFoto=(document.querySelector('script[data-loja-completa]')?.src||'').replace(/loja-completa\.js.*$/,'fotos-loja/');
-const produtos=[['Produto destaque','Mais vendidos',199.9,149.9,12,'produto-1.jpg',4.9],['Kit completo','Promoções',299.9,219.9,8,'produto-2.jpg',4.8],['Serviço premium','Serviços',149.9,119.9,20,'produto-3.jpg',5],['Combo família','Promoções',249.9,189.9,6,'produto-4.jpg',4.7],['Novidade da semana','Novidades',89.9,69.9,15,'produto-5.jpg',4.9],['Plano mensal','Assinatura',49.9,39.9,99,'produto-6.jpg',4.8],['Atendimento agendado','Serviços',79.9,59.9,10,'produto-7.jpg',5],['Edição limitada','Novidades',399.9,319.9,3,'produto-8.jpg',4.9]].map((p,i)=>({id:i,nome:p[0],cat:p[1],de:p[2],preco:p[3],estoque:p[4],foto:baseFoto+p[5],nota:p[6]}));
+const baseFoto='';const fotoLoja=n=>(window.MR_IMAGENS&&window.MR_IMAGENS['fotos-loja/'+n])||n;
+const produtos=[['Produto destaque','Mais vendidos',199.9,149.9,12,'produto-1.jpg',4.9],['Kit completo','Promoções',299.9,219.9,8,'produto-2.jpg',4.8],['Serviço premium','Serviços',149.9,119.9,20,'produto-3.jpg',5],['Combo família','Promoções',249.9,189.9,6,'produto-4.jpg',4.7],['Novidade da semana','Novidades',89.9,69.9,15,'produto-5.jpg',4.9],['Plano mensal','Assinatura',49.9,39.9,99,'produto-6.jpg',4.8],['Atendimento agendado','Serviços',79.9,59.9,10,'produto-7.jpg',5],['Edição limitada','Novidades',399.9,319.9,3,'produto-8.jpg',4.9]].map((p,i)=>({id:i,nome:p[0],cat:p[1],de:p[2],preco:p[3],estoque:p[4],foto:fotoLoja(p[5]),nota:p[6]}));
 const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const bar=document.createElement('nav');bar.className='mr-bar';bar.setAttribute('aria-label','Loja completa');
-bar.innerHTML='<button data-a="loja"><b>⌂</b>Loja</button><button data-a="fav"><b>♥</b>Favoritos</button><button data-a="carrinho"><b>🛒</b>Carrinho <span id="mr-qtd"></span></button><button data-a="tema"><b>◐</b>Tema</button><button data-a="compartilhar"><b>↗</b>Compartilhar</button><button data-a="instalar"><b>⬇</b>Instalar</button>';
+bar.innerHTML='<button data-a="loja"><b>⌂</b>Loja</button><button data-a="fav"><b>♥</b>Favoritos</button><button data-a="carrinho"><b>🛒</b>Carrinho <span id="mr-qtd"></span></button>';
 const loja=document.createElement('section');loja.className='mr-loja';loja.setAttribute('aria-label','Loja online completa demonstrativa');
 loja.innerHTML=`<div class="topo"><div><small>LOJA ONLINE COMPLETA • DEMONSTRAÇÃO</small><h2>Comprar, agendar e <span>pedir pelo WhatsApp</span></h2></div><button class="mr-fechar" aria-label="Fechar loja">×</button></div>
 <div class="mr-ferramentas"><input id="mr-busca" type="search" placeholder="Buscar produto ou serviço" aria-label="Buscar"><select id="mr-cat" aria-label="Categoria"><option>Todas as categorias</option>${[...new Set(produtos.map(p=>p.cat))].map(c=>`<option>${c}</option>`).join('')}</select><select id="mr-ordem" aria-label="Ordenar"><option value="relevancia">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nota">Melhor avaliação</option></select></div>
-<div class="mr-grade" id="mr-grade"></div>
+<div class="mr-acoes" style="max-width:1180px;margin:0 auto 14px"><button class="sec" data-extra="tema">◐ Tema claro/escuro</button><button class="sec" data-extra="compartilhar">↗ Compartilhar</button><button class="sec" data-extra="instalar">⬇ Instalar aplicativo</button></div><div class="mr-grade" id="mr-grade"></div>
 <div class="mr-painel"><h3>Carrinho, cupom e entrega</h3><div id="mr-itens"></div>
 <label>Cupom de demonstração: BEMVINDO10</label><input class="mr-campo" id="mr-cupom" placeholder="Digite o cupom">
 <label>CEP para calcular frete demonstrativo</label><input class="mr-campo" id="mr-cep" inputmode="numeric" placeholder="00000-000">
@@ -45,6 +45,12 @@ if(a==='loja'||a==='carrinho'||a==='fav'){loja.classList.add('aberta');$('#mr-pe
 if(a==='tema')document.documentElement.classList.toggle('mr-claro');
 if(a==='compartilhar'){try{await navigator.share({title:document.title,url:location.href})}catch{await navigator.clipboard.writeText(location.href);alert('Link copiado!')}}
 if(a==='instalar'){if(instalar)instalar.prompt();else alert('Para instalar: abra o menu do navegador e toque em Instalar aplicativo ou Adicionar à tela inicial.')}};
+loja.addEventListener('click',e=>{const a=e.target.closest('[data-extra]')?.dataset.extra;if(!a)return;
+if(a==='tema')document.documentElement.classList.toggle('mr-claro');
+if(a==='compartilhar'){(async()=>{try{await navigator.share({title:document.title,url:location.href})}catch{try{await navigator.clipboard.writeText(location.href);alert('Link copiado!')}catch{}}})()}
+if(a==='instalar'){if(instalar)instalar.prompt();else alert('Para instalar: abra o menu do navegador e toque em Instalar aplicativo ou Adicionar à tela inicial.')}});
+document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))bar.classList.add('oculta')});
+document.addEventListener('focusout',()=>setTimeout(()=>bar.classList.remove('oculta'),150));
 desenhar();
 })();
 /* Ficha aplicada dentro de cada prévia/modelo + passar para o lado sem sair */
@@ -58,4 +64,5 @@ let x=null;addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true
 addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>70&&parent!==window)parent.postMessage({mrPassar:d<0?1:-1},'*');x=null;},{passive:true});
 })();
 (function(){const c=document.getElementById('fCnpj');if(!c)return;c.addEventListener('input',()=>{let v=c.value.replace(/\D/g,'').slice(0,14);c.value=v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')});})();
-(function(){if(parent!==window){const b=document.querySelector('.mr-bar');if(b)b.style.display='none';document.body.style.paddingBottom='0'}})();
+(function(){if(parent!==window){const b=document.querySelector('.mr-bar');if(b)b.style.display='none';document.body.style.paddingBottom='0';
+document.querySelectorAll('#voltar-especialista,a[href="../index.html"],a[href="../../index.html"]').forEach(a=>{if(a.textContent.includes('Voltar')||a.textContent.includes('Especialista'))a.style.display='none'});}})();

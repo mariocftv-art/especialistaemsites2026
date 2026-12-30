@@ -1,4 +1,4 @@
-const CACHE='especialista-em-sites-v2';
+const CACHE='especialista-em-sites-v3';
 const ESSENCIAIS=['./','./index.html','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./assets/loja-completa.css','./assets/loja-completa.js'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ESSENCIAIS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(chaves=>Promise.all(chaves.filter(chave=>chave!==CACHE).map(chave=>caches.delete(chave)))).then(()=>self.clients.claim()));});
