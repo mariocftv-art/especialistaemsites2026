@@ -117,3 +117,19 @@ header .nav{flex-wrap:wrap}
  .barraSite .navb{padding:8px 12px}.barraSite .favBtn{padding:8px 12px}
  .hero{padding-top:22px}
 }
+
+/* Correção vídeo Drive 30/12 noite: uma rolagem só, card inteiro no notebook */
+html.travado,html.travado body{overflow:hidden!important;overscroll-behavior:none}
+#site,#criar{overscroll-behavior:contain}
+#siteConteudo{overscroll-behavior:contain;scrollbar-gutter:stable}
+body:has(#site.aberto) .mr-bar,body:has(#criar.aberto) .mr-bar{display:none!important}
+#criar{background:#050816}
+.criarCaixa{max-width:760px}
+#criar .ficha{grid-template-columns:1fr 1fr}
+iframe.modeloReal{height:auto;min-height:72dvh;overflow:hidden}
+@media(min-width:761px){
+ .trilho .card{flex-basis:min(42vw,440px)!important}
+ .pagina-principal .foto,.pagina-vitrine .foto{aspect-ratio:16/10}
+ .info{padding:14px 18px}.info h3{font-size:22px}.ver{margin-top:10px;padding:10px 16px}
+ .hero{padding-top:22px}
+}

@@ -147,21 +147,21 @@ let tx=null;$('palco').addEventListener('touchstart',e=>tx=e.touches[0].clientX,
 $('palco').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60){atual+=d<0?1:-1;mostrar();}tx=null;},{passive:true});
 function abrir(i){if(!LISTA.length)return;atual=((i%LISTA.length)+LISTA.length)%LISTA.length;const m=LISTA[atual],f=ficha();
 const iniciais=f.nome.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-$('siteConteudo').style.display='flex';$('siteConteudo').style.flexDirection='column';
+$('siteConteudo').style.overflow='hidden';$('siteConteudo').style.display='flex';$('siteConteudo').style.flexDirection='column';
 $('siteConteudo').innerHTML=`<iframe class="previaReal" style="flex:1;min-height:0" title="Site completo do estilo ${esc(m.nome)}" src="${link(m)}"></iframe>`;
 $('siteCont').textContent=(atual+1)+' de '+LISTA.length+' · #'+m.numero;
 const msg=`Olá! Quero este estilo do Especialista em Sites.\n\n*Estilo:* #${m.numero} — ${m.nome}\n*Empresa:* ${f.nome}\n*Segmento:* ${f.segmento}\n*CNPJ:* ${f.cnpj||'—'}\n*Telefone:* ${f.tel||'—'}\n*Endereço:* ${f.endereco||'—'} ${f.cidade||''}\n*Horário:* ${f.horario||'—'}\n*E-mail:* ${f.email||'—'}\n*Logo:* ${logoData?'tenho a logo e envio aqui na conversa':'ainda não tenho logo'}`;
 $('siteQuero').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-marcarFav();$('site').classList.add('aberto');document.body.style.overflow='hidden';}
-$('siteFechar').onclick=()=>{$('site').classList.remove('aberto');$('siteConteudo').innerHTML='';document.body.style.overflow='';mostrar();};
+marcarFav();$('site').classList.add('aberto');document.documentElement.classList.add('travado');}
+$('siteFechar').onclick=()=>{$('site').classList.remove('aberto');$('siteConteudo').innerHTML='';document.documentElement.classList.remove('travado');mostrar();};
 $('siteAnt').onclick=()=>abrir(atual-1);$('siteProx').onclick=()=>abrir(atual+1);
 fetch('estilos.json').then(r=>r.json()).then(d=>{TODOS=d;
 [...new Set(d.map(m=>m.categoria))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=TIPOS[c]||c;$('filtro').appendChild(o);});
 LISTA=d;mostrar();const q=new URLSearchParams(location.search).get('estilo');if(q){const i=d.findIndex(x=>String(x.numero)===String(q));if(i>=0)abrir(i);}}).catch(()=>{$('contador').textContent='Não foi possível carregar os estilos agora.';});
 addEventListener('message',e=>{if(e.data&&e.data.mrPassar&&$('site').classList.contains('aberto'))abrir(atual+e.data.mrPassar)});addEventListener('keydown',e=>{if(!$('site').classList.contains('aberto'))return;if(e.key==='ArrowRight')abrir(atual+1);if(e.key==='ArrowLeft')abrir(atual-1);if(e.key==='Escape')$('siteFechar').click()});
 
-function abrirCriar(){$('criar').classList.add('aberto');document.body.style.overflow='hidden';setTimeout(()=>$('fNome').focus(),60)}
-function fecharCriar(){$('criar').classList.remove('aberto');document.body.style.overflow='';}
+function abrirCriar(){$('criar').classList.add('aberto');document.documentElement.classList.add('travado');setTimeout(()=>$('fNome').focus(),60)}
+function fecharCriar(){$('criar').classList.remove('aberto');document.documentElement.classList.remove('travado');}
 document.querySelectorAll('[data-criar]').forEach(b=>b.onclick=abrirCriar);
 $('criarFechar').onclick=fecharCriar;
 $('criar').addEventListener('click',e=>{if(e.target.id==='criar')fecharCriar()});
@@ -170,7 +170,7 @@ $('salvarBtn').onclick=()=>{salvar();try{if(logoData)localStorage.setItem('espec
 $('salvoMsg').textContent='Dados salvos ✓';
 fecharCriar();
 const d=$('dadosSalvos');d.textContent='Dados salvos ✓ Agora escolha o seu estilo aqui embaixo: passe para o lado e toque para ver o site completo, já com os seus dados.';d.classList.add('mostra');
-document.getElementById('palco').scrollIntoView({behavior:'smooth'})};
+abrir(atual)};
 $('fTel').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);
 if(v.length>6)v='('+v.slice(0,2)+') '+v.slice(2,v.length>10?7:6)+'-'+v.slice(v.length>10?7:6);
 else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length)v='('+v;e.target.value=v;salvar();});

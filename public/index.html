@@ -163,7 +163,7 @@ const CORES=['linear-gradient(135deg,#0891b2,#6d28d9)','linear-gradient(135deg,#
 function abrir(i){atual=(i+MODELOS.length)%MODELOS.length;const m=MODELOS[atual],f=ficha(),cor=CORES[atual%CORES.length];
 const iniciais=f.nome.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 const gal=m.gal?`<div class="siteSec"><h3>Fotos reais do trabalho</h3><div class="galeria">${m.gal.map(g=>`<img src="${g}" alt="Foto real de ${esc(m.nome)}">`).join('')}</div></div>`:'';
-const abrirReal=m.link?`<h3 style="margin-top:26px">Modelo completo, sem sair daqui</h3><iframe class="modeloReal" title="Modelo completo ${esc(m.nome)}" src="${m.link}" loading="lazy"></iframe>`:'';
+const abrirReal=m.link?`<h3 style="margin-top:26px">Modelo completo, sem sair daqui</h3><iframe class="modeloReal" title="Modelo completo ${esc(m.nome)}" src="${m.link}" scrolling="no" onload="try{this.style.height=Math.max(520,this.contentDocument.documentElement.scrollHeight)+'px'}catch(e){}"></iframe>`:'';
 $('siteConteudo').innerHTML=`<div class="siteHero" style="background:${cor}">${logoData?`<img class="logoCliHero" src="${logoData}" alt="Logo da sua empresa">`:``}<small>${esc(m.tipo)} · ${esc(m.seg)}</small><h2>${esc(f.nome)}</h2><p>${esc(m.desc)} Atendimento com qualidade, peça pelo WhatsApp${f.tel?' '+esc(f.tel):''}.</p><img class="fotoGrande" src="${m.img}" alt="${esc(m.nome)}"></div>
 <div class="siteSec"><h3>Destaques</h3><div class="itens">
 <div class="item"><b>Atendimento rápido</b><p>Resposta pelo WhatsApp, sem complicação.</p><span>Chamar agora</span></div>
@@ -175,9 +175,9 @@ $('siteConteudo').innerHTML=`<div class="siteHero" style="background:${cor}">${l
 $('siteCont').textContent=(atual+1)+' de '+MODELOS.length;
 const msg=`Olá! Quero este modelo do Especialista em Sites.\n\n*Modelo:* ${m.tipo} — ${m.nome} (${m.seg})\n*Empresa:* ${f.nome}\n*Segmento:* ${f.segmento}\n*CNPJ:* ${f.cnpj||'—'}\n*Telefone:* ${f.tel||'—'}\n*Endereço:* ${f.endereco||'—'} ${f.cidade||''}\n*Horário:* ${f.horario||'—'}\n*E-mail:* ${f.email||'—'}\n*Logo:* ${logoData?'tenho a logo e envio aqui na conversa':'ainda não tenho logo'}`;
 $('siteQuero').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-marcarFav();$('site').classList.add('aberto');$('siteConteudo').scrollTop=0;document.body.style.overflow='hidden';}
+marcarFav();$('site').classList.add('aberto');$('siteConteudo').scrollTop=0;document.documentElement.classList.add('travado');}
 $('trilho').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)abrir(+c.dataset.i)});
-$('siteFechar').onclick=()=>{$('site').classList.remove('aberto');document.body.style.overflow='';};
+$('siteFechar').onclick=()=>{$('site').classList.remove('aberto');document.documentElement.classList.remove('travado');};
 $('siteAnt').onclick=()=>abrir(atual-1);$('siteProx').onclick=()=>abrir(atual+1);
 let tx=null;$('siteConteudo').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 $('siteConteudo').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)abrir(atual+(d<0?1:-1));tx=null;},{passive:true});
@@ -188,8 +188,8 @@ $('instalarBtn').onclick=async()=>{if(deferred){deferred.prompt();const r=await 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('message',e=>{if(e.data&&e.data.mrPassar&&$('site').classList.contains('aberto'))abrir(atual+e.data.mrPassar)});addEventListener('keydown',e=>{if(!$('site').classList.contains('aberto'))return;if(e.key==='ArrowRight')abrir(atual+1);if(e.key==='ArrowLeft')abrir(atual-1);if(e.key==='Escape')$('siteFechar').click()});
 
-function abrirCriar(){$('criar').classList.add('aberto');document.body.style.overflow='hidden';setTimeout(()=>$('fNome').focus(),60)}
-function fecharCriar(){$('criar').classList.remove('aberto');document.body.style.overflow='';}
+function abrirCriar(){$('criar').classList.add('aberto');document.documentElement.classList.add('travado');setTimeout(()=>$('fNome').focus(),60)}
+function fecharCriar(){$('criar').classList.remove('aberto');document.documentElement.classList.remove('travado');}
 document.querySelectorAll('[data-criar]').forEach(b=>b.onclick=abrirCriar);
 $('criarFechar').onclick=fecharCriar;
 $('criar').addEventListener('click',e=>{if(e.target.id==='criar')fecharCriar()});
@@ -198,7 +198,7 @@ $('salvarBtn').onclick=()=>{salvar();try{if(logoData)localStorage.setItem('espec
 $('salvoMsg').textContent='Dados salvos ✓';
 fecharCriar();
 const d=$('dadosSalvos');d.textContent='Dados salvos ✓ Agora escolha o seu site aqui embaixo: passe para o lado e toque para ver completo, já com os seus dados.';d.classList.add('mostra');
-document.getElementById('modelos').scrollIntoView({behavior:'smooth'})};
+abrir(atual)};
 $('fTel').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);
 if(v.length>6)v='('+v.slice(0,2)+') '+v.slice(2,v.length>10?7:6)+'-'+v.slice(v.length>10?7:6);
 else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length)v='('+v;e.target.value=v;salvar();});
