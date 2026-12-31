@@ -79,8 +79,17 @@ iframe.previaReal{width:100%;height:100%;border:0;display:block;background:#fff}
 <a href="../index.html" style="margin-left:auto;text-decoration:none;font-weight:900;padding:9px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;white-space:nowrap">← Voltar</a></div></header>
 <main><div class="wrap hero"><div class="eyebrow">Vitrine</div>
 <h1><span>600 estilos</span>, um site grande por vez.</h1>
-<p class="sub">Preencha uma vez, passe para o lado e toque para ver o site completo. Sem grade poluída: é um por um, grande na tela.</p>
-<div class="ficha">
+<p class="sub">Passe para o lado e toque para ver o site completo. Quer ver com o nome e a logo da sua empresa?</p>
+<div class="criarCta"><button type="button" class="criarBtn" data-criar>Crie seu próprio site</button>
+<a class="btn linha" href="../index.html#favoritos">♥ Meus favoritos</a></div>
+<p class="dadosSalvos" id="dadosSalvos" aria-live="polite"></p>
+</div>
+<div id="criar" role="dialog" aria-modal="true" aria-labelledby="criarTitulo"><div class="criarCaixa">
+<button type="button" class="criarFechar" id="criarFechar" aria-label="Fechar">✕</button>
+<h2 id="criarTitulo">Crie seu próprio site</h2>
+<p class="sub">Preencha uma vez e salve. Os 600 estilos já abrem com o nome, a categoria, o telefone e a logo da sua empresa.</p>
+<div class="passos"><div><b>1. Preencha</b>Nome, categoria, telefone e logo.</div><div><b>2. Salve</b>Toque em “Salvar meus dados”.</div><div><b>3. Escolha</b>Passe os estilos para o lado e toque no que gostar.</div></div>
+<div class="ficha" id="ficha">
 <div class="nome"><label for="fNome">Nome da empresa</label><input id="fNome" placeholder="Ex.: Minha Empresa" autocomplete="organization"></div>
 <div><label for="fSegmento">Segmento</label><select id="fSegmento"><option>Meu negócio</option><option>Loja virtual</option><option>Mercado</option><option>Confeitaria</option><option>Padaria</option><option>Estética</option><option>Restaurante</option><option>Serviços</option><option>Tecnologia</option><option>Academia</option><option>Advocacia</option><option>Farmácia</option><option>Imobiliária</option><option>Moda e roupas</option><option>Odontologia</option><option>Oficina mecânica</option><option>Pet shop</option><option>Salão e estética</option><option>Turismo e hotel</option><option>Outro</option></select></div>
 <div><label for="fTel">Seu telefone</label><input id="fTel" placeholder="(11) 90000-0000" inputmode="tel" autocomplete="tel"></div>
@@ -93,7 +102,8 @@ iframe.previaReal{width:100%;height:100%;border:0;display:block;background:#fff}
 <input id="fLogo" type="file" accept="image/*" hidden>
 <button class="salvarBtn" id="salvarBtn" type="button">Salvar meus dados</button>
 <p class="salvoMsg" id="salvoMsg" aria-live="polite">Preencha, toque em salvar e escolha um modelo logo abaixo.</p></div>
-<div class="busca"><input id="busca" type="search" placeholder="Buscar estilo pelo nome ou número" aria-label="Buscar estilo">
+</div></div>
+<div class="wrap"><div class="busca"><input id="busca" type="search" placeholder="Buscar estilo pelo nome ou número" aria-label="Buscar estilo">
 <select id="filtro" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option></select></div>
 <div class="carHead"><div class="contador" id="contador">Carregando os 600 estilos…</div>
 <div class="setas"><button class="seta" id="ant" aria-label="Estilo anterior">‹</button><button class="seta" id="prox" aria-label="Próximo estilo">›</button></div></div>
@@ -104,11 +114,11 @@ iframe.previaReal{width:100%;height:100%;border:0;display:block;background:#fff}
 </main>
 <footer><div class="wrap"><img class="logo" src="../assets/logo-link-mr-store.png" alt="Link MR Store">
 <p><b>Especialista em Sites</b> · Link MR Store<br>WhatsApp (11) 95691-5920 · (11) 96257-9428</p></div></footer>
-<div id="site" role="dialog" aria-modal="true"><button class="setaLado esquerda" id="ladoAnt" aria-label="Site anterior">‹</button><button class="setaLado direita" id="ladoProx" aria-label="Próximo site">›</button><div id="siteConteudo"></div>
-<div class="barraSite"><button class="navb" id="siteFechar" aria-label="Fechar">✕</button>
+<div id="site" role="dialog" aria-modal="true"><div id="siteConteudo"></div>
+<div class="barraSite"><button class="navb" id="siteFechar" aria-label="Voltar">✕ Voltar</button>
 <button class="navb" id="siteAnt" aria-label="Anterior">‹</button><span class="cont" id="siteCont"></span>
 <button class="navb" id="siteProx" aria-label="Próximo">›</button>
-<a class="quero" id="siteQuero" target="_blank" rel="noopener" href="#">Quero este</a></div></div>
+<button class="favBtn" id="siteFav" type="button" aria-pressed="false" aria-label="Guardar nos favoritos">♡</button><a class="quero" id="siteQuero" target="_blank" rel="noopener" href="#">Quero este</a></div></div>
 <script>
 const WA='5511956915920';
 const TIPOS={ecommerce:'Loja virtual',agency:'Agência e serviços',design:'Design e criativo',saas:'Sistema e assinatura',fintech:'Financeiro',productivity:'Produtividade',devtools:'Tecnologia',crypto:'Digital',ai:'Inteligência artificial',media:'Mídia e conteúdo',other:'Outros estilos'};
@@ -138,24 +148,36 @@ $('palco').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changed
 function abrir(i){if(!LISTA.length)return;atual=((i%LISTA.length)+LISTA.length)%LISTA.length;const m=LISTA[atual],f=ficha();
 const iniciais=f.nome.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 $('siteConteudo').style.display='flex';$('siteConteudo').style.flexDirection='column';
-$('siteConteudo').innerHTML=`<div class="siteTopo">${logoData?`<img class="logoCli" src="${logoData}" alt="Logo da sua empresa" style="display:block">`:`<span class="mono" style="background:linear-gradient(135deg,#0891b2,#6d28d9)">${esc(iniciais)}</span>`}<div style="min-width:0"><b style="font-size:19px">${esc(f.nome)}</b><br><span>${esc(f.segmento)}${f.cnpj?' · CNPJ '+esc(f.cnpj):''}${f.tel?' · '+esc(f.tel):''}</span><br><small>Estilo #${esc(m.numero)} — ${esc(m.nome)} · passe pelas setinhas do lado para trocar de site</small></div></div><iframe class="previaReal" style="flex:1;min-height:0" title="Site completo do estilo ${esc(m.nome)}" src="${link(m)}"></iframe>`;
+$('siteConteudo').innerHTML=`<iframe class="previaReal" style="flex:1;min-height:0" title="Site completo do estilo ${esc(m.nome)}" src="${link(m)}"></iframe>`;
 $('siteCont').textContent=(atual+1)+' de '+LISTA.length+' · #'+m.numero;
 const msg=`Olá! Quero este estilo do Especialista em Sites.\n\n*Estilo:* #${m.numero} — ${m.nome}\n*Empresa:* ${f.nome}\n*Segmento:* ${f.segmento}\n*CNPJ:* ${f.cnpj||'—'}\n*Telefone:* ${f.tel||'—'}\n*Endereço:* ${f.endereco||'—'} ${f.cidade||''}\n*Horário:* ${f.horario||'—'}\n*E-mail:* ${f.email||'—'}\n*Logo:* ${logoData?'tenho a logo e envio aqui na conversa':'ainda não tenho logo'}`;
 $('siteQuero').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-$('site').classList.add('aberto');document.body.style.overflow='hidden';}
+marcarFav();$('site').classList.add('aberto');document.body.style.overflow='hidden';}
 $('siteFechar').onclick=()=>{$('site').classList.remove('aberto');$('siteConteudo').innerHTML='';document.body.style.overflow='';mostrar();};
 $('siteAnt').onclick=()=>abrir(atual-1);$('siteProx').onclick=()=>abrir(atual+1);
 fetch('estilos.json').then(r=>r.json()).then(d=>{TODOS=d;
 [...new Set(d.map(m=>m.categoria))].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=TIPOS[c]||c;$('filtro').appendChild(o);});
-LISTA=d;mostrar();}).catch(()=>{$('contador').textContent='Não foi possível carregar os estilos agora.';});
+LISTA=d;mostrar();const q=new URLSearchParams(location.search).get('estilo');if(q){const i=d.findIndex(x=>String(x.numero)===String(q));if(i>=0)abrir(i);}}).catch(()=>{$('contador').textContent='Não foi possível carregar os estilos agora.';});
 addEventListener('message',e=>{if(e.data&&e.data.mrPassar&&$('site').classList.contains('aberto'))abrir(atual+e.data.mrPassar)});addEventListener('keydown',e=>{if(!$('site').classList.contains('aberto'))return;if(e.key==='ArrowRight')abrir(atual+1);if(e.key==='ArrowLeft')abrir(atual-1);if(e.key==='Escape')$('siteFechar').click()});
 
+function abrirCriar(){$('criar').classList.add('aberto');document.body.style.overflow='hidden';setTimeout(()=>$('fNome').focus(),60)}
+function fecharCriar(){$('criar').classList.remove('aberto');document.body.style.overflow='';}
+document.querySelectorAll('[data-criar]').forEach(b=>b.onclick=abrirCriar);
+$('criarFechar').onclick=fecharCriar;
+$('criar').addEventListener('click',e=>{if(e.target.id==='criar')fecharCriar()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('criar').classList.contains('aberto'))fecharCriar()});
 $('salvarBtn').onclick=()=>{salvar();try{if(logoData)localStorage.setItem('especialista-logo',logoData)}catch(e){}
-$('salvoMsg').textContent='Dados salvos ✓ Agora escolha um modelo logo abaixo: passe para o lado e toque para ver o site completo.';
+$('salvoMsg').textContent='Dados salvos ✓';
+fecharCriar();
+const d=$('dadosSalvos');d.textContent='Dados salvos ✓ Agora escolha o seu estilo aqui embaixo: passe para o lado e toque para ver o site completo, já com os seus dados.';d.classList.add('mostra');
 document.getElementById('palco').scrollIntoView({behavior:'smooth'})};
 $('fTel').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);
 if(v.length>6)v='('+v.slice(0,2)+') '+v.slice(2,v.length>10?7:6)+'-'+v.slice(v.length>10?7:6);
 else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length)v='('+v;e.target.value=v;salvar();});
-$('ladoAnt').onclick=()=>abrir(atual-1);$('ladoProx').onclick=()=>abrir(atual+1);
+
+function favsSites(){try{return JSON.parse(localStorage.getItem('especialista-favoritos-sites')||'[]')}catch(e){return[]}}
+function favAtual(){const m=LISTA[atual];return{id:'estilo-'+m.numero,nome:m.nome,seg:TIPOS[m.categoria]||'Estilo de site',tipo:'Estilo #'+m.numero,ref:m.numero}}
+function marcarFav(){if(!LISTA.length)return;const f=favAtual(),tem=favsSites().some(x=>x.id===f.id),b=$('siteFav');b.textContent=tem?'♥':'♡';b.setAttribute('aria-pressed',tem);b.title=tem?'Tirar dos favoritos':'Guardar nos favoritos'}
+$('siteFav').onclick=()=>{const a=favAtual();let f=favsSites();f=f.some(x=>x.id===a.id)?f.filter(x=>x.id!==a.id):[...f,a];try{localStorage.setItem('especialista-favoritos-sites',JSON.stringify(f))}catch(e){}marcarFav();};
 try{const lg=localStorage.getItem('especialista-logo');if(lg){logoData=lg;$('logoMini').src=lg;$('logoMini').style.display='block';}}catch(e){}
 </script><script src="../assets/imagens-1.js"></script><script src="../assets/imagens-2.js"></script><script src="../assets/imagens-3.js"></script><script src="../assets/imagens-4.js"></script><script src="../assets/loja-completa.js" defer data-loja-completa></script></body></html>

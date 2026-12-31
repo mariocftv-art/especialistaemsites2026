@@ -56,13 +56,10 @@ desenhar();
 /* Ficha aplicada dentro de cada prévia/modelo + passar para o lado sem sair */
 (function(){const caminho=location.pathname;
 if(!(/\/estilos\//.test(caminho)||/modelos/.test(caminho)))return;
-try{const f=JSON.parse(localStorage.getItem('especialista-ficha')||'null');const logo=localStorage.getItem('especialista-logo');
-if(f&&f.nome){const d=document.createElement('div');d.className='mr-dados-empresa';
-d.innerHTML=(logo?'<img src="'+logo+'" alt="Logo da empresa">':'')+'<div><b>'+f.nome+'</b><small>'+[f.segmento,f.cnpj?'CNPJ '+f.cnpj:'',f.tel,f.endereco,f.cidade,f.horario,f.email].filter(Boolean).join(' · ')+'</small></div>';
-document.body.prepend(d);}}catch(e){}
 let x=null;addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>70&&parent!==window)parent.postMessage({mrPassar:d<0?1:-1},'*');x=null;},{passive:true});
 })();
 (function(){const c=document.getElementById('fCnpj');if(!c)return;c.addEventListener('input',()=>{let v=c.value.replace(/\D/g,'').slice(0,14);c.value=v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')});})();
 (function(){if(parent!==window){const b=document.querySelector('.mr-bar');if(b)b.style.display='none';document.body.style.paddingBottom='0';
-document.querySelectorAll('#voltar-especialista,a[href="../index.html"],a[href="../../index.html"]').forEach(a=>{if(a.textContent.includes('Voltar')||a.textContent.includes('Especialista'))a.style.display='none'});}})();
+const st=document.createElement('style');st.textContent='header,.nav{position:static!important}header{flex-wrap:wrap!important}.nav-links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}';document.head.appendChild(st);
+document.querySelectorAll('#voltar-especialista,[data-quero],a[href="../index.html"],a[href="../../index.html"]').forEach(a=>{const t=(a.textContent||'').trim();if(a.hasAttribute('data-quero')||t==='Quero este'||t.includes('Voltar')||t.includes('Especialista em Sites'))a.style.display='none'});}})();

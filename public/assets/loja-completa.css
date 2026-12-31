@@ -79,3 +79,41 @@ iframe.modeloReal{width:100%;height:72dvh;border:1px solid #e5e7eb;border-radius
  .barraSite{gap:6px;padding-left:8px;padding-right:8px}
  .barraSite .quero{padding:11px 14px}
 }
+/* Correção 30/12 noite: principal limpa, criar site, favoritos, site sem topo branco */
+header .nav{flex-wrap:wrap}
+.criarCta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 12px}
+.criarBtn{border:0;border-radius:999px;padding:16px 26px;font-weight:900;font-size:18px;color:#04150a;background:#22c55e;cursor:pointer;box-shadow:0 12px 30px rgba(34,197,94,.35)}
+.confiança,.confianca{color:#9fb0dd;font-weight:700;font-size:14px;margin:0}
+.dadosSalvos{display:none;margin:14px 0 0;background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.5);color:#bbf7d0;border-radius:14px;padding:12px 14px;font-weight:800}
+.dadosSalvos.mostra{display:block}
+#criar{position:fixed;inset:0;z-index:10001;background:rgba(3,5,16,.86);backdrop-filter:blur(8px);display:none;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px))}
+#criar.aberto{display:block}
+.criarCaixa{max-width:640px;margin:auto;background:#0b1026;border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.criarCaixa h2{margin:0 44px 6px 0}
+.criarFechar{float:right;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:#111936;color:#fff;font-size:20px;cursor:pointer}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.passos div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;font-size:13px;color:#c6d0f2}
+.passos b{display:block;color:#fff;font-size:15px}
+#criar .ficha{margin:0}
+.favSec{display:none}.favSec.tem{display:block}
+.favLista{display:grid;gap:10px}
+.favItem{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;min-width:0}
+.favItem .txt{flex:1;min-width:0}.favItem b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favItem small{color:#9fb0dd}
+.favItem button{border:0;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;flex:none}
+.favAbrir{background:linear-gradient(90deg,#22d3ee,#a78bfa);color:#06121f}
+.favTirar{background:#1e2a52;color:#fff}
+.barraSite .favBtn{background:#1e2a52;color:#fff;font-size:19px;padding:8px 14px}
+.barraSite .favBtn[aria-pressed="true"]{background:#db2777;color:#fff}
+.barraSite .quero{margin-left:0}
+.barraSite .cont{margin:0 2px}
+.siteHero .logoCliHero{height:64px;max-width:200px;object-fit:contain;background:#fff;border-radius:14px;padding:6px;display:block;margin-bottom:14px}
+@media(max-width:760px){
+ .links{position:static!important;width:100%;order:3;box-shadow:none}
+ .criarBtn{width:100%;font-size:19px;padding:17px 20px}
+ .criarCta .btn{width:100%}
+ .passos{grid-template-columns:1fr}
+ .barraSite{gap:6px}.barraSite button,.barraSite a{padding:10px 11px}
+ .barraSite .navb{padding:8px 12px}.barraSite .favBtn{padding:8px 12px}
+ .hero{padding-top:22px}
+}
