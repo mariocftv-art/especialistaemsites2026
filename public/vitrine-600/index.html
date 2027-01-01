@@ -148,7 +148,7 @@ $('palco').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changed
 function abrir(i){if(!LISTA.length)return;atual=((i%LISTA.length)+LISTA.length)%LISTA.length;const m=LISTA[atual],f=ficha();
 const iniciais=f.nome.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 $('siteConteudo').style.overflow='hidden';$('siteConteudo').style.display='flex';$('siteConteudo').style.flexDirection='column';
-$('siteConteudo').innerHTML=`<iframe class="previaReal" style="flex:1;min-height:0" title="Site completo do estilo ${esc(m.nome)}" src="${link(m)}"></iframe>`;
+$('siteConteudo').style.overflow='hidden';$('siteConteudo').innerHTML=`<div class="fichaTopo">${logoData?`<img src="${logoData}" alt="Logo da sua empresa">`:`<span class="monoTopo" style="background:linear-gradient(135deg,#0891b2,#6d28d9)">${esc(iniciais||'SE')}</span>`}<span class="txtTopo"><b>${esc(f.nome)}</b><small>${esc(f.segmento)}${f.tel?' · WhatsApp '+esc(f.tel):''} · Estilo #${esc(m.numero)}</small></span></div><iframe class="modeloReal" title="Site completo do estilo ${esc(m.nome)}" src="${link(m)}"></iframe>`;
 $('siteCont').textContent=(atual+1)+' de '+LISTA.length+' · #'+m.numero;
 const msg=`Olá! Quero este estilo do Especialista em Sites.\n\n*Estilo:* #${m.numero} — ${m.nome}\n*Empresa:* ${f.nome}\n*Segmento:* ${f.segmento}\n*CNPJ:* ${f.cnpj||'—'}\n*Telefone:* ${f.tel||'—'}\n*Endereço:* ${f.endereco||'—'} ${f.cidade||''}\n*Horário:* ${f.horario||'—'}\n*E-mail:* ${f.email||'—'}\n*Logo:* ${logoData?'tenho a logo e envio aqui na conversa':'ainda não tenho logo'}`;
 $('siteQuero').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
